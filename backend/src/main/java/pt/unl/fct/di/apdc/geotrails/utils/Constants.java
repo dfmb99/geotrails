@@ -1,0 +1,61 @@
+package pt.unl.fct.di.apdc.geotrails.utils;
+
+import static java.lang.String.format;
+
+public class Constants {
+	
+	public static class Entities {
+		public static final String USER = "user";
+	}
+	
+	public static class Success {
+		public static final String CREATED = "The %s %s was created successfully.";
+		public static final String LOGGED = "The user %s was logged %s.";
+		
+		public static final String created(String type, String id) {
+			return format(CREATED, type, id);
+		}
+	
+		public static final String logged(String id, String type) {
+			return format(LOGGED, id, type);
+		}
+	}
+	
+	public static class Errors {
+		public static final String NOT_FOUND = "The %s %s was not found.";
+		public static final String BAD_REQUEST = "The data was not completed.";
+		public static final String NO_HEADER = "The %s header must be present.";
+		public static final String UNAUTHORIZED = "You do not have access to do that.";
+		public static final String EXPIRED = "Your token has expired.";
+		public static final String JWT_TYPE = "That token was not formed for this session.";
+		public static final String ALREADY_EXISTS = "The %s %s already exists.";
+		public static final String WRONG_PWD = "The password is wrong.";
+		
+		public static final String notFound(String type, String id) {
+			return format(NOT_FOUND, type, id);
+		}
+		
+		public static final String noHeader(String header) {
+			return format(NO_HEADER, header);
+		}
+		
+		public static final String alreadyExists(String type, String id) {
+			return format(ALREADY_EXISTS, type, id);
+		}
+	}
+
+	public static class Headers {
+		public static final String LATLON = "X-AppEngine-CityLatLong";
+		public static final String CITY = "X-AppEngine-City";
+		public static final String COUNTRY = "X-AppEngine-Country";
+		public static final String AUTH = "Authorization";
+		public static final String OS = "User-Agent";
+	}
+
+	public static class JWT {
+		public static final String ROLE = "role";
+		public static final String NAME = "username";
+		public static final String TYPE = "type";
+		public static final String ID = "uuid";
+	}
+}
