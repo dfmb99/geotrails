@@ -4,6 +4,10 @@ import static java.lang.String.format;
 
 public class Constants {
 	
+	public static class Rest {
+		public static final String USERS = "rest/user";
+	}
+	
 	public static class Entities {
 		public static final String USER = "user";
 	}
@@ -57,5 +61,12 @@ public class Constants {
 		public static final String NAME = "username";
 		public static final String TYPE = "type";
 		public static final String ID = "uuid";
+	}
+	
+	public static class Roles {
+		public static final int END_USER = 1;
+		public static final int PREMIUM = 2;
+		public static final int BACK_OFFICE = 3;
+		public static final int ROOT = 4;
 	}
 }
