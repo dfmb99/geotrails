@@ -3,6 +3,7 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
+import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -16,11 +17,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.services.UserService;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
@@ -67,5 +71,18 @@ public class UserController {
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(Utils.toDTO(service.findAll(page, size, order).get()));
+	}
+	
+	@PostMapping("/pic/{username}")
+	public ResponseEntity<Void> profilePic (@PathVariable String username, @RequestParam("file") MultipartFile file) throws IOException {
+		return asResponse(service.profilePic(username, file));
+	}
+	
+	@Autowired
+	private CloudStorage s;
+	
+	@GetMapping("/pic")
+	public void aaA() {
+		s.download("gui");
 	}
 }

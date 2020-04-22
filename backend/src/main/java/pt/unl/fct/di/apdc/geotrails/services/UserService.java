@@ -33,6 +33,8 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
@@ -47,6 +49,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 
 @Service
 @Slf4j
@@ -57,6 +60,9 @@ public class UserService {
 	
 	@Autowired
 	private LogRepository logs;
+	
+	@Autowired
+	private CloudStorage storage;
 	
 	@Transactional
 	public Optional<Void> register(UserDAO user, HttpServletRequest request, HttpServletResponse response) {
@@ -124,6 +130,11 @@ public class UserService {
 	public Optional<Void> deleteUser(String username) {
 		UserDAO me = getUser(username).get();
 		repository.delete(me);
+		return empty();
+	}
+	
+	public Optional<Void> profilePic(String username, MultipartFile file) {
+		storage.uploadPublic(username, file);
 		return empty();
 	}
 	
