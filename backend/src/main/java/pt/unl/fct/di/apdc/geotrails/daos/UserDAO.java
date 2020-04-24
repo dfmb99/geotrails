@@ -31,7 +31,7 @@ public class UserDAO implements DAO {
 	private String email;
 
 	@Unindexed
-	private String hashedPassword, phone, cellPhone, city, district, address, dob, start;
+	private String hashedPassword, name, phone, cellPhone, city, district, address, dob, start;
 
 	private int role;
 
@@ -40,9 +40,10 @@ public class UserDAO implements DAO {
 	@Unindexed
 	private String salt;
 	
-	protected UserDAO(String username, String email, String hashedPassword, String phone, String cellPhone, String city,
+	protected UserDAO(String username, String name, String email, String hashedPassword, String phone, String cellPhone, String city,
 			String district, String address, String dob, int role, String start) {
 		this.username = username;
+		this.name = name;
 		this.email = email;
 		this.hashedPassword = hashedPassword;
 		this.phone = phone;
@@ -63,7 +64,7 @@ public class UserDAO implements DAO {
 	}
 	
 	public static UserDAO newInstance(UserDTO dto) {
-		UserDAO dao = new UserDAO(dto.getUsername(), dto.getEmail(), DigestUtils.sha512Hex(dto.getPassword()),
+		UserDAO dao = new UserDAO(dto.getUsername(), dto.getName(), dto.getEmail(), DigestUtils.sha512Hex(dto.getPassword()),
 				dto.getPhone(), dto.getCellPhone(), dto.getCity(), dto.getDistrict(), dto.getAddress(),
 				dto.getDateOfBirth(), 1, Utils.toString(LocalDateTime.now()));
 		dao.validOrThrow();

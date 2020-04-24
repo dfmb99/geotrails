@@ -10,11 +10,12 @@ import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 @NoArgsConstructor
 public class UserDTO {
 
-	private String username, email, password, phone, cellPhone, city, district, address, dateOfBirth, start;
+	private String username, name, email, password, phone, cellPhone, city, district, address, dateOfBirth, start;
 	private int role;
 	
 	public UserDTO(UserDAO dao) {
 		this.username = dao.getUsername();
+		this.name = dao.getName();
 		this.email = dao.getEmail();
 		this.password = null;
 		this.phone = dao.getPhone();

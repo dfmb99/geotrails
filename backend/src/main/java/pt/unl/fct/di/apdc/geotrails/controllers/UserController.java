@@ -3,7 +3,6 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
-import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -24,7 +23,6 @@ import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.services.UserService;
-import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
@@ -72,17 +70,18 @@ public class UserController {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(Utils.toDTO(service.findAll(page, size, order).get()));
 	}
-	
+
 	@PostMapping("/pic/{username}")
-	public ResponseEntity<Void> profilePic (@PathVariable String username, @RequestParam("file") MultipartFile file) throws IOException {
+	public ResponseEntity<String> profilePic(@PathVariable String username, @RequestParam("file") MultipartFile file,
+			HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
 		return asResponse(service.profilePic(username, file));
 	}
-	
-	@Autowired
-	private CloudStorage s;
-	
-	@GetMapping("/pic")
-	public void aaA() {
-		s.download("gui");
+
+	@DeleteMapping("/pic/{username}")
+	public ResponseEntity<Void> deletePic(@PathVariable String username, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.deletePic(username));
 	}
 }

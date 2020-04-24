@@ -2,10 +2,6 @@ package pt.unl.fct.di.apdc.geotrails.utils;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -27,7 +23,6 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UnprocessableEntityException;
 
 @ControllerAdvice
 public class ExceptionHandlers extends ResponseEntityExceptionHandler {
@@ -91,12 +86,6 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 		return handleException(ex, new HttpHeaders(), HttpStatus.UNAUTHORIZED, request);
 	}
 
-	@ExceptionHandler(UnprocessableEntityException.class)
-	public ResponseEntity<Object> handleUnprocessableEntityException(UnprocessableEntityException ex,
-			WebRequest request) {
-		return handleException(ex, new HttpHeaders(), HttpStatus.UNPROCESSABLE_ENTITY, request);
-	}
-
 	// override spring's default ones
 
 	@Override
@@ -126,7 +115,6 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 	protected ResponseEntity<Object> handleException(Exception ex, HttpHeaders headers,
 			HttpStatus status, WebRequest request) {
 		logger.error(ex.getMessage(), ex);
-		HttpServletRequest req = (HttpServletRequest) request;
 		String uri = ((ServletWebRequest)request).getRequest().getRequestURI().toString();
 		return new ResponseEntity<Object>(new Error(ex, uri, status), headers, status);
 	}

@@ -13,6 +13,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Date;
 import java.util.List;
@@ -21,6 +22,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import io.jsonwebtoken.Claims;
@@ -28,6 +32,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
@@ -95,5 +100,19 @@ public class Utils {
 		List<UserDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(new UserDTO(obj)));
 		return new PageImpl<UserDTO>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
+	private static final List<String> users = Arrays.asList("username", "name", "email", "role");
+	
+	public static Pageable usersPage(Integer page, Integer size, String order) {
+		return verifyPage(users, page, size, order);
+	}
+	
+	private static Pageable verifyPage(List<String> collection, Integer page, Integer size, String order) {
+		if(!collection.contains(order))
+			throw new BadRequestException("");
+		if(size < 5 || size > 25)
+			throw new BadRequestException("");
+		return PageRequest.of(page, size, Sort.by(order));
 	}
 }

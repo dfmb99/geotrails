@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
+import static java.util.Optional.of;
 import static java.util.Optional.empty;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Entities.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
@@ -18,6 +19,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.logged;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.usersPage;
 import java.util.Base64;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,14 +29,11 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
@@ -50,6 +49,8 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageType;
 
 @Service
 @Slf4j
@@ -57,13 +58,10 @@ public class UserService {
 
 	@Autowired
 	private UserRepository repository;
-	
+
 	@Autowired
 	private LogRepository logs;
-	
-	@Autowired
-	private CloudStorage storage;
-	
+
 	@Transactional
 	public Optional<Void> register(UserDAO user, HttpServletRequest request, HttpServletResponse response) {
 		if (request.getHeader(OS) == null)
@@ -96,7 +94,7 @@ public class UserService {
 		handleHeaders("Bearer " + token, response);
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<Void> logout(HttpServletRequest request, HttpServletResponse response) {
 		String auth = request.getHeader(AUTH);
@@ -117,7 +115,7 @@ public class UserService {
 		handleHeaders(null, response);
 		return empty();
 	}
-	
+
 	public Optional<UserDAO> getUser(String username) {
 		Optional<UserDAO> user = repository.findById(username);
 		if (user.isPresent())
@@ -125,21 +123,32 @@ public class UserService {
 		else
 			throw new NotFoundException(notFound(USER, username));
 	}
-	
+
 	@Transactional
 	public Optional<Void> deleteUser(String username) {
 		UserDAO me = getUser(username).get();
 		repository.delete(me);
 		return empty();
 	}
-	
-	public Optional<Void> profilePic(String username, MultipartFile file) {
-		storage.uploadPublic(username, file);
-		return empty();
+
+	@Async
+	public Optional<String> profilePic(String username, MultipartFile file) {
+		return of(CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, CloudStorageType.IMAGES, file));
+	}
+
+	@Async
+	public Future<Page<UserDAO>> findAll(Integer page, Integer size, String order) {
+		return new AsyncResult<Page<UserDAO>>(repository.findAll(usersPage(page, size, order)));
 	}
 	
 	@Async
-	public Future<Page<UserDAO>> findAll(Integer page, Integer size, String order) {
-		return new AsyncResult<Page<UserDAO>>(repository.findAll(PageRequest.of(page, size, Sort.by(order))));
+	public Future<Page<UserDAO>> findByName(String name, Integer page, Integer size, String order) {
+		return new AsyncResult<Page<UserDAO>>(repository.findByName(name, usersPage(page, size, order)));
+	}
+
+	@Async
+	public Optional<Void> deletePic(String username) {
+		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS);
+		return empty();
 	}
 }
