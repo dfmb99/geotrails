@@ -20,11 +20,6 @@ public class Backend {
 	public static void main(String[] args) {
 		SpringApplication.run(Backend.class, args);
 	}
-
-	@Scheduled(fixedRate = 5000)
-	public void doSchedule() {
-		log.info(new Date().toString());
-	}
 	
 	public static class ServletInitializer extends SpringBootServletInitializer {
 		@Override

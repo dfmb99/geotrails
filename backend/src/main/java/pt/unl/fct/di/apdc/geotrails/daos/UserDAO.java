@@ -36,6 +36,9 @@ public class UserDAO implements DAO {
 	private int role;
 
 	private Set<String> uuids;
+	
+	@Unindexed
+	private boolean confirmed;
 
 	@Unindexed
 	private String salt;
@@ -55,6 +58,7 @@ public class UserDAO implements DAO {
 		this.role = role;
 		this.start = start;
 		this.uuids = new HashSet<>();
+		this.confirmed = false;
 		byte[] saltBytes = new byte[10];
 		try {
 			SecureRandom.getInstanceStrong().nextBytes(saltBytes);

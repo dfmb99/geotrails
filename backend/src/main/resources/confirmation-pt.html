@@ -7,14 +7,6 @@
 				background-color: black;
 				height: 12vh;
 				text-align: center;
-				display: flex;
-				display: -webkit-flex;
-				display: -moz-flex;
-				display: -ms-flexbox;
-				-ms-flex-direction: row;
-				-webkit-flex-direction: row;
-				flex-direction: row;
-				justify-content: center;
 			}
 
 			.nav-wrapper .nav-title {
@@ -22,6 +14,7 @@
 				font-family: "Times New Roman", Times, serif;
 				font-size: 6vh;
 				padding-top: 2vh;
+				text-align: center;
 			}
 
 			.body-wrapper {
@@ -38,17 +31,13 @@
 				font-size: large;
 				font-family: "Times New Roman", Times, serif;
 				width: 90%;
+				margin: 0 auto;
+				text-align: justify;
+				text-justify: inter-word;
 			}
 
 			.button-div-wrapper {
-				display: flex;
-				display: -webkit-flex;
-				display: -moz-flex;
-				display: -ms-flexbox;
-				-ms-flex-direction: row;
-				-webkit-flex-direction: row;
-				flex-direction: row;
-				justify-content: center;
+				text-align: center;
 			}
 
 			.button-div-wrapper .button-wrapper {
@@ -60,6 +49,7 @@
 				margin-top: 2vh;
 				padding: 1vh 2vh;
 				cursor: pointer;
+				text-align: center;
 			}
 
 			.button-div-wrapper .button-wrapper:hover {
@@ -84,12 +74,12 @@
 
 		<div class="body-wrapper">
 			<div class="body-wrapper-style">
-				<span class="intro-text">
-					Obrigado por confirmar o seu email! Daqui em diante poderá aceder ao nosso site sem ter de passar por aqui. Disfrute!
-				</span>
+				<div class="intro-text">
+					Obrigado por confirmar o seu email $name! Daqui em diante poderá aceder ao nosso site sem ter de passar por aqui. Disfrute!
+				</div>
 				<br>
 				<div class="button-div-wrapper">
-					<button class="button-wrapper" onclick="window.open('https\://geotrails.oa.r.appspot.com', '_blank')">GEO TRAILS</button>
+					<button class="button-wrapper" onclick="window.open('https\://geotrails.oa.r.appspot.com/confirmed', '_blank')">GEO TRAILS</button>
 				</div>
 			</div>
 			<p class="end-warning">
@@ -98,6 +88,5 @@
 				Copyright © 2020 "GeoTrails". Todos os direitos reservados e protegidos por lei.
 			</p>
 		</div>
-		<img src="https://storage.googleapis.com/geotrails.appspot.com/gui.jpg"/>
 	</body>
 </html>

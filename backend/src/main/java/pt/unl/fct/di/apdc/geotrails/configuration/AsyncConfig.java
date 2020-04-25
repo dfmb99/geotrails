@@ -6,6 +6,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.RejectedExecutionException;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.core.task.TaskRejectedException;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
@@ -39,11 +40,12 @@ public class AsyncConfig extends ThreadPoolTaskExecutor {
 	}
 	
 	@Bean
+	@Primary
 	public Executor async() {
 		AsyncConfig exec = new AsyncConfig();
 		exec.setMaxPoolSize(4);
 		exec.setQueueCapacity(100);
-		exec.setThreadNamePrefix("Async");
+		exec.setThreadNamePrefix("taskExecutor");
 		exec.initialize();
 		return exec;
 	}

@@ -151,4 +151,12 @@ public class UserService {
 		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS);
 		return empty();
 	}
+
+	@Transactional
+	public Optional<Void> confirmEmail(String username) {
+		UserDAO user = getUser(username).get();
+		user.setConfirmed(true);
+		repository.save(user);
+		return empty();
+	}
 }

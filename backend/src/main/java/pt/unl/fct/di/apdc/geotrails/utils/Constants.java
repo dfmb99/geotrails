@@ -3,28 +3,46 @@ package pt.unl.fct.di.apdc.geotrails.utils;
 import static java.lang.String.format;
 
 public class Constants {
+
+	public static final String APP = "geotrails";
+
+	public static class Languages {
+		public static final String PT = "pt";
+		public static final String EN = "en";
+	}
 	
+	public static class Email {
+
+		private static final String APPSPOT = "appspotmail.com";
+		public static final String CONFIRMATION_PT = "Confirmação de email.";
+		public static final String CONFIRMATION_EN = "Email confirmation";
+		
+		public static String email(String id) {
+			return format("%s@%s.%s", id, APP, APPSPOT);
+		}
+	}
+
 	public static class Rest {
 		public static final String USERS = "rest/user";
 	}
-	
+
 	public static class Entities {
 		public static final String USER = "user";
 	}
-	
+
 	public static class Success {
 		public static final String CREATED = "The %s %s was created successfully.";
 		public static final String LOGGED = "The user %s was logged %s.";
-		
+
 		public static final String created(String type, String id) {
 			return format(CREATED, type, id);
 		}
-	
+
 		public static final String logged(String id, String type) {
 			return format(LOGGED, id, type);
 		}
 	}
-	
+
 	public static class Errors {
 		public static final String NOT_FOUND = "The %s %s was not found.";
 		public static final String BAD_REQUEST = "The data was not completed.";
@@ -34,15 +52,15 @@ public class Constants {
 		public static final String JWT_TYPE = "That token was not formed for this session.";
 		public static final String ALREADY_EXISTS = "The %s %s already exists.";
 		public static final String WRONG_PWD = "The password is wrong.";
-		
+
 		public static final String notFound(String type, String id) {
 			return format(NOT_FOUND, type, id);
 		}
-		
+
 		public static final String noHeader(String header) {
 			return format(NO_HEADER, header);
 		}
-		
+
 		public static final String alreadyExists(String type, String id) {
 			return format(ALREADY_EXISTS, type, id);
 		}
@@ -62,7 +80,7 @@ public class Constants {
 		public static final String TYPE = "type";
 		public static final String ID = "uuid";
 	}
-	
+
 	public static class Roles {
 		public static final int END_USER = 1;
 		public static final int PREMIUM = 2;

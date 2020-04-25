@@ -10,11 +10,14 @@ import com.google.cloud.storage.BlobInfo;
 import com.google.cloud.storage.Storage;
 import com.google.cloud.storage.Storage.BlobTargetOption;
 import com.google.cloud.storage.Storage.PredefinedAcl;
+
+import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.configuration.BeanUtils;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 
+@Slf4j
 public class CloudStorage {
 
 	private static Storage storage = BeanUtils.getBean(Storage.class);
@@ -42,7 +45,8 @@ public class CloudStorage {
 	
 	public enum CloudStorageType {
 		
-		IMAGES("jpg, jpeg, png, gif");
+		IMAGES("jpg, jpeg, png, gif"),
+		HTML("html");
 		
 		private final String value;
 		
@@ -56,11 +60,23 @@ public class CloudStorage {
 		}
 	}
 	
+	public static void uploadPrivate(String name, CloudStorageFolder folder, CloudStorageType type, MultipartFile file) {
+		try {
+			validate(name, type);
+			log.info(name);
+			BlobId id = id(folder.toString() + name);
+			BlobInfo info = BlobInfo.newBuilder(id).setContentType(file.getContentType()).build();
+			Blob b = storage.create(info, file.getBytes(), BlobTargetOption.predefinedAcl(PredefinedAcl.PROJECT_PRIVATE));
+		} catch (IOException e) {
+			throw new InternalServerException("Storage error.");
+		}
+	}
+	
 	public static String uploadPublic(String name, CloudStorageFolder folder, CloudStorageType type, MultipartFile file) {
 		try {
 			validate(name, type);
-			String base64 = encode(folder.toString() + name);
-			BlobId id = id(base64);
+			String base64 = encode(name);
+			BlobId id = id(folder.toString() + base64);
 			BlobInfo info = BlobInfo.newBuilder(id).setContentType(file.getContentType()).build();
 			storage.create(info, file.getBytes(), BlobTargetOption.predefinedAcl(PredefinedAcl.PUBLIC_READ));
 			return parse(base64);
@@ -70,10 +86,17 @@ public class CloudStorage {
 	}
 
 	public static String getPublic(String name, CloudStorageFolder folder) {
-		String base64 = encode(folder.toString() + name);
-		Blob blob = storage.get(id(base64));
+		String base64 = encode(name);
+		Blob blob = storage.get(id(folder.toString() + base64));
 		if (blob != null)
 			return parse(base64);
+		return null;
+	}
+	
+	public static byte[] getPrivate(String name, CloudStorageFolder folder) {
+		Blob blob = storage.get(id(folder.toString() + name));
+		if (blob != null)
+			return blob.getContent();
 		return null;
 	}
 
