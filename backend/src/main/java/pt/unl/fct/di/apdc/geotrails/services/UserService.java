@@ -2,25 +2,16 @@ package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.of;
 import static java.util.Optional.empty;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Entities.USER;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.WRONG_PWD;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.OS;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.logged;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.*;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.usersPage;
 import java.util.Base64;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.Future;
@@ -51,6 +42,7 @@ import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageType;
+import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
 
 @Service
 @Slf4j
@@ -73,6 +65,7 @@ public class UserService {
 		user.addUUID(uuid);
 		repository.save(user);
 		logs.save(new LogDAO(user.getUsername(), request));
+		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), request.getHeader(LANG));
 		log.info(created(USER, user.getUsername()));
 		handleHeaders("Bearer: " + token, response);
 		return empty();
@@ -82,7 +75,7 @@ public class UserService {
 	public Optional<Void> login(CredentialsDTO credentials, HttpServletRequest request, HttpServletResponse response) {
 		if (credentials == null || credentials.getPassword() == null || credentials.getUsername() == null)
 			throw new BadRequestException(BAD_REQUEST);
-		UserDAO me = getUser(credentials.getUsername()).get();
+		UserDAO me = getUser(credentials.getUsername());
 		if (!me.getHashedPassword().equals(DigestUtils.sha512Hex(credentials.getPassword())))
 			throw new ForbiddenException(WRONG_PWD);
 		String uuid = UUID.randomUUID().toString();
@@ -103,7 +96,7 @@ public class UserService {
 		auth = auth.substring(7);
 		String ip = Base64.getEncoder().encodeToString(request.getRemoteAddr().getBytes());
 		Claims claims = Jwts.parser().setSigningKey(ip).parseClaimsJws(auth).getBody();
-		UserDAO me = getUser((String) claims.get(NAME)).get();
+		UserDAO me = getUser((String) claims.get(NAME));
 		String uuid = (String) claims.get(ID);
 		me.removeUUID(uuid);
 		if (claims.getExpiration().getTime() < System.currentTimeMillis())
@@ -116,18 +109,66 @@ public class UserService {
 		return empty();
 	}
 
-	public Optional<UserDAO> getUser(String username) {
+	public UserDAO getUser(String username) {
 		Optional<UserDAO> user = repository.findById(username);
-		if (user.isPresent())
-			return user;
-		else
+		if (user.isPresent()) {
+			log.info(got(USER, username));
+			return user.get();
+		} else
 			throw new NotFoundException(notFound(USER, username));
+	}
+	
+	@Transactional
+	public Optional<UserDAO> update(String username, Map<String, String> update) {
+		UserDAO user = getUser(username);
+		user.merge(update);
+		log.info(modified(USER, username));
+		repository.save(user);
+		return of(user);
+	}
+	
+	@Transactional
+	public Optional<UserDAO> updatePassword(String username, String oldPassword, String password) {
+		UserDAO user = getUser(username);
+		if(!user.getHashedPassword().equals(DigestUtils.sha512Hex(oldPassword)))
+			throw new ForbiddenException(WRONG_PWD);
+		user.setHashedPassword(DigestUtils.sha512Hex(password));
+		log.info(modified(USER, username));
+		repository.save(user);
+		return of(user);
+	}
+	
+	@Transactional
+	public Optional<UserDAO> updateEmail(String username, String email, HttpServletRequest request) {
+		UserDAO user = getUser(username);
+		user.setEmail(email);
+		user.setConfirmed(false);
+		Notifications.resetEmail(username, user.getEmail(), request.getHeader(LANG));
+		log.info(modified(USER, username));
+		repository.save(user);
+		return of(user);
 	}
 
 	@Transactional
 	public Optional<Void> deleteUser(String username) {
-		UserDAO me = getUser(username).get();
+		UserDAO me = getUser(username);
 		repository.delete(me);
+		log.info(deleted(USER, username));
+		return empty();
+	}
+
+	@Transactional
+	public Optional<Void> confirmEmail(String username) {
+		UserDAO user = getUser(username);
+		user.setConfirmed(true);
+		log.info(modified(USER, username));
+		repository.save(user);
+		return empty();
+	}
+
+	@Async
+	public Optional<Void> deletePic(String username) {
+		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS);
 		return empty();
 	}
 
@@ -144,19 +185,5 @@ public class UserService {
 	@Async
 	public Future<Page<UserDAO>> findByName(String name, Integer page, Integer size, String order) {
 		return new AsyncResult<Page<UserDAO>>(repository.findByName(name, usersPage(page, size, order)));
-	}
-
-	@Async
-	public Optional<Void> deletePic(String username) {
-		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS);
-		return empty();
-	}
-
-	@Transactional
-	public Optional<Void> confirmEmail(String username) {
-		UserDAO user = getUser(username).get();
-		user.setConfirmed(true);
-		repository.save(user);
-		return empty();
 	}
 }

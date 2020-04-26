@@ -6,6 +6,13 @@ public class Constants {
 
 	public static final String APP = "geotrails";
 
+	public static class Sterotype {
+		public static final String USER = "user";
+		public static final String FILE = "file";
+		public static final String LOG = "log";
+		public static final String EMAIL = "email";
+	}
+	
 	public static class Languages {
 		public static final String PT = "pt";
 		public static final String EN = "en";
@@ -16,6 +23,8 @@ public class Constants {
 		private static final String APPSPOT = "appspotmail.com";
 		public static final String CONFIRMATION_PT = "Confirmação de email.";
 		public static final String CONFIRMATION_EN = "Email confirmation";
+		public static final String RESET_PT = "Trocar de email.";
+		public static final String RESET_EN = "Email reset.";
 		
 		public static String email(String id) {
 			return format("%s@%s.%s", id, APP, APPSPOT);
@@ -26,20 +35,36 @@ public class Constants {
 		public static final String USERS = "rest/user";
 	}
 
-	public static class Entities {
-		public static final String USER = "user";
-	}
-
 	public static class Success {
-		public static final String CREATED = "The %s %s was created successfully.";
-		public static final String LOGGED = "The user %s was logged %s.";
-
+		private static final String CREATED = "The %s %s was created successfully.";
+		private static final String LOGGED = "The user %s was logged %s.";
+		private static final String GOT = "The %s %s was retrieved successfully.";
+		private static final String DELETED = "The %s %s was deleted successfully.";
+		private static final String MODIFIED = "The %s %s was modified successfully.";
+		private static final String SENT = "The %s %s was sent successfully.";
+		
 		public static final String created(String type, String id) {
 			return format(CREATED, type, id);
 		}
 
 		public static final String logged(String id, String type) {
 			return format(LOGGED, id, type);
+		}
+		
+		public static final String got(String type, String id) {
+			return format(GOT, type, id);
+		}
+		
+		public static final String deleted(String type, String id) {
+			return format(DELETED, type, id);
+		}
+		
+		public static final String modified(String type, String id) {
+			return format(MODIFIED, type, id);
+		}
+		
+		public static final String sent(String type, String id) {
+			return format(SENT, type, id);
 		}
 	}
 
@@ -52,7 +77,8 @@ public class Constants {
 		public static final String JWT_TYPE = "That token was not formed for this session.";
 		public static final String ALREADY_EXISTS = "The %s %s already exists.";
 		public static final String WRONG_PWD = "The password is wrong.";
-
+		public static final String UNKOWN = "An unknown error has occurred.";
+		
 		public static final String notFound(String type, String id) {
 			return format(NOT_FOUND, type, id);
 		}
@@ -72,6 +98,7 @@ public class Constants {
 		public static final String COUNTRY = "X-AppEngine-Country";
 		public static final String AUTH = "Authorization";
 		public static final String OS = "User-Agent";
+		public static final String LANG = "Accept-Language";
 	}
 
 	public static class JWT {
