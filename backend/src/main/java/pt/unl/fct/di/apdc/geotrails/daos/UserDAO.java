@@ -16,12 +16,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity(name = "user")
+@Entity(name = Constants.Sterotype.USER)
 public class UserDAO implements DAO {
 
 	private static final long serialVersionUID = -1588872382483177082L;

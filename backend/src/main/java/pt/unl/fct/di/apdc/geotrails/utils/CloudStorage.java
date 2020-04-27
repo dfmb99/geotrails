@@ -30,7 +30,8 @@ public class CloudStorage {
 
 	public enum CloudStorageFolder {
 
-		PROFILE_PICS("profile pics/"), SYSTEM("system/");
+		PROFILE_PICS("profile pics/"), 
+		SYSTEM("system/");
 
 		private final String value;
 
@@ -50,7 +51,9 @@ public class CloudStorage {
 
 	public enum CloudStorageType {
 
-		IMAGES("jpg, jpeg, png, gif"), HTML("html");
+		IMAGES("jpg, jpeg, png, gif"),
+		HTML("html"),
+		JSON("json");
 
 		private final String value;
 
@@ -70,13 +73,17 @@ public class CloudStorage {
 
 	public static void uploadPrivate(String name, CloudStorageFolder folder, CloudStorageType type,
 			MultipartFile file) {
-		doUpload(name, folder, type, file, PredefinedAcl.PROJECT_PRIVATE);
+		doUpload(name, folder, type, bytes(file), PredefinedAcl.PROJECT_PRIVATE);
+	}
+
+	public static void uploadPrivate(String name, CloudStorageFolder folder, CloudStorageType type, byte[] bytes) {
+		doUpload(name, folder, type, bytes, PredefinedAcl.PROJECT_PRIVATE);
 	}
 
 	public static String uploadPublic(String name, CloudStorageFolder folder, CloudStorageType type,
 			MultipartFile file) {
 		String base64 = encode(name);
-		return doUpload(base64, folder, type, file, PredefinedAcl.PUBLIC_READ);
+		return doUpload(base64, folder, type, bytes(file), PredefinedAcl.PUBLIC_READ);
 	}
 
 	public static String getPublic(String name, CloudStorageFolder folder) {
@@ -107,20 +114,22 @@ public class CloudStorage {
 		log.info(deleted(FILE, name));
 	}
 
-	private static String doUpload(String name, CloudStorageFolder folder, CloudStorageType type, MultipartFile file,
-			PredefinedAcl acl) {
+	private static byte[] bytes(MultipartFile file) {
 		try {
-			validate(name, type);
-			BlobId id = id(folder.toString() + name);
-			BlobInfo info = BlobInfo.newBuilder(id).setContentType(file.getContentType())
-					.setCacheControl("no-cache,max-age=0").build();
-			storage.create(info, file.getBytes(), BlobTargetOption.predefinedAcl(acl));
-			log.info(created(FILE, name));
-			return parse(folder.toString() + name);
+			return file.getBytes();
 		} catch (IOException e) {
-			log.error(UNKOWN, e);
-			throw new InternalServerException("Storage error.");
+			throw new InternalServerException(UNKOWN);
 		}
+	}
+
+	private static String doUpload(String name, CloudStorageFolder folder, CloudStorageType type, byte[] file,
+			PredefinedAcl acl) {
+		validate(name, type);
+		BlobId id = id(folder.toString() + name);
+		BlobInfo info = BlobInfo.newBuilder(id).setCacheControl("no-cache,max-age=0").build();
+		storage.create(info, file, BlobTargetOption.predefinedAcl(acl));
+		log.info(created(FILE, name));
+		return parse(folder.toString() + name);
 	}
 
 	private static String parse(String name) {

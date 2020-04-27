@@ -11,6 +11,7 @@ public class Constants {
 		public static final String FILE = "file";
 		public static final String LOG = "log";
 		public static final String EMAIL = "email";
+		public static final String PREFERENCES = "preferences";
 	}
 	
 	public static class Languages {
@@ -33,6 +34,7 @@ public class Constants {
 
 	public static class Rest {
 		public static final String USERS = "rest/user";
+		public static final String SYSTEM = "rest/system";
 	}
 
 	public static class Success {

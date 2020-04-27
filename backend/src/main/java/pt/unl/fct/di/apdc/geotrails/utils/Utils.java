@@ -39,7 +39,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 
 public class Utils {
 
-	private static final int DURATION = 1000 * 60 * 60 * 15;
+	public static int DURATION = 1000 * 60 * 60 * 15;
 	private static final String SUBJECT = "Json Web Token for APDC Project";
 
 	public static String toString(LocalDateTime date) {
@@ -103,9 +103,14 @@ public class Utils {
 	}
 	
 	private static final List<String> users = Arrays.asList("username", "name", "email", "role");
+	private static final List<String> logs = Arrays.asList("key", "username");
 	
 	public static Pageable usersPage(Integer page, Integer size, String order) {
 		return verifyPage(users, page, size, order);
+	}
+	
+	public static Pageable logsPage(Integer page, Integer size, String order) {
+		return verifyPage(logs, page, size, order);
 	}
 	
 	private static Pageable verifyPage(List<String> collection, Integer page, Integer size, String order) {

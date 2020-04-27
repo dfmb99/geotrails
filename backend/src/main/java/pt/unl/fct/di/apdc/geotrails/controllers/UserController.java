@@ -106,7 +106,7 @@ public class UserController {
 		return asResponse(service.profilePic(username, file));
 	}
 
-	@GetMapping
+	@GetMapping("/all")
 	public ResponseEntity<Page<UserDTO>> getUsers(@RequestParam Integer page, @RequestParam(defaultValue = "10") Integer size,
 			@RequestParam(defaultValue = "username") String order, HttpServletRequest request, HttpServletResponse response)
 			throws InterruptedException, ExecutionException {
@@ -114,7 +114,7 @@ public class UserController {
 		return asResponse(Utils.toDTO(service.findAll(page, size, order).get()));
 	}
 
-	@GetMapping("/{name}")
+	@GetMapping("/all/{name}")
 	public ResponseEntity<Page<UserDTO>> getUsersByName(@PathVariable String name, @RequestParam Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "username") String order, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {

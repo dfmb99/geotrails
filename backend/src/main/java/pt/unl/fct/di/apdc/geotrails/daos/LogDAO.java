@@ -8,8 +8,9 @@ import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
-@Entity(name = "log")
+@Entity(name = Constants.Sterotype.LOG)
 @NoArgsConstructor
 @Getter
 public class LogDAO implements Serializable {
@@ -19,8 +20,10 @@ public class LogDAO implements Serializable {
 	@Id
 	private Long key;
 
+	private String username;
+	
 	@Unindexed
-	private String username, ip, host, loginLatLon, city, country, type;
+	private String ip, host, loginLatLon, city, country, type;
 	
 	@Unindexed
 	private long loginInstant;

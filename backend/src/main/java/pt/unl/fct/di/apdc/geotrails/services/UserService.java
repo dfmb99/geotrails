@@ -176,7 +176,7 @@ public class UserService {
 	public Optional<String> profilePic(String username, MultipartFile file) {
 		return of(CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, CloudStorageType.IMAGES, file));
 	}
-
+	
 	@Async
 	public Future<Page<UserDAO>> findAll(Integer page, Integer size, String order) {
 		return new AsyncResult<Page<UserDAO>>(repository.findAll(usersPage(page, size, order)));
