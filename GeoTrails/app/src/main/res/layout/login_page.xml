@@ -8,7 +8,7 @@
 
     <EditText
         android:id="@+id/userBox"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="100dp"
         android:layout_marginTop="200dp"
@@ -22,7 +22,7 @@
 
     <EditText
         android:id="@+id/pwdBox"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="100dp"
         android:layout_marginTop="50dp"
@@ -33,7 +33,7 @@
         android:inputType="textPassword"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/userBox"/>
+        app:layout_constraintTop_toBottomOf="@+id/userBox" />
 
     <TextView
         android:id="@+id/pwdForgot"
@@ -76,10 +76,11 @@
         android:id="@+id/fbLogo"
         android:layout_width="40dp"
         android:layout_height="40dp"
+        android:layout_marginStart="155dp"
         android:layout_marginTop="30dp"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/or"
         app:srcCompat="@drawable/fbook"
-        tools:layout_editor_absoluteX="159dp"
         tools:ignore="MissingConstraints" />
 
     <ImageView
@@ -87,9 +88,10 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginTop="30dp"
+        android:layout_marginEnd="155dp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/or"
         app:srcCompat="@drawable/googleg_standard_color_18"
-        tools:layout_editor_absoluteX="213dp"
         tools:ignore="MissingConstraints" />
 
     <TextView
