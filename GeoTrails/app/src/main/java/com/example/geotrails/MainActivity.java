@@ -18,10 +18,21 @@ public class MainActivity extends AppCompatActivity {
 
         TextView registButton = findViewById(R.id.ifNoAccount);
         registButton.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View view){
-                Intent myIntent = new Intent(view.getContext(), RegisterActivity.class);
-                startActivityForResult(myIntent, 0);
+            @Override
+            public void onClick(View v){
+                Intent myIntent = new Intent(v.getContext(), RegisterActivity.class);
+                startActivity(myIntent);
             }
         });
+
+        TextView recoverPwd = findViewById(R.id.pwdForgot);
+        recoverPwd.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent myIntent = new Intent(v.getContext(), RecoverPwdActivity.class);
+                startActivity(myIntent);
+            }
+        });
+
     }
 }
