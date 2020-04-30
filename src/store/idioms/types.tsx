@@ -1,0 +1,12 @@
+export const SET_IDIOM = "SET_IDIOM"
+
+interface SetIdiomAction {
+    type: typeof SET_IDIOM
+    data: Idiom
+}
+
+export type SetIdiomType = SetIdiomAction
+
+export interface Idiom {
+
+}
