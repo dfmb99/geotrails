@@ -1,6 +1,6 @@
 import {Idiom, SET_IDIOM, SetIdiomType} from "./types"
 
-const start : Idiom = require('./../../services/languages/pt.json')
+const start : Idiom = require('./../../services/idioms/pt.json')
 
 export default function idiomReducer(state = start, action: SetIdiomType) : Idiom {
     if (action.type === SET_IDIOM) {
