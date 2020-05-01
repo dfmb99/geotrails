@@ -17,6 +17,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".RegisterActivity"></activity>
+        <activity android:name=".CompleteRegistActivity"></activity>
         <activity android:name=".RecoverPwdActivity"></activity>
     </application>
 
