@@ -79,7 +79,7 @@ public class Constants {
 		public static final String JWT_TYPE = "That token was not formed for this session.";
 		public static final String ALREADY_EXISTS = "The %s %s already exists.";
 		public static final String WRONG_PWD = "The password is wrong.";
-		public static final String UNKNOWN = "An unknown error has occurred.";
+		public static final String UNKOWN = "An unknown error has occurred.";
 		
 		public static final String notFound(String type, String id) {
 			return format(NOT_FOUND, type, id);

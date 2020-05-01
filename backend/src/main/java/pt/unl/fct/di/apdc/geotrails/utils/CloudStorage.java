@@ -118,7 +118,7 @@ public class CloudStorage {
 		try {
 			return file.getBytes();
 		} catch (IOException e) {
-			throw new InternalServerException(UNKNOWN);
+			throw new InternalServerException(UNKOWN);
 		}
 	}
 

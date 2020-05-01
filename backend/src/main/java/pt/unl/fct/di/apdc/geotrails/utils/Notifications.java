@@ -3,7 +3,7 @@ package pt.unl.fct.di.apdc.geotrails.utils;
 import static java.lang.String.format;
 import static javax.mail.Message.RecipientType.TO;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Email.*;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKOWN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.sent;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Languages.*;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.EMAIL;
@@ -53,7 +53,7 @@ public class Notifications {
 			Transport.send(msg);
 			log.info(sent(EMAIL, name));
 		} catch (MessagingException | UnsupportedEncodingException e) {
-			log.error(UNKNOWN, e);
+			log.error(UNKOWN, e);
 		}
 	}
 }
