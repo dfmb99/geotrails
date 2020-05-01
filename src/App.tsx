@@ -1,61 +1,70 @@
 import React, {FC, useEffect} from 'react';
-import logo from './logo.svg';
 import './App.css';
 import GeneralServices from "./services/GeneralServices.json"
-import {RouteComponentProps, withRouter} from "react-router";
+import {Route, RouteComponentProps, Switch, withRouter} from "react-router"
 import {dispatchToProps, stateToProps, StoreProps} from "./store/appStore";
 import {connect} from "react-redux";
 import {Idiom} from "./store/idioms/types";
 import jwt_decode from 'jwt-decode';
+import Endpoints from "./components/Docs/Endpoints/Endpoints";
 
-interface IProps extends RouteComponentProps<any>, StoreProps{
+interface IProps extends RouteComponentProps<any>, StoreProps {
 
 }
 
-export function changeIdiom(lang: string) : Idiom{
-  switch(lang){
-    case "pt":
-      return require("./services/idioms/pt.json")
-    case "en":
-      return require("./services/idioms/en.json")
-    default:
-      return require("./services/idioms/en.json")
+export function changeIdiom(lang: string): Idiom {
+    switch (lang) {
+        case "pt":
+            return require("./services/idioms/pt.json")
+        case "en":
+            return require("./services/idioms/en.json")
+        default:
+            return require("./services/idioms/en.json")
 
-  }
-}
-
-const App : FC<IProps> = (props) => {
-  useEffect(()=>{
-
-  })
-  const initCheckSession = () => {
-    let token = localStorage.getItem(GeneralServices.localStorage.token);
-    let role = localStorage.getItem(GeneralServices.localStorage.role);
-    let user = localStorage.getItem(GeneralServices.localStorage.user);
-    if(token !== undefined && user !== undefined && role !== undefined &&
-        token !== null && user !== null && role !== null){
-      try {
-        const parsedToken : any = jwt_decode(token)
-        props.login({
-          token: token,
-          user: parsedToken.username,
-          role: parsedToken.role
-        })
-
-      } catch (e) {
-      }
     }
-  }
-  const initIdiom = () => {
-    let idiom = localStorage.getItem(GeneralServices.localStorage.idiom);
-    if(idiom !== null){
-      props.setIdiom(changeIdiom(idiom));
-    }
-  }
-
-  return (
-    <React.Fragment></React.Fragment>
-  );
 }
 
-export default connect(stateToProps,dispatchToProps)(withRouter(App));
+const App: FC<IProps> = (props) => {
+
+    useEffect(() => {
+        initCheckSession()
+        initIdiom()
+    })
+
+    const initCheckSession = () => {
+        let token = localStorage.getItem(GeneralServices.localStorage.token);
+        let role = localStorage.getItem(GeneralServices.localStorage.role);
+        let user = localStorage.getItem(GeneralServices.localStorage.user);
+        if (token !== undefined && user !== undefined && role !== undefined &&
+            token !== null && user !== null && role !== null) {
+            try {
+                const parsedToken: any = jwt_decode(token)
+                props.login({
+                    token: token,
+                    user: parsedToken.username,
+                    role: parsedToken.role
+                })
+
+            } catch (e) {
+            }
+        }
+    }
+    const initIdiom = () => {
+        let idiom = localStorage.getItem(GeneralServices.localStorage.idiom);
+        if (idiom !== null) {
+            props.setIdiom(changeIdiom(idiom));
+        }
+    }
+
+    return (
+        <React.Fragment>
+            <main>
+                <Switch>
+                    <Route exact path={'/docs/endpoints'} render={(props) => <Endpoints {...props}/>}/>
+                </Switch>
+            </main>
+        </React.Fragment>
+    );
+}
+
+export default connect(stateToProps, dispatchToProps)(withRouter(App));

@@ -1,3 +1,20 @@
 {
-
+    "docs": {
+        "title": "Documentação",
+        "endpoints": "Endpoints",
+        "types": "Tipos"
+    },
+    "endpoints": {
+        "users": "Utilizadores",
+        "system": "Sistema",
+        "select": "Selecione o tipo",
+        "ret": "Return: ",
+        "parameters": "Parâmetros:",
+        "required": "Este parâmetro é ",
+        "needed": "obrigatório",
+        "optional": "opcional",
+        "defValue": "Valor default: ",
+        "errors": "Erros:",
+        "desc": "Descrição: "
+    }
 }
