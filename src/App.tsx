@@ -9,6 +9,7 @@ import jwt_decode from 'jwt-decode';
 import Endpoints from "./components/Docs/Endpoints/Endpoints";
 import Types from "./components/Docs/Types/Types";
 import Homepage from "./components/Homepage/Homepage";
+import Footer from "./components/Footer/Footer";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -67,6 +68,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
                 </Switch>
             </main>
+            <Footer />
         </React.Fragment>
     );
 }
