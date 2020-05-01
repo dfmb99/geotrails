@@ -16,5 +16,10 @@
         "defValue": "Valor default: ",
         "errors": "Erros:",
         "desc": "Descrição: "
+    },
+    "types": {
+        "name": "Nome: ",
+        "required": "(Obrigatório) ",
+        "optional": "(Opcional) "
     }
 }

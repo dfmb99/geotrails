@@ -25,5 +25,10 @@ export interface Idiom {
         defValue: string
         errors: string
         desc: string
+    },
+    types: {
+        name: string
+        required: string
+        optional: string
     }
 }

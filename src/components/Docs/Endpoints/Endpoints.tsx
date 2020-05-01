@@ -3,8 +3,9 @@ import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import './Endpoints.css'
 import {Divider, FormControl, InputLabel, MenuItem, Select} from "@material-ui/core";
 import {connect} from "react-redux";
+import {RouteComponentProps} from "react-router";
 
-interface IProps extends IdiomProps {
+interface IProps extends RouteComponentProps<any>, IdiomProps {
 
 }
 

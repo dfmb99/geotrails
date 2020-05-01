@@ -7,6 +7,7 @@ import {connect} from "react-redux";
 import {Idiom} from "./store/idioms/types";
 import jwt_decode from 'jwt-decode';
 import Endpoints from "./components/Docs/Endpoints/Endpoints";
+import Types from "./components/Docs/Types/Types";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -61,6 +62,7 @@ const App: FC<IProps> = (props) => {
             <main>
                 <Switch>
                     <Route exact path={'/docs/endpoints'} render={(props) => <Endpoints {...props}/>}/>
+                    <Route exact path={'/docs/types'} render={(props) => <Types {...props}/>}/>
                 </Switch>
             </main>
         </React.Fragment>
