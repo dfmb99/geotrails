@@ -8,6 +8,7 @@ import {Idiom} from "./store/idioms/types";
 import jwt_decode from 'jwt-decode';
 import Endpoints from "./components/Docs/Endpoints/Endpoints";
 import Types from "./components/Docs/Types/Types";
+import Homepage from "./components/Homepage/Homepage";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -61,8 +62,9 @@ const App: FC<IProps> = (props) => {
         <React.Fragment>
             <main>
                 <Switch>
-                    <Route exact path={'/docs/endpoints'} render={(props) => <Endpoints {...props}/>}/>
-                    <Route exact path={'/docs/types'} render={(props) => <Types {...props}/>}/>
+                    <Route exact path={'/'} render={(props) => <Homepage {...props}/>}/>
+                    <Route exact path={'/endpoints'} render={(props) => <Endpoints {...props}/>}/>
+                    <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
                 </Switch>
             </main>
         </React.Fragment>

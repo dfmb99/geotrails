@@ -1,7 +1,7 @@
 import React, {FC, useEffect, useState} from 'react';
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import './Endpoints.css'
-import {Divider, FormControl, InputLabel, MenuItem, Select} from "@material-ui/core";
+import {FormControl, InputLabel, MenuItem, Select} from "@material-ui/core";
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 
