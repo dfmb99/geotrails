@@ -1,0 +1,639 @@
+[
+      {
+        "name": "Register User",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "method": "POST",
+        "path": "rest/user",
+        "description": "Usado para registar um utilizador.",
+        "params": [
+          {
+            "name": "user",
+            "type": "User",
+            "context": "Objeto que representa o User.",
+            "stereotype": "RequestBody",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header User-Agent"
+          },
+          {
+            "code": 409,
+            "message": "O utilizador já existe."
+          },
+          {
+            "code": 500,
+            "message": "Algum tipo de erro a mandar o mail de confirmação. (Não deve acontecer)"
+          }
+        ]
+      },
+      {
+        "name": "Login",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "method": "PUT",
+        "path": "rest/user",
+        "description": "Usado para fazer login de um utilizador.",
+        "params": [
+          {
+            "name": "credentials",
+            "type": "Credentials",
+            "context": "Credenciais do utilizador.",
+            "stereotype": "RequestBody",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 400,
+            "message": "As credenciais não estão bem preenchidas."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          },
+          {
+            "code": 403,
+            "message": "A password está errada."
+          }
+        ]
+      },
+      {
+        "name": "Logout",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "method": "DELETE",
+        "description": "Usado para fazer o logout de um user.",
+        "path": "rest/user",
+        "params": [
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth ou o de User-Agent."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          },
+          {
+            "code": 401,
+            "message": "A sessão expirou."
+          }
+        ]
+      },
+      {
+        "name": "Get User",
+        "return": "ResponseEntity\u003cUser\u003e",
+        "async": false,
+        "description": "Retorna o user com o nome indicado.",
+        "method": "GET",
+        "path": "rest/user/{username}",
+        "params": [
+          {
+            "name": "username",
+            "type": "String",
+            "context": "Parâmetro de nome do user.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          }
+        ]
+      },
+      {
+        "name": "Update User",
+        "return": "ResponseEntity\u003cUserDTO\u003e",
+        "async": false,
+        "method": "PUT",
+        "description": "Faz update ao user. Só faz update aos parâmetros que pode fazer aqui. O resto ignora mesmo preenchidos.",
+        "path": "rest/user/{username}",
+        "params": [
+          {
+            "name": "username",
+            "type": "String",
+            "context": "Parâmetro de nome do user.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "update",
+            "type": "Map",
+            "context": "Update a fazer ao user. O \"map\" esta para trocar eventualmente.",
+            "stereotype": "RequestBody",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          }
+        ]
+      },
+      {
+        "name": "Update Password",
+        "return": "ResponseEntity\u003cUserDTO\u003e",
+        "async": false,
+        "method": "PUT",
+        "description": "Usado para dar reset à password.",
+        "path": "rest/user/password/{username}",
+        "params": [
+          {
+            "name": "username",
+            "type": "String",
+            "context": "Parâmetro de nome do user.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "old",
+            "type": "String",
+            "context": "Password Antiga.",
+            "stereotype": "RequestParam",
+            "required": true
+          },
+          {
+            "name": "pwd",
+            "type": "String",
+            "context": "Password Nova.",
+            "stereotype": "RequestParam",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          },
+          {
+            "code": 403,
+            "message": "A password antiga está errada."
+          }
+        ]
+      },
+      {
+        "name": "Update Email",
+        "return": "ResponseEntity\u003cUserDTO\u003e",
+        "async": false,
+        "description": "Dá reset ao email. Manda um email de confirmação.",
+        "method": "PUT",
+        "path": "rest/user/email/{username}",
+        "params": [
+          {
+            "name": "username",
+            "type": "String",
+            "context": "Parâmetro de nome do user.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "email",
+            "type": "String",
+            "context": "Novo email.",
+            "stereotype": "RequestParam",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          }
+        ]
+      },
+      {
+        "name": "Delete User",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "description": "Apaga a conta com o nome dado.",
+        "method": "DELETE",
+        "path": "rest/user/{username}",
+        "params": [
+          {
+            "name": "username",
+            "type": "String",
+            "context": "Parâmetro de nome do user.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          }
+        ]
+      },
+      {
+        "name": "Confirm Email",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "description": "Confirma o email. Executa sempre.",
+        "method": "PUT",
+        "path": "rest/user/confirm/{username}",
+        "params": [
+          {
+            "name": "username",
+            "type": "String",
+            "context": "Parâmetro de nome do user.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          }
+        ]
+      },
+      {
+        "name": "Delete Picture",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "description": "Apaga a foto de perfil. Executa sempre.",
+        "method": "DELETE",
+        "path": "rest/user/pic/{username}",
+        "params": [
+          {
+            "name": "username",
+            "type": "String",
+            "context": "Parâmetro de nome do user.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          }
+        ]
+      },
+      {
+        "name": "Profile Picture",
+        "return": "ResponseEntity\u003cString\u003e",
+        "async": false,
+        "description": "Dá upload a uma foto e retorna o seu url.",
+        "method": "POST",
+        "path": "rest/user/pic/{username}",
+        "params": [
+          {
+            "name": "username",
+            "type": "String",
+            "context": "Parâmetro de nome do user.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "file",
+            "type": "MultipartFile",
+            "context": "Foto para dar upload.",
+            "stereotype": "RequestParam",
+            "required": true
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          },
+          {
+            "code": 404,
+            "message": "O utilizador não existe."
+          }
+        ]
+      },
+      {
+        "name": "Get Users",
+        "return": "ResponseEntity\u003cPage\u003cUserDTO\u003e\u003e",
+        "async": false,
+        "method": "GET",
+        "path": "rest/user",
+        "description": "Vai buscar uma parte da lista de todos os users.",
+        "params": [
+          {
+            "name": "page",
+            "type": "Integer",
+            "context": "Número da página.",
+            "stereotype": "RequestParam",
+            "required": true
+          },
+          {
+            "name": "size",
+            "type": "Integer",
+            "context": "Tamanho da página",
+            "stereotype": "RequestParam",
+            "value": "10",
+            "required": false
+          },
+          {
+            "name": "order",
+            "type": "String",
+            "context": "Parâmetro de ordem.",
+            "stereotype": "RequestParam",
+            "value": "username",
+            "required": false
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          }
+        ]
+      },
+      {
+        "name": "Get Users By Name",
+        "return": "ResponseEntity\u003cPage\u003cUserDTO\u003e\u003e",
+        "async": false,
+        "method": "GET",
+        "description": "Vai buscar os users com o nome dado.",
+        "path": "rest/user/{name}",
+        "params": [
+          {
+            "name": "name",
+            "type": "String",
+            "context": "Nome para procurar.",
+            "stereotype": "PathVariable",
+            "required": true
+          },
+          {
+            "name": "page",
+            "type": "Integer",
+            "context": "Número da página.",
+            "stereotype": "RequestParam",
+            "required": true
+          },
+          {
+            "name": "size",
+            "type": "Integer",
+            "context": "Tamanho da página",
+            "stereotype": "RequestParam",
+            "value": "10",
+            "required": false
+          },
+          {
+            "name": "order",
+            "type": "String",
+            "context": "Parâmetro de ordem.",
+            "stereotype": "RequestParam",
+            "value": "username",
+            "required": false
+          },
+          {
+            "name": "request",
+            "type": "HttpServletRequest",
+            "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+          },
+          {
+            "name": "response",
+            "type": "HttpServletResponse",
+            "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+          }
+        ],
+        "errors": [
+          {
+            "code": 406,
+            "message": "Faltou o header de Auth."
+          },
+          {
+            "code": 401,
+            "message": "O user não tem permissões para fazer a operação."
+          },
+          {
+            "code": 403,
+            "message": "User-Agent não deu match."
+          }
+        ]
+      }
+    ]
+  

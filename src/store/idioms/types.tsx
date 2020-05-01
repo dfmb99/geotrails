@@ -8,5 +8,27 @@ interface SetIdiomAction {
 export type SetIdiomType = SetIdiomAction
 
 export interface Idiom {
-
+    docs: {
+        title: string
+        endpoints: string
+        types: string
+    },
+    endpoints: {
+        users: string
+        system: string
+        select: string
+        ret: string
+        parameters: string
+        needed: string
+        required: string
+        optional: string
+        defValue: string
+        errors: string
+        desc: string
+    },
+    types: {
+        name: string
+        required: string
+        optional: string
+    }
 }

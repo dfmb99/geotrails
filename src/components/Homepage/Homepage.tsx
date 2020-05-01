@@ -1,12 +1,20 @@
-import React from 'react';
+import React, {FC} from 'react';
+import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
+import {RouteComponentProps, withRouter} from "react-router";
+import {connect} from "react-redux";
+import {Button} from "@material-ui/core";
 
-const Homepage = () => {
+interface IProps extends RouteComponentProps<any>, StoreProps {
+}
+
+const Homepage : FC<IProps> = (props) => {
   return (
     <div>
-      Homepage
+        <Button onClick={() => props.history.push('/endpoints')}>Endpoints</Button>
+        <Button onClick={() => props.history.push('/types')}>Types</Button>
     </div>
   );
 }
 
-export default Homepage;
+export default connect(stateToProps, dispatchToProps)(withRouter(Homepage))
   
