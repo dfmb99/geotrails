@@ -4,7 +4,7 @@ import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import {RouteComponentProps} from "react-router";
 import "./Login.css"
 
-interface IProps extends RouteComponentProps<any>, IdiomProps {
+interface IProps extends IdiomProps {
 
 }
 
