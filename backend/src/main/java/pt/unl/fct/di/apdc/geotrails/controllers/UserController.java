@@ -4,7 +4,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
-import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -49,6 +48,7 @@ public class UserController {
 
 	@DeleteMapping
 	public ResponseEntity<Void> logout(HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
 		return asResponse(service.logout(request, response));
 	}
 
@@ -60,7 +60,7 @@ public class UserController {
 	}
 
 	@PutMapping("/{username}")
-	public ResponseEntity<UserDTO> updateUser(@PathVariable String username, @RequestBody Map<String, String> update,
+	public ResponseEntity<UserDTO> updateUser(@PathVariable String username, @RequestBody UserDTO update,
 			HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(new UserDTO(service.update(username, update).get()));

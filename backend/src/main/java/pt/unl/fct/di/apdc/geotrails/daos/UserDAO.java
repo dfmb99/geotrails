@@ -5,7 +5,6 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
@@ -91,26 +90,26 @@ public class UserDAO implements DAO {
 		return uuids.remove(uuid);
 	}
 
-	public void merge(Map<String, String> update) {
-		String param = update.get("name");
+	public void merge(UserDTO update) {
+		String param = update.getName();
 		if(param != null)
 			setName(param);
-		param = update.get("phone");
+		param = update.getPhone();
 		if(param != null)
 			setPhone(param);
-		param = update.get("cellPhone");
+		param = update.getCellPhone();
 		if(param != null)
 			setCellPhone(param);
-		param = update.get("city");
+		param = update.getCity();
 		if(param != null)
 			setCity(param);
-		param = update.get("district");
+		param = update.getDistrict();
 		if(param != null)
 			setDistrict(param);
-		param = update.get("address");
+		param = update.getAddress();
 		if(param != null)
 			setAddress(param);
-		param = update.get("dob");
+		param = update.getDateOfBirth();
 		if(param != null)
 			setDob(param);
 	}

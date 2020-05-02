@@ -41,6 +41,7 @@ public class Utils {
 
 	public static int DURATION = 1000 * 60 * 60 * 15;
 	private static final String SUBJECT = "Json Web Token for APDC Project";
+	private static final byte[] JUNK = "5NUoFVk693LjF1USeYwKaA==".getBytes();
 
 	public static String toString(LocalDateTime date) {
 		return DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(date);
@@ -61,11 +62,11 @@ public class Utils {
 	}
 
 	public static String buildToken(UserDAO user, String uuid, HttpServletRequest request) {
-		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername()).claim(TYPE, "")
+		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername()).claim(TYPE, request.getHeader(OS))
 				.claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis()))
 				.setExpiration(new Date(System.currentTimeMillis() + DURATION)).setSubject(SUBJECT)
 				.signWith(SignatureAlgorithm.HS512,
-						Base64.getEncoder().encodeToString((request.getRemoteAddr() + user.getSalt()).getBytes()))
+						Base64.getEncoder().encodeToString(mix(request.getRemoteAddr())))
 				.compact();
 	}
 
@@ -82,7 +83,7 @@ public class Utils {
 			throw new NotAcceptableException(noHeader(AUTH));
 		auth = auth.substring(7);
 		String ip = Base64.getEncoder().encodeToString(request.getRemoteAddr().getBytes());
-		Claims claims = Jwts.parser().setSigningKey(ip).parseClaimsJws(auth).getBody();
+		Claims claims = Jwts.parser().setSigningKey(mix(ip)).parseClaimsJws(auth).getBody();
 		int theRole = (int) claims.get(ROLE);
 		if (theRole < role)
 			throw new UnauthorizedException(UNAUTHORIZED);
@@ -92,7 +93,7 @@ public class Utils {
 		if (type.equals(request.getHeader(OS)))
 			throw new ForbiddenException(JWT_TYPE);
 		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
-		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip).compact();
+		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, mix(ip)).compact();
 		handleHeaders(auth, response);
 	}
 
@@ -102,6 +103,17 @@ public class Utils {
 		return new PageImpl<UserDTO>(dtos, page.getPageable(), page.getTotalElements());
 	}
 	
+	public static byte[] mix(String ip) {
+		byte[] ipBytes = ip.getBytes();
+		byte[] mixed = new byte[ipBytes.length * 2];
+		for(int i = 0, j = 0, k = 0; i < mixed.length; i++)
+			if(i % 2 == 0)
+				mixed[i] = ipBytes[j++];
+			else
+				mixed[i] = JUNK[k++];
+		return mixed;
+	}
+
 	private static final List<String> users = Arrays.asList("username", "name", "email", "role");
 	private static final List<String> logs = Arrays.asList("key", "username");
 	

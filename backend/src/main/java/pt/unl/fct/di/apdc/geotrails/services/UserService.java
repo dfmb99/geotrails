@@ -11,7 +11,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.usersPage;
 import java.util.Base64;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.Future;
@@ -31,6 +30,7 @@ import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
@@ -43,6 +43,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageType;
 import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
 @Slf4j
@@ -63,9 +64,9 @@ public class UserService {
 		String uuid = UUID.randomUUID().toString();
 		String token = buildToken(user, uuid, request);
 		user.addUUID(uuid);
-		repository.save(user);
 		logs.save(new LogDAO(user.getUsername(), request));
 		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), request.getHeader(LANG));
+		repository.save(user);
 		log.info(created(USER, user.getUsername()));
 		handleHeaders("Bearer: " + token, response);
 		return empty();
@@ -84,7 +85,7 @@ public class UserService {
 		repository.save(me);
 		logs.save(new LogDAO(credentials.getUsername(), request));
 		log.info(logged(me.getUsername(), "in"));
-		handleHeaders("Bearer " + token, response);
+		handleHeaders("Bearer: " + token, response);
 		return empty();
 	}
 
@@ -94,14 +95,14 @@ public class UserService {
 		if (auth == null)
 			throw new NotAcceptableException(noHeader(AUTH));
 		auth = auth.substring(7);
-		String ip = Base64.getEncoder().encodeToString(request.getRemoteAddr().getBytes());
+		String ip = Base64.getEncoder().encodeToString(Utils.mix(request.getRemoteAddr()));
 		Claims claims = Jwts.parser().setSigningKey(ip).parseClaimsJws(auth).getBody();
 		UserDAO me = getUser((String) claims.get(NAME));
 		String uuid = (String) claims.get(ID);
 		me.removeUUID(uuid);
 		if (claims.getExpiration().getTime() < System.currentTimeMillis())
 			throw new UnauthorizedException(EXPIRED);
-		if (!claims.get(TYPE).equals(request.getHeader(OS)))
+		if (!((String)claims.get(TYPE)).equals(request.getHeader(OS)))
 			throw new ForbiddenException(JWT_TYPE);
 		repository.save(me);
 		log.info(logged(me.getUsername(), "out"));
@@ -119,7 +120,7 @@ public class UserService {
 	}
 	
 	@Transactional
-	public Optional<UserDAO> update(String username, Map<String, String> update) {
+	public Optional<UserDAO> update(String username, UserDTO update) {
 		UserDAO user = getUser(username);
 		user.merge(update);
 		log.info(modified(USER, username));
@@ -174,6 +175,7 @@ public class UserService {
 
 	@Async
 	public Optional<String> profilePic(String username, MultipartFile file) {
+		getUser(username);
 		return of(CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, CloudStorageType.IMAGES, file));
 	}
 	
