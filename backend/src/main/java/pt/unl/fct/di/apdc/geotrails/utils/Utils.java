@@ -10,6 +10,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -27,6 +28,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import com.google.cloud.language.v1.Document;
+import com.google.cloud.language.v1.Document.Type;
+import com.google.cloud.language.v1.LanguageServiceClient;
+import com.google.cloud.language.v1.Sentiment;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -62,11 +67,10 @@ public class Utils {
 	}
 
 	public static String buildToken(UserDAO user, String uuid, HttpServletRequest request) {
-		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername()).claim(TYPE, request.getHeader(OS))
-				.claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis()))
+		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername())
+				.claim(TYPE, request.getHeader(OS)).claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis()))
 				.setExpiration(new Date(System.currentTimeMillis() + DURATION)).setSubject(SUBJECT)
-				.signWith(SignatureAlgorithm.HS512,
-						Base64.getEncoder().encodeToString(mix(request.getRemoteAddr())))
+				.signWith(SignatureAlgorithm.HS512, Base64.getEncoder().encodeToString(mix(request.getRemoteAddr())))
 				.compact();
 	}
 
@@ -93,7 +97,8 @@ public class Utils {
 		if (type.equals(request.getHeader(OS)))
 			throw new ForbiddenException(JWT_TYPE);
 		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
-		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, mix(ip)).compact();
+		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, mix(ip))
+				.compact();
 		handleHeaders(auth, response);
 	}
 
@@ -102,33 +107,43 @@ public class Utils {
 		page.get().forEach((obj) -> dtos.add(new UserDTO(obj)));
 		return new PageImpl<UserDTO>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static byte[] mix(String ip) {
 		byte[] ipBytes = ip.getBytes();
 		byte[] mixed = new byte[ipBytes.length * 2];
-		for(int i = 0, j = 0, k = 0; i < mixed.length; i++)
-			if(i % 2 == 0)
+		for (int i = 0, j = 0, k = 0; i < mixed.length; i++)
+			if (i % 2 == 0)
 				mixed[i] = ipBytes[j++];
 			else
 				mixed[i] = JUNK[k++];
 		return mixed;
 	}
 
+	public static Sentiment evaluate(String text) {
+		try (LanguageServiceClient client = LanguageServiceClient.create()) {
+			Document document = Document.newBuilder().setContent(text).setType(Type.PLAIN_TEXT).build();
+			return client.analyzeSentiment(document).getDocumentSentiment();
+		} catch (IOException e) {
+			e.printStackTrace();
+			return null;
+		}
+	}
+
 	private static final List<String> users = Arrays.asList("username", "name", "email", "role");
 	private static final List<String> logs = Arrays.asList("key", "username");
-	
+
 	public static Pageable usersPage(Integer page, Integer size, String order) {
 		return verifyPage(users, page, size, order);
 	}
-	
+
 	public static Pageable logsPage(Integer page, Integer size, String order) {
 		return verifyPage(logs, page, size, order);
 	}
-	
+
 	private static Pageable verifyPage(List<String> collection, Integer page, Integer size, String order) {
-		if(!collection.contains(order))
+		if (!collection.contains(order))
 			throw new BadRequestException("");
-		if(size < 5 || size > 25)
+		if (size < 5 || size > 25)
 			throw new BadRequestException("");
 		return PageRequest.of(page, size, Sort.by(order));
 	}

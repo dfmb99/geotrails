@@ -45,7 +45,7 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 	
 	@ExceptionHandler(SignatureException.class)
 	public ResponseEntity<Object> handleSignatureException(SignatureException ex, WebRequest request) {
-		return handleException(ex, new HttpHeaders(), HttpStatus.FORBIDDEN, request);
+		return handleException(ex, new HttpHeaders(), HttpStatus.PRECONDITION_FAILED, request);
 	}
 
 	@ExceptionHandler(BadRequestException.class)

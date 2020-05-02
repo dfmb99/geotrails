@@ -1,9 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
 import java.time.LocalDateTime;
-import java.util.Base64;
 import java.util.HashSet;
 import java.util.Set;
 import org.apache.commons.codec.digest.DigestUtils;
@@ -40,9 +37,6 @@ public class UserDAO implements DAO {
 	
 	@Unindexed
 	private boolean confirmed;
-
-	@Unindexed
-	private String salt;
 	
 	protected UserDAO(String username, String name, String email, String hashedPassword, String phone, String cellPhone, String city,
 			String district, String address, String dob, int role, String start) {
@@ -60,12 +54,6 @@ public class UserDAO implements DAO {
 		this.start = start;
 		this.uuids = new HashSet<>();
 		this.confirmed = false;
-		byte[] saltBytes = new byte[10];
-		try {
-			SecureRandom.getInstanceStrong().nextBytes(saltBytes);
-		} catch (NoSuchAlgorithmException e) {
-		}
-		this.salt = Base64.getEncoder().encodeToString(saltBytes);
 	}
 	
 	public static UserDAO newInstance(UserDTO dto) {
