@@ -3,13 +3,14 @@ import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import {RouteComponentProps, withRouter} from "react-router";
 import {connect} from "react-redux";
 import {Button} from "@material-ui/core";
+import './Homepage.css'
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
 
 const Homepage : FC<IProps> = (props) => {
   return (
-    <div>
+    <div className="homepage-wrapper">
         <Button onClick={() => props.history.push('/endpoints')}>Endpoints</Button>
         <Button onClick={() => props.history.push('/types')}>Types</Button>
     </div>
@@ -17,4 +18,3 @@ const Homepage : FC<IProps> = (props) => {
 }
 
 export default connect(stateToProps, dispatchToProps)(withRouter(Homepage))
-  

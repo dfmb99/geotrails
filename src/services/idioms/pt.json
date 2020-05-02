@@ -1,4 +1,9 @@
 {
+    "header": {
+        "title": "GeoTrails",
+        "login": "Entrar",
+        "register": "Registar"
+    },
     "footer" : "GeoTrails",
     "docs": {
         "title": "Documentação",

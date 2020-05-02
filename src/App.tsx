@@ -10,6 +10,10 @@ import Endpoints from "./components/Docs/Endpoints/Endpoints";
 import Types from "./components/Docs/Types/Types";
 import Homepage from "./components/Homepage/Homepage";
 import Footer from "./components/Footer/Footer";
+import Header from "./components/Header/Header"
+import Login from "./components/Header/Login/Login";
+
+import Register from "./components/Header/Register/Register";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -61,11 +65,14 @@ const App: FC<IProps> = (props) => {
 
     return (
         <React.Fragment>
+            <Header />
             <main>
                 <Switch>
                     <Route exact path={'/'} render={(props) => <Homepage {...props}/>}/>
                     <Route exact path={'/endpoints'} render={(props) => <Endpoints {...props}/>}/>
                     <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
+                    <Route exact path={'/login'} render={(props) => <Login />}/>
+                    <Route exact path={'/register'} render={(props) => <Register />}/>
                 </Switch>
             </main>
             <Footer />
