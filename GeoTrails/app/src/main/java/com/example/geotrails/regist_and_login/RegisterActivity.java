@@ -37,7 +37,7 @@ public class RegisterActivity extends Activity {
                 } else if (!pwd.equals(confirm)) {
                     Toast.makeText(RegisterActivity.this, "Error: Passwords don't match\n", Toast.LENGTH_SHORT).show();
                 } else if (!isValid(pwd)) {
-                    Toast.makeText(RegisterActivity.this, "Error: password must have at least:\n .Six or more characters\n .One or more uppercase characters\n .One or more lowercase characters\n .One or more numbers", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(RegisterActivity.this, "Error: password must have at least:\n.Six or more characters\n.One or more uppercase characters\n.One or more lowercase characters\n.One or more numbers", Toast.LENGTH_SHORT).show();
                 } else {
                     Intent myIntent = new Intent(v.getContext(), CompleteRegistActivity.class);
                     myIntent.putExtra("username", username);
@@ -46,7 +46,7 @@ public class RegisterActivity extends Activity {
             }
 
             private boolean isValid(String password) {
-                if (password.length() < 6 || password.length() > 20) return false;
+                if (password.length() < 6) return false;
                 int maisculas = 0;
                 int minusculas = 0;
                 int numeros = 0;
