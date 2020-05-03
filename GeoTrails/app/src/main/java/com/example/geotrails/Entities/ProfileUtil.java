@@ -9,10 +9,9 @@ public class ProfileUtil {
     private String email;
     private String pwd;
 
-    private String mobilePhone;
     private String phone;
     private String city;
-    private String distrito;
+    private String district;
     private String country;
     private String address;
     private String birthDate;
