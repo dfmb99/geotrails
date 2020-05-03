@@ -10,8 +10,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.geotrails.R;
-import com.example.geotrails.regist_and_login.RecoverPwdActivity;
-import com.example.geotrails.regist_and_login.RegisterActivity;
+import com.example.geotrails.profile.UserProfileActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -23,7 +22,7 @@ public class MainActivity extends AppCompatActivity {
         TextView registButton = findViewById(R.id.ifNoAccount);
         registButton.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v){
+            public void onClick(View v) {
                 Intent myIntent = new Intent(v.getContext(), RegisterActivity.class);
                 startActivity(myIntent);
             }

@@ -20,7 +20,7 @@
         <activity android:name=".regist_and_login.CompleteRegistActivity"></activity>
         <activity android:name=".regist_and_login.RecoverPwdActivity"></activity>
         <activity
-            android:name=".regist_and_login.UserProfileActivity"
+            android:name=".profile.UserProfileActivity"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen" />
     </application>
 

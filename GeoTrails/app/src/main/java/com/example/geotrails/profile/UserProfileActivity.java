@@ -1,4 +1,4 @@
-package com.example.geotrails.regist_and_login;
+package com.example.geotrails.profile;
 
 import android.os.Bundle;
 import android.widget.TextView;
