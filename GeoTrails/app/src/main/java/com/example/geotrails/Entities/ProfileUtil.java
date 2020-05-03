@@ -15,9 +15,9 @@ public class ProfileUtil {
     private String distrito;
     private String country;
     private String address;
-    private Date birthDate;
+    private String birthDate;
 
-    private Date startDate;
+    private String startDate;
     private int role;
 
 }
