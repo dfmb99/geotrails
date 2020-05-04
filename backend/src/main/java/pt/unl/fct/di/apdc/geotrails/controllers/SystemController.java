@@ -3,6 +3,8 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
+
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -10,11 +12,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @RestController
@@ -33,6 +38,11 @@ public class SystemController {
 		return asResponse(service.findLogs(by, value, page, size, order).get());
 	}
 
+	@GetMapping("/docs/{type}")
+	public ResponseEntity<String> docs(@PathVariable String type) {
+		return asResponse(new String(CloudStorage.getPrivate(type + ".json", CloudStorageFolder.DOCS), StandardCharsets.UTF_8));
+	}
+	
 	@GetMapping("/docs")
 	public void trystuff() {
 	}

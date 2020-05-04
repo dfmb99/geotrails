@@ -31,7 +31,8 @@ public class CloudStorage {
 	public enum CloudStorageFolder {
 
 		PROFILE_PICS("profile pics/"), 
-		SYSTEM("system/");
+		SYSTEM("system/"),
+		DOCS("system/docs/");
 
 		private final String value;
 
