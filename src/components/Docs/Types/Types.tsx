@@ -3,6 +3,7 @@ import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import './Types.css'
+import {docs} from "../../../http/http";
 
 interface IProps extends RouteComponentProps<any>, IdiomProps {
 
@@ -26,7 +27,11 @@ const Types: FC<IProps> = (props) => {
     const [types, setTypes] = useState<Type[] | undefined>(undefined)
 
     useEffect(() => {
-        setTypes(require('./../../../assets/docs/Types.json'))
+        docs('Types').then(
+            response => {
+                setTypes(JSON.parse(response.data))
+            }
+        )
     })
 
     return (
