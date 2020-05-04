@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -38,28 +39,25 @@ public class UserDAO implements DAO {
 	@Unindexed
 	private boolean confirmed;
 	
-	protected UserDAO(String username, String name, String email, String hashedPassword, String phone, String cellPhone, String city,
-			String district, String address, String dob, int role, String start) {
-		this.username = username;
-		this.name = name;
-		this.email = email;
-		this.hashedPassword = hashedPassword;
-		this.phone = phone;
-		this.cellPhone = cellPhone;
-		this.city = city;
-		this.district = district;
-		this.address = address;
-		this.dob = dob;
-		this.role = role;
-		this.start = start;
+	protected UserDAO(UserDTO dto) {
+		this.username = dto.getUsername();
+		this.name = dto.getName();
+		this.email = dto.getEmail();
+		this.hashedPassword = DigestUtils.sha512Hex(dto.getPassword());
+		this.phone = dto.getPhone();
+		this.cellPhone = dto.getCellPhone();
+		this.city = dto.getCity();
+		this.district = dto.getDistrict();
+		this.address = dto.getAddress();
+		this.dob = dto.getDateOfBirth();
+		this.role = 1;
+		this.start = Utils.toString(LocalDateTime.now());
 		this.uuids = new HashSet<>();
 		this.confirmed = false;
 	}
 	
 	public static UserDAO newInstance(UserDTO dto) {
-		UserDAO dao = new UserDAO(dto.getUsername(), dto.getName(), dto.getEmail(), DigestUtils.sha512Hex(dto.getPassword()),
-				dto.getPhone(), dto.getCellPhone(), dto.getCity(), dto.getDistrict(), dto.getAddress(),
-				dto.getDateOfBirth(), 1, Utils.toString(LocalDateTime.now()));
+		UserDAO dao = new UserDAO(dto);
 		dao.validOrThrow();
 		return dao;
 	}
@@ -67,7 +65,7 @@ public class UserDAO implements DAO {
 	@Override
 	public void validOrThrow() {
 		if (username == null || email == null || hashedPassword == null)
-			throw new BadRequestException("");
+			throw new BadRequestException(BAD_REQUEST);
 	}
 
 	public boolean addUUID(String uuid) {

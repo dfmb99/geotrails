@@ -61,6 +61,8 @@ public class UserService {
 			throw new NotAcceptableException(noHeader(OS));
 		if (repository.existsById(user.getUsername()))
 			throw new ConflictException(alreadyExists(USER, user.getUsername()));
+		if (repository.existsByEmail(user.getEmail()))
+			throw new ConflictException(alreadyExists(USER, user.getEmail()));
 		String uuid = UUID.randomUUID().toString();
 		String token = buildToken(user, uuid, request);
 		user.addUUID(uuid);
@@ -102,7 +104,7 @@ public class UserService {
 		me.removeUUID(uuid);
 		if (claims.getExpiration().getTime() < System.currentTimeMillis())
 			throw new UnauthorizedException(EXPIRED);
-		if (!((String)claims.get(TYPE)).equals(request.getHeader(OS)))
+		if (!((String) claims.get(TYPE)).equals(request.getHeader(OS)))
 			throw new ForbiddenException(JWT_TYPE);
 		repository.save(me);
 		log.info(logged(me.getUsername(), "out"));
@@ -118,7 +120,7 @@ public class UserService {
 		} else
 			throw new NotFoundException(notFound(USER, username));
 	}
-	
+
 	@Transactional
 	public Optional<UserDAO> update(String username, UserDTO update) {
 		UserDAO user = getUser(username);
@@ -127,18 +129,18 @@ public class UserService {
 		repository.save(user);
 		return of(user);
 	}
-	
+
 	@Transactional
 	public Optional<UserDAO> updatePassword(String username, String oldPassword, String password) {
 		UserDAO user = getUser(username);
-		if(!user.getHashedPassword().equals(DigestUtils.sha512Hex(oldPassword)))
+		if (!user.getHashedPassword().equals(DigestUtils.sha512Hex(oldPassword)))
 			throw new ForbiddenException(WRONG_PWD);
 		user.setHashedPassword(DigestUtils.sha512Hex(password));
 		log.info(modified(USER, username));
 		repository.save(user);
 		return of(user);
 	}
-	
+
 	@Transactional
 	public Optional<UserDAO> updateEmail(String username, String email, HttpServletRequest request) {
 		UserDAO user = getUser(username);
@@ -178,12 +180,12 @@ public class UserService {
 		getUser(username);
 		return of(CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, CloudStorageType.IMAGES, file));
 	}
-	
+
 	@Async
 	public Future<Page<UserDAO>> findAll(Integer page, Integer size, String order) {
 		return new AsyncResult<Page<UserDAO>>(repository.findAll(usersPage(page, size, order)));
 	}
-	
+
 	@Async
 	public Future<Page<UserDAO>> findByName(String name, Integer page, Integer size, String order) {
 		return new AsyncResult<Page<UserDAO>>(repository.findByName(name, usersPage(page, size, order)));

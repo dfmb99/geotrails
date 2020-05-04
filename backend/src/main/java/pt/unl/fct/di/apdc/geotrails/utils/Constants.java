@@ -12,6 +12,9 @@ public class Constants {
 		public static final String LOG = "log";
 		public static final String EMAIL = "email";
 		public static final String PREFERENCES = "preferences";
+		public static final String PATH = "path";
+		public static final String COMMENT = "comment";
+		public static final String RISK = "riskzone";
 	}
 	
 	public static class Languages {
@@ -35,6 +38,9 @@ public class Constants {
 	public static class Rest {
 		public static final String USERS = "rest/user";
 		public static final String SYSTEM = "rest/system";
+		public static final String PATH = "rest/path";
+		public static final String COMMENT = "rest/comment";
+		public static final String RISK = "rest/risk";
 	}
 
 	public static class Success {
@@ -45,27 +51,27 @@ public class Constants {
 		private static final String MODIFIED = "The %s %s was modified successfully.";
 		private static final String SENT = "The %s %s was sent successfully.";
 		
-		public static final String created(String type, String id) {
+		public static final String created(String type, Object id) {
 			return format(CREATED, type, id);
 		}
 
-		public static final String logged(String id, String type) {
+		public static final String logged(String id, Object type) {
 			return format(LOGGED, id, type);
 		}
 		
-		public static final String got(String type, String id) {
+		public static final String got(String type, Object id) {
 			return format(GOT, type, id);
 		}
 		
-		public static final String deleted(String type, String id) {
+		public static final String deleted(String type, Object id) {
 			return format(DELETED, type, id);
 		}
 		
-		public static final String modified(String type, String id) {
+		public static final String modified(String type, Object id) {
 			return format(MODIFIED, type, id);
 		}
 		
-		public static final String sent(String type, String id) {
+		public static final String sent(String type, Object id) {
 			return format(SENT, type, id);
 		}
 	}
@@ -79,9 +85,9 @@ public class Constants {
 		public static final String JWT_TYPE = "That token was not formed for this session.";
 		public static final String ALREADY_EXISTS = "The %s %s already exists.";
 		public static final String WRONG_PWD = "The password is wrong.";
-		public static final String UNKOWN = "An unknown error has occurred.";
+		public static final String UNKNOWN = "An unknown error has occurred.";
 		
-		public static final String notFound(String type, String id) {
+		public static final String notFound(String type, Object id) {
 			return format(NOT_FOUND, type, id);
 		}
 
@@ -89,7 +95,7 @@ public class Constants {
 			return format(NO_HEADER, header);
 		}
 
-		public static final String alreadyExists(String type, String id) {
+		public static final String alreadyExists(String type, Object id) {
 			return format(ALREADY_EXISTS, type, id);
 		}
 	}

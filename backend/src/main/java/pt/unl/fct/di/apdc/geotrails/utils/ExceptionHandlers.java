@@ -2,6 +2,7 @@ package pt.unl.fct.di.apdc.geotrails.utils;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -42,7 +43,12 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 			this.now = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(LocalDateTime.now());
 		}
 	}
-	
+
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<Object> handleIllegalArgumentException(IllegalArgumentException ex, WebRequest request) {
+		return handleException(ex, new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
+	}
+
 	@ExceptionHandler(SignatureException.class)
 	public ResponseEntity<Object> handleSignatureException(SignatureException ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.PRECONDITION_FAILED, request);
@@ -118,11 +124,11 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 			HttpStatus status, WebRequest request) {
 		return handleException(ex, headers, status, request);
 	}
-	
-	protected ResponseEntity<Object> handleException(Exception ex, HttpHeaders headers,
-			HttpStatus status, WebRequest request) {
+
+	protected ResponseEntity<Object> handleException(Exception ex, HttpHeaders headers, HttpStatus status,
+			WebRequest request) {
 		logger.error(ex.getMessage(), ex);
-		String uri = ((ServletWebRequest)request).getRequest().getRequestURI().toString();
+		String uri = ((ServletWebRequest) request).getRequest().getRequestURI().toString();
 		return new ResponseEntity<Object>(new Error(ex, uri, status), headers, status);
 	}
 }

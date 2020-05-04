@@ -1,0 +1,68 @@
+package pt.unl.fct.di.apdc.geotrails.daos;
+
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import java.util.List;
+import org.eclipse.collections.impl.list.mutable.FastList;
+import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
+import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
+import org.springframework.data.annotation.Id;
+import com.google.cloud.datastore.LatLng;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity(name = "path")
+public class PathDAO implements DAO {
+
+	private static final long serialVersionUID = -5130568959390110367L;
+
+	@Id
+	private Long id;
+
+	private String owner, title;
+
+	@Unindexed
+	private String description;
+
+	private Double euclidean;
+
+	private Integer diff;
+
+	@Unindexed
+	private List<String> topics;
+
+	@Unindexed
+	private List<LatLng> points;
+
+	@Unindexed
+	private List<String> followers;
+
+	protected PathDAO(PathDTO path) {
+		this.owner = path.getOwner();
+		this.title = path.getTitle();
+		this.description = path.getDescription();
+		this.euclidean = path.getEuclidean();
+		this.diff = path.getDiff();
+		this.topics = path.getTopics();
+		this.points = path.getPoints();
+		this.followers = FastList.newList();
+	}
+
+	public static PathDAO newInstance(PathDTO path) {
+		PathDAO dao = new PathDAO(path);
+		dao.validOrThrow();
+		return dao;
+	}
+
+	@Override
+	public void validOrThrow() {
+		if (owner == null || title == null || topics == null || topics.size() != 0 || points == null
+				|| points.size() != 0)
+			throw new BadRequestException(BAD_REQUEST);
+	}
+}

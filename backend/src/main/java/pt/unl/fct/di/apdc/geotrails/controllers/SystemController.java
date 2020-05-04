@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
-import pt.unl.fct.di.apdc.geotrails.utils.DocumentationGenerator;
 
 @RestController
 @RequestMapping(Constants.Rest.SYSTEM)
@@ -41,6 +40,5 @@ public class SystemController {
 	
 	@GetMapping("/docs")
 	public void trystuff() {
-		new DocumentationGenerator().test(getClass());
 	}
 }

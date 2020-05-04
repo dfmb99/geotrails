@@ -3,6 +3,7 @@ package pt.unl.fct.di.apdc.geotrails.utils;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNAUTHORIZED;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.OS;
@@ -39,6 +40,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 
@@ -124,8 +126,7 @@ public class Utils {
 			Document document = Document.newBuilder().setContent(text).setType(Type.PLAIN_TEXT).build();
 			return client.analyzeSentiment(document).getDocumentSentiment();
 		} catch (IOException e) {
-			e.printStackTrace();
-			return null;
+			throw new InternalServerException(UNKNOWN);
 		}
 	}
 
