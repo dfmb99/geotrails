@@ -24,9 +24,9 @@ public class CommentDAO implements DAO {
 	private Long id;
 
 	@Unindexed
-	private String text, instant;
+	private String text;
 
-	private String owner;
+	private String owner, instant;
 
 	private Long path;
 
@@ -37,7 +37,7 @@ public class CommentDAO implements DAO {
 		this.path = dto.getPath();
 	}
 
-	public static CommentDAO getInstance(CommentDTO comment) {
+	public static CommentDAO newInstance(CommentDTO comment) {
 		CommentDAO com = new CommentDAO(comment);
 		com.validOrThrow();
 		return com;

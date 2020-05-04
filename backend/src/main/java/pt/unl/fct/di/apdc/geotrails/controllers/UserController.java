@@ -1,6 +1,5 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
@@ -107,18 +106,11 @@ public class UserController {
 	}
 
 	@GetMapping("/all")
-	public ResponseEntity<Page<UserDTO>> getUsers(@RequestParam Integer page, @RequestParam(defaultValue = "10") Integer size,
-			@RequestParam(defaultValue = "username") String order, HttpServletRequest request, HttpServletResponse response)
-			throws InterruptedException, ExecutionException {
-		validate(request, response, BACK_OFFICE);
-		return asResponse(Utils.toDTO(service.findAll(page, size, order).get()));
-	}
-
-	@GetMapping("/all/{name}")
-	public ResponseEntity<Page<UserDTO>> getUsersByName(@PathVariable String name, @RequestParam Integer page,
-			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "username") String order, HttpServletRequest request,
-			HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, BACK_OFFICE);
-		return asResponse(Utils.toDTO(service.findByName(name, page, size, order).get()));
+	public ResponseEntity<Page<UserDTO>> find(@RequestParam(defaultValue = "id") String by,
+			@RequestParam(defaultValue = "") String value, Integer page,
+			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
+			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(Utils.toUserDTO(service.find(by, value, page, size, order).get()));
 	}
 }

@@ -1,12 +1,12 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.logsPage;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.Future;
 import org.eclipse.collections.impl.map.mutable.UnifiedMap;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -27,24 +27,26 @@ public class SystemService {
 	private LogRepository logs;
 
 	@Async
-	public Future<Page<LogDAO>> getAll(Integer page, Integer size, String order) {
-		return new AsyncResult<Page<LogDAO>>(logs.findAll(logsPage(page, size, order)));
-	}
-	
-	@Async
-	public Future<Page<LogDAO>> findByName(String username, Integer page, Integer size, String order) {
-		return new AsyncResult<Page<LogDAO>>(logs.findByUsername(username, logsPage(page, size, order)));
+	public Future<Page<LogDAO>> findLogs(String by, String value, Integer page, Integer size, String order) {
+		Pageable pageable = Utils.logsPage(page, by, size, order);
+		switch (by) {
+		case "id":
+			return new AsyncResult<Page<LogDAO>>(logs.findAll(pageable));
+		case "username":
+			return new AsyncResult<Page<LogDAO>>(logs.findByUsername(value, pageable));
+		}
+		return null;
 	}
 
 	@SuppressWarnings("unchecked")
-	//@Scheduled(cron = "0 * * ? * *")
+	// @Scheduled(cron = "0 * * ? * *")
 	public void systemOverhaul() {
 		log.info("Starting daily system overhaul.");
 		String properties = new String(CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM),
 				StandardCharsets.UTF_8);
 		Gson g = BeanUtils.getBean(Gson.class);
 		Map<String, Object> props = g.fromJson(properties, UnifiedMap.class);
-		if((boolean) props.get("update")) {
+		if ((boolean) props.get("update")) {
 			Utils.DURATION = (int) props.get("expiration");
 		}
 	}

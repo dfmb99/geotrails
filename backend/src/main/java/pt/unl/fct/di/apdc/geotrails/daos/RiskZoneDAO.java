@@ -2,6 +2,7 @@ package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
+import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -23,6 +24,7 @@ public class RiskZoneDAO implements DAO {
 	
 	private LatLng location;
 	
+	@Unindexed
 	private String description;
 	
 	protected RiskZoneDAO(RiskZoneDTO dto) {

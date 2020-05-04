@@ -36,7 +36,13 @@ import com.google.cloud.language.v1.Sentiment;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.RiskZoneDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.RiskZoneDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
@@ -104,10 +110,28 @@ public class Utils {
 		handleHeaders(auth, response);
 	}
 
-	public static Page<UserDTO> toDTO(Page<UserDAO> page) {
+	public static Page<UserDTO> toUserDTO(Page<UserDAO> page) {
 		List<UserDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(new UserDTO(obj)));
-		return new PageImpl<UserDTO>(dtos, page.getPageable(), page.getTotalElements());
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
+	public static Page<CommentDTO> toCommentDTO(Page<CommentDAO> page) {
+		List<CommentDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(new CommentDTO(obj)));
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
+	public static Page<PathDTO> toPathDTO(Page<PathDAO> page) {
+		List<PathDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(new PathDTO(obj)));
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
+	public static Page<RiskZoneDTO> toRiskDTO(Page<RiskZoneDAO> page) {
+		List<RiskZoneDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(new RiskZoneDTO(obj)));
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
 	public static byte[] mix(String ip) {
@@ -130,22 +154,39 @@ public class Utils {
 		}
 	}
 
-	private static final List<String> users = Arrays.asList("username", "name", "email", "role");
+	private static final List<String> users = Arrays.asList("username", "name", "role");
 	private static final List<String> logs = Arrays.asList("key", "username");
+	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
+	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean");
+	private static final List<String> risk = Arrays.asList("id", "location");
 
-	public static Pageable usersPage(Integer page, Integer size, String order) {
-		return verifyPage(users, page, size, order);
+	public static Pageable usersPage(String by, Integer page, Integer size, String order) {
+		return verifyPage(users, by, page, size, order);
 	}
 
-	public static Pageable logsPage(Integer page, Integer size, String order) {
-		return verifyPage(logs, page, size, order);
+	public static Pageable logsPage(Integer page, String by, Integer size, String order) {
+		return verifyPage(logs, by, page, size, order);
 	}
 
-	private static Pageable verifyPage(List<String> collection, Integer page, Integer size, String order) {
+	public static Pageable commentsPage(String by, Integer page, Integer size, String order) {
+		return verifyPage(comments, by, page, size, order);
+	}
+
+	public static Pageable pathsPage(String by, Integer page, Integer size, String order) {
+		return verifyPage(paths, by, page, size, order);
+	}
+
+	public static Pageable riskPage(Integer page, String by, Integer size, String order) {
+		return verifyPage(risk, by, page, size, order);
+	}
+
+	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order) {
+		if (!collection.contains(by))
+			throw new BadRequestException(String.format("Can only find by %s", collection.toString()));
 		if (!collection.contains(order))
-			throw new BadRequestException("");
+			throw new BadRequestException(String.format("The order should be one of %s.", collection.toString()));
 		if (size < 5 || size > 25)
-			throw new BadRequestException("");
+			throw new BadRequestException("The size should be beetween 5 and 25.");
 		return PageRequest.of(page, size, Sort.by(order));
 	}
 }

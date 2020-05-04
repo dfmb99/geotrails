@@ -1,15 +1,28 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
-import static java.util.Optional.of;
 import static java.util.Optional.empty;
+import static java.util.Optional.of;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.WRONG_PWD;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.OS;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.*;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.*;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.*;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.logged;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.usersPage;
 import java.util.Base64;
 import java.util.Optional;
 import java.util.UUID;
@@ -19,6 +32,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -182,12 +196,16 @@ public class UserService {
 	}
 
 	@Async
-	public Future<Page<UserDAO>> findAll(Integer page, Integer size, String order) {
-		return new AsyncResult<Page<UserDAO>>(repository.findAll(usersPage(page, size, order)));
-	}
-
-	@Async
-	public Future<Page<UserDAO>> findByName(String name, Integer page, Integer size, String order) {
-		return new AsyncResult<Page<UserDAO>>(repository.findByName(name, usersPage(page, size, order)));
+	public Future<Page<UserDAO>> find(String by, String value, Integer page, Integer size, String order) {
+		Pageable pageable = Utils.usersPage(by, page, size, order);
+		switch (by) {
+		case "id":
+			return new AsyncResult<Page<UserDAO>>(repository.findAll(pageable));
+		case "name":
+			return new AsyncResult<Page<UserDAO>>(repository.findByName(value, pageable));
+		case "role":
+			return new AsyncResult<Page<UserDAO>>(repository.findByRole(Integer.parseInt(value), pageable));
+		}
+		return null;
 	}
 }

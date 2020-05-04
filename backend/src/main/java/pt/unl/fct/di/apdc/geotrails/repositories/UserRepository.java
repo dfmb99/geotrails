@@ -11,5 +11,7 @@ public interface UserRepository extends DatastoreRepository<UserDAO, String> {
 
 	Page<UserDAO> findByName(String name, Pageable page);
 	
+	Page<UserDAO> findByRole(int role, Pageable page);
+	
 	boolean existsByEmail(String email);
 }
