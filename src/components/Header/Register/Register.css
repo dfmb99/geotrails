@@ -1,0 +1,44 @@
+.register-wrapper{
+    background-color: whitesmoke;
+    width: 40%;
+    outline: none;
+    margin: 10vh auto;
+    border-radius: 2vmax;
+    text-align: center;
+    color: #3e8e41;
+    vertical-align: middle;
+ }
+
+.register-wrapper .register-input{
+    width: 97%;
+    padding: 3% 0 0 3%;
+    color: #1EB954;
+}
+
+.register-wrapper .register-button > *{
+    text-align: center;
+    color: black;
+    background-color: #ddd;
+    transition: 0.3s;
+    font-size: small;
+}
+.register-wrapper .register-button:hover > *{
+    background-color: #3e8e41;
+    color: white;
+    opacity: 1;
+}
+
+.register-wrapper .register-message{
+    color: #3e8e41;
+}
+
+input[type="text"] {
+    width: 35vh;
+}
+input[type="password"] {
+    width: 35vh;
+}
+input[type="date"] {
+    width: 35vh;
+}
+
