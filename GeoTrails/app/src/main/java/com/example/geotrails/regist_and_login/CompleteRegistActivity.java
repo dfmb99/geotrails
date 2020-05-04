@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
@@ -14,6 +15,7 @@ import android.widget.TextView;
 
 import com.example.geotrails.R;
 import com.example.geotrails.profile.UserProfileActivity;
+import com.example.geotrails.Entities.ProfileUtil;
 
 import java.util.Calendar;
 
@@ -25,14 +27,29 @@ public class CompleteRegistActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.complete_regist);
 
+        final ProfileUtil newProfile = (ProfileUtil) getIntent().getSerializableExtra("newProfile");
+
+        TextView phoneBox = findViewById(R.id.phoneBox);
+        final String phone = phoneBox.getText().toString();
+        TextView cityBox = findViewById(R.id.phoneBox);
+        final String city = cityBox.getText().toString();
+        TextView addressBox = findViewById(R.id.phoneBox);
+        final String address = addressBox.getText().toString();
+        TextView districtBox = findViewById(R.id.phoneBox);
+        final String district = districtBox.getText().toString();
+        TextView countryBox = findViewById(R.id.phoneBox);
+        final String country = countryBox.getText().toString();
+        TextView birthDateBox = findViewById(R.id.phoneBox);
+        final String birthDate = birthDateBox.getText().toString();
+
         Button complete = findViewById(R.id.completeButton);
         TextView skip = findViewById(R.id.skipButton);
-        final String arg = getIntent().getStringExtra("username");
 
         complete.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
+                newProfile.addOpcionalFields(phone, city, district, country, address, birthDate);
                 Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
-                myIntent.putExtra("username", arg);
+                myIntent.putExtra("username", newProfile.getUsername());
                 startActivityForResult(myIntent, 0);
             }
         });
@@ -40,8 +57,9 @@ public class CompleteRegistActivity extends Activity {
         skip.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                newProfile.addOpcionalFields(phone, city, district, country, address, birthDate);
                 Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
-                myIntent.putExtra("username", arg);
+                myIntent.putExtra("username", newProfile.getUsername());
                 startActivityForResult(myIntent, 0);
             }
         });

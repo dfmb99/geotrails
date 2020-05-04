@@ -8,7 +8,10 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.example.geotrails.Entities.ProfileUtil;
 import com.example.geotrails.R;
+
+import java.io.Serializable;
 
 public class RegisterActivity extends Activity {
 
@@ -39,8 +42,10 @@ public class RegisterActivity extends Activity {
                 } else if (!isValid(pwd)) {
                     Toast.makeText(RegisterActivity.this, "Error: password must have at least:\n.Six or more characters\n.One or more uppercase characters\n.One or more lowercase characters\n.One or more numbers", Toast.LENGTH_SHORT).show();
                 } else {
+                    ProfileUtil newProfile = new ProfileUtil(username, name, email, pwd);
+
                     Intent myIntent = new Intent(v.getContext(), CompleteRegistActivity.class);
-                    myIntent.putExtra("username", username);
+                    myIntent.putExtra("newProfile", (Serializable) newProfile);
                     startActivityForResult(myIntent, 0);
                 }
             }
