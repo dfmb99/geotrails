@@ -41,11 +41,17 @@
         "optional": "opcional",
         "defValue": "Valor default: ",
         "errors": "Erros:",
-        "desc": "Descrição: "
+        "desc": "Descrição: ",
+        "paths": "Paths",
+        "comments" : "Comentários",
+        "riskZones" : "Zonas de Risco"
     },
     "types": {
         "name": "Nome: ",
         "required": "(Obrigatório) ",
         "optional": "(Opcional) "
+    },
+    "login": {
+        "title": "Login"
     }
 }

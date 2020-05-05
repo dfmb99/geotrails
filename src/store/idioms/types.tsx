@@ -26,10 +26,16 @@ export interface Idiom {
         defValue: string
         errors: string
         desc: string
+        comments: string
+        paths:string
+        riskZones: string
     },
     types: {
         name: string
         required: string
         optional: string
+    },
+    login:{
+        title: string
     }
 }

@@ -4,6 +4,7 @@ import './Endpoints.css'
 import {FormControl, InputLabel, MenuItem, Select} from "@material-ui/core";
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
+import {docs} from "../../../http/http";
 
 interface IProps extends RouteComponentProps<any>, IdiomProps {
 
@@ -18,6 +19,7 @@ interface Method {
     description: string
     params?: Parameter[]
     errors?: Error[]
+    examples?: string[]
 }
 
 interface Parameter {
@@ -46,7 +48,11 @@ const Endpoints: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (type !== undefined)
-            setMethods(require(`./../../../assets/docs/${type}.json`))
+            docs(type).then(
+                response => {
+                        setMethods(JSON.parse(response.data))
+                }
+            )
     }, [type])
 
     return (
@@ -57,6 +63,9 @@ const Endpoints: FC<IProps> = (props) => {
                     <Select placeholder={props.idiom.endpoints.select} value={type} onChange={change}>
                         <MenuItem value={'Users'}>{props.idiom.endpoints.users}</MenuItem>
                         <MenuItem value={'System'}>{props.idiom.endpoints.system}</MenuItem>
+                        <MenuItem value={'Comments'}>{props.idiom.endpoints.comments}</MenuItem>
+                        <MenuItem value={'Paths'}>{props.idiom.endpoints.paths}</MenuItem>
+                        <MenuItem value={'RiskZones'}>{props.idiom.endpoints.riskZones}</MenuItem>
                     </Select>
                 </FormControl>
                 {methods === undefined ? null :
@@ -105,6 +114,14 @@ const Endpoints: FC<IProps> = (props) => {
                                         ))}
                                     </>
                                     : null}
+                                {method.examples !== undefined ?
+                                    <>
+                                    <div style={{fontWeight: 'bold'}}>Exemplos</div>
+                                    {method.examples.map((e) =>(
+                                        <li style={{margin: '0 4vw'}}>{e}</li>
+                                    ))}
+                                    </>
+                                : null}
                                 <div style={{height: '4px', backgroundColor: 'black'}}/>
                             </div>
                         ))}
