@@ -2,8 +2,10 @@ package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.missing;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.PATH;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
@@ -19,8 +21,10 @@ import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependencyException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
@@ -31,13 +35,13 @@ public class PathService {
 	private PathRepository repository;
 
 	@Autowired
-	private UserService users;
+	private UserRepository users;
 
 	@Transactional
 	public Optional<Void> addPath(PathDAO path) {
 		if (repository.existsByTitleAndOwner(path.getTitle(), path.getOwner()))
 			throw new ConflictException(alreadyExists(PATH, path.getTitle()));
-		users.getUser(path.getOwner());
+		existsOrThrow(path.getOwner());
 		repository.save(path);
 		log.info(created(PATH, path.getTitle()));
 		return empty();
@@ -76,5 +80,10 @@ public class PathService {
 			return new AsyncResult<Page<PathDAO>>(repository.findByEuclidean(Double.parseDouble(value), pageable));
 		}
 		return null;
+	}
+	
+	private void existsOrThrow(String owner) {
+		if(!users.existsById(owner))
+			throw new FailedDependencyException(missing(USER, owner));
 	}
 }

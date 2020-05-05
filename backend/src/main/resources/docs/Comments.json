@@ -1,0 +1,236 @@
+[
+    {
+        "name": "Add Comment",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "method": "POST",
+        "path": "/rest/comment",
+        "description": "Usado para adicionar um comentário pelo user a um path",
+        "params": [
+            {
+                "name": "comment",
+                "type": "Comment",
+                "context": "Objecto que representa o Comment",
+                "stereotype": "RequestBody",
+                "required": true
+            },
+            {
+                "name": "request",
+                "type": "HttpServletRequest",
+                "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+            },
+            {
+                "name": "response",
+                "type": "HttpServletResponse",
+                "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+            }
+        ],
+        "errors": [
+            {
+                "code": 401,
+                "message": "O user não tem permissões para fazer a operação."
+            },
+            {
+                "code": 403,
+                "message": "User-Agent não deu match."
+            },
+            {
+                "code": 406,
+                "message": "Faltou o header de Auth."
+            },
+            {
+                "code": 412,
+                "message": "A assinatura JWT não deu match."
+            },
+            {
+                "code": 424,
+                "message": "O owner ou o path associado não existe."
+            }
+        ]
+    },
+    {
+        "name": "Get Comment",
+        "return": "ResponseEntity\u003cComment\u003e",
+        "async": false,
+        "description": "Retorna o comentário.",
+        "method": "GET",
+        "path": "/rest/comment/{id}",
+        "params": [
+            {
+                "name": "id",
+                "type": "Long",
+                "context": "Id do comentário",
+                "stereotype": "PathVariable",
+                "required": true
+            },
+            {
+                "name": "request",
+                "type": "HttpServletRequest",
+                "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+            },
+            {
+                "name": "response",
+                "type": "HttpServletResponse",
+                "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+            }
+        ],
+        "errors": [
+            {
+                "code": 401,
+                "message": "O user não tem permissões para fazer a operação."
+            },
+            {
+                "code": 403,
+                "message": "User-Agent não deu match."
+            },
+            {
+                "code": 404,
+                "message": "O comentário não existe."
+            },
+            {
+                "code": 406,
+                "message": "Faltou o header de Auth."
+            },
+            {
+                "code": 412,
+                "message": "A assinatura JWT não deu match."
+            }
+        ]
+    },
+    {
+        "name": "Delete Comment",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "description": "Apaga o comentário.",
+        "method": "DELETE",
+        "path": "/rest/comment/{id}",
+        "params": [
+            {
+                "name": "id",
+                "type": "Long",
+                "context": "Id do comentário",
+                "stereotype": "PathVariable",
+                "required": true
+            },
+            {
+                "name": "request",
+                "type": "HttpServletRequest",
+                "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+            },
+            {
+                "name": "response",
+                "type": "HttpServletResponse",
+                "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+            }
+        ],
+        "errors": [
+            {
+                "code": 401,
+                "message": "O user não tem permissões para fazer a operação."
+            },
+            {
+                "code": 403,
+                "message": "User-Agent não deu match."
+            },
+            {
+                "code": 404,
+                "message": "O comentário não existe."
+            },
+            {
+                "code": 406,
+                "message": "Faltou o header de Auth."
+            },
+            {
+                "code": 412,
+                "message": "A assinatura JWT não deu match."
+            }
+        ]
+    },
+    {
+        "name": "Get Comments",
+        "return": "ResponseEntity\u003cPage\u003cComment\u003e\u003e",
+        "async": true,
+        "method": "GET",
+        "path": "/rest/comment/all",
+        "description": "Vai buscar uma parte da lista de todos os comentários.",
+        "params": [
+            {
+                "name": "by",
+                "type": "String",
+                "context": "Parametro de procura",
+                "stereotype": "RequestParam",
+                "value": "id",
+                "required": false
+            },
+            {
+                "name": "value",
+                "type": "String",
+                "context": "Se o by for diferente de id, value é o valor a usar para a comparação.",
+                "stereotype": "RequestParam",
+                "value": "\"\"",
+                "required": false
+            },
+            {
+                "name": "page",
+                "type": "Integer",
+                "context": "Número da página.",
+                "stereotype": "RequestParam",
+                "required": true
+            },
+            {
+                "name": "size",
+                "type": "Integer",
+                "context": "Tamanho da página",
+                "stereotype": "RequestParam",
+                "value": "10",
+                "required": false
+            },
+            {
+                "name": "order",
+                "type": "String",
+                "context": "Parâmetro de ordem.",
+                "stereotype": "RequestParam",
+                "value": "username",
+                "required": false
+            },
+            {
+                "name": "request",
+                "type": "HttpServletRequest",
+                "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+            },
+            {
+                "name": "response",
+                "type": "HttpServletResponse",
+                "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+            }
+        ],
+        "errors": [
+            {
+                "code": 400,
+                "message": "Os queries de parametros estão mal preenchidos."
+            },
+            {
+                "code": 401,
+                "message": "O user não tem permissões para fazer a operação."
+            },
+            {
+                "code": 403,
+                "message": "User-Agent não deu match."
+            },
+            {
+                "code": 406,
+                "message": "Faltou o header de Auth."
+            },
+            {
+                "code": 412,
+                "message": "A assinatura JWT não deu match."
+            }
+        ],
+        "examples": [
+            "Listar todos os comments: ?page=0&size=15&order=\"id\"",
+            "Listar os comments dum dono: ?by=owner&value=Joao&page=0&size=15&order=\"owner\"",
+            "Listar os commnets dum path: ?by=path&value=465&page=0&size=15&order=\"owner\"",
+            "Listar por instant: ?by=instant&value=1/1/2000 22:30&page=0&size=15&order=\"owner\""
+        ]
+    }
+]

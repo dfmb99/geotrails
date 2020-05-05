@@ -70,6 +70,10 @@
 			<groupId>com.google.cloud</groupId>
 			<artifactId>google-cloud-language</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>com.google.cloud</groupId>
+			<artifactId>google-cloud-logging-logback</artifactId>
+		</dependency>
 		<!-- Utility dependencies -->
 		<dependency>
 			<groupId>com.google.code.gson</groupId>

@@ -12,6 +12,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
 import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -54,7 +55,7 @@ public class Utils {
 
 	public static int DURATION = 1000 * 60 * 60 * 15;
 	private static final String SUBJECT = "Json Web Token for APDC Project";
-	private static final byte[] JUNK = "5NUoFVk693LjF1USeYwKaA==".getBytes();
+	private static final byte[] JUNK = "Izz+r97En5uTOWtT".getBytes();
 
 	public static String toString(LocalDateTime date) {
 		return DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(date);
@@ -102,7 +103,7 @@ public class Utils {
 		if (claims.getExpiration().getTime() < System.currentTimeMillis())
 			throw new UnauthorizedException(EXPIRED);
 		String type = (String) claims.get(TYPE);
-		if (type.equals(request.getHeader(OS)))
+		if (!type.equals(request.getHeader(OS)))
 			throw new ForbiddenException(JWT_TYPE);
 		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
 		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, mix(ip))
@@ -136,13 +137,11 @@ public class Utils {
 
 	public static byte[] mix(String ip) {
 		byte[] ipBytes = ip.getBytes();
-		byte[] mixed = new byte[ipBytes.length * 2];
-		for (int i = 0, j = 0, k = 0; i < mixed.length; i++)
-			if (i % 2 == 0)
-				mixed[i] = ipBytes[j++];
-			else
-				mixed[i] = JUNK[k++];
-		return mixed;
+		ByteBuffer buffer = ByteBuffer.allocate(ipBytes.length + JUNK.length);
+		buffer.put(JUNK, 0, 6);
+		buffer.put(ipBytes);
+		buffer.put(JUNK, 6, 6);
+		return buffer.array();
 	}
 
 	public static Sentiment evaluate(String text) {

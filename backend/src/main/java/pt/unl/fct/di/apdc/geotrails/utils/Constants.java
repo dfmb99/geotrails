@@ -86,6 +86,7 @@ public class Constants {
 		public static final String ALREADY_EXISTS = "The %s %s already exists.";
 		public static final String WRONG_PWD = "The password is wrong.";
 		public static final String UNKNOWN = "An unknown error has occurred.";
+		public static final String MISSING = "The dependency %s %s does not exist.";
 		
 		public static final String notFound(String type, Object id) {
 			return format(NOT_FOUND, type, id);
@@ -97,6 +98,10 @@ public class Constants {
 
 		public static final String alreadyExists(String type, Object id) {
 			return format(ALREADY_EXISTS, type, id);
+		}
+		
+		public static final String missing(String type, Object id) {
+			return format(MISSING, type, id);
 		}
 	}
 

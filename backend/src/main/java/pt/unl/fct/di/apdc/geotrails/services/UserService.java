@@ -73,6 +73,8 @@ public class UserService {
 	public Optional<Void> register(UserDAO user, HttpServletRequest request, HttpServletResponse response) {
 		if (request.getHeader(OS) == null)
 			throw new NotAcceptableException(noHeader(OS));
+		if(request.getHeader(LANG) == null)
+			throw new NotAcceptableException(noHeader(LANG));
 		if (repository.existsById(user.getUsername()))
 			throw new ConflictException(alreadyExists(USER, user.getUsername()));
 		if (repository.existsByEmail(user.getEmail()))
@@ -92,6 +94,8 @@ public class UserService {
 	public Optional<Void> login(CredentialsDTO credentials, HttpServletRequest request, HttpServletResponse response) {
 		if (credentials == null || credentials.getPassword() == null || credentials.getUsername() == null)
 			throw new BadRequestException(BAD_REQUEST);
+		if (request.getHeader(OS) == null)
+			throw new NotAcceptableException(noHeader(OS));
 		UserDAO me = getUser(credentials.getUsername());
 		if (!me.getHashedPassword().equals(DigestUtils.sha512Hex(credentials.getPassword())))
 			throw new ForbiddenException(WRONG_PWD);
