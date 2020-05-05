@@ -29,3 +29,7 @@ export interface Log {
     type: string
     loginInstant: number
 }
+export interface LoginForm{
+    username: string
+    password: string
+}

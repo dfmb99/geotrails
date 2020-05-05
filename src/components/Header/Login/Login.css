@@ -1,0 +1,99 @@
+.login-modal-wrapper {
+    background-color: white;
+    width: 40%;
+    outline: none;
+    margin: 8vmax auto;
+    border-radius: 2vmax;
+}
+
+.login-modal-wrapper .login-modal-header-wrapper {
+    background-color: dimgrey;
+    width: 100%;
+    border-top-left-radius: 2vmax;
+    border-top-right-radius: 2vmax;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+}
+
+.login-modal-wrapper .login-modal-header-wrapper .login-modal-title {
+    font-family: "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+    color: white;
+    font-size: 2.5vmax;
+    font-weight: bold;
+    padding: 1% 0 0 3%;
+    width: 20%;
+}
+
+.login-modal-wrapper .login-modal-header-wrapper .login-modal-cross {
+    width: 10%;
+    margin-left: 65%;
+    font-size: 3vmax;
+    margin-top: 0.5vmax;
+    color: white;
+    cursor: pointer;
+}
+
+.login-modal-wrapper .login-modal-header-wrapper .login-modal-cross:hover {
+    transform: scale(1.1);
+    font-weight: bold;
+}
+
+.login-modal-wrapper .login-modal-inputs-wrapper {
+    width: 94%;
+    padding: 3% 0 0 3%;
+}
+
+.login-modal-wrapper .login-buttons-wrapper {
+    padding: 0 0 0 3%;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+.login-modal-wrapper .login-buttons-wrapper > * {
+    margin: 0 0 3% 0;
+    width: 30%;
+}
+
+@media (max-width: 1100px) {
+    .login-modal-wrapper {
+        background-color: white;
+        width: 50%;
+        outline: none;
+        margin: 8vmax auto;
+        border-radius: 2vmax;
+    }
+}
+
+@media (max-width: 1000px) {
+    .login-modal-wrapper {
+        background-color: white;
+        width: 70%;
+        outline: none;
+        margin: 8vmax auto;
+        border-radius: 2vmax;
+    }
+}
+
+@media (max-width: 800px) {
+    .login-modal-wrapper {
+        background-color: white;
+        width: 100%;
+        outline: none;
+        margin: 8vmax auto;
+        border-radius: 2vmax;
+    }
+}
