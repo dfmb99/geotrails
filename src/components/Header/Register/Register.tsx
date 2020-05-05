@@ -332,13 +332,13 @@ const Register: FC<IProps> = (props) => {
 
 
   return (
-      <Modal size="lg" show={open} onHide={() => close(false)} closeAfterTransition style={{'overflowY': 'scroll'}}
+      <Modal show={open} onHide={() => close(false)} closeAfterTransition style={{'overflowY': 'scroll'}}
              BackdropComponent={Backdrop} BackdropProps={{timeout: 500,}} >
-        <div className="register-wrapper">
-            <p className="register-title" >{props.idiom.register.title}</p>
-            <div className="register-input" >
-                <Form.Group controlId={USERNAME} as={Form.Row}>
-                        <Form.Label>{"*"}</Form.Label>
+          <Modal.Header className="register-modal-header">{props.idiom.register.title}</Modal.Header>
+            <Modal.Body>
+          <div className="register-modal-input-wrapper" >
+                <Form.Group controlId={USERNAME} >
+                    <Form.Text className="text-muted">{props.idiom.register.username}</Form.Text>
                         <Form.Control  type="text" placeholder={props.idiom.register.username}
                                       onChange={(event: any) =>  changeInputHandler(event)}
                                       onFocus={(event: any) => validateFocusFields(event)}
@@ -347,8 +347,8 @@ const Register: FC<IProps> = (props) => {
                         <Form.Control.Feedback type="valid">{formError.username}</Form.Control.Feedback>
                         <Form.Control.Feedback type="invalid">{formError.username}</Form.Control.Feedback>
                     </Form.Group>
-                <Form.Group controlId={EMAIL} as={Form.Row}>
-                    <Form.Label>{ "* "}</Form.Label>
+                <Form.Group controlId={EMAIL}>
+                    <Form.Text className="text-muted">{props.idiom.register.email}</Form.Text>
                     <Form.Control type="text" placeholder={props.idiom.register.email}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -357,8 +357,8 @@ const Register: FC<IProps> = (props) => {
                     <Form.Control.Feedback type="invalid">{formError.email}</Form.Control.Feedback>
                     <Form.Control.Feedback type="valid">{formError.email}</Form.Control.Feedback>
                 </Form.Group>
-                <Form.Group controlId={NAME} as={Form.Row}>
-                    <Form.Label>{ "* " }</Form.Label>
+                <Form.Group controlId={NAME} >
+                    <Form.Text className="text-muted">{props.idiom.register.name}</Form.Text>
                     <Form.Control type="text" placeholder={props.idiom.register.name}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -367,8 +367,8 @@ const Register: FC<IProps> = (props) => {
                     <Form.Control.Feedback type="invalid">{formError.name}</Form.Control.Feedback>
                     <Form.Control.Feedback type="valid">{formError.name}</Form.Control.Feedback>
                 </Form.Group>
-                <Form.Group controlId={PASSWORD} as={Form.Row}>
-                    <Form.Label>{ "* " }</Form.Label>
+                <Form.Group controlId={PASSWORD} >
+                    <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
                     <Form.Control type="password" placeholder={props.idiom.register.password}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -377,8 +377,8 @@ const Register: FC<IProps> = (props) => {
                     <Form.Control.Feedback type="invalid">{formError.password}</Form.Control.Feedback>
                     <Form.Control.Feedback type="valid">{formError.password}</Form.Control.Feedback>
                 </Form.Group>
-                <Form.Group controlId={PASSWORD_CHECK} as={Form.Row}>
-                    <Form.Label>{ "* "}</Form.Label>
+                <Form.Group controlId={PASSWORD_CHECK} >
+                    <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
                     <Form.Control type="password" placeholder={props.idiom.register.confirmation}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -388,31 +388,37 @@ const Register: FC<IProps> = (props) => {
                     <Form.Control.Feedback type="valid">{formError.confirmation}</Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group controlId={PHONE}>
+                    <Form.Text className="text-muted">{props.idiom.register.phone}</Form.Text>
                     <Form.Control type="text" placeholder={props.idiom.register.phone}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)} />
                 </Form.Group>
                 <Form.Group controlId={CELLPHONE}>
+                    <Form.Text className="text-muted">{props.idiom.register.cellphone}</Form.Text>
                     <Form.Control type="text" placeholder={props.idiom.register.cellphone}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}/>
                 </Form.Group>
                 <Form.Group controlId={CITY}>
+                    <Form.Text className="text-muted">{props.idiom.register.city}</Form.Text>
                     <Form.Control type="text" placeholder={props.idiom.register.city}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}/>
                 </Form.Group>
                 <Form.Group controlId={DISTRICT}>
+                    <Form.Text className="text-muted">{props.idiom.register.district}</Form.Text>
                     <Form.Control type="text" placeholder={props.idiom.register.district}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}/>
                 </Form.Group>
                 <Form.Group controlId={ADDRESS}>
+                    <Form.Text className="text-muted">{props.idiom.register.address}</Form.Text>
                     <Form.Control type="text" placeholder={props.idiom.register.address}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)} />
                 </Form.Group>
                 <Form.Group controlId={DATEOFBIRTH}>
+                    <Form.Text className="text-muted">{props.idiom.register.dateOfBirth}</Form.Text>
                     <Form.Control type="date" placeholder={props.idiom.register.dateOfBirth}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -420,13 +426,13 @@ const Register: FC<IProps> = (props) => {
                                   isInvalid={formFocus.dateOfBirthFocus && !formValid.dateOfBirthValid} />
                     <Form.Control.Feedback type="invalid">{formError.dateOfBirth}</Form.Control.Feedback>
                 </Form.Group>
-            </div>
-
-             <div className='register-button'>
-                <Button>{props.idiom.register.title + "!"}</Button><p></p>
-            </div>
-            <p className="register-messages" >* dados de preenchimento obrigatório</p>
-        </div>
+          </div>
+          </Modal.Body>
+          <Modal.Footer>
+              <div className = 'register-button'>
+              <Button>{props.idiom.register.title + "!"}</Button>
+              </div>
+          </Modal.Footer>
           </Modal>
   );
 }
