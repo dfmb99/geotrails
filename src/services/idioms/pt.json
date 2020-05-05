@@ -5,6 +5,20 @@
         "register": "Registar"
     },
     "footer" : "GeoTrails",
+    "register": {
+        "title": "Registar",
+        "username": "Nome de Utilizador",
+        "email": "Email",
+        "name": "Nome",
+        "password": "Palavra-Passe",
+        "confirmation": "Confirme palavra-passe",
+        "phone": "Telefone",
+        "cellphone": "Telemóvel",
+        "city": "Cidade",
+        "district": "Distrito",
+        "address": "Morada",
+        "dateOfBirth": "Data de Nascimento"
+    },
     "docs": {
         "title": "Documentação",
         "endpoints": "Endpoints",
