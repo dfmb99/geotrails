@@ -1,6 +1,7 @@
 import React, {FC, useEffect, useState} from 'react';
 import { Modal, Button, Form, Col, FormText, InputGroup } from 'react-bootstrap';
 import './Register.css'
+import VisibilityIcon from '@material-ui/icons/Visibility';
 import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
 import {connect} from "react-redux";
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
@@ -96,7 +97,8 @@ const Register: FC<IProps> = (props) => {
 
 
     const [open, setOpen] = useState<boolean>(false)
-    const [formSubmitValid, setFormSubmitValid] = useState<boolean>(true);
+    const [submitActive, setSubmitActive] = useState<boolean>(true)
+    const [showPassword, setShowPassword] = useState<IShowPassword>({ type: 'password', icon: <VisibilityOffIcon /> })
     const [formError, setFormError] = useState<IFormError>({  username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
     const [validForm, setValidForm] = useState<IFormInput>({ username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
     const [formValid, setFormValid] = useState<IFormValid>({  usernameValid: false, emailValid: false, nameValid: false, passwordValid: false, confirmationValid: false, addressValid: false, cityValid: false,districtValid: false, phoneValid: false, cellphoneValid: false, dateOfBirthValid: false });
@@ -108,9 +110,11 @@ const Register: FC<IProps> = (props) => {
 
     const close = (feedback: any) => {
         setOpen(false)
+        setShowPassword({ type: 'password', icon: <VisibilityOffIcon /> })
         setValidForm({username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: ''})
-      //  setHasChanged({username: false, password: false, email: false, dob: false, pic: false})
-      //  setErrors({username: ' ', password: ' ', passwordCheck: ' ', email: ' ', dob: ' '})
+        setFormError({ username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
+        setFormValid({ usernameValid: false, emailValid: false, nameValid: false, passwordValid: false, confirmationValid: false, addressValid: false, cityValid: false,districtValid: false, phoneValid: false, cellphoneValid: false, dateOfBirthValid: false})
+        setFormFocus({ usernameFocus: false, emailFocus: false, nameFocus: false, passwordFocus: false, confirmationFocus: false, addressFocus: false, cityFocus: false, districtFocus: false, phoneFocus: false, cellphoneFocus: false, dateOfBirthFocus: false  })
         setSubmitActive(false)
         props.callback(feedback)
     }
@@ -328,7 +332,13 @@ const Register: FC<IProps> = (props) => {
     }, [validForm, formFocus])
 
 
-    const [submitActive, setSubmitActive] = useState<boolean>(true)
+    const showPasswordHandler = () => {
+        if (showPassword.type === 'password') {
+            setShowPassword({ type: 'text', icon: <VisibilityIcon /> })
+        } else {
+            setShowPassword({ type: 'password', icon: <VisibilityOffIcon /> })
+        }
+    }
 
 
   return (
@@ -367,23 +377,27 @@ const Register: FC<IProps> = (props) => {
                     <Form.Control.Feedback type="invalid">{formError.name}</Form.Control.Feedback>
                     <Form.Control.Feedback type="valid">{formError.name}</Form.Control.Feedback>
                 </Form.Group>
-                <Form.Group controlId={PASSWORD} >
-                    <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
+              <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
+                <Form.Group controlId={PASSWORD} as={Form.Row}  >
                     <Form.Control type="password" placeholder={props.idiom.register.password}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
                                   isValid={formValid.passwordValid}
-                                  isInvalid={formFocus.passwordFocus && !formValid.passwordValid} />
+                                  isInvalid={formFocus.passwordFocus && !formValid.passwordValid}  />
+                    <InputGroup.Text style={{'backgroundColor': 'transparent', 'border': 'none', 'cursor': 'pointer' }}
+                                     onClick={showPasswordHandler}> {showPassword.icon} </InputGroup.Text>
                     <Form.Control.Feedback type="invalid">{formError.password}</Form.Control.Feedback>
                     <Form.Control.Feedback type="valid">{formError.password}</Form.Control.Feedback>
                 </Form.Group>
-                <Form.Group controlId={PASSWORD_CHECK} >
-                    <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
+              <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
+                <Form.Group controlId={PASSWORD_CHECK}  as={Form.Row}  >
                     <Form.Control type="password" placeholder={props.idiom.register.confirmation}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
                                   isValid={formValid.confirmationValid}
                                   isInvalid={formFocus.confirmationFocus && !formValid.confirmationValid} />
+                    <InputGroup.Text style={{'backgroundColor': 'transparent', 'cursor': 'pointer',  'border': 'none' }}
+                                     onClick={showPasswordHandler}> {showPassword.icon}</InputGroup.Text>
                     <Form.Control.Feedback type="invalid">{formError.confirmation}</Form.Control.Feedback>
                     <Form.Control.Feedback type="valid">{formError.confirmation}</Form.Control.Feedback>
                 </Form.Group>
@@ -436,5 +450,7 @@ const Register: FC<IProps> = (props) => {
           </Modal>
   );
 }
+
+
 
 export default connect(idiomToProps)(Register);
