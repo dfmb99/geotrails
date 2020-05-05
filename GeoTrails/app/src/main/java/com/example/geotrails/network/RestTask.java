@@ -4,6 +4,7 @@ import android.os.AsyncTask;
 import android.util.Log;
 import com.example.geotrails.utils.Constants;
 
+import org.apache.http.params.HttpParams;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -35,11 +36,7 @@ public class RestTask extends AsyncTask<MyTaskParams, Void, ResponseEntity> {
         //Headers
         HttpEntity<Object> requestEntity = null;
         if (payload != null) {
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-            headers.add("User-Agent", "android");
-            requestEntity = new HttpEntity<>(payload, headers);
+            requestEntity = new HttpEntity<>(payload, args[0].getHeaders());
         }
 
         try {

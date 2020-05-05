@@ -2,7 +2,7 @@ package com.example.geotrails.Entities;
 
 import java.io.Serializable;
 
-public class ProfileUtil implements Serializable {
+public class RegisterUtil implements Serializable {
 
     private String username;
     private String email;
@@ -18,7 +18,7 @@ public class ProfileUtil implements Serializable {
     private String start;
     private int role;
 
-    public ProfileUtil(String username, String name, String email, String pwd){
+    public RegisterUtil(String username, String name, String email, String pwd){
         this.username = username;
         this.name = name;
         this.email = email;

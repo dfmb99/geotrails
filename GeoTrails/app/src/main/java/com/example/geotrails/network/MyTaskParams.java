@@ -1,5 +1,6 @@
 package com.example.geotrails.network;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 
 import java.util.Map;
@@ -9,6 +10,7 @@ public class MyTaskParams {
     private HttpMethod method;
     private String query;
     private Object payload;
+    private HttpHeaders headers;
 
     /**
      * Params of server request
@@ -17,11 +19,12 @@ public class MyTaskParams {
      * @param query - query of request if "GET" method, "" otherwise
      * @param payload - payload to send to server, null otherwise
      */
-    public MyTaskParams(String endpoint, HttpMethod method, String query, Object payload) {
+    public MyTaskParams(String endpoint, HttpMethod method, String query, Object payload, HttpHeaders headers) {
         this.endpoint = endpoint;
         this.method = method;
         this.query = query;
         this.payload = payload;
+        this.headers = headers;
     }
 
     public String getEndpoint() {
@@ -39,4 +42,6 @@ public class MyTaskParams {
     public Object getPayload() {
         return this.payload;
     }
+
+    public HttpHeaders getHeaders(){ return this.headers;}
 }

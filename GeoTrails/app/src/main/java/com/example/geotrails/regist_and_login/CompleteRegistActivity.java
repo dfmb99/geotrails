@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.provider.ContactsContract;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
@@ -19,15 +18,18 @@ import com.example.geotrails.R;
 import com.example.geotrails.network.MyTaskParams;
 import com.example.geotrails.network.RestTask;
 import com.example.geotrails.profile.UserProfileActivity;
-import com.example.geotrails.Entities.ProfileUtil;
+import com.example.geotrails.Entities.RegisterUtil;
 import com.example.geotrails.utils.TimerTask;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.concurrent.ExecutionException;
 
 public class CompleteRegistActivity extends Activity {
@@ -38,7 +40,7 @@ public class CompleteRegistActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.complete_regist);
 
-        final ProfileUtil newProfile = (ProfileUtil) getIntent().getSerializableExtra("newProfile");
+        final RegisterUtil newProfile = (RegisterUtil) getIntent().getSerializableExtra("newProfile");
 
         TextView phoneBox = findViewById(R.id.phoneBox);
         final String phone = phoneBox.getText().toString();
@@ -61,7 +63,13 @@ public class CompleteRegistActivity extends Activity {
                 TimerTask.blockButton(complete, 3000);
                 TimerTask.blockText(skip, 3000);
                 newProfile.addOpcionalFields(phone, city, district, country, address, birthDate);
-                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+                headers.add("User-Agent", "android");
+                headers.add("Accept-Language", "pt");
+
+                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile, headers);
 
                 try {
                     ResponseEntity r = new RestTask().execute(params).get();
@@ -86,7 +94,12 @@ public class CompleteRegistActivity extends Activity {
                 TimerTask.blockButton(complete, 3000);
                 TimerTask.blockText(skip, 3000);
                 newProfile.addOpcionalFields(phone, city, district, country, address, birthDate);
-                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+                headers.add("User-Agent", "android");
+                headers.add("Accept-Language", "pt");
+                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile, headers);
 
                 try {
                     ResponseEntity r = new RestTask().execute(params).get();
