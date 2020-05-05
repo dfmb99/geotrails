@@ -6,18 +6,29 @@ import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.ContactsContract;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.geotrails.R;
+import com.example.geotrails.network.MyTaskParams;
+import com.example.geotrails.network.RestTask;
 import com.example.geotrails.profile.UserProfileActivity;
 import com.example.geotrails.Entities.ProfileUtil;
+import com.example.geotrails.utils.TimerTask;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 
 import java.util.Calendar;
+import java.util.concurrent.ExecutionException;
 
 public class CompleteRegistActivity extends Activity {
 
@@ -42,25 +53,55 @@ public class CompleteRegistActivity extends Activity {
         TextView birthDateBox = findViewById(R.id.phoneBox);
         final String birthDate = birthDateBox.getText().toString();
 
-        Button complete = findViewById(R.id.completeButton);
-        TextView skip = findViewById(R.id.skipButton);
+        final Button complete = findViewById(R.id.completeButton);
+        final TextView skip = findViewById(R.id.skipButton);
 
         complete.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
+                TimerTask.blockButton(complete, 3000);
+                TimerTask.blockText(skip, 3000);
                 newProfile.addOpcionalFields(phone, city, district, country, address, birthDate);
-                Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
-                myIntent.putExtra("username", newProfile.getUsername());
-                startActivityForResult(myIntent, 0);
+                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile);
+
+                try {
+                    ResponseEntity r = new RestTask().execute(params).get();
+                    if (r.getStatusCode().value() == 200) {
+                        Toast.makeText(CompleteRegistActivity.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
+                        Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
+                        myIntent.putExtra("username", newProfile.getUsername());
+                        startActivityForResult(myIntent, 0);
+                    } else {
+                        JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                        Toast.makeText(CompleteRegistActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    }
+                } catch (ExecutionException | InterruptedException e) {
+                    Log.e("Exception", e.toString());
+                }
             }
         });
 
         skip.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                TimerTask.blockButton(complete, 3000);
+                TimerTask.blockText(skip, 3000);
                 newProfile.addOpcionalFields(phone, city, district, country, address, birthDate);
-                Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
-                myIntent.putExtra("username", newProfile.getUsername());
-                startActivityForResult(myIntent, 0);
+                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile);
+
+                try {
+                    ResponseEntity r = new RestTask().execute(params).get();
+                    if (r.getStatusCode().value() == 200) {
+                        Toast.makeText(CompleteRegistActivity.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
+                        Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
+                        myIntent.putExtra("username", newProfile.getUsername());
+                        startActivityForResult(myIntent, 0);
+                    } else {
+                        JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                        Toast.makeText(CompleteRegistActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    }
+                } catch (ExecutionException | InterruptedException e) {
+                    Log.e("Exception", e.toString());
+                }
             }
         });
 
