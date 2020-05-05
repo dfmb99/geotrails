@@ -1,6 +1,6 @@
 .register-wrapper{
     background-color: whitesmoke;
-    width: 40%;
+    width: 50%;
     outline: none;
     margin: 10vh auto;
     border-radius: 2vmax;
@@ -8,11 +8,19 @@
     color: #3e8e41;
     vertical-align: middle;
  }
+.register-wrapper .register-title{
+    font-size: 5vh;
+}
 
 .register-wrapper .register-input{
     width: 97%;
     padding: 3% 0 0 3%;
     color: #1EB954;
+    margin: 0 20% auto;
+    font-size: 3vh;
+}
+.was-validated .form-check-input:valid~.form-check-label {
+    color: #28a745;
 }
 
 .register-wrapper .register-button > *{
