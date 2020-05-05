@@ -33,3 +33,16 @@ export interface LoginForm{
     username: string
     password: string
 }
+
+export interface RegisterForm {
+    username: string
+    name: string
+    email: string
+    password: string
+    phone?: string
+    cellPhone?: string
+    city?: string
+    district?: string
+    address?: string
+    dateOfBirth?: string
+}

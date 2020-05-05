@@ -5,6 +5,7 @@ import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
 import {connect} from "react-redux";
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import {Backdrop, Fade} from "@material-ui/core";
+import {registerUser} from "../../../http/http";
 
 
 
@@ -24,8 +25,8 @@ interface IFormError {
     address: string;
     city: string;
     district: string;
-    phone: string | null;
-    cellphone: string | null;
+    phone: string;
+    cellphone: string;
     dateOfBirth: string;
 }
 
@@ -38,8 +39,8 @@ interface IFormInput {
     address: string;
     city: string;
     district: string;
-    phone: string | null;
-    cellphone: string | null;
+    phone: string;
+    cellphone: string;
     dateOfBirth: string;
 }
 interface IFormValid {
@@ -95,9 +96,9 @@ const Register: FC<IProps> = (props) => {
 
 
     const [open, setOpen] = useState<boolean>(false)
-    const [formSubmitValid, setFormSubmitValid] = useState<boolean>(false);
+    const [formSubmitValid, setFormSubmitValid] = useState<boolean>(true);
     const [formError, setFormError] = useState<IFormError>({  username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
-    const [formInput, setFormInput] = useState<IFormInput>({ username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
+    const [validForm, setValidForm] = useState<IFormInput>({ username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
     const [formValid, setFormValid] = useState<IFormValid>({  usernameValid: false, emailValid: false, nameValid: false, passwordValid: false, confirmationValid: false, addressValid: false, cityValid: false,districtValid: false, phoneValid: false, cellphoneValid: false, dateOfBirthValid: false });
     const [formFocus, setFormFocus] = useState<IFormFocus>({ usernameFocus: false, emailFocus: false, nameFocus: false, passwordFocus: false, confirmationFocus: false, addressFocus: false, cityFocus: false, districtFocus: false, phoneFocus: false, cellphoneFocus: false, dateOfBirthFocus: false  });
 
@@ -107,12 +108,27 @@ const Register: FC<IProps> = (props) => {
 
     const close = (feedback: any) => {
         setOpen(false)
-       // setValidForm({username: '', password: '', email: '', dateOfBirth: START_DATE, role: 0})
+        setValidForm({username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: ''})
       //  setHasChanged({username: false, password: false, email: false, dob: false, pic: false})
       //  setErrors({username: ' ', password: ' ', passwordCheck: ' ', email: ' ', dob: ' '})
-       // setSubmitActive(false)
+        setSubmitActive(false)
         props.callback(feedback)
     }
+
+
+    const submit = () => {
+        setSubmitActive(false)
+        setTimeout(() => setSubmitActive(true), 5000)
+        registerUser(validForm).then(
+            response => {
+                close(response.headers.authorization)
+            },
+            err => {
+                props.callback(err.status.toString())
+            }
+        )
+    }
+
 
     const changeInputHandler = (e: any) => {
         const input = e.currentTarget;
@@ -121,47 +137,47 @@ const Register: FC<IProps> = (props) => {
 
         switch (formId) {
             case USERNAME: {
-                setFormInput({ ...formInput, username: value })
+                setValidForm({ ...validForm, username: value })
                 break;
             }
             case NAME: {
-                setFormInput({ ...formInput, name: value })
+                setValidForm({ ...validForm, name: value })
                 break;
             }
             case EMAIL: {
-                setFormInput({ ...formInput, email: value })
+                setValidForm({ ...validForm, email: value })
                 break;
             }
             case PASSWORD: {
-                setFormInput({ ...formInput, password: value })
+                setValidForm({ ...validForm, password: value })
                 break;
             }
             case PASSWORD_CHECK: {
-                setFormInput({ ...formInput, confirmation: value })
+                setValidForm({ ...validForm, confirmation: value })
                 break;
             }
             case CITY: {
-                setFormInput({ ...formInput, city: value })
+                setValidForm({ ...validForm, city: value })
                 break;
             }
             case DISTRICT: {
-                setFormInput({ ...formInput, district: value })
+                setValidForm({ ...validForm, district: value })
                 break;
             }
             case ADDRESS: {
-                setFormInput({ ...formInput, address: value })
+                setValidForm({ ...validForm, address: value })
                 break;
             }
             case PHONE: {
-                setFormInput({ ...formInput, phone: value })
+                setValidForm({ ...validForm, phone: value })
                 break;
             }
             case CELLPHONE: {
-                setFormInput({ ...formInput, cellphone: value })
+                setValidForm({ ...validForm, cellphone: value })
                 break;
             }
             case DATEOFBIRTH: {
-                setFormInput({ ...formInput, dateOfBirth: value })
+                setValidForm({ ...validForm, dateOfBirth: value })
                 break;
             }
 
@@ -250,7 +266,7 @@ const Register: FC<IProps> = (props) => {
 
 
         /*USERNAME VALIDATION*/
-        if (formInput.username === '') {
+        if (validForm.username === '') {
             upd_usernameValid = false;
             fieldValidationErrors.username = props.idiom.register.needed + "nome de Utilizador";
         } else {
@@ -262,13 +278,13 @@ const Register: FC<IProps> = (props) => {
         /*EMAIL VALIDATION*/
         //eslint-disable-next-line
         const emailRegex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-        if (formInput.email.match(emailRegex) !== null) {
+        if (validForm.email.match(emailRegex) !== null) {
             upd_emailValid = true;
         } else {
             upd_emailValid = false;
         }
 
-        if (formInput.email === '') {
+        if (validForm.email === '') {
             fieldValidationErrors.email = props.idiom.register.needed + "email";
         } else if (!upd_emailValid) {
             fieldValidationErrors.email = props.idiom.register.invalidEmail;
@@ -277,7 +293,7 @@ const Register: FC<IProps> = (props) => {
         }
 
         /*NAME VALIDATION*/
-        if (formInput.name === '') {
+        if (validForm.name === '') {
             upd_nameValid = false;
             fieldValidationErrors.name = props.idiom.register.needed + "nome";
         } else {
@@ -286,9 +302,9 @@ const Register: FC<IProps> = (props) => {
         }
 
         /*PASSWORD VALIDATION*/
-        upd_passwordValid = formInput.password.length >= 6;
+        upd_passwordValid = validForm.password.length >= 6;
 
-        if (formInput.password === '') {
+        if (validForm.password === '') {
             fieldValidationErrors.password = props.idiom.register.needed +"password";
         } else if (!upd_passwordValid) {
             fieldValidationErrors.password = props.idiom.register.weakPass;
@@ -296,9 +312,9 @@ const Register: FC<IProps> = (props) => {
             fieldValidationErrors.password = props.idiom.register.strongPass;
         }
 
-        upd_confirmationValid = formInput.password === formInput.confirmation && formInput.confirmation.length >= 6;
+        upd_confirmationValid = validForm.password === validForm.confirmation && validForm.confirmation.length >= 6;
 
-        if (formInput.confirmation === '') {
+        if (validForm.confirmation === '') {
             fieldValidationErrors.confirmation = props.idiom.register.needed + "confirmação de palavra-passe";
         } else if (!upd_confirmationValid) {
             fieldValidationErrors.confirmation = props.idiom.register.wrongConfirmation;
@@ -309,7 +325,7 @@ const Register: FC<IProps> = (props) => {
         setFormError(fieldValidationErrors)
        setFormValid({ usernameValid: upd_usernameValid, emailValid: upd_emailValid, nameValid: upd_nameValid,  passwordValid: upd_passwordValid, confirmationValid: upd_confirmationValid,  addressValid: true, cityValid: true,districtValid: true, phoneValid: true, cellphoneValid: true, dateOfBirthValid: true })
 
-    }, [formInput, formFocus])
+    }, [validForm, formFocus])
 
 
     const [submitActive, setSubmitActive] = useState<boolean>(true)

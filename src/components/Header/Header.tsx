@@ -32,10 +32,6 @@ const Header: FC<IProps> = (props) => {
     })
 
 
-
-
-
-
     const prev = usePrevious(props.isLogged)
 
     useEffect(() => {
@@ -88,7 +84,7 @@ const Header: FC<IProps> = (props) => {
                 setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notExist})
             }
         } else {
-            //setOpenRegister(false)
+            setOpenRegister(false)
             setOpenLogin(false)
         }
     }
