@@ -4,13 +4,26 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.geotrails.Entities.LoginUtil;
 import com.example.geotrails.R;
+import com.example.geotrails.network.MyTaskParams;
+import com.example.geotrails.network.RestTask;
 import com.example.geotrails.profile.UserProfileActivity;
+
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+
+import com.example.geotrails.utils.TimerTask;
+import com.google.gson.*;
+
+import java.util.concurrent.ExecutionException;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -37,22 +50,38 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        TextView logintButton = findViewById(R.id.loginButton);
+        final Button logintButton = findViewById(R.id.loginButton);
         logintButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
+                //blocks button for 3 seconds
+                TimerTask.blockButton(logintButton, 3000);
                 EditText user = findViewById(R.id.userBox);
+                EditText pwd = findViewById(R.id.pwdBox);
                 String username = user.getText().toString();
-                if (username.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "Error: Empty username", Toast.LENGTH_SHORT).show();
-                } else {
-                    //logged in successfully
-                    Toast.makeText(MainActivity.this, String.format("Logged in as: %s", username), Toast.LENGTH_SHORT).show();
-                    Intent myIntent = new Intent(view.getContext(), UserProfileActivity.class);
-                    myIntent.putExtra("username", username);
-                    startActivityForResult(myIntent, 0);
-                }
+                String password = pwd.getText().toString();
+                LoginUtil loginData = new LoginUtil(username, password);
+
+                 if (loginData.isValid()) {
+                     MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.PUT, "", loginData);
+
+                     try {
+                         ResponseEntity r = new RestTask().execute(params).get();
+                         if(r.getStatusCode().value() == 200) {
+                             Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
+                             Intent myIntent = new Intent(view.getContext(), UserProfileActivity.class);
+                             myIntent.putExtra("username", loginData.getUsername());
+                             startActivityForResult(myIntent, 0);
+                         } else {
+                             JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                             Toast.makeText(MainActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                         }
+                     } catch (ExecutionException | InterruptedException e) {
+                         Log.e("Exception", e.toString());
+                     }
+                 } else {
+                    Toast.makeText(MainActivity.this, "Empty field", Toast.LENGTH_SHORT).show();
+                 }
             }
         });
-
     }
 }
