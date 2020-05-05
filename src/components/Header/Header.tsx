@@ -7,6 +7,7 @@ import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import jwt_decode from 'jwt-decode';
 import Login from "./Login/Login";
+import Register from "./Register/Register";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -19,6 +20,8 @@ function usePrevious(value: any) {
 }
 
 const Header: FC<IProps> = (props) => {
+
+    const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
@@ -27,6 +30,12 @@ const Header: FC<IProps> = (props) => {
         type: "success",
         message: ''
     })
+
+
+
+
+
+
     const prev = usePrevious(props.isLogged)
 
     useEffect(() => {
@@ -35,9 +44,21 @@ const Header: FC<IProps> = (props) => {
         })
     }, [openSide])
 
+
+    const registerHandler = () => {
+        setOpenRegister(true)
+    }
+
+    const registerCallbackFunction = useCallback(
+        (callbackInfo: any) => {
+            doSession(callbackInfo)
+        }, []
+    )
+
     const loginHandler = () => {
         setOpenLogin(true)
     }
+
     const snackbarCallbackFunction = useCallback(
         () => {
             setSnackbar({...snackbar, open: false})
@@ -78,14 +99,17 @@ const Header: FC<IProps> = (props) => {
     )
 
     return (
+
       <React.Fragment>
           <header className='header-wrapper'>
             <div className='header-text'>{props.idiom.header.title}</div>
               <div className='buttons-wrapper'>
                   <Button onClick={loginHandler}>{props.idiom.header.login}</Button>
+                  <Button onClick={registerHandler}>{props.idiom.header.register}</Button>
               </div>
          </header>
           <Login opened={openLogin} callback={loginCallbackFunction}/>
+          <Register opened={openRegister} callback={registerCallbackFunction}/>
           <AutoSnackbar {...snackbar} callback={snackbarCallbackFunction}/>
       </ React.Fragment >
   );
