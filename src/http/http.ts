@@ -3,12 +3,12 @@ import {LoginForm, RegisterForm} from "./httpTypes";
 import axios from 'axios';
 
 
-const server = 'https://geotrails.oa.r.appspot.com/';
+const server = 'https://geotrails.oa.r.appspot.com/rest/';
 
 
 export async function registerUser(data: RegisterForm) {
     try {
-        const result = await axios.put(server + 'rest/user', data);
+        const result = await axios.post(server + 'user', data);
         return result
     } catch (err) {
         throw err.response;
