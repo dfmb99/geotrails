@@ -2,7 +2,9 @@ package com.example.geotrails.regist_and_login;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -26,6 +28,7 @@ import com.example.geotrails.utils.TimerTask;
 import com.google.gson.*;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class MainActivity extends AppCompatActivity {
@@ -74,6 +77,10 @@ public class MainActivity extends AppCompatActivity {
 
                     try {
                         ResponseEntity r = new RestTask().execute(params).get();
+                        List<String> token = r.getHeaders().get("Authorization");
+                        SharedPreferences preferences = MainActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                        preferences.edit().putString("TOKEN", token.get(0)).commit();
+
                         if (r.getStatusCode().value() == 200) {
                             Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
                             Intent myIntent = new Intent(view.getContext(), UserProfileActivity.class);
