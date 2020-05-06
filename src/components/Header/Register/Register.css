@@ -4,11 +4,20 @@
     font-weight: bold;
 }
 
+
+.input-group {
+    width: 90%  !important;;
+}
+
+.form-control {
+    width: 100% !important;;
+}
+
+
 .register-modal-input-wrapper{
     width: 100%;
     padding: 3% 0 0 3%;
     color: #1EB954;
-    margin: 0 25% auto;
     font-size: 3vh;
 }
 
