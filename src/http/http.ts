@@ -8,7 +8,7 @@ const server = 'https://geotrails.oa.r.appspot.com/';
 
 export async function registerUser(data: RegisterForm) {
     try {
-        const result = await axios.put(server + 'users/register', data);
+        const result = await axios.put(server + 'rest/user', data);
         return result
     } catch (err) {
         throw err.response;
