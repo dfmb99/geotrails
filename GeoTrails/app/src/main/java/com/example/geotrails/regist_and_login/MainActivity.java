@@ -77,11 +77,12 @@ public class MainActivity extends AppCompatActivity {
 
                     try {
                         ResponseEntity r = new RestTask().execute(params).get();
-                        List<String> token = r.getHeaders().get("Authorization");
-                        SharedPreferences preferences = MainActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                        preferences.edit().putString("TOKEN", token.get(0)).commit();
 
                         if (r.getStatusCode().value() == 200) {
+                            List<String> token = r.getHeaders().get("Authorization");
+                            SharedPreferences preferences = MainActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                            preferences.edit().putString("TOKEN", token.get(0)).commit();
+
                             Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
                             Intent myIntent = new Intent(view.getContext(), UserProfileActivity.class);
                             myIntent.putExtra("username", loginData.getUsername());
