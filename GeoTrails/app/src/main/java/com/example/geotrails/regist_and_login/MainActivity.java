@@ -2,7 +2,9 @@ package com.example.geotrails.regist_and_login;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -17,12 +19,16 @@ import com.example.geotrails.network.MyTaskParams;
 import com.example.geotrails.network.RestTask;
 import com.example.geotrails.profile.UserProfileActivity;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import com.example.geotrails.utils.TimerTask;
 import com.google.gson.*;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class MainActivity extends AppCompatActivity {
@@ -61,29 +67,36 @@ public class MainActivity extends AppCompatActivity {
                 String password = pwd.getText().toString();
                 LoginUtil loginData = new LoginUtil(username, password);
 
-                 if (loginData.isValid()) {
-                     MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.PUT, "", loginData);
+                if (loginData.isValid()) {
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_JSON);
+                    headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+                    headers.add("User-Agent", "android");
 
-                     try {
-                         ResponseEntity r = new RestTask().execute(params).get();
-                         Log.d("auth", r.getHeaders().get("Authorization").toString());
-                         System.exit(1);
+                    MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.PUT, "", loginData, headers);
 
-                         if(r.getStatusCode().value() == 200) {
-                             Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
-                             Intent myIntent = new Intent(view.getContext(), UserProfileActivity.class);
-                             myIntent.putExtra("username", loginData.getUsername());
-                             startActivityForResult(myIntent, 0);
-                         } else {
-                             JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                             Toast.makeText(MainActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-                         }
-                     } catch (ExecutionException | InterruptedException e) {
-                         Log.e("Exception", e.toString());
-                     }
-                 } else {
+                    try {
+                        ResponseEntity r = new RestTask().execute(params).get();
+
+                        if (r.getStatusCode().value() == 200) {
+                            List<String> token = r.getHeaders().get("Authorization");
+                            SharedPreferences preferences = MainActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                            preferences.edit().putString("TOKEN", token.get(0)).commit();
+
+                            Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
+                            Intent myIntent = new Intent(view.getContext(), UserProfileActivity.class);
+                            myIntent.putExtra("username", loginData.getUsername());
+                            startActivityForResult(myIntent, 0);
+                        } else {
+                            JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                            Toast.makeText(MainActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (ExecutionException | InterruptedException e) {
+                        Log.e("Exception", e.toString());
+                    }
+                } else {
                     Toast.makeText(MainActivity.this, "Empty field", Toast.LENGTH_SHORT).show();
-                 }
+                }
             }
         });
     }

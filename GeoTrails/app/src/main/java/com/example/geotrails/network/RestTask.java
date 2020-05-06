@@ -47,9 +47,4 @@ public class RestTask extends AsyncTask<MyTaskParams, Void, ResponseEntity> {
             return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
-
-    protected void onPostExecute(ResponseEntity result) {
-        Log.d("Server Request", String.format("Status Code: %s", result.getStatusCode().toString()));
-        Log.d("Response Request", String.format("Response: %s", result.getBody().toString()));
-    }
 }
