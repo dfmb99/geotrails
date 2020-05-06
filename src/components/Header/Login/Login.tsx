@@ -41,7 +41,8 @@ const Login : FC<IProps> = (props) => {
     const submit = () => {
         setSubmitActive(false)
         setTimeout(() => setSubmitActive(true), 3000)
-        loginUser(validForm).then(
+        console.log(validForm);
+        loginUser(validForm, props.idiom.idiom).then(
             response => {
                 close(response.headers.authorization)
             },
@@ -81,31 +82,27 @@ const Login : FC<IProps> = (props) => {
   return (
       <Modal show={open} onHide={() => close(false)}
               onKeyPress={(event: any) => onKeyPress(event)}>
-          <Modal.Header>Login</Modal.Header>
+          <Modal.Header>{props.idiom.login.title}</Modal.Header>
           <Modal.Body>
               <div className = 'login-modal-inputs-wrapper'>
               <Form>
-              <Form.Group controlId="formBasicEmail">
+              <Form.Group controlId={NAME}>
                   <Form.Label>Username</Form.Label>
-                  <Form.Control type="email" placeholder="Enter username" />
-                  <Form.Text className="text-muted">
-                      We'll never share your email with anyone else.
-                  </Form.Text>
+                  <Form.Control type="username" placeholder={props.idiom.login.insert}
+                                onChange={(event: any) => checkValidity(event)}/>
               </Form.Group>
-              <Form.Group controlId="formBasicPassword">
-                  <Form.Label>Password</Form.Label>
-                  <Form.Control type="password" placeholder="Password" />
-              </Form.Group>
-              <Form.Group controlId="formBasicCheckbox">
-                  <Form.Check type="checkbox" label="Check me out" />
+              <Form.Group controlId={PASSWORD}>
+                  <Form.Label>{props.idiom.login.password}</Form.Label>
+                  <Form.Control type="password" placeholder={props.idiom.login.password}
+                                onChange={(event: any) => checkValidity(event)}/>
               </Form.Group>
           </Form>
               </div>
           </Modal.Body>
           <Modal.Footer>
               <div className = 'login-buttons-wrapper'>
-              <Button variant="primary" type="submit">
-              Submit
+              <Button variant="primary" type="submit" onClick = {submit}>
+                  {props.idiom.login.login}
             </Button>
               </div>
           </Modal.Footer>

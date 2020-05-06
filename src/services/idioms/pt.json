@@ -52,7 +52,12 @@
         "optional": "(Opcional) "
     },
     "login": {
-        "title": "Login"
+        "title": "Entre na sua conta",
+        "user" : "username",
+        "insert" : "Insira o seu username",
+        "password" : "Password",
+        "login" : "Login"
+
     },
     "idiom": "pt"
 }

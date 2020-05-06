@@ -14,6 +14,7 @@ import Header from "./components/Header/Header"
 import Login from "./components/Header/Login/Login";
 
 import Register from "./components/Header/Register/Register";
+import MapPage from "./components/MapPage/MapPage";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -71,6 +72,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={'/'} render={(props) => <Homepage {...props}/>}/>
                     <Route exact path={'/endpoints'} render={(props) => <Endpoints {...props}/>}/>
                     <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
+                    <Route exact path={'/map'} render={(props) => <MapPage {...props}/>}/>
                 </Switch>
             </main>
             <Footer />

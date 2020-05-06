@@ -38,5 +38,9 @@ export interface Idiom {
     },
     login:{
         title: string
+        user: string
+        password : string
+        login : string
+        insert : string
     }
 }

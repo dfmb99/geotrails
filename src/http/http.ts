@@ -26,9 +26,9 @@ export async function registerUser(data: RegisterForm , idioms: string) {
 }
 
 
-export async function loginUser(data: LoginForm) {
+export async function loginUser(data: LoginForm, idioms: string) {
     try {
-        const result = await axios.put(server + 'user/login', data);
+        const result = await axios.put(server + 'user', data, requestHeaders(null, idioms));
         return result
     } catch (err) {
         throw err.response;
