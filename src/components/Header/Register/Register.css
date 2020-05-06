@@ -1,28 +1,35 @@
-.register-wrapper{
-    background-color: whitesmoke;
-    width: 40%;
-    outline: none;
-    margin: 10vh auto;
-    border-radius: 2vmax;
-    text-align: center;
+.register-modal-header{
     color: #3e8e41;
-    vertical-align: middle;
- }
-
-.register-wrapper .register-input{
-    width: 97%;
-    padding: 3% 0 0 3%;
-    color: #1EB954;
+    font-size: 3vh;
+    font-weight: bold;
 }
 
-.register-wrapper .register-button > *{
+
+.input-group {
+    width: 90%  !important;;
+}
+
+.form-control {
+    width: 100% !important;;
+}
+
+
+.register-modal-input-wrapper{
+    width: 100%;
+    padding: 3% 0 0 3%;
+    color: #1EB954;
+    font-size: 3vm;
+}
+
+.register-button > * {
     text-align: center;
     color: black;
     background-color: #ddd;
+    border-color: #3e8e41;
     transition: 0.3s;
-    font-size: small;
+
 }
-.register-wrapper .register-button:hover > *{
+ .register-button:hover > *{
     background-color: #3e8e41;
     color: white;
     opacity: 1;

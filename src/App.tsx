@@ -71,7 +71,6 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={'/'} render={(props) => <Homepage {...props}/>}/>
                     <Route exact path={'/endpoints'} render={(props) => <Endpoints {...props}/>}/>
                     <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
-                    <Route exact path={'/register'} render={(props) => <Register />}/>
                 </Switch>
             </main>
             <Footer />

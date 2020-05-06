@@ -1,12 +1,79 @@
-import React, {FC} from 'react';
-import {Button, TextField} from "@material-ui/core";
+import React, {FC, useEffect, useState} from 'react';
+import { Modal, Button, Form, Col, FormText, InputGroup } from 'react-bootstrap';
 import './Register.css'
+import VisibilityOutlinedIcon from '@material-ui/icons/VisibilityOutlined';
+import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
 import {connect} from "react-redux";
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
+import {registerUser} from "../../../http/http";
+
 
 interface IProps extends IdiomProps {
-
+    opened: boolean;
+    callback: any;
 }
+
+interface IFormError {
+    username: string
+    name: String;
+    email: string
+    password: string
+    confirmation: string
+    address: string;
+    city: string;
+    district: string;
+    phone: string;
+    cellphone: string;
+    dateOfBirth: string;
+}
+
+interface IFormInput {
+    username: string
+    name: string;
+    email: string
+    password: string
+    confirmation: string
+    address: string;
+    city: string;
+    district: string;
+    phone: string;
+    cellphone: string;
+    dateOfBirth: string;
+}
+
+interface IFormValid {
+    usernameValid: boolean
+    nameValid: boolean;
+    emailValid: boolean
+    passwordValid: boolean
+    confirmationValid: boolean
+    addressValid: boolean;
+    cityValid: boolean;
+    districtValid: boolean;
+    phoneValid: boolean;
+    cellphoneValid: boolean;
+    dateOfBirthValid: boolean;
+}
+
+interface IFormFocus {
+    usernameFocus: boolean
+    nameFocus: boolean
+    emailFocus: boolean
+    passwordFocus: boolean
+    confirmationFocus: boolean
+    addressFocus: boolean;
+    cityFocus: boolean;
+    districtFocus: boolean;
+    phoneFocus: boolean;
+    cellphoneFocus: boolean;
+    dateOfBirthFocus: boolean;
+}
+
+interface IShowPassword {
+    type: string
+    icon: any
+}
+
 
 const Register: FC<IProps> = (props) => {
 
@@ -21,107 +88,395 @@ const Register: FC<IProps> = (props) => {
     const PHONE = "phone"
     const CELLPHONE = "cellphone"
     const DATEOFBIRTH = "dateOfBirth"
-/*
-    const checkValidity = (event: any) => {
-        const input = event.currentTarget
-        const value = input.value
-        const id = input.id
-        switch (id) {
-            case NAME:
-                if (value !== '') {
-                    setHasChanged({...hasChanged, username: true})
-                    if (value.length < 8)
-                        setErrors({...errors, username: props.idiom.register.usernameTooShort})
-                    else {
-                        setValidForm({...validForm, username: value})
-                        setErrors({...errors, username: ' '})
-                    }
-                } else {
-                    if (hasChanged.username) {
-                        setErrors({...errors, username: props.idiom.register.needed})
-                        setValidForm({...validForm, username: ''})
-                    }
-                }
-                break
-            case EMAIL:
-                if(value !== '') {
-                    setHasChanged({...hasChanged, email: true})
-                    if(!value.includes('@') || !value.includes('.'))
-                        setErrors({...errors, email: props.idiom.register.malformedEmail})
-                    else {
-                        setValidForm({...validForm, email: value})
-                        setErrors({...errors, email: ' '})
-                    }
-                } else {
-                    if(hasChanged.email) {
-                        setErrors({...errors, email: props.idiom.register.needed})
-                        setValidForm({...validForm, email: ''})
-                    }
-                }
-                break
-            case PASSWORD:
-                if (value !== '') {
-                    let pwd = event.target.value as string
-                    let res = checker.evaluate(pwd).valueOf()
-                    setErrors({...errors, password: props.idiom.passEval[res]})
-                    if (res > 4) {
-                        setValidForm({...validForm, password: pwd})
-                    } else
-                        setValidForm({...validForm, password: ''})
-                }
-                break
-            case PASSWORD_CHECK:
-                if (value !== '') {
-                    if (value !== validForm.password && validForm.password !== '')
-                        setErrors({...errors, passwordCheck: props.idiom.register.passwordUnmatched})
-                    else
-                        setErrors({...errors, passwordCheck: ' '})
-                }
-                break
-            case CITY:
-                setValidForm({...validForm, city: value})
-                break
-            case DISTRICT:
-                setValidForm({...validForm, district: value})
-                break
-            case ADDRESS:
-                setValidForm({...validForm, address: value})
-                break
-            case PHONE:
-                setValidForm({...validForm, phone: value})
-                break
-            case CELLPHONE:
-                setValidForm({...validForm, cellPhone: value})
-                break
-        }
-        if(errors.email === ' ' && errors.password === ' ' && errors.username === ' ' && errors.passwordCheck === ' ')
-            setSubmitActive(true)
-        console.log(validForm)
+
+
+    const [open, setOpen] = useState<boolean>(false)
+    const [submitActive, setSubmitActive] = useState<boolean>(true)
+    const [showPassword, setShowPassword] = useState<IShowPassword>({ type: 'password', icon: <VisibilityOffIcon /> })
+    const [formError, setFormError] = useState<IFormError>({  username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
+    const [validForm, setValidForm] = useState<IFormInput>({ username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
+    const [formValid, setFormValid] = useState<IFormValid>({  usernameValid: false, emailValid: false, nameValid: false, passwordValid: false, confirmationValid: false, addressValid: false, cityValid: false,districtValid: false, phoneValid: false, cellphoneValid: false, dateOfBirthValid: false });
+    const [formFocus, setFormFocus] = useState<IFormFocus>({ usernameFocus: false, emailFocus: false, nameFocus: false, passwordFocus: false, confirmationFocus: false, addressFocus: false, cityFocus: false, districtFocus: false, phoneFocus: false, cellphoneFocus: false, dateOfBirthFocus: false  });
+
+    useEffect(() => {
+        setOpen(props.opened)
+    }, [props.opened])
+
+    const close = (feedback: any) => {
+        setOpen(false)
+        setShowPassword({ type: 'password', icon: <VisibilityOffIcon /> })
+        setValidForm({username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: ''})
+        setFormError({ username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
+        setFormValid({ usernameValid: false, emailValid: false, nameValid: false, passwordValid: false, confirmationValid: false, addressValid: false, cityValid: false,districtValid: false, phoneValid: false, cellphoneValid: false, dateOfBirthValid: false})
+        setFormFocus({ usernameFocus: false, emailFocus: false, nameFocus: false, passwordFocus: false, confirmationFocus: false, addressFocus: false, cityFocus: false, districtFocus: false, phoneFocus: false, cellphoneFocus: false, dateOfBirthFocus: false  })
+        setSubmitActive(false)
+        props.callback(feedback)
     }
 
-*/
-  return (
-        <div className="register-wrapper"> {props.idiom.register.title}
-            <div className="register-input">
-            <TextField id={USERNAME} type="text" label={"* " + props.idiom.register.username}></TextField><p></p>
-            <TextField id={EMAIL} type="text" label={"* " + props.idiom.register.email}></TextField><p></p>
-            <TextField id={NAME} type="text" label={"* " + props.idiom.register.name} ></TextField><p></p>
-            <TextField id={PASSWORD} type="password" label={"* " + props.idiom.register.password} ></TextField><p></p>
-            <TextField id={PASSWORD_CHECK} type="password" label={"* " + props.idiom.register.confirmation} ></TextField><p></p>
-             <TextField id={PHONE} type="text" label={props.idiom.register.phone} ></TextField><p></p>
-             <TextField id={CELLPHONE} type="text" label={props.idiom.register.cellphone} ></TextField><p></p>
-             <TextField id={CITY} type="text" label={props.idiom.register.city} ></TextField><p></p>
-             <TextField id={DISTRICT} type="text" label={props.idiom.register.district} ></TextField><p></p>
-             <TextField id={ADDRESS} type="text" label={props.idiom.register.address} ></TextField><p></p>
-             <TextField id={DATEOFBIRTH} type="date" label={props.idiom.register.dateOfBirth} ></TextField><p></p>
-            </div>
 
-            <div className='register-button'>
-                <Button>{props.idiom.register.title + "!"}</Button><p></p>
-            </div>
-            <p className="register-messages">* dados de preenchimento obrigatório</p>
-        </div>
+    const submit = () => {
+        setSubmitActive(false)
+        setTimeout(() => setSubmitActive(true), 5000)
+        registerUser(validForm).then(
+            response => {
+                close(response.headers.authorization)
+            },
+            err => {
+                props.callback(err.status.toString())
+            }
+        )
+    }
+
+
+    const changeInputHandler = (e: any) => {
+        const input = e.currentTarget;
+        const value = input.value;
+        const formId = input.id;
+
+        switch (formId) {
+            case USERNAME: {
+                setValidForm({ ...validForm, username: value })
+                break;
+            }
+            case NAME: {
+                setValidForm({ ...validForm, name: value })
+                break;
+            }
+            case EMAIL: {
+                setValidForm({ ...validForm, email: value })
+                break;
+            }
+            case PASSWORD: {
+                setValidForm({ ...validForm, password: value })
+                break;
+            }
+            case PASSWORD_CHECK: {
+                setValidForm({ ...validForm, confirmation: value })
+                break;
+            }
+            case CITY: {
+                setValidForm({ ...validForm, city: value })
+                break;
+            }
+            case DISTRICT: {
+                setValidForm({ ...validForm, district: value })
+                break;
+            }
+            case ADDRESS: {
+                setValidForm({ ...validForm, address: value })
+                break;
+            }
+            case PHONE: {
+                setValidForm({ ...validForm, phone: value })
+                break;
+            }
+            case CELLPHONE: {
+                setValidForm({ ...validForm, cellphone: value })
+                break;
+            }
+            case DATEOFBIRTH: {
+                setValidForm({ ...validForm, dateOfBirth: value })
+                break;
+            }
+
+            default: {
+                break;
+            }
+        }//switch end
+    }
+
+
+    const validateFocusFields = (e: any) => {
+        const input = e.currentTarget;
+        const value = input.value;
+        const formId = input.id;
+
+        switch (formId) {
+            case USERNAME: {
+                setFormFocus({ ...formFocus, usernameFocus: true })
+
+                break;
+            }
+            case NAME: {
+                setFormFocus({ ...formFocus, nameFocus: true })
+                break;
+            }
+            case EMAIL: {
+                setFormFocus({ ...formFocus, emailFocus: true })
+
+                break;
+            }
+            case PASSWORD: {
+                setFormFocus({ ...formFocus, passwordFocus: true })
+
+                break;
+            }
+            case PASSWORD_CHECK: {
+                setFormFocus({ ...formFocus, confirmationFocus: true })
+                break;
+            }
+            case ADDRESS: {
+                setFormFocus({ ...formFocus, addressFocus: true })
+                break;
+            }
+            case CITY: {
+                setFormFocus({ ...formFocus, cityFocus: true })
+                break;
+            }
+            case DISTRICT: {
+                setFormFocus({ ...formFocus, districtFocus: true })
+                break;
+            }
+            case PHONE: {
+                setFormFocus({ ...formFocus, phoneFocus: true })
+                break;
+            }
+            case CELLPHONE: {
+                setFormFocus({ ...formFocus, cellphoneFocus: true })
+                break;
+            }
+            case DATEOFBIRTH: {
+                setFormFocus({ ...formFocus, dateOfBirthFocus: true })
+                break;
+            }
+            default: {
+                break;
+            }
+        }//switch end
+
+    }
+//validateFields
+    useEffect(() => {
+
+        let fieldValidationErrors = formError;
+        let upd_usernameValid = formValid.usernameValid;
+        let upd_emailValid = formValid.emailValid;
+        let upd_nameValid = formValid.nameValid;
+        let upd_passwordValid = formValid.passwordValid;
+        let upd_confirmationValid = formValid.confirmationValid;
+        let upd_cellphoneValid = formValid.cellphoneValid;
+        let upd_phoneValid = formValid.phoneValid;
+        let upd_cityValid = formValid.cityValid;
+        let upd_districtValid = formValid.districtValid;
+        let upd_addressValid = formValid.addressValid;
+        let upd_dateOfBirthValid = formValid.dateOfBirthValid;
+
+
+
+        /*USERNAME VALIDATION*/
+        if (validForm.username === '') {
+            upd_usernameValid = false;
+            fieldValidationErrors.username = props.idiom.register.needed + "nome de Utilizador";
+        } else {
+            upd_usernameValid = true;
+            fieldValidationErrors.username = "";
+
+        }
+
+
+        /*EMAIL VALIDATION*/
+        //eslint-disable-next-line
+        const emailRegex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        if (validForm.email.match(emailRegex) !== null) {
+            upd_emailValid = true;
+        } else {
+            upd_emailValid = false;
+        }
+
+        if (validForm.email === '') {
+            fieldValidationErrors.email = props.idiom.register.needed + "email";
+        } else if (!upd_emailValid) {
+            fieldValidationErrors.email = props.idiom.register.invalidEmail;
+        } else {
+            fieldValidationErrors.email = "";
+        }
+
+        /*NAME VALIDATION*/
+        if (validForm.name === '') {
+            upd_nameValid = false;
+            fieldValidationErrors.name = props.idiom.register.needed + "nome";
+        } else {
+            upd_nameValid = true;
+            fieldValidationErrors.name = "";
+        }
+
+        /*PASSWORD VALIDATION*/
+        upd_passwordValid = validForm.password.length >= 6;
+
+        if (validForm.password === '') {
+            fieldValidationErrors.password = props.idiom.register.needed +"password";
+        } else if (!upd_passwordValid) {
+            fieldValidationErrors.password = props.idiom.register.weakPass;
+        } else {
+            fieldValidationErrors.password = props.idiom.register.strongPass;
+        }
+
+        upd_confirmationValid = validForm.password === validForm.confirmation && validForm.confirmation.length >= 6;
+
+        if (validForm.confirmation === '') {
+            fieldValidationErrors.confirmation = props.idiom.register.needed + "confirmação de palavra-passe";
+        } else if (!upd_confirmationValid) {
+            fieldValidationErrors.confirmation = props.idiom.register.wrongConfirmation;
+        } else {
+            fieldValidationErrors.confirmation = "";
+        }
+
+
+
+
+        setFormError(fieldValidationErrors)
+       setFormValid({ usernameValid: upd_usernameValid, emailValid: upd_emailValid, nameValid: upd_nameValid,  passwordValid: upd_passwordValid, confirmationValid: upd_confirmationValid,  addressValid: true, cityValid: true,districtValid: true, phoneValid: true, cellphoneValid: true, dateOfBirthValid: true })
+
+    }, [validForm, formFocus])
+
+
+    const showPasswordHandler = () => {
+        if (showPassword.type === 'password') {
+            setShowPassword({ type: 'text', icon: <VisibilityOutlinedIcon /> })
+        } else {
+            setShowPassword({ type: 'password', icon: <VisibilityOffIcon /> })
+        }
+    }
+
+    const onKeyPress = (event: any) => {
+        if(event.key === 'Enter' && validForm.username !== '' && validForm.name !== '' && validForm.password !== '' && validForm.email !== '')
+            submit()
+    }
+
+  return (
+      <Modal show={open} onHide={() => close(false)}  backdropprops={{timeout: 500,}} onKeyPress={(event: any) => onKeyPress(event)}>
+          <Modal.Header className="register-modal-header">{props.idiom.register.title}</Modal.Header>
+            <Modal.Body>
+          <div className="register-modal-input-wrapper" >
+              <Form>
+              <Form.Group as={Form.Row}>
+                  <Col>
+                <Form.Group controlId={USERNAME}>
+                    <Form.Text className="text-muted">{props.idiom.register.username}</Form.Text>
+                        <Form.Control  type="text" placeholder={props.idiom.register.username}
+                                      onChange={(event: any) =>  changeInputHandler(event)}
+                                      onFocus={(event: any) => validateFocusFields(event)}
+                                      isValid={formValid.usernameValid}
+                                      isInvalid={formFocus.usernameFocus && !formValid.usernameValid} />
+                        <Form.Control.Feedback type="valid">{formError.username}</Form.Control.Feedback>
+                        <Form.Control.Feedback type="invalid">{formError.username}</Form.Control.Feedback>
+                    </Form.Group>
+                  </Col>
+              <Col>
+                  <Form.Group controlId={NAME} >
+                      <Form.Text className="text-muted">{props.idiom.register.name}</Form.Text>
+                      <Form.Control type="text" placeholder={props.idiom.register.name}
+                                    onChange={(event: any) =>  changeInputHandler(event)}
+                                    onFocus={(event: any) => validateFocusFields(event)}
+                                    isValid={formValid.nameValid}
+                                    isInvalid={formFocus.nameFocus && !formValid.nameValid} />
+                      <Form.Control.Feedback type="invalid">{formError.name}</Form.Control.Feedback>
+                      <Form.Control.Feedback type="valid">{formError.name}</Form.Control.Feedback>
+                  </Form.Group>
+              </Col>
+              </Form.Group>
+                <Form.Group controlId={EMAIL}>
+                    <Form.Text className="text-muted">{props.idiom.register.email}</Form.Text>
+                    <Form.Control type="text" placeholder={props.idiom.register.email}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)}
+                                  isValid={formValid.emailValid}
+                                  isInvalid={formFocus.emailFocus && !formValid.emailValid} />
+                    <Form.Control.Feedback type="invalid">{formError.email}</Form.Control.Feedback>
+                    <Form.Control.Feedback type="valid">{formError.email}</Form.Control.Feedback>
+                </Form.Group>
+              <Form.Group as={Form.Row}>
+                  <Col style={{maxWidth: '45vh'}}>
+                <Form.Group controlId={PASSWORD}  >
+                    <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
+                    <Form.Control style={{maxWidth: '35vh'}} type={showPassword.type} placeholder={props.idiom.register.password}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)}
+                                  isValid={formValid.passwordValid}
+                                  isInvalid={formFocus.passwordFocus && !formValid.passwordValid}  />
+                    <Form.Control.Feedback type="invalid">{formError.password}</Form.Control.Feedback>
+                    <Form.Control.Feedback type="valid">{formError.password}</Form.Control.Feedback>
+
+                </Form.Group>
+                  </Col>
+              <Col style={{maxWidth: '45vh'}}>
+                <Form.Group controlId={PASSWORD_CHECK}  >
+                    <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
+                    <Form.Control style={{maxWidth: '35vh'}} type={showPassword.type} placeholder={props.idiom.register.confirmation}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)}
+                                  isValid={formValid.confirmationValid}
+                                  isInvalid={formFocus.confirmationFocus && !formValid.confirmationValid} />
+
+                    <Form.Control.Feedback type="invalid">{formError.confirmation}</Form.Control.Feedback>
+                    <Form.Control.Feedback type="valid">{formError.confirmation}</Form.Control.Feedback>
+                </Form.Group>
+              </Col>
+              <Col style={{maxWidth: '7vh', marginTop: '5.5%'}}>
+                  <InputGroup.Text style={{'backgroundColor': 'transparent', 'cursor': 'pointer',  'border': 'none' }}
+                                   onClick={showPasswordHandler}> {showPassword.icon}</InputGroup.Text>
+              </Col>
+              </Form.Group>
+                  <Form.Group as={Form.Row}>
+                      <Col>
+                <Form.Group controlId={PHONE}>
+                    <Form.Text className="text-muted">{props.idiom.register.phone}</Form.Text>
+                    <Form.Control type="text" placeholder={props.idiom.register.phone}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)} />
+                </Form.Group>
+                          </Col>
+                      <Col>
+                <Form.Group controlId={CELLPHONE}>
+                    <Form.Text className="text-muted">{props.idiom.register.cellphone}</Form.Text>
+                    <Form.Control type="text" placeholder={props.idiom.register.cellphone}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)}/>
+                </Form.Group>
+                      </Col>
+                  </Form.Group>
+              <Form.Group as={Form.Row}>
+              <Col>
+                <Form.Group controlId={CITY}>
+                    <Form.Text className="text-muted">{props.idiom.register.city}</Form.Text>
+                    <Form.Control type="text" placeholder={props.idiom.register.city}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)}/>
+                 </Form.Group>
+              </Col>
+              <Col>
+                 <Form.Group controlId={DISTRICT}>
+                    <Form.Text className="text-muted">{props.idiom.register.district}</Form.Text>
+                    <Form.Control type="text" placeholder={props.idiom.register.district}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)}/>
+                </Form.Group>
+              </Col>
+              </Form.Group>
+                <Form.Group  controlId={ADDRESS}>
+                    <Form.Text className="text-muted">{props.idiom.register.address}</Form.Text>
+                    <Form.Control type="text" placeholder={props.idiom.register.address}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)} />
+                </Form.Group>
+                <Form.Group controlId={DATEOFBIRTH}>
+                    <Form.Text className="text-muted">{props.idiom.register.dateOfBirth}</Form.Text>
+                    <Form.Control type="date" placeholder={props.idiom.register.dateOfBirth}
+                                  onChange={(event: any) =>  changeInputHandler(event)}
+                                  onFocus={(event: any) => validateFocusFields(event)} />
+                 </Form.Group>
+              </Form>
+          </div>
+          </Modal.Body>
+          <Modal.Footer>
+              <div className = 'register-button'>
+              <Button onClick={submit}>{props.idiom.register.title + "!"}</Button>
+              </div>
+          </Modal.Footer>
+          </Modal>
   );
 }
+
+
 
 export default connect(idiomToProps)(Register);
