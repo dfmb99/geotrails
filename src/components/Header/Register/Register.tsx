@@ -122,8 +122,7 @@ const Register: FC<IProps> = (props) => {
                 close(response.headers.authorization)
             },
             err => {
-              //  props.callback(err.status.toString())
-                console.log(err)
+                props.callback(err.status.toString())
             }
         )
     }
