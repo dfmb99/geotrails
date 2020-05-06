@@ -117,12 +117,13 @@ const Register: FC<IProps> = (props) => {
     const submit = () => {
         setSubmitActive(false)
         setTimeout(() => setSubmitActive(true), 5000)
-        registerUser(validForm).then(
+        registerUser(validForm, props.idiom.idiom).then(
             response => {
                 close(response.headers.authorization)
             },
             err => {
-                props.callback(err.status.toString())
+              //  props.callback(err.status.toString())
+                console.log(err)
             }
         )
     }
@@ -385,24 +386,30 @@ const Register: FC<IProps> = (props) => {
                     <Form.Control.Feedback type="invalid">{formError.email}</Form.Control.Feedback>
                     <Form.Control.Feedback type="valid">{formError.email}</Form.Control.Feedback>
                 </Form.Group>
-              <Form.Group as={Form.Row}>
-                  <Col style={{maxWidth: '45vh'}}>
-                <Form.Group controlId={PASSWORD}  >
+                <Form.Group as={Form.Row}>
+                    <Col style={{maxWidth: '90vh'}}>
+                <Form.Group controlId={PASSWORD}  style={{maxWidth: '90vh'}} >
                     <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
-                    <Form.Control style={{maxWidth: '35vh'}} type={showPassword.type} placeholder={props.idiom.register.password}
+                    <Form.Control style={{maxWidth: '85vh'}} type={showPassword.type} placeholder={props.idiom.register.password}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
                                   isValid={formValid.passwordValid}
                                   isInvalid={formFocus.passwordFocus && !formValid.passwordValid}  />
                     <Form.Control.Feedback type="invalid">{formError.password}</Form.Control.Feedback>
                     <Form.Control.Feedback type="valid">{formError.password}</Form.Control.Feedback>
-
                 </Form.Group>
-                  </Col>
-              <Col style={{maxWidth: '45vh'}}>
+                    </Col>
+                    <Col style={{maxWidth: '7vh', marginTop: '5%'}}>
+                            <InputGroup.Text style={{'backgroundColor': 'transparent', 'cursor': 'pointer',  'border': 'none' }}
+                                             onClick={showPasswordHandler}> {showPassword.icon}</InputGroup.Text>
+                    </Col>
+                </Form.Group>
+
+                  <Form.Group as={Form.Row}>
+              <Col style={{maxWidth: '90vh'}}>
                 <Form.Group controlId={PASSWORD_CHECK}  >
                     <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
-                    <Form.Control style={{maxWidth: '35vh'}} type={showPassword.type} placeholder={props.idiom.register.confirmation}
+                    <Form.Control style={{maxWidth: '85vh'}} type={showPassword.type} placeholder={props.idiom.register.confirmation}
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)}
                                   isValid={formValid.confirmationValid}
@@ -412,10 +419,10 @@ const Register: FC<IProps> = (props) => {
                     <Form.Control.Feedback type="valid">{formError.confirmation}</Form.Control.Feedback>
                 </Form.Group>
               </Col>
-              <Col style={{maxWidth: '7vh', marginTop: '5.5%'}}>
-                  <InputGroup.Text style={{'backgroundColor': 'transparent', 'cursor': 'pointer',  'border': 'none' }}
-                                   onClick={showPasswordHandler}> {showPassword.icon}</InputGroup.Text>
-              </Col>
+                      <Col style={{maxWidth: '7vh', marginTop: '5%'}}>
+                          <InputGroup.Text style={{'backgroundColor': 'transparent', 'cursor': 'pointer',  'border': 'none' }}
+                                           onClick={showPasswordHandler}> {showPassword.icon}</InputGroup.Text>
+                      </Col>
               </Form.Group>
                   <Form.Group as={Form.Row}>
                       <Col>
