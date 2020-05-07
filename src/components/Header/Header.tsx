@@ -74,9 +74,10 @@ const Header: FC<IProps> = (props) => {
     )
 
     const doSession = (token: string) => {
+        console.log(token);
         if (token) {
             if (token.includes('Bearer')) {
-                // setOpenRegister(false)
+                setOpenRegister(false)
                 setOpenLogin(false)
                 const parsedToken: any = jwt_decode(token)
                 props.login({
@@ -84,6 +85,7 @@ const Header: FC<IProps> = (props) => {
                     user: parsedToken.username,
                     role: parsedToken.role
                 })
+
                 localStorage.setItem("token", token)
                 localStorage.setItem("user", parsedToken.username)
                 localStorage.setItem("role", parsedToken.role)

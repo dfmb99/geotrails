@@ -69,6 +69,24 @@
         "profile" : "Meu Perfil",
         "backoffice" : "Gestão de Sistema",
         "paths" : "Os Meus Percursos"
-
+    },
+    "profile": {
+        "username": "Nome de Utilizador",
+        "email": "Email",
+        "name": "Nome",
+        "password": "Palavra-Passe",
+        "confirmation": "Confirme palavra-passe",
+        "phone": "Telefone",
+        "cellphone": "Telemóvel",
+        "city": "Cidade",
+        "district": "Distrito",
+        "address": "Morada",
+        "dateOfBirth": "Data de Nascimento",
+        "login": "Sem sessão iniciada. Por favor, inicie sessão ou crie conta.",
+        "changePass": "Alterar Palavra-Passe",
+        "save": "Guardar",
+        "retHome": "Esperamos vê-lo em breve!",
+        "delete": "Apagar Conta",
+        "deleted":"Conta Eliminada"
     }
 }

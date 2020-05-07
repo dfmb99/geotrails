@@ -1,0 +1,19 @@
+.my-profile-wrapper {
+    background-color: white;
+
+
+}
+.profile-icon {
+    transform: scale(10);
+    color: #3e8e41;
+    margin: 7% 10% auto;
+}
+.buttons-wrapper {
+    margin-top: 10vh;
+}
+.buttons-text  {
+    width: 80%;
+    margin-left: 7vw;
+    font-weight: bold;
+    font-size: medium;
+}

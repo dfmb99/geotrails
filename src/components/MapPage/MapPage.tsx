@@ -7,7 +7,6 @@ import GeneralServices from "../../../src/services/GeneralServices.json";
 import Marker from "../Marker/Marker";
 
 interface IProps extends IdiomProps {
-
 }
 
 interface Point {

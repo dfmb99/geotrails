@@ -9,7 +9,6 @@ import {FaHome, FaTools} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
 
 
-
 interface IProps extends StateProps, RouteComponentProps<any> {
     open: boolean
     callback: any
@@ -37,6 +36,7 @@ const Sidenav: FC<IProps> = (props) => {
         close()
     }
 
+
     return (
         <Drawer variant='temporary' anchor='left' open={open} onClose={close} style={css}>
             <div className='button-wrapper'>
@@ -52,13 +52,13 @@ const Sidenav: FC<IProps> = (props) => {
                             </ListItem>
                         </div><p/>
                         <div className='menu-navlink'>
-                            <ListItem button onClick={() => goto('/')}>
+                            <ListItem button onClick={() => goto('/profile')}>
                                 <ListItemIcon className='menu-link-icon'><MdAccountCircle/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.profile}</span>
                             </ListItem>
                         </div><p/>
                         <div className='menu-navlink'>
-                            <ListItem button onClick={() => goto('/')}>
+                            <ListItem button onClick={() => goto('/Map')}>
                                 <ListItemIcon className='menu-link-icon'><MdExplore/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.paths}</span>
                             </ListItem>

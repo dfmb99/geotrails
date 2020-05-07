@@ -32,7 +32,7 @@ const Login : FC<IProps> = (props) => {
 
     const close = (feedback: any) => {
         setOpen(false)
-        props.callback()
+        props.callback(feedback)
         setValidForm({username: '', password: ''})
         setSubmitActive(true)
         setHasChanged({username: false, password: false})
@@ -44,6 +44,7 @@ const Login : FC<IProps> = (props) => {
         console.log(validForm);
         loginUser(validForm, props.idiom.idiom).then(
             response => {
+                console.log(response)
                 close(response.headers.authorization)
             },
             err => {
