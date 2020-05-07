@@ -23,7 +23,11 @@
         "weakPass" : "Palavra passe deve conter: mínimo 6 caracteres, números e letras maiúsculas",
         "strongPass": "Palavra passe forte",
         "wrongConfirmation": "As palavras-passe não coincidem!",
-        "invalidBirth" : "A data de nascimento não pode ser no futuro"
+        "invalidBirth" : "A data de nascimento não pode ser no futuro",
+        "weak": "fraca",
+        "ok": "moderada",
+        "strong": "forte",
+        "veryStrong": "muito forte"
     },
     "docs": {
         "title": "Documentação",

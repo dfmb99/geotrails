@@ -6,6 +6,8 @@ import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
 import {connect} from "react-redux";
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import {registerUser} from "../../../http/http";
+import {PasswordChecker} from "../../utils/PasswordChecker";
+
 
 
 interface IProps extends IdiomProps {
@@ -89,8 +91,11 @@ const Register: FC<IProps> = (props) => {
     const CELLPHONE = "cellphone"
     const DATEOFBIRTH = "dateOfBirth"
 
+    const checker = new PasswordChecker(6)
+
 
     const [open, setOpen] = useState<boolean>(false)
+    const [validPass, setValidPass] = useState<boolean>(true)
     const [submitActive, setSubmitActive] = useState<boolean>(true)
     const [showPassword, setShowPassword] = useState<IShowPassword>({ type: 'password', icon: <VisibilityOffIcon /> })
     const [formError, setFormError] = useState<IFormError>({  username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
@@ -301,14 +306,30 @@ const Register: FC<IProps> = (props) => {
         }
 
         /*PASSWORD VALIDATION*/
-        upd_passwordValid = validForm.password.length >= 6;
 
+        let res = checker.evaluate(validForm.password).valueOf()
+        console.log(res)
         if (validForm.password === '') {
             fieldValidationErrors.password = props.idiom.register.needed +"password";
-        } else if (!upd_passwordValid) {
+        } else if (res < 4) {
             fieldValidationErrors.password = props.idiom.register.weakPass;
-        } else {
-            fieldValidationErrors.password = props.idiom.register.strongPass;
+        } else if (res >=7) {
+            fieldValidationErrors.password = props.idiom.register.veryStrong;
+        }
+        else {
+            upd_passwordValid = true;
+            switch (res.toString()) {
+                case '4':
+                    fieldValidationErrors.password = props.idiom.register.weak;
+                    break;
+                case '5':
+                    fieldValidationErrors.password = props.idiom.register.ok;
+                    break;
+                case '6':
+                    fieldValidationErrors.password = props.idiom.register.strong;
+                    break;
+            }
+
         }
 
         upd_confirmationValid = validForm.password === validForm.confirmation && validForm.confirmation.length >= 6;
