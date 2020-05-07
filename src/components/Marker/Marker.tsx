@@ -1,5 +1,6 @@
 import React, {FC} from 'react';
-
+import {GoLocation} from 'react-icons/go';
+import './Marker.css';
 
 interface IProps{
     lat : number
@@ -9,7 +10,7 @@ interface IProps{
 const Marker: FC<IProps> = (props)=>{
   return (
 
-        <img src = {require("../../assets/Marker.png")} alt = "Marker" style = {{height : "4vh" , width :"4vh"}}/>
+        <GoLocation className = "marker"/>
 
 
 
