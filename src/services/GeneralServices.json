@@ -5,5 +5,8 @@
     "role" : "role",
     "user" : "user"
 
+  },
+  "apiKeys": {
+    "mapsJs" : "AIzaSyBnzqBRgsVN1ttJyDaaCFV2HqEAndXUt9o"
   }
 }
