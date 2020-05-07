@@ -56,11 +56,20 @@ public class Utils {
 	public static int DURATION = 1000 * 60 * 60 * 15;
 	private static final String SUBJECT = "Json Web Token for APDC Project";
 	private static final byte[] JUNK = "Izz+r97En5uTOWtT".getBytes();
+	private static final List<String> users = Arrays.asList("username", "name", "role");
+	private static final List<String> logs = Arrays.asList("key", "username");
+	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
+	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean");
+	private static final List<String> risk = Arrays.asList("id", "location");
 
 	public static String toString(LocalDateTime date) {
 		return DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(date);
 	}
 
+	/**
+	 * ResponseEntity builders
+	 */
+	
 	public static <T> ResponseEntity<T> asResponse(Optional<T> param) {
 		if (!param.isPresent())
 			return ResponseEntity.status(HttpStatus.OK).build();
@@ -75,6 +84,11 @@ public class Utils {
 			return ResponseEntity.status(HttpStatus.OK).body(param);
 	}
 
+	/**
+	 * JWT stuff
+	 */
+
+	
 	public static String buildToken(UserDAO user, String uuid, HttpServletRequest request) {
 		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername())
 				.claim(TYPE, request.getHeader(OS)).claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis()))
@@ -111,6 +125,19 @@ public class Utils {
 		handleHeaders(auth, response);
 	}
 
+	public static byte[] mix(String ip) {
+		byte[] ipBytes = ip.getBytes();
+		ByteBuffer buffer = ByteBuffer.allocate(ipBytes.length + JUNK.length);
+		buffer.put(JUNK, 0, 6);
+		buffer.put(ipBytes);
+		buffer.put(JUNK, 6, 6);
+		return buffer.array();
+	}
+	
+	/**
+	 * Type transposition
+	 */
+
 	public static Page<UserDTO> toUserDTO(Page<UserDAO> page) {
 		List<UserDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(new UserDTO(obj)));
@@ -135,14 +162,10 @@ public class Utils {
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
-	public static byte[] mix(String ip) {
-		byte[] ipBytes = ip.getBytes();
-		ByteBuffer buffer = ByteBuffer.allocate(ipBytes.length + JUNK.length);
-		buffer.put(JUNK, 0, 6);
-		buffer.put(ipBytes);
-		buffer.put(JUNK, 6, 6);
-		return buffer.array();
-	}
+	
+	/**
+	 * Google Cloud Language
+	 */
 
 	public static Sentiment evaluate(String text) {
 		try (LanguageServiceClient client = LanguageServiceClient.create()) {
@@ -153,11 +176,9 @@ public class Utils {
 		}
 	}
 
-	private static final List<String> users = Arrays.asList("username", "name", "role");
-	private static final List<String> logs = Arrays.asList("key", "username");
-	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
-	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean");
-	private static final List<String> risk = Arrays.asList("id", "location");
+	/**
+	 * Pageables
+	 */
 
 	public static Pageable usersPage(String by, Integer page, Integer size, String order) {
 		return verifyPage(users, by, page, size, order);

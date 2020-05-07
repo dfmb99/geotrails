@@ -21,6 +21,7 @@ import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
 
 @RestController
 @RequestMapping(Constants.Rest.SYSTEM)
@@ -40,10 +41,11 @@ public class SystemController {
 
 	@GetMapping("/docs/{type}")
 	public ResponseEntity<String> docs(@PathVariable String type) {
-		return asResponse(new String(CloudStorage.getPrivate(type + ".json", CloudStorageFolder.DOCS), StandardCharsets.UTF_8));
+		return asResponse(new String(CloudStorage.getPrivate(type + ".json", CloudStorageFolder.SYSTEM_DOCS), StandardCharsets.UTF_8));
 	}
 	
 	@GetMapping("/docs")
 	public void trystuff() {
+		Notifications.confirmationEmail("Gonçalo", "g.condeco@campus.fct.unl.pt", "en");
 	}
 }

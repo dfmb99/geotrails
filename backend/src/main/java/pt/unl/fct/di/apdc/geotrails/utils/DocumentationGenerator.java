@@ -113,7 +113,6 @@ public class DocumentationGenerator {
 			writer.write(g.toJson(element));
 			writer.close();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}

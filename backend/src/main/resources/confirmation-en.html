@@ -2,15 +2,29 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
 		<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
+		<script type="text/javascript">
+		
+			function confirm() {
+				var request = new XMLHttpRequest();
+				request.onreadystatechange = function() {
+					if(this.readyState == 4 && this.status == 200) 
+						window.open('https\://geotrails.oa.r.appspot.com', '_blank')
+				}
+				request.open("PUT", "https\://geotrails.oa.r.appspot.com/rest/user/confirm/$name")
+				request.send()
+			} 
+		
+		</script>
 		<style type="text/css">
 			.nav-wrapper {
-				background-color: black;
+				background-image: linear-gradient(lightgrey, white);
 				height: 12vh;
 				text-align: center;
+				width: 90%;
 			}
 
 			.nav-wrapper .nav-title {
-				color: white;
+				color: black;
 				font-family: "Times New Roman", Times, serif;
 				font-size: 6vh;
 				padding-top: 2vh;
@@ -18,12 +32,12 @@
 			}
 
 			.body-wrapper {
-				background-color: rgb(160, 160, 160);
 				padding-top: 2vh;
+				width: 90%;
 			}
 
 			.body-wrapper .body-wrapper-style {
-				width: 90%;
+				width: 80%;
 				margin: 0 auto;
 			}
 
@@ -44,23 +58,31 @@
 				background-color: black;
 				color: white;
 				border-radius: 12px;
-				border: 2px solid orange;
+				border: 2px solid green;
 				font-size: 4vh;
 				margin-top: 2vh;
 				padding: 1vh 2vh;
 				cursor: pointer;
 				text-align: center;
+				user-select: none;
 			}
 
 			.button-div-wrapper .button-wrapper:hover {
 				background-color: white;
 				color: black;
+				user-select: none;
 			}
 
 			.end-warning {
 				font-size: smaller;
 				font-family: "Times New Roman", Times, serif;
 				text-align: center;
+			}
+
+			.footer-wrapper {
+				width: 90%;
+   				height: 10vh;
+    			background-image: linear-gradient(white,lightgrey);
 			}
 		</style>
 	</head>
@@ -70,23 +92,26 @@
 		</div>
 	</header>
 	<body>
-		<script></script>
-
 		<div class="body-wrapper">
 			<div class="body-wrapper-style">
 				<span class="intro-text">
 					Thank you for confirming your email $name! From now on you can just access our website without this email. Enjoy!
 				</span>
-				<br>
+				<br/>
 				<div class="button-div-wrapper">
-					<button class="button-wrapper" onclick="window.open('https\://geotrails.oa.r.appspot.com', '_blank')">GEO TRAILS</button>
+					<button class="button-wrapper" onclick="confirm()">GEO TRAILS</button>
 				</div>
 			</div>
 			<p class="end-warning">
-				You received this email because your email address was used to register the GeoTrails website.<br>
-				If you received this email and don't know why, please just ignore it.<br>
+				You received this email because your email address was used to register the GeoTrails website.<br/>
+				If you received this email and don't know why, please just ignore it.<br/>
 				Copyright © 2020 "GeoTrails". All rights reserved and protected by law.
 			</p>
 		</div>
 	</body>
+	<footer>
+		<div class="footer-wrapper">
+			Powered by Geogrammers.
+		</div>
+	</footer>
 </html>

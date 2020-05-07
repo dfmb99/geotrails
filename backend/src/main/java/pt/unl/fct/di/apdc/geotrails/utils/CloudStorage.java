@@ -1,8 +1,11 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.*;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.FILE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Base64;
@@ -32,7 +35,7 @@ public class CloudStorage {
 
 		PROFILE_PICS("profile pics/"), 
 		SYSTEM("system/"),
-		DOCS("system/docs/");
+		SYSTEM_DOCS("system/docs/");
 
 		private final String value;
 

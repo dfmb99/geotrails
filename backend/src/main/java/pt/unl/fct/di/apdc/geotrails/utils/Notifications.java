@@ -45,6 +45,7 @@ public class Notifications {
 			String data = new String(CloudStorage.getPrivate(String.format(file), CloudStorageFolder.SYSTEM),
 					StandardCharsets.UTF_8);
 			data = data.replaceAll(Pattern.quote("$name"), name);
+			log.info(data);
 			Multipart multi = new MimeMultipart();
 			MimeBodyPart html = new MimeBodyPart();
 			html.setContent(data, "text/html");
