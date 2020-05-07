@@ -8,6 +8,8 @@ import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import jwt_decode from 'jwt-decode';
 import Login from "./Login/Login";
 import Register from "./Register/Register";
+import {MdMenu} from 'react-icons/md'
+import Sidenav from "./Sidenav/Sidenav";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -20,7 +22,6 @@ function usePrevious(value: any) {
 }
 
 const Header: FC<IProps> = (props) => {
-
     const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
@@ -61,6 +62,17 @@ const Header: FC<IProps> = (props) => {
         }, [snackbar]
     )
 
+    const showSideNav = () => {
+        setOpenSide(true)
+    }
+
+
+    const sidenavCallbackFunction = useCallback(
+        () => {
+            setOpenSide(false)
+        }, []
+    )
+
     const doSession = (token: string) => {
         if (token) {
             if (token.includes('Bearer')) {
@@ -98,6 +110,9 @@ const Header: FC<IProps> = (props) => {
 
       <React.Fragment>
           <header className='header-wrapper'>
+              <div className='sidenav'>
+            <MdMenu onClick={showSideNav} style={{'cursor': 'pointer'}}></MdMenu>
+              </div>
             <div className='header-text'>{props.idiom.header.title}</div>
               <div className='buttons-wrapper'>
                   <Button onClick={loginHandler}>{props.idiom.header.login}</Button>
@@ -107,6 +122,7 @@ const Header: FC<IProps> = (props) => {
           <Login opened={openLogin} callback={loginCallbackFunction}/>
           <Register opened={openRegister} callback={registerCallbackFunction}/>
           <AutoSnackbar {...snackbar} callback={snackbarCallbackFunction}/>
+          <Sidenav history={props.history} location={props.location} match={props.match} callback={sidenavCallbackFunction} open={openSide}/>
       </ React.Fragment >
   );
 }

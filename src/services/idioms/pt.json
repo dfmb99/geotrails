@@ -59,5 +59,12 @@
         "login" : "Login"
 
     },
-    "idiom": "pt"
+    "idiom": "pt",
+    "sidenav": {
+        "home": "Página Inicial",
+        "profile" : "Meu Perfil",
+        "backoffice" : "Gestão de Sistema",
+        "paths" : "Os Meus Percursos"
+
+    }
 }

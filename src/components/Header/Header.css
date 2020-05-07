@@ -6,12 +6,18 @@
     user-select: none;
     background-image: linear-gradient(lightgrey, white);
 }
+.header-wrapper .sidenav {
+    width: 10%;
+    padding-top: 5.2vh;
+    transform: scale(2);
+    text-align: center;
+}
 
 .header-wrapper .header-text  {
     width: 70%;
     color: black;
     text-align: left;
-    margin-left: 15vh;
+    margin-left: 3vh;
     padding-top: 3vh;
     font-family: "Lucida Sans Unicode", "Lucida Grande", sans-serif;
     font-size: 7vh;
