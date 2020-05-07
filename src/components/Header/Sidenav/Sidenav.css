@@ -1,0 +1,50 @@
+.button-wrapper {
+    background-color: black;
+    color: white;
+    width: 20vw;
+}
+
+.button-wrapper .icon-button-wrapper {
+    outline: none;
+    user-select: none;
+    width: 5vw;
+
+}
+
+.menu-wrapper {
+    padding-top: 1vh;
+    height: 91vh;
+    width: 100%;
+    background-color: black;
+    overflow-y: hidden;
+}
+
+.menu-wrapper .menu-navlink {
+    color: white;
+    text-decoration: none;
+    width: 100%;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+}
+
+.menu-wrapper .menu-navlink .menu-link-icon {
+    color: rgb(255, 255, 255);
+    transform: scale(1.5);
+    padding-top: -1vh;
+    padding-left: 1vw;
+    width: 20%;
+}
+
+.menu-wrapper .menu-navlink .menu-link-text {
+    width: 80%;
+    font-family: "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+}
+
+@media (max-width: 1050px) {
+
+}

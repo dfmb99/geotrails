@@ -37,5 +37,3 @@ const MapPage : FC<IProps> = (props)=> {
 }
 
 export default connect(idiomToProps)(MapPage);
-
-  
