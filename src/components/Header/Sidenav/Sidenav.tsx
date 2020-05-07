@@ -4,10 +4,8 @@ import {connect} from "react-redux";
 import {CSSProperties} from '@material-ui/styles';
 import {Drawer, IconButton, List, ListItem, ListItemIcon} from '@material-ui/core';
 import './Sidenav.css'
-import {MdMenu, MdContacts} from "react-icons/md";
+import {MdMenu, MdAccountCircle, MdExplore} from "react-icons/md";
 import {FaHome, FaTools} from 'react-icons/fa'
-import AccountCircleIcon from '@material-ui/icons/AccountCircle';
-import ExploreIcon from '@material-ui/icons/Explore';
 import {RouteComponentProps} from "react-router";
 
 
@@ -55,13 +53,13 @@ const Sidenav: FC<IProps> = (props) => {
                         </div><p/>
                         <div className='menu-navlink'>
                             <ListItem button onClick={() => goto('/')}>
-                                <ListItemIcon className='menu-link-icon'><AccountCircleIcon/></ListItemIcon>
+                                <ListItemIcon className='menu-link-icon'><MdAccountCircle/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.profile}</span>
                             </ListItem>
                         </div><p/>
                         <div className='menu-navlink'>
                             <ListItem button onClick={() => goto('/')}>
-                                <ListItemIcon className='menu-link-icon'><ExploreIcon/></ListItemIcon>
+                                <ListItemIcon className='menu-link-icon'><MdExplore/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.paths}</span>
                             </ListItem>
                         </div><p/>
