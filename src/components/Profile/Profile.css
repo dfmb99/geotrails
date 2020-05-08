@@ -1,14 +1,14 @@
 .my-profile-wrapper {
     background-color: white;
-    height:100vh;
+    height:90vh;
 }
 
-.my-profile-wrapper .profile-menu-wrapper {
+    .my-profile-wrapper .profile-menu-wrapper {
     background-color:transparent;
-    position: fixed;
     top: 0vh;
     left: 0vw;
     width: 25vw;
+    position: absolute;
     margin-top: 15vh;
     height: 100%;
     text-align: center;
@@ -52,7 +52,29 @@
     margin-left: 6vw;
 }
 
-.displays-flex-wrapper{
+
+.displays-flex-wrapper {
     margin-left: 30vw;
+    margin-right: 5vw;
+
+}
+
+
+.displays-flex-wrapper  .update-button > * {
+    text-align: center;
+    color: black;
+    background-color: #ddd;
+    border-color: #3e8e41;
+    transition: 0.3s;
+    opacity: 1;
+
+}
+.displays-flex-wrapper .update-button:hover > *{
+    background-color: #3e8e41;
+    color: white;
+    opacity: 1;
+}
+.displays-flex-wrapper .update-button {
+    text-align: right;
 }
 
