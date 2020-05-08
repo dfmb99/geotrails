@@ -79,9 +79,9 @@ public class MainActivity extends AppCompatActivity {
                         ResponseEntity r = new RestTask().execute(params).get();
 
                         if (r.getStatusCode().value() == 200) {
-                            List<String> token = r.getHeaders().get("Authorization");
+                            String token = r.getHeaders().get("Authorization").get(0);
                             SharedPreferences preferences = MainActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                            preferences.edit().putString("TOKEN", token.get(0)).commit();
+                            preferences.edit().putString("TOKEN", token).commit();
 
                             Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
                             Intent myIntent = new Intent(view.getContext(), UserProfileActivity.class);
