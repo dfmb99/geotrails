@@ -89,5 +89,15 @@
         "delete": "Apagar Conta",
         "deleted":"Conta Eliminada"
     },
-    "confirm": "Obrigado por confirmar o seu email! Faça agora Log In "
+    "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
+    "passEval": [
+        "Comum",
+        "Pequena",
+        "Insegura",
+        "Fraca",
+        "Ok",
+        "Moderada",
+        "Forte",
+        "Muito Forte"
+]
 }
