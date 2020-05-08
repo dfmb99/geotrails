@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">GeoTrails</string>
+    <string name="user_profile">Perfil usuário</string>
+    <string name="my_trails">Meus percursos</string>
+    <string name="logout">Logout</string>
+    <string name="home_page">Página Inicial</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
 </resources>
