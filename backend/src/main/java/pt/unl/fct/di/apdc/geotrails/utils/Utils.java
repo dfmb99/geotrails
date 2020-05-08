@@ -109,7 +109,7 @@ public class Utils {
 		if (auth == null)
 			throw new NotAcceptableException(noHeader(AUTH));
 		auth = auth.substring(7);
-		String ip = Base64.getEncoder().encodeToString(request.getRemoteAddr().getBytes());
+		String ip = Base64.getEncoder().encodeToString(mix(request.getRemoteAddr()));
 		Claims claims = Jwts.parser().setSigningKey(mix(ip)).parseClaimsJws(auth).getBody();
 		int theRole = (int) claims.get(ROLE);
 		if (theRole < role)
