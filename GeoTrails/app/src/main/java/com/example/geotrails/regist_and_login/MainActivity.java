@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -15,6 +16,7 @@ import android.widget.Toast;
 
 import com.example.geotrails.Entities.LoginUtil;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.MapActivity;
 import com.example.geotrails.network.MyTaskParams;
 import com.example.geotrails.network.RestTask;
 import com.example.geotrails.profile.UserProfileActivity;
@@ -25,8 +27,11 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import com.example.geotrails.utils.TimerTask;
+import com.google.android.gms.maps.MapView;
 import com.google.gson.*;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -82,10 +87,11 @@ public class MainActivity extends AppCompatActivity {
                             String token = r.getHeaders().get("Authorization").get(0);
                             SharedPreferences preferences = MainActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                             preferences.edit().putString("TOKEN", token).commit();
+                            //String str = token.split("\\.")[1];
+                            //Log.d("TOKEN", new String(Base64.decode(str, Base64.DEFAULT), StandardCharsets.UTF_8));
 
                             Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
-                            Intent myIntent = new Intent(view.getContext(), UserProfileActivity.class);
-                            myIntent.putExtra("username", loginData.getUsername());
+                            Intent myIntent = new Intent(view.getContext(), MapActivity.class);
                             startActivityForResult(myIntent, 0);
                         } else {
                             JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();

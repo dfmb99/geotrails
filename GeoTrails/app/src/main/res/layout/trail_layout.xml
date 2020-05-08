@@ -6,7 +6,8 @@
     android:layout_height="match_parent"
     android:background="@drawable/profile_background">
 
-    <com.google.android.gms.maps.MapView
+    <fragment
+        android:name="com.google.android.gms.maps.SupportMapFragment"
         android:id="@+id/mapView"
         android:layout_width="0dp"
         android:layout_height="282dp"
