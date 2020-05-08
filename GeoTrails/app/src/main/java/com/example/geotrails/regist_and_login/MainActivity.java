@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.login_page);
+        setContentView(R.layout.login);
 
         TextView registButton = findViewById(R.id.ifNoAccount);
         registButton.setOnClickListener(new View.OnClickListener() {

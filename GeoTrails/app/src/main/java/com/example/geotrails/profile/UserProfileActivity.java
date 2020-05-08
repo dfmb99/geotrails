@@ -12,7 +12,7 @@ public class UserProfileActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.user_profile_page);
+        setContentView(R.layout.profile);
         TextView username = (TextView) findViewById(R.id.username);
         String arg = getIntent().getStringExtra("username");
         username.setText(arg);
