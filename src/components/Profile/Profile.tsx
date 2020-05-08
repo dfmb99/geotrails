@@ -3,9 +3,9 @@ import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import { Modal, Form, Col, FormText, InputGroup } from 'react-bootstrap';
 import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
-import {RegisterForm, PasswordChanger} from "../../http/httpTypes";
+import {RegisterForm, PasswordChanger, ProfileForm} from "../../http/httpTypes";
 import {PasswordChecker} from "../utils/PasswordChecker";
-import {deleteUser, getUser, logoutUser, setPassword, updateUser} from "../../http/http";
+import {deleteUser, getUser, logoutUser, setPassword, setProfilePic, updateUser} from "../../http/http";
 import {
     Button,
     Dialog, DialogActions,
@@ -18,6 +18,8 @@ import {MdDelete, MdSave, MdSecurity} from "react-icons/all";
 import {connect} from "react-redux";
 import {MdAccountBox} from "react-icons/md";
 import './Profile.css'
+import {KeyboardDatePicker} from "@material-ui/pickers";
+import MuiPickersUtilsProvider from "@material-ui/pickers/MuiPickersUtilsProvider";
 
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
@@ -39,7 +41,7 @@ const Profile: FC<IProps> = (props) => {
     const PASS_CONFIRM = "confirmation"
     const checker = new PasswordChecker(6)
 
-    const [profile, setProfile] = useState<RegisterForm>({
+    const [profile, setProfile] = useState<ProfileForm>({
         username: '',
         name: '',
         email: '',
@@ -49,7 +51,8 @@ const Profile: FC<IProps> = (props) => {
         city:'',
         district:'',
         address: '',
-        dateOfBirth: ''
+        dateOfBirth: '',
+        pic:''
     })
 
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
@@ -203,6 +206,24 @@ const Profile: FC<IProps> = (props) => {
         setPassChange(false)
     }
 
+    const picHandler = (event: any) => {
+        const data = new FormData()
+        data.append('picture', event.target.files[0])
+        console.log(data)
+        if(props.token !== '')
+            setProfilePic(props.token, props.user, data, props.idiom.idiom).then(
+                response => {
+                    setProfile({...profile, pic: response.data})
+                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                },
+                err => {
+                }
+            )
+    }
+
+
+
+
 
     return (
       <div className='my-profile-wrapper'>
@@ -214,19 +235,18 @@ const Profile: FC<IProps> = (props) => {
                           <div className="profile-menu-wrapper">
                               <div className='welcome-text'>{profile.username} </div>
                               <MdAccountBox className='profile-icon' />
+                            <img src={profile.pic}/>
 
                           <List className='profile-menu' >
                               <div className='buttons-wrapper'>
                                   <ListItem button >
                                       <span className='buttons-text'>Change Profile Picture</span>
                                   </ListItem>
-                                  <div className="custom-file">
-                                      <Form.Group controlId={"pic"}>
-                                          <Form.Label>Photo</Form.Label>
-                                          <Form.Control type="tel" placeholder="Show me your face"/>
-                                      </Form.Group>
-                                      <input type="file" className="custom-file-input" id="customFile"/>
-                                      <label className="custom-file-label" htmlFor="customFile">Choose image</label>
+                                  <div className="custom-file" >
+                                      <input type="file" className="custom-file-input" id="customFile"
+                                             onChange={(event: any) => picHandler(event)} />
+                                      <label className="custom-file-label" htmlFor="img">Choose image</label>
+
                                   </div>
                                         <ListItem button onClick={() => setPassChange(true)}>
                                              <span className='buttons-text'>Update Password</span>
@@ -283,6 +303,8 @@ const Profile: FC<IProps> = (props) => {
                           <Form.Control type="text" placeholder={profile.address}
                                         onChange={(event: any) =>  set(event)}/>
                       </Form.Group>
+
+
 
                        <Dialog open={passChange} onClose={() => close(false)}>
                            <DialogTitle>Change Password</DialogTitle>

@@ -51,3 +51,17 @@ export interface PasswordChanger {
     old: string
     newPwd: string
 }
+
+export interface ProfileForm {
+    username: string
+    name: string
+    email: string
+    password: string
+    phone?: string
+    cellPhone?: string
+    city?: string
+    district?: string
+    address?: string
+    dateOfBirth?: string
+    pic: string
+}
