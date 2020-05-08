@@ -26,7 +26,7 @@ import com.google.android.gms.tasks.Task;
 public class MapActivity extends AppCompatActivity implements OnMapReadyCallback {
     private static final String LOG_TAG = "MAP";
     private static final int DEFAULT_ZOOM = 8;
-    private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION =1;
+    private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
@@ -39,7 +39,7 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
         setContentView(R.layout.trail_layout);
 
         // Construct a FusedLocationProviderClient.
-        mFusedLocationProviderClient= LocationServices.getFusedLocationProviderClient(this);
+        mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
         mapFragment.getMapAsync(this);
@@ -50,6 +50,7 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
     public void onMapReady(GoogleMap mMap) {
         // Do other setup activities here too, as described elsewhere in this tutorial.
         this.mMap = mMap;
+        mMap.addMarker(new MarkerOptions().position(new LatLng(10, 10)).title("Hello world"));
 
         // Turn on the My Location layer and the related control on the map.
         updateLocationUI();
@@ -106,7 +107,7 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
                 mLastKnownLocation = null;
                 getLocationPermission();
             }
-        } catch (SecurityException e)  {
+        } catch (SecurityException e) {
             Log.e("Exception: %s", e.getMessage());
         }
     }
@@ -130,7 +131,7 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
                             double mLastLatitude = mLastKnownLocation.getLatitude();
                             double mLastLongitude = mLastKnownLocation.getLongitude();
                             LatLng coords = new LatLng(mLastLatitude, mLastLongitude);
-                            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom( coords, DEFAULT_ZOOM));
+                            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(coords, DEFAULT_ZOOM));
                             mMap.addMarker(new MarkerOptions().position(coords)
                                     .title("Your location!"));
                         } else {
@@ -141,10 +142,10 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
                     }
                 });
             }
-        } catch(SecurityException e)  {
+        } catch (SecurityException e) {
             Log.e("Exception: %s", e.getMessage());
         }
     }
 
-    
+
 }
