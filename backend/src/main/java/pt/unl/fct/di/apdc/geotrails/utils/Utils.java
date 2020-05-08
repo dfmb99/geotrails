@@ -110,7 +110,7 @@ public class Utils {
 			throw new NotAcceptableException(noHeader(AUTH));
 		auth = auth.substring(7);
 		String ip = Base64.getEncoder().encodeToString(mix(request.getRemoteAddr()));
-		Claims claims = Jwts.parser().setSigningKey(mix(ip)).parseClaimsJws(auth).getBody();
+		Claims claims = Jwts.parser().setSigningKey(ip).parseClaimsJws(auth).getBody();
 		int theRole = (int) claims.get(ROLE);
 		if (theRole < role)
 			throw new UnauthorizedException(UNAUTHORIZED);
@@ -120,7 +120,7 @@ public class Utils {
 		if (!type.equals(request.getHeader(OS)))
 			throw new ForbiddenException(JWT_TYPE);
 		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
-		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, mix(ip))
+		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip)
 				.compact();
 		handleHeaders(auth, response);
 	}
