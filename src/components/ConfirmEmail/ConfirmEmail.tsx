@@ -1,8 +1,10 @@
 import React, {FC} from 'react';
 import {RouteComponentProps} from "react-router";
-import {StoreProps} from "../../store/appStore";
+import {IdiomProps, idiomToProps} from "../../store/appStore";
+import {connect} from "react-redux";
+import './ConfirmEmail.css'
 
-interface IProps extends RouteComponentProps<any>, StoreProps {
+interface IProps extends RouteComponentProps<any>, IdiomProps {
 
 }
 
@@ -11,11 +13,11 @@ const ConfirmEmail: FC<IProps> = (props) => {
     const name: string = props.match.params.id
 
     return (
-        <div>
-            {props.idiom.confirm}
+        <div className='confirm-wrapper'>
+            {props.idiom.confirm + name + '.'}
         </div>
     );
 }
 
-export default ConfirmEmail;
+export default connect(idiomToProps)(ConfirmEmail);
   
