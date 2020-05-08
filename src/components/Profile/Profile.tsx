@@ -228,9 +228,6 @@ const Profile: FC<IProps> = (props) => {
                                       <input type="file" className="custom-file-input" id="customFile"/>
                                       <label className="custom-file-label" htmlFor="customFile">Choose image</label>
                                   </div>
-                                      <ListItem button onClick={update}>
-                                          <span className='buttons-text'>Update Information</span>
-                                      </ListItem>
                                         <ListItem button onClick={() => setPassChange(true)}>
                                              <span className='buttons-text'>Update Password</span>
                                         </ListItem>
@@ -315,8 +312,14 @@ const Profile: FC<IProps> = (props) => {
                                        onClick={() => close(false)}>cancel</Button>
                            </DialogActions>
                            </Dialog>
+                              <div className = 'update-button'>
+                                  <Button onClick={update}>Save Changes</Button>
+                              </div>
                           </div>
+
+
                       </div>
+
                       </>
 
                       : <div className='welcome-text'>{props.idiom.profile.login}</div>}
