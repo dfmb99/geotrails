@@ -88,5 +88,6 @@
         "retHome": "Esperamos vê-lo em breve!",
         "delete": "Apagar Conta",
         "deleted":"Conta Eliminada"
-    }
+    },
+    "confirm": "Obrigado por confirmar o seu email! Faça agora Log In "
 }

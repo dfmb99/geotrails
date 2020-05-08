@@ -14,6 +14,7 @@ import Header from "./components/Header/Header"
 import MapPage from "./components/MapPage/MapPage";
 import NotFound from "./components/NotFound/NotFound";
 import Profile from "./components/Profile/Profile";
+import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -73,6 +74,8 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
                     <Route exact path={'/map'} render={(props) => <MapPage {...props}/>}/>
                     <Route exact path={'/profile'} render={(props) => <Profile {...props}/>}/>
+                    <Route exact path={'/confirm/:id'} render={(props) => <ConfirmEmail {...props}/>} />
+                    <Route exact path={'/forgot'} render={(props) => <ForgotPassword {...props}/>} />
                     <Route component={NotFound} />
                 </Switch>
             </main>

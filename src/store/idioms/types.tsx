@@ -10,6 +10,7 @@ export type SetIdiomType = SetIdiomAction
 export interface Idiom {
     footer:string
     idiom: string
+    confirm: string
     docs: {
         title: string
         endpoints: string
