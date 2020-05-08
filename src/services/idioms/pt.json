@@ -88,5 +88,15 @@
         "retHome": "Esperamos vê-lo em breve!",
         "delete": "Apagar Conta",
         "deleted":"Conta Eliminada"
-    }
+    },
+    "passEval": [
+        "Comum",
+        "Pequena",
+        "Insegura",
+        "Fraca",
+        "Ok",
+        "Moderada",
+        "Forte",
+        "Muito Forte"
+]
 }

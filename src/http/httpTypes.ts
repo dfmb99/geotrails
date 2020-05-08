@@ -46,3 +46,8 @@ export interface RegisterForm {
     address?: string
     dateOfBirth?: string
 }
+
+export interface PasswordChanger {
+    old: string
+    newPwd: string
+}

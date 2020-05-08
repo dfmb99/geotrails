@@ -3,9 +3,9 @@ import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import { Modal, Form, Col, FormText, InputGroup } from 'react-bootstrap';
 import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
-import {RegisterForm} from "../../http/httpTypes";
+import {RegisterForm, PasswordChanger} from "../../http/httpTypes";
 import {PasswordChecker} from "../utils/PasswordChecker";
-import {deleteUser, getUser, logoutUser, updateUser} from "../../http/http";
+import {deleteUser, getUser, logoutUser, setPassword, updateUser} from "../../http/http";
 import {
     Button,
     Dialog, DialogActions,
@@ -61,8 +61,8 @@ const Profile: FC<IProps> = (props) => {
 
     const [isTimeout, setIsTimeout] = useState<boolean>(false)
     const [passChange, setPassChange] = useState<boolean>(false)
-   // const [newPassword, setNewPassword] = useState<PasswordChanger>({newPwd: '', old: ''})
-    const [feedback, setFeedback] = useState({pwd: ' ', confirm: '  '})
+    const [newPassword, setNewPassword] = useState<PasswordChanger>({newPwd: '', old: ''})
+    const [feedback, setFeedback] = useState({ pwd: ' ', confirm: '  '})
     const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
 
     const snackbarCallbackFunction = useCallback(
@@ -162,6 +162,47 @@ const Profile: FC<IProps> = (props) => {
             )
     }
 
+    const setConfirm = (event: any) => {
+        let fieldValidationErrors = feedback;
+        let pwd = event.target.value as string
+        if (pwd !== newPassword.newPwd) {
+            setFeedback({...feedback, confirm: 'doesnt match'})
+            fieldValidationErrors.pwd = 'dont match'
+        }else
+            setFeedback({...feedback, confirm: ' '})
+    }
+
+    const setPwd = (event: any) => {
+        let fieldValidationErrors = feedback;
+
+        let pwd = event.target.value as string
+        let res = checker.evaluate(pwd).valueOf()
+        setFeedback({...feedback, pwd: props.idiom.passEval[res]})
+        if (res >= 4) {
+            setNewPassword({...newPassword, newPwd: pwd})
+            fieldValidationErrors.pwd =  props.idiom.passEval[res];
+        }else
+            setNewPassword({...newPassword, newPwd: ''})
+    }
+
+    const close = (feedback: boolean) => {
+        if(feedback && props.token !== '') {
+            setPassword(props.token, props.user, newPassword, props.idiom.idiom).then(
+                response => {
+                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                },
+                err => {
+                    if(err.status === 401)
+                        setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.profile.wrongpwd})
+                }
+            )
+        }
+        // rest
+        setFeedback({pwd: ' ', confirm: '  '})
+        setNewPassword({newPwd: '', old: ''})
+        setPassChange(false)
+    }
+
 
     return (
       <div className='my-profile-wrapper'>
@@ -171,9 +212,8 @@ const Profile: FC<IProps> = (props) => {
                       <>
                       <div>
                           <div className="profile-menu-wrapper">
-                              <div className='welcome-text'>{profile.name} </div>
+                              <div className='welcome-text'>{profile.username} </div>
                               <MdAccountBox className='profile-icon' />
-
 
                           <List className='profile-menu' >
                               <div className='buttons-wrapper'>
@@ -189,8 +229,11 @@ const Profile: FC<IProps> = (props) => {
                                       <label className="custom-file-label" htmlFor="customFile">Choose image</label>
                                   </div>
                                       <ListItem button onClick={update}>
-                                          <span className='buttons-text'>Update</span>
+                                          <span className='buttons-text'>Update Information</span>
                                       </ListItem>
+                                        <ListItem button onClick={() => setPassChange(true)}>
+                                             <span className='buttons-text'>Update Password</span>
+                                        </ListItem>
                                       <ListItem button onClick={logout}>
                                              <span className='buttons-text'>Logout</span>
                                       </ListItem>
@@ -243,6 +286,35 @@ const Profile: FC<IProps> = (props) => {
                           <Form.Control type="text" placeholder={profile.address}
                                         onChange={(event: any) =>  set(event)}/>
                       </Form.Group>
+
+                       <Dialog open={passChange} onClose={() => close(false)}>
+                           <DialogTitle>Change Password</DialogTitle>
+                           <DialogContent>
+                              <Form.Group  controlId={OLD_PASSWORD}>
+                                  <Form.Text className="text-muted">Old Password</Form.Text>
+                                  <Form.Control type="password" placeholder=''
+                                                onChange={(event: any) => setNewPassword({...newPassword, old: event.target.value})}/>
+                              </Form.Group>
+                              <Form.Group  controlId={PASSWORD}>
+                                  <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
+                                  <Form.Control type="password" placeholder=''
+                                                onChange={(event: any) => setPwd(event)} />
+                                  <Form.Control.Feedback type="invalid">{feedback.pwd}</Form.Control.Feedback>
+                                  <Form.Control.Feedback type="valid">!!!!!!</Form.Control.Feedback>
+                              </Form.Group>
+                              <Form.Group  controlId={PASS_CONFIRM}>
+                                  <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
+                                  <Form.Control type="password" placeholder=''
+                                                onChange={(event: any) => setConfirm(event)}/>
+                              </Form.Group>
+                               </DialogContent>
+                           <DialogActions>
+                               <Button variant="contained" color="primary" disabled={newPassword.old === '' || newPassword.newPwd === '' || feedback.confirm !== ' '}
+                                       onClick={() => close(true)}>save</Button>
+                               <Button variant="contained" color="primary"
+                                       onClick={() => close(false)}>cancel</Button>
+                           </DialogActions>
+                           </Dialog>
                           </div>
                       </div>
                       </>
