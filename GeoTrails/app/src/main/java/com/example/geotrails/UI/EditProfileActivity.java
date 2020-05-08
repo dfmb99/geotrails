@@ -1,4 +1,4 @@
-package com.example.geotrails.profile;
+package com.example.geotrails.UI;
 
 import android.os.Bundle;
 

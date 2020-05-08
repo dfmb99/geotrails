@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.geotrails.Entities.LoginUtil;
 import com.example.geotrails.R;
-import com.example.geotrails.UI.MapActivity;
+import com.example.geotrails.UI.DefaultActivity;
 import com.example.geotrails.network.MyTaskParams;
 import com.example.geotrails.network.RestTask;
 import com.example.geotrails.utils.TimerTask;
@@ -85,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
                             //Log.d("TOKEN", new String(Base64.decode(str, Base64.DEFAULT), StandardCharsets.UTF_8));
 
                             Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
-                            Intent myIntent = new Intent(view.getContext(), MapActivity.class);
+                            Intent myIntent = new Intent(view.getContext(), DefaultActivity.class);
                             startActivityForResult(myIntent, 0);
                         } else {
                             JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();

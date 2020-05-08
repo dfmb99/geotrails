@@ -6,8 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="@drawable/profile_background"
-    tools:context=".UI.MapActivity"
+    android:background="@color/colorPrimary"
+    tools:context=".UI.DefaultActivity"
     tools:openDrawer="start">
 
     <fragment
@@ -27,7 +27,7 @@
         <androidx.appcompat.widget.Toolbar
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@drawable/btn_rounded"
+            android:background="@color/colorPrimary"
             android:id="@id/toolbar"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"
             android:popupTheme="@style/Theme.AppCompat.Light.NoActionBar"

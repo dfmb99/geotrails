@@ -17,7 +17,7 @@ import android.widget.Toast;
 import com.example.geotrails.R;
 import com.example.geotrails.network.MyTaskParams;
 import com.example.geotrails.network.RestTask;
-import com.example.geotrails.profile.UserProfileActivity;
+import com.example.geotrails.UI.UserProfileFragment;
 import com.example.geotrails.Entities.RegisterUtil;
 import com.example.geotrails.utils.TimerTask;
 import com.google.gson.JsonObject;
@@ -75,7 +75,7 @@ public class CompleteRegistActivity extends Activity {
                     ResponseEntity r = new RestTask().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(CompleteRegistActivity.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
-                        Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
+                        Intent myIntent = new Intent(v.getContext(), UserProfileFragment.class);
                         myIntent.putExtra("username", newProfile.getUsername());
                         startActivityForResult(myIntent, 0);
                     } else {
@@ -105,7 +105,7 @@ public class CompleteRegistActivity extends Activity {
                     ResponseEntity r = new RestTask().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(CompleteRegistActivity.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
-                        Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
+                        Intent myIntent = new Intent(v.getContext(), UserProfileFragment.class);
                         myIntent.putExtra("username", newProfile.getUsername());
                         startActivityForResult(myIntent, 0);
                     } else {

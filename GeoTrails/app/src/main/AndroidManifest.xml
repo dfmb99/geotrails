@@ -29,11 +29,11 @@
         <activity android:name=".regist_and_login.RegisterActivity"></activity>
         <activity android:name=".regist_and_login.CompleteRegistActivity"></activity>
         <activity android:name=".regist_and_login.RecoverPwdActivity"></activity>
-        <activity android:name=".profile.EditProfileActivity"></activity>
+        <activity android:name=".UI.EditProfileActivity"></activity>
         <activity
-            android:name=".profile.UserProfileActivity"
+            android:name=".UI.UserProfileFragment"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen" />
-        <activity android:name=".UI.MapActivity"/>
+        <activity android:name=".UI.DefaultActivity"/>
     </application>
 
 </manifest>
