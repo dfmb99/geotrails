@@ -15,6 +15,7 @@ import MapPage from "./components/MapPage/MapPage";
 import NotFound from "./components/NotFound/NotFound";
 import Profile from "./components/Profile/Profile";
 import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
+import ForgotPassword from "./components/ForgotPassword/ForgotPassword";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
