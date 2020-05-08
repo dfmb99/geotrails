@@ -24,7 +24,6 @@ import com.google.android.gms.tasks.Task;
 
 import java.util.HashSet;
 
-
 public class MapActivity extends AppCompatActivity implements OnMapReadyCallback {
     private static final String LOG_TAG = "MAP";
     private static final int DEFAULT_ZOOM = 8;
@@ -38,14 +37,13 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.trail_layout);
+        setContentView(R.layout.trail_description);
 
         // Construct a FusedLocationProviderClient.
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
         mapFragment.getMapAsync(this);
-
     }
 
     @Override
@@ -61,12 +59,6 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
 
         //Faz pedido ao server do mapa
         HashSet<LatLng> path = new HashSet<LatLng>();
-        path.add(new LatLng(38.754246, -9.129606));
-        path.add(new LatLng(38.753584, -9.129366));
-        path.add(new LatLng(38.753986, -9.128502));
-        path.add(new LatLng(38.751246, -9.128035));
-        path.add(new LatLng(38.748924, -9.127815));
-        path.add(new LatLng(38.748694, -9.123888));
 
         Double avgX = 0.0;
         Double avgY = 0.0;
@@ -82,7 +74,6 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
         avgY /= ciclo;
 
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), 15));
-
     }
 
     private void getLocationPermission() {
@@ -169,6 +160,4 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
             Log.e("Exception: %s", e.getMessage());
         }
     }
-
-
 }
