@@ -40,12 +40,12 @@ const Sidenav: FC<IProps> = (props) => {
     return (
         <Drawer variant='temporary' anchor='left' open={open} onClose={close} style={css}>
             <div className='button-wrapper'>
-                <IconButton className='icon-button-wrapper' color='inherit'  onClick={close}>
+                <IconButton className='icon-button-wrapper' color='inherit' onClick={close}>
 <MdMenu/>
                 </IconButton>
                 <div className='menu-wrapper'>
                     <List>
-                        <div className='menu-navlink'>
+                        <div className='menu-navlink' >
                             <ListItem button onClick={() => goto('/')}>
                                 <ListItemIcon className='menu-link-icon'><FaHome/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.home}</span>

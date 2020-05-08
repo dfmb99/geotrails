@@ -38,6 +38,7 @@ export async function loginUser(data: LoginForm, idioms: string) {
 
 export async function getUser(auth: string, user: string, idioms: string) {
     try {
+        console.log(auth)
         const result = await axios.get(server + 'user/' + user, requestHeaders(auth, idioms))
         return result
     } catch (err) {
@@ -57,17 +58,25 @@ export async function logoutUser(auth: string, idioms: string) {
 
 export async function deleteUser(auth: string, user: string, idioms: string) {
     try {
-        const result = await axios.delete(server  + 'users/' + user, requestHeaders(auth, idioms))
+        const result = await axios.delete(server  + 'user/' + user, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
     }
 }
 
+export async function updateUser(auth: string, data: RegisterForm,user: string, idioms: string) {
+    try {
+        const result = axios.put(server + 'user/'+user, data, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
 
 export async function docs(type: string) {
     try {
-        const result = axios.get('https://geotrails.oa.r.appspot.com/rest/system/docs/' + type)
+        const result = axios.get(server + 'system/docs/' + type)
         return result
     } catch (err) {
         throw err.response;

@@ -1,19 +1,58 @@
 .my-profile-wrapper {
     background-color: white;
-
-
+    height:100vh;
 }
+
+.my-profile-wrapper .profile-menu-wrapper {
+    background-color:transparent;
+    position: fixed;
+    top: 0vh;
+    left: 0vw;
+    width: 25vw;
+    margin-top: 15vh;
+    height:100vh;
+    text-align: center;
+}
+
+.profile-menu-wrapper .welcome-text{
+    font-size: larger;
+    font-weight: bold;
+}
+
+.profile-menu{
+    margin-top: 5%;
+}
+
 .profile-icon {
     transform: scale(10);
     color: #3e8e41;
-    margin: 7% 10% auto;
+    margin-top: 10vh ;
 }
+
 .buttons-wrapper {
     margin-top: 10vh;
 }
+
+.buttons-wrapper .custom-file{
+    text-align: left;
+    margin-left:2vw;
+}
+
+
+.buttons-wrapper {
+   text-align: center;
+    width: auto;
+}
+
+
 .buttons-text  {
     width: 80%;
-    margin-left: 7vw;
     font-weight: bold;
     font-size: medium;
+    margin-left: 6vw;
 }
+
+.displays-flex-wrapper{
+    margin-left: 30vw;
+}
+

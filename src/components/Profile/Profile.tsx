@@ -1,10 +1,11 @@
 import React, {FC, useCallback, useEffect, useState} from 'react';
 import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
+import { Modal, Form, Col, FormText, InputGroup } from 'react-bootstrap';
 import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
 import {RegisterForm} from "../../http/httpTypes";
 import {PasswordChecker} from "../utils/PasswordChecker";
-import {deleteUser, getUser, logoutUser} from "../../http/http";
+import {deleteUser, getUser, logoutUser, updateUser} from "../../http/http";
 import {
     Button,
     Dialog, DialogActions,
@@ -27,6 +28,7 @@ interface IProps extends RouteComponentProps<any>, StoreProps {
 const Profile: FC<IProps> = (props) => {
 
     const EMAIL = "email"
+    const NAME = "name"
     const CITY = "city"
     const DISTRICT = "district"
     const ADDRESS = "address"
@@ -96,8 +98,8 @@ const Profile: FC<IProps> = (props) => {
         const value = input.value
         const id = input.id
         switch (id) {
-            case EMAIL:
-                setProfile({...profile, email: value})
+            case NAME:
+                setProfile({...profile, name: value})
                 break
             case CITY:
                 setProfile({...profile, city: value})
@@ -115,7 +117,6 @@ const Profile: FC<IProps> = (props) => {
                 setProfile({...profile, cellPhone: value})
                 break
         }
-
     }
 
     const logout = () => {
@@ -144,6 +145,19 @@ const Profile: FC<IProps> = (props) => {
                     setDeletedInfo(true)
                     localStorage.clear()
                     props.logout()
+                    props.history.push('/')
+                }
+            )
+    }
+
+    const update = () => {
+        setIsTimeout(true)
+        setTimeout(() => setIsTimeout(false), 5000)
+        if (props.token !== '')
+            updateUser(props.token, profile,props.user, props.idiom.idiom).then(
+                response => {
+                    setProfile(response.data)
+                    setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.profile.edited})
                 }
             )
     }
@@ -153,26 +167,84 @@ const Profile: FC<IProps> = (props) => {
       <div className='my-profile-wrapper'>
 
               {
-
                   profile.username !== "" ?
                       <>
-                          <div className='welcome-text'>
-                              <MdAccountBox className='profile-icon' />{profile.username}
-                          </div>
+                      <div>
+                          <div className="profile-menu-wrapper">
+                              <div className='welcome-text'>{profile.name} </div>
+                              <MdAccountBox className='profile-icon' />
 
-                          <List>
+
+                          <List className='profile-menu' >
                               <div className='buttons-wrapper'>
-                                      <ListItem button>
+                                  <ListItem button >
+                                      <span className='buttons-text'>Change Profile Picture</span>
+                                  </ListItem>
+                                  <div className="custom-file">
+                                      <Form.Group controlId={"pic"}>
+                                          <Form.Label>Photo</Form.Label>
+                                          <Form.Control type="tel" placeholder="Show me your face"/>
+                                      </Form.Group>
+                                      <input type="file" className="custom-file-input" id="customFile"/>
+                                      <label className="custom-file-label" htmlFor="customFile">Choose image</label>
+                                  </div>
+                                      <ListItem button onClick={update}>
                                           <span className='buttons-text'>Update</span>
                                       </ListItem>
                                       <ListItem button onClick={logout}>
                                              <span className='buttons-text'>Logout</span>
                                       </ListItem>
-                                      <ListItem button>
+                                      <ListItem button onClick={delProfile}>
                                               <span className='buttons-text'>Delete</span>
                                        </ListItem>
                               </div>
                           </List>
+                          </div>
+
+
+                          <div className='displays-flex-wrapper'>
+                              <Form.Group controlId={NAME} >
+                                  <Form.Text className="text-muted">{props.idiom.register.name}</Form.Text>
+                                  <Form.Control type="text" placeholder={profile.name}
+                                                onChange={(event: any) =>  set(event)}/>
+                              </Form.Group>
+                              <Form.Group controlId={EMAIL}>
+                                 <Form.Text className="text-muted">{props.idiom.register.email}</Form.Text>
+                                 <Form.Control type="text" placeholder={profile.email} disabled={true} />
+                              </Form.Group>
+                              <Form.Group as={Form.Row}>
+                              <Col>
+                              <Form.Group controlId={PHONE}>
+                                  <Form.Text className="text-muted">{props.idiom.register.phone}</Form.Text>
+                                  <Form.Control type="text" placeholder={profile.phone}
+                                                onChange={(event: any) =>  set(event)}/>
+                              </Form.Group>
+                          </Col>
+                          <Col>
+                              <Form.Group controlId={CELLPHONE}>
+                                  <Form.Text className="text-muted">{props.idiom.register.cellphone}</Form.Text>
+                                  <Form.Control type="text" placeholder={profile.cellPhone}
+                                                onChange={(event: any) =>  set(event)}/>
+                              </Form.Group>
+                          </Col>
+                          </Form.Group>
+                          <Form.Group controlId={CITY}>
+                                  <Form.Text className="text-muted">{props.idiom.register.city}</Form.Text>
+                                  <Form.Control type="text" placeholder={profile.city}
+                                                onChange={(event: any) =>  set(event)}/>
+                          </Form.Group>
+                          <Form.Group controlId={DISTRICT}>
+                                  <Form.Text className="text-muted">{props.idiom.register.district}</Form.Text>
+                                  <Form.Control type="text" placeholder={profile.district}
+                                                onChange={(event: any) =>  set(event)}/>
+                           </Form.Group>
+                      <Form.Group  controlId={ADDRESS}>
+                          <Form.Text className="text-muted">{props.idiom.register.address}</Form.Text>
+                          <Form.Control type="text" placeholder={profile.address}
+                                        onChange={(event: any) =>  set(event)}/>
+                      </Form.Group>
+                          </div>
+                      </div>
                       </>
 
                       : <div className='welcome-text'>{props.idiom.profile.login}</div>}

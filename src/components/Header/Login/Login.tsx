@@ -41,7 +41,6 @@ const Login : FC<IProps> = (props) => {
     const submit = () => {
         setSubmitActive(false)
         setTimeout(() => setSubmitActive(true), 3000)
-        console.log(validForm);
         loginUser(validForm, props.idiom.idiom).then(
             response => {
                 console.log(response)
@@ -102,7 +101,7 @@ const Login : FC<IProps> = (props) => {
           </Modal.Body>
           <Modal.Footer>
               <div className = 'login-buttons-wrapper'>
-              <Button variant="primary" type="submit" onClick = {submit}>
+              <Button  type="submit" onClick = {submit}>
                   {props.idiom.login.login}
             </Button>
               </div>

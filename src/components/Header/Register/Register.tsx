@@ -308,7 +308,7 @@ const Register: FC<IProps> = (props) => {
         /*PASSWORD VALIDATION*/
 
         let res = checker.evaluate(validForm.password).valueOf()
-        console.log(res)
+
         if (validForm.password === '') {
             fieldValidationErrors.password = props.idiom.register.needed +"password";
         } else if (res < 4) {
