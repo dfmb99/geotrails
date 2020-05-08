@@ -22,6 +22,8 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 
+import java.util.HashSet;
+
 
 public class MapActivity extends AppCompatActivity implements OnMapReadyCallback {
     private static final String LOG_TAG = "MAP";
@@ -50,13 +52,37 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
     public void onMapReady(GoogleMap mMap) {
         // Do other setup activities here too, as described elsewhere in this tutorial.
         this.mMap = mMap;
-        mMap.addMarker(new MarkerOptions().position(new LatLng(10, 10)).title("Hello world"));
 
         // Turn on the My Location layer and the related control on the map.
         updateLocationUI();
 
         // Get the current location of the device and set the position of the map.
         getDeviceLocation();
+
+        //Faz pedido ao server do mapa
+        HashSet<LatLng> path = new HashSet<LatLng>();
+        path.add(new LatLng(38.754246, -9.129606));
+        path.add(new LatLng(38.753584, -9.129366));
+        path.add(new LatLng(38.753986, -9.128502));
+        path.add(new LatLng(38.751246, -9.128035));
+        path.add(new LatLng(38.748924, -9.127815));
+        path.add(new LatLng(38.748694, -9.123888));
+
+        Double avgX = 0.0;
+        Double avgY = 0.0;
+        int ciclo = 0;
+
+        for (LatLng i : path) {
+            mMap.addMarker(new MarkerOptions().position(new LatLng(i.latitude, i.longitude)).title("Ponto " + ciclo + 1));
+            avgX += i.latitude;
+            avgY += i.longitude;
+            ciclo++;
+        }
+        avgX /= ciclo;
+        avgY /= ciclo;
+
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), 15));
+
     }
 
     private void getLocationPermission() {
@@ -131,9 +157,6 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
                             double mLastLatitude = mLastKnownLocation.getLatitude();
                             double mLastLongitude = mLastKnownLocation.getLongitude();
                             LatLng coords = new LatLng(mLastLatitude, mLastLongitude);
-                            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(coords, DEFAULT_ZOOM));
-                            mMap.addMarker(new MarkerOptions().position(coords)
-                                    .title("Your location!"));
                         } else {
                             Log.d(LOG_TAG, "Current location is null. Using defaults.");
                             Log.e(LOG_TAG, "Exception: %s", task.getException());
