@@ -1,16 +1,24 @@
 package com.example.geotrails.UI;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
+import com.example.geotrails.Entities.Trail;
 import com.example.geotrails.R;
+import com.example.geotrails.network.MyTaskParams;
+import com.example.geotrails.network.RestTask;
+import com.example.geotrails.regist_and_login.MainActivity;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdateFactory;
@@ -21,8 +29,19 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
 
 public class MapActivity extends AppCompatActivity implements OnMapReadyCallback {
     private static final String LOG_TAG = "MAP";
@@ -58,22 +77,59 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
         getDeviceLocation();
 
         //Faz pedido ao server do mapa
-        HashSet<LatLng> path = new HashSet<LatLng>();
+        Long trailId = 6273100366741504L;
 
-        Double avgX = 0.0;
-        Double avgY = 0.0;
-        int ciclo = 0;
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
 
-        for (LatLng i : path) {
-            mMap.addMarker(new MarkerOptions().position(new LatLng(i.latitude, i.longitude)).title("Ponto " + ciclo + 1));
-            avgX += i.latitude;
-            avgY += i.longitude;
-            ciclo++;
+        SharedPreferences sharedPref = MapActivity.this.getSharedPreferences(
+                "GeoTrails", Context.MODE_PRIVATE);
+        String retrievedToken = sharedPref.getString("TOKEN", "");//second parameter default value.
+
+        headers.add("Authorization", retrievedToken);
+        MyTaskParams params = new MyTaskParams("/rest/path/", HttpMethod.GET, trailId.toString(), headers, Trail.class);
+
+        try {
+            ResponseEntity<Trail> r = new RestTask<Trail>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+
+                TextView title = findViewById(R.id.trailTitle);
+                TextView description = findViewById(R.id.trailDescription);
+                TextView followers = findViewById(R.id.followersValue);
+                TextView distance = findViewById(R.id.distanceValue);
+
+                Trail trail = r.getBody();
+
+                title.setText(trail.getTitle());
+                description.setText(trail.getDescriptiom());
+                followers.setText(String.format("%d", trail.getFollowers()));
+                distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
+
+                Double avgX = 0.0;
+                Double avgY = 0.0;
+                int ciclo = 0;
+
+                for (LatLng i : trail.getPoints()) {
+                    mMap.addMarker(new MarkerOptions().position(new LatLng(i.latitude, i.longitude)).title("Ponto " + ciclo + 1));
+                    avgX += i.latitude;
+                    avgY += i.longitude;
+                    ciclo++;
+                }
+                avgX /= ciclo;
+                avgY /= ciclo;
+
+                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), 15));
+
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(MapActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        avgX /= ciclo;
-        avgY /= ciclo;
-
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), 15));
     }
 
     private void getLocationPermission() {

@@ -18,10 +18,10 @@ import org.springframework.web.client.RestTemplate;
 
 import java.util.Collections;
 
-public class RestTask extends AsyncTask<MyTaskParams, Void, ResponseEntity> {
+public class RestTask<T> extends AsyncTask<MyTaskParams, Void, ResponseEntity<T>> {
 
     @Override
-    protected ResponseEntity doInBackground(MyTaskParams... args) {
+    protected ResponseEntity<T> doInBackground(MyTaskParams... args) {
 
         final MyTaskParams params = args[0];
         String endpoint = params.getEndpoint();
@@ -37,14 +37,16 @@ public class RestTask extends AsyncTask<MyTaskParams, Void, ResponseEntity> {
         HttpEntity<Object> requestEntity = null;
         if (payload != null) {
             requestEntity = new HttpEntity<>(payload, args[0].getHeaders());
+        } else{
+            requestEntity = new HttpEntity<>(args[0].getHeaders());
         }
 
         try {
-            return restTemplate.exchange(Constants.URL + endpoint + query, method, requestEntity, Object.class);
+            return restTemplate.exchange(Constants.URL + endpoint + query, method, requestEntity, params.getKlass());
         } catch (HttpClientErrorException | HttpServerErrorException e) {
-            return new ResponseEntity<>(e.getResponseBodyAsString(), e.getStatusCode());
+            return new ResponseEntity<T>(e.getStatusCode());
         } catch (Exception e) {
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<T>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }

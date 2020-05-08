@@ -69,10 +69,10 @@ public class CompleteRegistActivity extends Activity {
                 headers.add("User-Agent", "android");
                 headers.add("Accept-Language", "pt");
 
-                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile, headers);
+                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile, headers, Void.class);
 
                 try {
-                    ResponseEntity r = new RestTask().execute(params).get();
+                    ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(CompleteRegistActivity.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
                         Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);
@@ -99,10 +99,10 @@ public class CompleteRegistActivity extends Activity {
                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
                 headers.add("User-Agent", "android");
                 headers.add("Accept-Language", "pt");
-                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile, headers);
+                MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.POST, "", newProfile, headers, Void.class);
 
                 try {
-                    ResponseEntity r = new RestTask().execute(params).get();
+                    ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(CompleteRegistActivity.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
                         Intent myIntent = new Intent(v.getContext(), UserProfileActivity.class);

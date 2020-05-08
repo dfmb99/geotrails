@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -27,6 +28,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.concurrent.ExecutionException;
 
@@ -72,17 +74,16 @@ public class MainActivity extends AppCompatActivity {
                     headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
                     headers.add("User-Agent", "android");
 
-                    MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.PUT, "", loginData, headers);
+                    MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.PUT, "", loginData, headers, Void.class);
 
                     try {
-                        ResponseEntity r = new RestTask().execute(params).get();
+                        ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
                         if (r.getStatusCode().value() == 200) {
                             String token = r.getHeaders().get("Authorization").get(0);
                             SharedPreferences preferences = MainActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+
                             preferences.edit().putString("TOKEN", token).commit();
-                            //String str = token.split("\\.")[1];
-                            //Log.d("TOKEN", new String(Base64.decode(str, Base64.DEFAULT), StandardCharsets.UTF_8));
 
                             Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
                             Intent myIntent = new Intent(view.getContext(), MapActivity.class);
