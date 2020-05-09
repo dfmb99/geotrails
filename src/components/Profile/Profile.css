@@ -3,7 +3,8 @@
     height:90vh;
 }
 
-    .my-profile-wrapper .profile-menu-wrapper {
+
+.my-profile-wrapper .profile-menu-wrapper {
     background-color:transparent;
     top: 0vh;
     left: 0vw;
@@ -11,7 +12,6 @@
     position: absolute;
     margin-top: 15vh;
     height: 100%;
-    text-align: center;
 }
 
 .profile-menu-wrapper .welcome-text{
@@ -35,13 +35,13 @@
 
 .buttons-wrapper .custom-file{
     text-align: left;
-    margin-left:2vw;
 }
 
 
 .buttons-wrapper {
    text-align: center;
     width: auto;
+    margin-left:3vw;
 }
 
 
@@ -49,7 +49,6 @@
     width: 80%;
     font-weight: bold;
     font-size: medium;
-    margin-left: 6vw;
 }
 
 
@@ -78,3 +77,12 @@
     text-align: right;
 }
 
+@media(max-width: 1100px){
+.my-profile-wrapper .profile-menu-wrapper {
+    text-align: center;
+}
+
+}
+.my-profile-wrapper .profile-menu-wrapper .profile-menu .buttons-wrapper >* {
+    text-align: center;
+}

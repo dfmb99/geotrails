@@ -77,8 +77,16 @@ export async function updateUser(auth: string, data: RegisterForm,user: string, 
 
 export async function setPassword(auth: string, user: string, pwdData: PasswordChanger, idioms: string) {
     try {
-        console.log(requestHeaders(auth, idioms))
         const result = axios.put(server + 'user/password/' + user +"?old=" + pwdData.old+"&pwd="+pwdData.newPwd,null, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function setProfilePic(auth: string, user: string, pic: FormData, idioms: string) {
+    try {
+        const result = axios.post(server + 'user/pic/' + user, pic, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
