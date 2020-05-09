@@ -33,9 +33,11 @@
     margin-top: 10vh;
 }
 
-.buttons-wrapper .custom-file{
+.profile-menu-wrapper .profile-menu .buttons-wrapper .custom-file > * {
     text-align: left;
+    font-size: smaller;
 }
+
 
 
 .buttons-wrapper {
