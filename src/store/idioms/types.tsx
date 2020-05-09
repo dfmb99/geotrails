@@ -11,6 +11,11 @@ export interface Idiom {
     footer:string
     idiom: string
     confirm: string
+    changepwd: {
+        confirm: string
+        confirmation: string
+        password: string
+    }
     header: {
         title: string,
         login: string,

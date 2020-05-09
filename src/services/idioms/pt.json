@@ -118,5 +118,10 @@
         "Moderada",
         "Forte",
         "Muito Forte"
-]
+    ],
+    "changepwd": {
+        "confirm": "Confirmar",
+        "confirmation": "Confirme palavra-passe",
+        "password": "Palavra-passe nova"
+    }
 }

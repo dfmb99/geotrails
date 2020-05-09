@@ -15,6 +15,7 @@ import NotFound from "./components/NotFound/NotFound";
 import Profile from "./components/Profile/Profile";
 import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
 import GeneralServices from "./services/GeneralServices.json"
+import ChangePassword from "./components/ChangePassword/ChangePassword";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -83,6 +84,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.map} render={(props) => <MapPage {...props}/>}/>
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
                     <Route exact path={GeneralServices.paths.confirm +'/:id'} render={(props) => <ConfirmEmail {...props}/>} />
+                    <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route component={NotFound} />
                 </Switch>
             </main>

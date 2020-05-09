@@ -14,6 +14,7 @@
     "admin": "/admin",
     "map": "/map",
     "profile": "/profile",
-    "confirm": "/confirm"
+    "confirm": "/confirm",
+    "reset": "/reset"
   }
 }

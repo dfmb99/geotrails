@@ -12,7 +12,7 @@ import Sidenav from "./Sidenav/Sidenav";
 import {validateAuthentication} from "../../App";
 import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
-import Logotipo from "./Logotipo.svg"
+import Logotipo from "../../assets/Logotipo.svg"
 
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
