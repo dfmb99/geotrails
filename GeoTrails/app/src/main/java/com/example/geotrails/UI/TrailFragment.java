@@ -66,7 +66,7 @@ public class TrailFragment extends Fragment implements OnMapReadyCallback {
         SupportMapFragment mapFragment = (SupportMapFragment) getChildFragmentManager().findFragmentById(R.id.mapView);
         mapFragment.getMapAsync(this);
 
-        return mView ;
+        return mView;
     }
 
     @Override
@@ -132,7 +132,7 @@ public class TrailFragment extends Fragment implements OnMapReadyCallback {
                 Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e("Exception", e.toString());
         }
     }
 
@@ -220,6 +220,5 @@ public class TrailFragment extends Fragment implements OnMapReadyCallback {
             Log.e("Exception: %s", e.getMessage());
         }
     }
-
 
 }

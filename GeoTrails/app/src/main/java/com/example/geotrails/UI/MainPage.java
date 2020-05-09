@@ -1,20 +1,41 @@
 package com.example.geotrails.UI;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.material.navigation.NavigationView;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.util.Base64;
+import java.util.Collections;
+import java.util.concurrent.ExecutionException;
 
 public class MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     FusedLocationProviderClient mFusedLocationProviderClient;
@@ -40,9 +61,10 @@ public class MainPage extends AppCompatActivity implements NavigationView.OnNavi
         toggle.syncState();
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
-        switch(menuItem.getItemId()) {
+        switch (menuItem.getItemId()) {
             case R.id.nav_home:
                 //getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new MapActivity()).commit();
                 break;
@@ -53,8 +75,7 @@ public class MainPage extends AppCompatActivity implements NavigationView.OnNavi
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new TrailFragment()).commit();
                 break;
             case R.id.nav_logout:
-                Intent myIntent = new Intent(getApplicationContext(), MainPage.class);
-                startActivityForResult(myIntent, 0);
+                doLogOut();
                 break;
         }
 
@@ -64,10 +85,48 @@ public class MainPage extends AppCompatActivity implements NavigationView.OnNavi
 
     @Override
     public void onBackPressed() {
-        if(drawer.isDrawerOpen(GravityCompat.START)) {
+        if (drawer.isDrawerOpen(GravityCompat.START)) {
             drawer.closeDrawer(GravityCompat.START);
         } else {
             super.onBackPressed();
         }
     }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void doLogOut() {
+        SharedPreferences sharedPref = MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.DELETE, "", headers, UserUtil.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+
+                SharedPreferences preferences = MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                preferences.edit().clear().commit();
+
+                Toast.makeText(MainPage.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
+
+                Intent myIntent = new Intent(this, MainPage.class);
+                startActivityForResult(myIntent, 0);
+
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(MainPage.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+        }
+    }
+
 }

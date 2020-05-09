@@ -17,7 +17,7 @@ import android.widget.Toast;
 import com.example.geotrails.R;
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
-import com.example.geotrails.Utils.RegisterUtil;
+import com.example.geotrails.Utils.UserUtil;
 import com.example.geotrails.Utils.TimerTask;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -39,7 +39,7 @@ public class CompleteRegistActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.regist_complete);
 
-        final RegisterUtil newProfile = (RegisterUtil) getIntent().getSerializableExtra("newProfile");
+        final UserUtil newProfile = (UserUtil) getIntent().getSerializableExtra("newProfile");
 
         TextView phoneBox = findViewById(R.id.phoneBox);
         final String phone = phoneBox.getText().toString();

@@ -81,11 +81,13 @@ public class LoginActivity extends AppCompatActivity {
 
                         if (r.getStatusCode().value() == 200) {
                             String token = r.getHeaders().get("Authorization").get(0);
-                            SharedPreferences preferences = LoginActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
 
+                            SharedPreferences preferences = LoginActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                             preferences.edit().putString("TOKEN", token).commit();
+                            preferences.edit().putString("USER", loginData.getUsername()).commit();
 
                             Toast.makeText(LoginActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
+
                             myIntent = new Intent(view.getContext(), MainPage.class);
                             startActivityForResult(myIntent, 0);
                         } else {
