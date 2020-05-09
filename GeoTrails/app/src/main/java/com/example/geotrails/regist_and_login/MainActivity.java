@@ -66,6 +66,10 @@ public class MainActivity extends AppCompatActivity {
                 String password = pwd.getText().toString();
                 LoginUtil loginData = new LoginUtil(username, password);
 
+                Intent myIntent = new Intent(view.getContext(), DefaultActivity.class);
+                startActivityForResult(myIntent, 0);
+
+                /**
                 if (loginData.isValid()) {
                     HttpHeaders headers = new HttpHeaders();
                     headers.setContentType(MediaType.APPLICATION_JSON);
@@ -95,7 +99,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 } else {
                     Toast.makeText(MainActivity.this, "Empty field", Toast.LENGTH_SHORT).show();
-                }
+                }*/
             }
         });
     }
