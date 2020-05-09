@@ -16,6 +16,7 @@ import Profile from "./components/Profile/Profile";
 import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
 import GeneralServices from "./services/GeneralServices.json"
 import ChangePassword from "./components/ChangePassword/ChangePassword";
+import Backoffice from "./components/Backoffice/Backoffice";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -36,7 +37,7 @@ export function changeIdiom(lang: string): Idiom {
 export function validateAuthentication(path: string, logged: boolean, role: number, action1: Function, action2: Function) {
     if(!logged && path !== GeneralServices.paths.home)
         action1()
-    else if(logged && path.includes(GeneralServices.paths.admin) && role < 2) {
+    else if(logged && path.includes(GeneralServices.paths.admin) && role < 3) {
         action2()
     }
 }
@@ -85,6 +86,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
                     <Route exact path={GeneralServices.paths.confirm +'/:id'} render={(props) => <ConfirmEmail {...props}/>} />
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
+                    <Route exact path={'/backoffice'} render={(props) => <Backoffice {...props}/>}/>
                     <Route component={NotFound} />
                 </Switch>
             </main>

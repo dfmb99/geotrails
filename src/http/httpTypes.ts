@@ -9,26 +9,12 @@ export interface User {
     district?: string
     address?: string
     dateOfBirth?: string
+    photo?: string
     start?: string
     role?: number
 }
 
-export interface Credentials {
-    username: string
-    password: string
-}
 
-export interface Log {
-    key: number
-    username: string
-    ip: string
-    host: string
-    loginLatLon: string
-    city: string
-    country: string
-    type: string
-    loginInstant: number
-}
 export interface LoginForm{
     username: string
     password: string
@@ -48,20 +34,19 @@ export interface RegisterForm {
 }
 
 export interface PasswordChanger {
-    user: string
+    username: string
     old: string
-    newPwd: string
+    pwd: string
 }
 
 export interface ProfileForm {
     username: string
-    name: string
     email: string
+    name: string
     phone?: string
     cellPhone?: string
     city?: string
     district?: string
     address?: string
     dateOfBirth?: string
-    pic: string
 }
