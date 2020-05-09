@@ -33,8 +33,9 @@ public class CloudStorage {
 
 	public enum CloudStorageFolder {
 
-		PROFILE_PICS("profile pics/"), 
+		PROFILE_PICS("profpics/"), 
 		SYSTEM("system/"),
+		SYSTEM_EMAIL("system/email/"),
 		SYSTEM_DOCS("system/docs/");
 
 		private final String value;
@@ -77,15 +78,18 @@ public class CloudStorage {
 
 	public static void uploadPrivate(String name, CloudStorageFolder folder, CloudStorageType type,
 			MultipartFile file) {
+		validate(file.getOriginalFilename(), type);
 		doUpload(name, folder, type, bytes(file), PredefinedAcl.PROJECT_PRIVATE);
 	}
 
 	public static void uploadPrivate(String name, CloudStorageFolder folder, CloudStorageType type, byte[] bytes) {
+		validate(name, type);
 		doUpload(name, folder, type, bytes, PredefinedAcl.PROJECT_PRIVATE);
 	}
 
 	public static String uploadPublic(String name, CloudStorageFolder folder, CloudStorageType type,
 			MultipartFile file) {
+		validate(file.getOriginalFilename(), type);
 		String base64 = encode(name);
 		return doUpload(base64, folder, type, bytes(file), PredefinedAcl.PUBLIC_READ);
 	}
@@ -128,7 +132,6 @@ public class CloudStorage {
 
 	private static String doUpload(String name, CloudStorageFolder folder, CloudStorageType type, byte[] file,
 			PredefinedAcl acl) {
-		validate(name, type);
 		BlobId id = id(folder.toString() + name);
 		BlobInfo info = BlobInfo.newBuilder(id).setCacheControl("no-cache,max-age=0").build();
 		storage.create(info, file, BlobTargetOption.predefinedAcl(acl));
@@ -150,9 +153,10 @@ public class CloudStorage {
 
 	private static void validate(String file, CloudStorageType type) {
 		String[] values = type.value.split(",");
-		for (String s : values)
+		for (String s : values) {
 			if (file.endsWith(s))
 				return;
+		}
 		throw new NotAcceptableException("Wrong media type. Must be one of " + type.value + ".");
 	}
 }

@@ -29,6 +29,8 @@ public class Constants {
 		public static final String CONFIRMATION_EN = "Email confirmation";
 		public static final String RESET_PT = "Trocar de email.";
 		public static final String RESET_EN = "Email reset.";
+		public static final String RESET_PWD_PT = "Trocar de password.";
+		public static final String RESET_PWD_EN = "Change Password.";
 		
 		public static String email(String id) {
 			return format("%s@%s.%s", id, APP, APPSPOT);
@@ -87,6 +89,8 @@ public class Constants {
 		public static final String WRONG_PWD = "The password is wrong.";
 		public static final String UNKNOWN = "An unknown error has occurred.";
 		public static final String MISSING = "The dependency %s %s does not exist.";
+		public static final String CONFIRM = "Email confirmation needed.";
+		public static final String RESETPWD = "The password needs to be reset.";
 		
 		public static final String notFound(String type, Object id) {
 			return format(NOT_FOUND, type, id);

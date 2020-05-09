@@ -13,6 +13,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -37,6 +38,7 @@ import com.google.cloud.language.v1.Sentiment;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RiskZoneDAO;
@@ -51,6 +53,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 
+@Slf4j
 public class Utils {
 
 	public static int DURATION = 1000 * 60 * 60 * 15;
@@ -66,6 +69,10 @@ public class Utils {
 		return DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(date);
 	}
 
+	public static String decode(String str) {
+		return new String(Base64.getUrlDecoder().decode(str), StandardCharsets.UTF_8);
+	}
+	
 	/**
 	 * ResponseEntity builders
 	 */
@@ -87,7 +94,6 @@ public class Utils {
 	/**
 	 * JWT stuff
 	 */
-
 	
 	public static String buildToken(UserDAO user, String uuid, HttpServletRequest request) {
 		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername())

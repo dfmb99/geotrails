@@ -8,6 +8,9 @@ import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
+
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -19,6 +22,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 @Entity(name = Constants.Sterotype.USER)
 public class UserDAO implements DAO {
 
@@ -31,13 +35,16 @@ public class UserDAO implements DAO {
 
 	@Unindexed
 	private String hashedPassword, name, phone, cellPhone, city, district, address, dob, start;
+	
+	@Transient
+	private String photo;
 
 	private int role;
 
 	private Set<String> uuids;
 	
 	@Unindexed
-	private boolean confirmed;
+	private Boolean confirmed, blocked;
 	
 	protected UserDAO(UserDTO dto) {
 		this.username = dto.getUsername();
@@ -53,7 +60,9 @@ public class UserDAO implements DAO {
 		this.role = 1;
 		this.start = Utils.toString(LocalDateTime.now());
 		this.uuids = new HashSet<>();
+		this.photo = null;
 		this.confirmed = false;
+		this.blocked = false;
 	}
 	
 	public static UserDAO newInstance(UserDTO dto) {

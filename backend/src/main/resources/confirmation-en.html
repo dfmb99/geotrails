@@ -2,19 +2,21 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
 		<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
+		
 		<script type="text/javascript">
 		
 			function confirm() {
 				var request = new XMLHttpRequest();
 				request.onreadystatechange = function() {
 					if(this.readyState == 4 && this.status == 200) 
-						window.open('https\://geotrails.oa.r.appspot.com', '_blank')
+						window.open('https\://geotrails.oa.r.appspot.com/confirm/$name', '_blank')
 				}
 				request.open("PUT", "https\://geotrails.oa.r.appspot.com/rest/user/confirm/$name")
 				request.send()
 			} 
 		
 		</script>
+
 		<style type="text/css">
 			.nav-wrapper {
 				background-image: linear-gradient(lightgrey, white);
@@ -39,6 +41,14 @@
 			.body-wrapper .body-wrapper-style {
 				width: 80%;
 				margin: 0 auto;
+			}
+
+			.body-wrapper .body-wrapper-style .body-img {
+				display: block;
+				margin-left: auto;
+				margin-right: auto;
+				margin-top: 4vh;
+				margin-bottom: 4vh;
 			}
 
 			.intro-text {
@@ -81,8 +91,11 @@
 
 			.footer-wrapper {
 				width: 90%;
+				padding-top: 2vh;
    				height: 10vh;
     			background-image: linear-gradient(white,lightgrey);
+    			text-align: center;
+    			font-family: Courier;
 			}
 		</style>
 	</head>
@@ -94,12 +107,14 @@
 	<body>
 		<div class="body-wrapper">
 			<div class="body-wrapper-style">
+				<img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg"/>
+				<br/>
 				<span class="intro-text">
 					Thank you for confirming your email $name! From now on you can just access our website without this email. Enjoy!
 				</span>
 				<br/>
 				<div class="button-div-wrapper">
-					<button class="button-wrapper" onclick="confirm()">GEO TRAILS</button>
+					<button class="button-wrapper" onclick="confirm()">CONFIRM</button>
 				</div>
 			</div>
 			<p class="end-warning">

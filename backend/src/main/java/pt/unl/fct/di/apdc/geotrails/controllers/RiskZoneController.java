@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
@@ -57,6 +58,6 @@ public class RiskZoneController {
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(Utils.toRiskDTO(service.find(by, value, page, size, order).get()));
+		return asResponse(Utils.toRiskDTO(service.find(by, decode(value), page, size, order).get()));
 	}
 }

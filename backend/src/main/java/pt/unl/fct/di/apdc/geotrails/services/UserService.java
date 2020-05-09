@@ -3,8 +3,10 @@ package pt.unl.fct.di.apdc.geotrails.services;
 import static java.util.Optional.empty;
 import static java.util.Optional.of;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.CONFIRM;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.WRONG_PWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
@@ -44,13 +46,17 @@ import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.PasswordChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequiredException;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
@@ -73,20 +79,16 @@ public class UserService {
 	public Optional<Void> register(UserDAO user, HttpServletRequest request, HttpServletResponse response) {
 		if (request.getHeader(OS) == null)
 			throw new NotAcceptableException(noHeader(OS));
-		if(request.getHeader(LANG) == null)
+		if (request.getHeader(LANG) == null)
 			throw new NotAcceptableException(noHeader(LANG));
 		if (repository.existsById(user.getUsername()))
 			throw new ConflictException(alreadyExists(USER, user.getUsername()));
 		if (repository.existsByEmail(user.getEmail()))
-			throw new ConflictException(alreadyExists(USER, user.getEmail()));
-		String uuid = UUID.randomUUID().toString();
-		String token = buildToken(user, uuid, request);
-		user.addUUID(uuid);
+			throw new ConflictException(alreadyExists(USER, user.getEmail()));	
 		logs.save(new LogDAO(user.getUsername(), request));
 		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), request.getHeader(LANG));
 		repository.save(user);
 		log.info(created(USER, user.getUsername()));
-		handleHeaders("Bearer: " + token, response);
 		return empty();
 	}
 
@@ -134,38 +136,72 @@ public class UserService {
 		Optional<UserDAO> user = repository.findById(username);
 		if (user.isPresent()) {
 			log.info(got(USER, username));
-			return user.get();
+			UserDAO u = user.get();
+			if (!u.getConfirmed())
+				throw new LockedException(CONFIRM);
+			if (u.getBlocked())
+				throw new UpdateRequiredException(RESETPWD);
+			u.setPhoto(CloudStorage.getPublic(username, CloudStorageFolder.PROFILE_PICS));
+			return u;
 		} else
 			throw new NotFoundException(notFound(USER, username));
 	}
 
 	@Transactional
-	public Optional<UserDAO> update(String username, UserDTO update) {
-		UserDAO user = getUser(username);
+	public Optional<UserDAO> update(UserDTO update) {
+		UserDAO user = getUser(update.getUsername());
 		user.merge(update);
-		log.info(modified(USER, username));
+		log.info(modified(USER, update.getUsername()));
 		repository.save(user);
 		return of(user);
 	}
 
 	@Transactional
-	public Optional<UserDAO> updatePassword(String username, String oldPassword, String password) {
-		UserDAO user = getUser(username);
-		if (!user.getHashedPassword().equals(DigestUtils.sha512Hex(oldPassword)))
+	public Optional<UserDAO> updatePassword(PasswordChangeDTO change) {
+		UserDAO user = getUser(change.getUsername());
+		if (!user.getHashedPassword().equals(DigestUtils.sha512Hex(change.getOld())))
 			throw new ForbiddenException(WRONG_PWD);
-		user.setHashedPassword(DigestUtils.sha512Hex(password));
-		log.info(modified(USER, username));
+		user.setHashedPassword(DigestUtils.sha512Hex(change.getPwd()));
+		log.info(modified(USER, change.getUsername()));
 		repository.save(user);
 		return of(user);
 	}
 
 	@Transactional
-	public Optional<UserDAO> updateEmail(String username, String email, HttpServletRequest request) {
+	public Optional<Void> resetPassword(String username, String lang) {
 		UserDAO user = getUser(username);
-		user.setEmail(email);
+		user.setBlocked(true);
+		user.getUuids().clear();
+		String uuid = UUID.randomUUID().toString() + "," + user.getUsername();
+		log.info(uuid);
+		user.addUUID(uuid);
+		Notifications.resetPassword(uuid, user.getEmail(), lang);
+		repository.save(user);
+		return empty();
+	}
+	
+	@Transactional
+	public Optional<Void> doResetPassword(String token, String pwd) {
+		String[] tokenizer = token.split(",");
+		String uuid = tokenizer[0];
+		String username = tokenizer[1];
+		log.info(token + " : " + username);
+		UserDAO user = getUser(username);
+		if(!user.getUuids().contains(uuid))
+			throw new ForbiddenException("UUID not found.");
+		user.setHashedPassword(DigestUtils.sha512Hex(pwd));
+		user.setBlocked(false);
+		repository.save(user);
+		return empty();
+	}
+
+	@Transactional
+	public Optional<UserDAO> updateEmail(EmailChangeDTO change, HttpServletRequest request) {
+		UserDAO user = getUser(change.getUsername());
+		user.setEmail(change.getEmail());
 		user.setConfirmed(false);
-		Notifications.resetEmail(username, user.getEmail(), request.getHeader(LANG));
-		log.info(modified(USER, username));
+		Notifications.resetEmail(change.getUsername(), user.getEmail(), request.getHeader(LANG));
+		log.info(modified(USER, change.getUsername()));
 		repository.save(user);
 		return of(user);
 	}
@@ -187,16 +223,15 @@ public class UserService {
 		return empty();
 	}
 
-	@Async
 	public Optional<Void> deletePic(String username) {
 		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS);
 		return empty();
 	}
 
 	@Async
-	public Optional<String> profilePic(String username, MultipartFile file) {
+	public Future<String> profilePic(String username, MultipartFile file) {
 		getUser(username);
-		return of(CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, CloudStorageType.IMAGES, file));
+		return new AsyncResult<>(CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, CloudStorageType.IMAGES, file));
 	}
 
 	@Async

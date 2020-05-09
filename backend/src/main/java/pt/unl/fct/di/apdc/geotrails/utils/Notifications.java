@@ -35,6 +35,11 @@ public class Notifications {
 		doSendHTML(email, name, lang.equals(EN) ? RESET_EN : RESET_PT, format("reset-%s.html", lang));
 	}
 
+	public static void resetPassword(String token, String email, String lang) {
+		doSendHTML(email, token, lang.equals(EN) ? RESET_PWD_EN : RESET_PWD_PT,
+				format("reset-pwd-%s.html", lang));
+	}
+
 	private static void doSendHTML(String email, String name, String subject, String file) {
 		Session session = Session.getDefaultInstance(new Properties(), null);
 		try {
@@ -42,10 +47,10 @@ public class Notifications {
 			msg.setFrom(new InternetAddress(email("noreply")));
 			msg.addRecipient(TO, new InternetAddress(email, name));
 			msg.setSubject(subject);
-			String data = new String(CloudStorage.getPrivate(String.format(file), CloudStorageFolder.SYSTEM),
+			String data = new String(CloudStorage.getPrivate(String.format(file), CloudStorageFolder.SYSTEM_EMAIL),
 					StandardCharsets.UTF_8);
+			log.info("ola");
 			data = data.replaceAll(Pattern.quote("$name"), name);
-			log.info(data);
 			Multipart multi = new MimeMultipart();
 			MimeBodyPart html = new MimeBodyPart();
 			html.setContent(data, "text/html");

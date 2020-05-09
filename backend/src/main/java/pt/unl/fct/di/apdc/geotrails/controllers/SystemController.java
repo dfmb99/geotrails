@@ -1,10 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
-
-import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -16,11 +14,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
+import java.nio.charset.StandardCharsets;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
-import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
 
 @RestController
@@ -36,14 +36,15 @@ public class SystemController {
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, BACK_OFFICE);
-		return asResponse(service.findLogs(by, value, page, size, order).get());
+		return asResponse(service.findLogs(by, decode(value), page, size, order).get());
 	}
 
 	@GetMapping("/docs/{type}")
 	public ResponseEntity<String> docs(@PathVariable String type) {
-		return asResponse(new String(CloudStorage.getPrivate(type + ".json", CloudStorageFolder.SYSTEM_DOCS), StandardCharsets.UTF_8));
+		return asResponse(new String(CloudStorage.getPrivate(type + ".json", CloudStorageFolder.SYSTEM_DOCS),
+				StandardCharsets.UTF_8));
 	}
-	
+
 	@GetMapping("/docs")
 	public void trystuff() {
 		Notifications.confirmationEmail("Gonçalo", "g.condeco@campus.fct.unl.pt", "en");

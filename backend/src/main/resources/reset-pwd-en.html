@@ -1,0 +1,133 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
+
+        <script type="text/javascript">
+		
+			function confirm() {
+				var request = new XMLHttpRequest();
+				request.onreadystatechange = function() {
+					if(this.readyState == 4 && this.status == 200) 
+						window.open('https\://geotrails.oa.r.appspot.com/confirm/$name', '_blank')
+				}
+				request.open("PUT", "https\://geotrails.oa.r.appspot.com/rest/user/confirm/$name")
+				request.send()
+			} 
+		
+		</script>
+
+        <style type="text/css">
+            .nav-wrapper {
+				background-image: linear-gradient(lightgrey, white);
+				height: 12vh;
+				text-align: center;
+				width: 90%;
+			}
+
+			.nav-wrapper .nav-title {
+				color: black;
+				font-family: "Times New Roman", Times, serif;
+				font-size: 6vh;
+				padding-top: 2vh;
+				text-align: center;
+			}
+
+			.body-wrapper {
+				padding-top: 2vh;
+				width: 90%;
+			}
+
+			.body-wrapper .body-wrapper-style {
+				width: 80%;
+				margin: 0 auto;
+			}
+
+			.body-wrapper .body-wrapper-style .body-img {
+				display: block;
+				margin-left: auto;
+				margin-right: auto;
+				margin-top: 4vh;
+				margin-bottom: 4vh;
+			}
+
+			.intro-text {
+				font-size: large;
+				font-family: "Times New Roman", Times, serif;
+				width: 90%;
+				margin: 0 auto;
+				text-align: center;
+			}
+
+			.button-div-wrapper {
+				text-align: center;
+			}
+
+			.button-div-wrapper .button-wrapper {
+				background-color: black;
+				color: white;
+				border-radius: 12px;
+				border: 2px solid green;
+				font-size: 4vh;
+				margin-top: 2vh;
+				padding: 1vh 2vh;
+				cursor: pointer;
+				text-align: center;
+				user-select: none;
+			}
+
+			.button-div-wrapper .button-wrapper:hover {
+				background-color: white;
+				color: black;
+				user-select: none;
+			}
+
+			.end-warning {
+				font-size: smaller;
+				font-family: "Times New Roman", Times, serif;
+				text-align: center;
+			}
+
+			.footer-wrapper {
+				width: 90%;
+				padding-top: 2vh;
+   				height: 10vh;
+    			background-image: linear-gradient(white,lightgrey);
+    			text-align: center;
+    			font-family: Courier;
+			}
+
+        </style>
+    </head>
+    <header>
+		<div class="nav-wrapper">
+			<span class="nav-title">GeoTrails</span>
+		</div>
+	</header>
+	<body>
+		<div class="body-wrapper">
+			<div class="body-wrapper-style">
+				<img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg"/>
+				<br/>
+				<div class="intro-text">
+                    To reset your password press here!
+                    <br/>
+                    <span style="font-weight: bold; color: red;">Attention! </span>If you don't know why you've received this email, we strongly suggest you change your password!
+				</div>
+				<br/>
+				<div class="button-div-wrapper">
+					<button class="button-wrapper" onclick="confirm()">REDEFINE</button>
+				</div>
+			</div>
+			<p class="end-warning">
+                You received this beacuse your email address was used to reset your password in the GeoTrails site.
+				Copyright © 2020 "GeoTrails". All rights reserved and protected by law.
+			</p>
+		</div>
+	</body>
+	<footer>
+		<div class="footer-wrapper">
+			Powered by Geogrammers.
+		</div>
+	</footer>
+</html>

@@ -26,6 +26,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequiredException;
 
 @ControllerAdvice
 public class ExceptionHandlers extends ResponseEntityExceptionHandler {
@@ -42,6 +43,11 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 			this.status = status.value();
 			this.now = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(LocalDateTime.now());
 		}
+	}
+	
+	@ExceptionHandler(UpdateRequiredException.class)
+	public ResponseEntity<Object> handleUpdateRequiredException(UpdateRequiredException ex, WebRequest request) {
+		return handleException(ex, new HttpHeaders(), HttpStatus.UPGRADE_REQUIRED, request);
 	}
 
 	@ExceptionHandler(IllegalArgumentException.class)

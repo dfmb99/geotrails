@@ -1,5 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
@@ -21,7 +24,10 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.PasswordChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.services.UserService;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
@@ -55,54 +61,67 @@ public class UserController {
 	public ResponseEntity<UserDTO> getUser(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new UserDTO(service.getUser(username)));
+		return asResponse(new UserDTO(service.getUser(decode(username))));
 	}
 
-	@PutMapping("/{username}")
-	public ResponseEntity<UserDTO> updateUser(@PathVariable String username, @RequestBody UserDTO update,
-			HttpServletRequest request, HttpServletResponse response) {
+	@PutMapping("/update")
+	public ResponseEntity<UserDTO> updateUser(@RequestBody UserDTO update, HttpServletRequest request,
+			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new UserDTO(service.update(username, update).get()));
+		return asResponse(new UserDTO(service.update(update).get()));
 	}
 
-	@PutMapping("/password/{username}")
-	public ResponseEntity<UserDTO> updatePassword(@PathVariable String username, @RequestParam String old,
-			@RequestParam String pwd, HttpServletRequest request, HttpServletResponse response) {
+	@PutMapping("/password/update")
+	public ResponseEntity<UserDTO> updatePassword(@RequestBody PasswordChangeDTO change, HttpServletRequest request,
+			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new UserDTO(service.updatePassword(username, old, pwd).get()));
+		return asResponse(new UserDTO(service.updatePassword(change).get()));
+	}
+
+	@PutMapping("/password/reset/{username}")
+	public ResponseEntity<Void> resetPassword(@PathVariable String username, HttpServletRequest request) {
+		String lang = request.getHeader(LANG);
+		if (lang == null)
+			throw new NotAcceptableException(noHeader(LANG));
+		return asResponse(service.resetPassword(decode(username), lang));
+	}
+
+	@PutMapping("/password/reset/{token}/{pwd}")
+	public ResponseEntity<Void> doResetPasswrod(@PathVariable String token, @PathVariable String pwd) {
+		return asResponse(service.doResetPassword(token, decode(pwd)));
 	}
 
 	@PutMapping("/email/{username}")
-	public ResponseEntity<UserDTO> updateEmail(@PathVariable String username, @RequestParam String email,
+	public ResponseEntity<UserDTO> updateEmail(@RequestBody EmailChangeDTO change,
 			HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new UserDTO(service.updateEmail(username, email, request).get()));
+		return asResponse(new UserDTO(service.updateEmail(change, request).get()));
 	}
 
 	@DeleteMapping("/{username}")
 	public ResponseEntity<Void> delete(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(service.deleteUser(username));
+		return asResponse(service.deleteUser(decode(username)));
 	}
 
 	@PutMapping("/confirm/{username}")
 	public ResponseEntity<Void> confirmEmail(@PathVariable String username) {
-		return asResponse(service.confirmEmail(username));
+		return asResponse(service.confirmEmail(decode(username)));
 	}
 
 	@DeleteMapping("/pic/{username}")
 	public ResponseEntity<Void> deletePic(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(service.deletePic(username));
+		return asResponse(service.deletePic(decode(username)));
 	}
 
 	@PostMapping("/pic/{username}")
 	public ResponseEntity<String> profilePic(@PathVariable String username, @RequestParam("file") MultipartFile file,
-			HttpServletRequest request, HttpServletResponse response) {
+			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(service.profilePic(username, file));
+		return asResponse(service.profilePic(decode(username), file).get());
 	}
 
 	@GetMapping("/all")
@@ -111,6 +130,6 @@ public class UserController {
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(Utils.toUserDTO(service.find(by, value, page, size, order).get()));
+		return asResponse(Utils.toUserDTO(service.find(by, decode(value), page, size, order).get()));
 	}
 }
