@@ -1,4 +1,4 @@
-package com.example.geotrails.regist_and_login;
+package com.example.geotrails.UI;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -8,7 +8,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import com.example.geotrails.Entities.RegisterUtil;
+import com.example.geotrails.Utils.RegisterUtil;
 import com.example.geotrails.R;
 
 public class RegisterActivity extends Activity {

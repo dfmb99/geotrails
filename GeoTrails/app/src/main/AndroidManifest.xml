@@ -19,21 +19,21 @@
             android:name="org.apache.http.legacy"
             android:required="false" />
 
-        <activity android:name=".regist_and_login.MainActivity">
+        <activity android:name=".UI.LoginActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".regist_and_login.RegisterActivity"></activity>
-        <activity android:name=".regist_and_login.CompleteRegistActivity"></activity>
-        <activity android:name=".regist_and_login.RecoverPwdActivity"></activity>
+        <activity android:name=".UI.RegisterActivity"></activity>
+        <activity android:name=".UI.CompleteRegistActivity"></activity>
+        <activity android:name=".UI.RecoverPwdActivity"></activity>
         <activity android:name=".UI.EditProfileActivity"></activity>
         <activity
             android:name=".UI.UserProfileFragment"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen" />
-        <activity android:name=".UI.DefaultActivity"/>
+        <activity android:name=".UI.MainPage"/>
     </application>
 
 </manifest>

@@ -1,36 +1,19 @@
-package com.example.geotrails.regist_and_login;
+package com.example.geotrails.UI;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.geotrails.Entities.LoginUtil;
+import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.R;
-import com.example.geotrails.UI.DefaultActivity;
-import com.example.geotrails.network.MyTaskParams;
-import com.example.geotrails.network.RestTask;
-import com.example.geotrails.utils.TimerTask;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.example.geotrails.Utils.TimerTask;
 
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-
-import java.util.Collections;
-import java.util.concurrent.ExecutionException;
-
-public class MainActivity extends AppCompatActivity {
+public class LoginActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,18 +38,18 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        final Button logintButton = findViewById(R.id.loginButton);
-        logintButton.setOnClickListener(new View.OnClickListener() {
+        final Button loginButton = findViewById(R.id.loginButton);
+        loginButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 //blocks button for 3 seconds
-                TimerTask.blockButton(logintButton, 3000);
+                TimerTask.blockButton(loginButton, 3000);
                 EditText user = findViewById(R.id.userBox);
                 EditText pwd = findViewById(R.id.pwdBox);
                 String username = user.getText().toString();
                 String password = pwd.getText().toString();
                 LoginUtil loginData = new LoginUtil(username, password);
 
-                Intent myIntent = new Intent(view.getContext(), DefaultActivity.class);
+                Intent myIntent = new Intent(view.getContext(), MainPage.class);
                 startActivityForResult(myIntent, 0);
 
                 /**

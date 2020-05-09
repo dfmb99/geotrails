@@ -1,6 +1,4 @@
-package com.example.geotrails.Entities;
-
-import android.location.Location;
+package com.example.geotrails.Utils;
 
 import com.google.android.gms.maps.model.LatLng;
 

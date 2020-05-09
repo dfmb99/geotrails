@@ -19,10 +19,10 @@ import androidx.core.content.ContextCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
-import com.example.geotrails.Entities.Trail;
+import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.R;
-import com.example.geotrails.network.MyTaskParams;
-import com.example.geotrails.network.RestTask;
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdateFactory;
@@ -43,9 +43,10 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.Collections;
 
+
 public class TrailFragment extends Fragment implements OnMapReadyCallback {
     private static final String LOG_TAG = "MAP";
-    private static final int DEFAULT_ZOOM = 8;
+    private static final int DEFAULT_ZOOM = 15;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;
@@ -124,7 +125,7 @@ public class TrailFragment extends Fragment implements OnMapReadyCallback {
                 avgX /= ciclo;
                 avgY /= ciclo;
 
-                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), 15));
+                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), DEFAULT_ZOOM));
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();

@@ -1,4 +1,4 @@
-package com.example.geotrails.regist_and_login;
+package com.example.geotrails.UI;
 
 import android.app.ActionBar;
 import android.app.Activity;
@@ -15,11 +15,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.geotrails.R;
-import com.example.geotrails.network.MyTaskParams;
-import com.example.geotrails.network.RestTask;
-import com.example.geotrails.UI.UserProfileFragment;
-import com.example.geotrails.Entities.RegisterUtil;
-import com.example.geotrails.utils.TimerTask;
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
+import com.example.geotrails.Utils.RegisterUtil;
+import com.example.geotrails.Utils.TimerTask;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 

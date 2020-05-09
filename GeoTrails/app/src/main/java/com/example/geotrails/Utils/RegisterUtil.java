@@ -1,4 +1,4 @@
-package com.example.geotrails.Entities;
+package com.example.geotrails.Utils;
 
 import java.io.Serializable;
 

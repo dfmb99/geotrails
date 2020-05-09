@@ -1,9 +1,7 @@
-package com.example.geotrails.utils;
+package com.example.geotrails.Utils;
 
 import android.widget.Button;
 import android.widget.TextView;
-
-import com.example.geotrails.R;
 
 public class TimerTask {
 

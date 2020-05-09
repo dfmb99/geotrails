@@ -1,9 +1,7 @@
-package com.example.geotrails.network;
+package com.example.geotrails.Network;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
-
-import java.util.Map;
 
 public class MyTaskParams<T> {
     private String endpoint;

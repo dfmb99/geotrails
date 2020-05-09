@@ -1,22 +1,17 @@
-package com.example.geotrails.network;
+package com.example.geotrails.Network;
 
 import android.os.AsyncTask;
-import android.util.Log;
-import com.example.geotrails.utils.Constants;
 
-import org.apache.http.params.HttpParams;
+import com.example.geotrails.Utils.Constants;
+
 import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.json.GsonHttpMessageConverter;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
-
-import java.util.Collections;
 
 public class RestTask<T> extends AsyncTask<MyTaskParams, Void, ResponseEntity<T>> {
 
