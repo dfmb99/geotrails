@@ -1,4 +1,4 @@
-import {LoginForm, PasswordChanger, ProfileForm, RegisterForm} from "./httpTypes";
+import {LoginForm, PasswordChanger, ProfileForm, RegisterForm, User} from "./httpTypes";
 import axios from 'axios';
 import base64url from "base64url";
 
@@ -41,6 +41,7 @@ export async function getUser(auth: string, user: string, idioms: string) {
     try {
         const user64 = base64url.encode(user)
         console.log(user64)
+        console.log(auth)
         const result = await axios.get(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result
     } catch (err) {
@@ -68,9 +69,9 @@ export async function deleteUser(auth: string, user: string, idioms: string) {
     }
 }
 
-export async function updateUser(auth: string, data: ProfileForm,user: string, idioms: string) {
+export async function updateUser(auth: string, data: User, idioms: string) {
     try {
-        const result = axios.put(server + 'user/', data, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/update/', data, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -80,7 +81,7 @@ export async function updateUser(auth: string, data: ProfileForm,user: string, i
 
 export async function setPassword(auth: string, pwdData: PasswordChanger, idioms: string) {
     try {
-        const result = axios.put(server + 'user/password/',pwdData, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/password/update/',pwdData, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
