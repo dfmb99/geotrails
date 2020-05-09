@@ -76,7 +76,7 @@ const Header: FC<IProps> = (props) => {
     const snackbarCallbackFunction = useCallback(
         () => {
             setSnackbar({...snackbar, open: false})
-        }, [snackbar]
+        }, [snackbar] 
     )
 
     const showSideNav = () => {
