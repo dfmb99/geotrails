@@ -15,6 +15,7 @@ public class UserUtil implements Serializable {
     private String address;
     private String dateOfBirth;
     private String country;
+    private String photo;
     private long start;
     private int role;
 
@@ -25,13 +26,14 @@ public class UserUtil implements Serializable {
         this.password = pwd;
     }
 
-    public void addOpcionalFields(String phone, String city, String district, String country, String address, String birthDate) {
+    public void addOpcionalFields(String phone, String city, String district, String country, String address, String birthDate, String photo) {
         this.phone = phone;
         this.city = city;
         this.district = district;
         this.country = country;
         this.address = address;
         this.dateOfBirth = birthDate;
+        this.photo = photo;
     }
 
     public String getUsername() {
@@ -74,5 +76,6 @@ public class UserUtil implements Serializable {
         return this.start;
     }
 
+    public String getPhoto(){return this.photo;}
 
 }

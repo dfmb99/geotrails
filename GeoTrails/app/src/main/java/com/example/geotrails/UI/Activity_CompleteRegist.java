@@ -4,6 +4,7 @@ import android.app.ActionBar;
 import android.app.Activity;
 import android.app.DatePickerDialog;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
@@ -13,6 +14,8 @@ import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.RequiresApi;
 
 import com.example.geotrails.R;
 import com.example.geotrails.Network.MyTaskParams;
@@ -31,7 +34,7 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.concurrent.ExecutionException;
 
-public class CompleteRegistActivity extends Activity {
+public class Activity_CompleteRegist extends Activity {
 
     private DatePickerDialog.OnDateSetListener mDateSetListener;
 
@@ -58,10 +61,11 @@ public class CompleteRegistActivity extends Activity {
         final TextView skip = findViewById(R.id.skipButton);
 
         complete.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.O)
             public void onClick(View v) {
                 TimerTask.blockButton(complete, 3000);
                 TimerTask.blockText(skip, 3000);
-                newProfile.addOpcionalFields(phone, city, district, country, address, birthDate);
+                newProfile.addOpcionalFields(phone, city, district, country, address, birthDate, null);
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);
                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -73,13 +77,13 @@ public class CompleteRegistActivity extends Activity {
                 try {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
-                        Toast.makeText(CompleteRegistActivity.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
-                        Intent myIntent = new Intent(v.getContext(), UserProfileFragment.class);
+                        Toast.makeText(Activity_CompleteRegist.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
+                        Intent myIntent = new Intent(v.getContext(), Fragment_Profile.class);
                         myIntent.putExtra("username", newProfile.getUsername());
                         startActivityForResult(myIntent, 0);
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                        Toast.makeText(CompleteRegistActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Activity_CompleteRegist.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                     }
                 } catch (ExecutionException | InterruptedException e) {
                     Log.e("Exception", e.toString());
@@ -92,7 +96,7 @@ public class CompleteRegistActivity extends Activity {
             public void onClick(View v) {
                 TimerTask.blockButton(complete, 3000);
                 TimerTask.blockText(skip, 3000);
-                newProfile.addOpcionalFields(phone, city, district, country, address, birthDate);
+                newProfile.addOpcionalFields(phone, city, district, country, address, birthDate, null);
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);
                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -103,13 +107,13 @@ public class CompleteRegistActivity extends Activity {
                 try {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
-                        Toast.makeText(CompleteRegistActivity.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
-                        Intent myIntent = new Intent(v.getContext(), UserProfileFragment.class);
+                        Toast.makeText(Activity_CompleteRegist.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
+                        Intent myIntent = new Intent(v.getContext(), Fragment_Profile.class);
                         myIntent.putExtra("username", newProfile.getUsername());
                         startActivityForResult(myIntent, 0);
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                        Toast.makeText(CompleteRegistActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Activity_CompleteRegist.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                     }
                 } catch (ExecutionException | InterruptedException e) {
                     Log.e("Exception", e.toString());
@@ -126,7 +130,7 @@ public class CompleteRegistActivity extends Activity {
                 int month = cal.get(Calendar.MONTH);
                 int day = cal.get(Calendar.DAY_OF_MONTH);
 
-                DatePickerDialog dialog = new DatePickerDialog(CompleteRegistActivity.this,
+                DatePickerDialog dialog = new DatePickerDialog(Activity_CompleteRegist.this,
                         mDateSetListener, year, month, day);
 
                 Window window = dialog.getWindow();

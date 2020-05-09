@@ -5,14 +5,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/background_profile"
-    tools:context=".UI.EditProfileActivity">
+    tools:context=".UI.Activity_EditProfile">
 
     <ImageView
         android:id="@+id/userAvatar"
         android:layout_width="123dp"
         android:layout_height="112dp"
         android:layout_marginStart="144dp"
-        android:layout_marginTop="98dp"
+        android:layout_marginTop="80dp"
         android:layout_marginEnd="144dp"
         android:layout_marginBottom="8dp"
         app:layout_constraintBottom_toTopOf="@+id/username"
@@ -225,25 +225,23 @@
         android:id="@+id/deleteAccountButton"
         android:layout_width="150dp"
         android:layout_height="20dp"
-        android:layout_marginStart="162dp"
-        android:layout_marginEnd="162dp"
         android:layout_marginBottom="20dp"
         android:background="@drawable/button_round_red"
         android:text="Delete Account"
-        android:textSize="10dp"
         android:textColor="@color/black"
+        android:textSize="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <ImageView
-        android:id="@+id/imageView2"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
-        android:layout_marginStart="15dp"
-        android:layout_marginTop="18dp"
-        app:layout_constraintStart_toEndOf="@+id/username"
-        app:layout_constraintTop_toBottomOf="@+id/userAvatar"
-        app:srcCompat="@android:drawable/ic_menu_edit" />
+    <TextView
+        android:id="@+id/changePwdBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Change Password"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/username" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

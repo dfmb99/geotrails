@@ -7,7 +7,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -33,9 +32,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
-import java.util.Base64;
 import java.util.Collections;
-import java.util.concurrent.ExecutionException;
 
 public class MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     FusedLocationProviderClient mFusedLocationProviderClient;
@@ -66,13 +63,13 @@ public class MainPage extends AppCompatActivity implements NavigationView.OnNavi
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
         switch (menuItem.getItemId()) {
             case R.id.nav_home:
-                //getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new MapActivity()).commit();
+                //getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
                 break;
             case R.id.nav_account:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new UserProfileFragment()).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Profile()).commit();
                 break;
             case R.id.nav_directions:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new TrailFragment()).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Trail()).commit();
                 break;
             case R.id.nav_logout:
                 doLogOut();
@@ -116,8 +113,8 @@ public class MainPage extends AppCompatActivity implements NavigationView.OnNavi
 
                 Toast.makeText(MainPage.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
 
-                Intent myIntent = new Intent(this, MainPage.class);
-                startActivityForResult(myIntent, 0);
+                Intent myIntent = new Intent(this, Activity_Login.class);
+                startActivity(myIntent);
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();

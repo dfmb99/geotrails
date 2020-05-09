@@ -1,6 +1,7 @@
 package com.example.geotrails.UI;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
@@ -8,6 +9,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,7 +37,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.Locale;
 
-public class UserProfileFragment extends Fragment {
+public class Fragment_Profile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Nullable
@@ -43,6 +45,15 @@ public class UserProfileFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
         View mView = inflater.inflate(R.layout.profile, container, false);
+
+        ImageView profileEditorButton = mView.findViewById(R.id.userSettings);
+        profileEditorButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getActivity(), Activity_EditProfile.class);
+                startActivity(intent);
+            }
+        });
 
         SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
@@ -57,11 +68,20 @@ public class UserProfileFragment extends Fragment {
         String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
         MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.GET, userEncoded, headers, UserUtil.class);
+        Log.d("CENAS", "Cenas e tal");
 
         try {
             ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
 
+            Log.d("CENAS", "VAI TENTAR");
+            Log.d("CENAS", String.valueOf(r.getStatusCode().value()));
+            Log.d("CENAS", "HEADERS" + r.getHeaders().toString());
+            Log.d("CENAS", "BODY" + r.getBody().toString());
+
+
             if (r.getStatusCode().value() == 200) {
+
+                Log.d("CENAS", "200!!!");
 
                 TextView username = mView.findViewById(R.id.username);
                 TextView name = mView.findViewById(R.id.nameValue);
@@ -75,6 +95,7 @@ public class UserProfileFragment extends Fragment {
                 TextView memberSince = mView.findViewById(R.id.dateRegistValue);
 
                 UserUtil u = r.getBody();
+                Log.d("CENAS", u.getName());
 
                 username.setText(u.getUsername());
                 name.setText(u.getName());
@@ -98,7 +119,7 @@ public class UserProfileFragment extends Fragment {
             }
 
         } catch (Exception e) {
-            Log.e("Exception", e.toString());
+            Log.e("CENAS", e.toString());
         }
         return mView;
     }

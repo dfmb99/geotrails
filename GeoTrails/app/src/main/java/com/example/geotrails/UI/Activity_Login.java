@@ -29,7 +29,7 @@ import org.springframework.http.ResponseEntity;
 import java.util.Collections;
 import java.util.concurrent.ExecutionException;
 
-public class LoginActivity extends AppCompatActivity {
+public class Activity_Login extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,7 +40,7 @@ public class LoginActivity extends AppCompatActivity {
         registButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent myIntent = new Intent(v.getContext(), RegisterActivity.class);
+                Intent myIntent = new Intent(v.getContext(), Activity_Regist.class);
                 startActivity(myIntent);
             }
         });
@@ -49,7 +49,7 @@ public class LoginActivity extends AppCompatActivity {
         recoverPwd.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent myIntent = new Intent(v.getContext(), RecoverPwdActivity.class);
+                Intent myIntent = new Intent(v.getContext(), Activity_RecoverPassword.class);
                 startActivity(myIntent);
             }
         });
@@ -82,23 +82,23 @@ public class LoginActivity extends AppCompatActivity {
                         if (r.getStatusCode().value() == 200) {
                             String token = r.getHeaders().get("Authorization").get(0);
 
-                            SharedPreferences preferences = LoginActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                            SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                             preferences.edit().putString("TOKEN", token).commit();
                             preferences.edit().putString("USER", loginData.getUsername()).commit();
 
-                            Toast.makeText(LoginActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
 
                             myIntent = new Intent(view.getContext(), MainPage.class);
                             startActivityForResult(myIntent, 0);
                         } else {
                             JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                            Toast.makeText(LoginActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(Activity_Login.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                         }
                     } catch (ExecutionException | InterruptedException e) {
                         Log.e("Exception", e.toString());
                     }
                 } else {
-                    Toast.makeText(LoginActivity.this, "Empty field", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_Login.this, "Empty field", Toast.LENGTH_SHORT).show();
                 }
             }
         });

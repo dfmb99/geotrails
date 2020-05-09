@@ -5,7 +5,7 @@ import android.os.Bundle;
 
 import com.example.geotrails.R;
 
-public class RecoverPwdActivity extends Activity{
+public class Activity_RecoverPassword extends Activity{
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
