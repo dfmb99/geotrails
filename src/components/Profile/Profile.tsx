@@ -12,6 +12,7 @@ import {MdAccountBox} from "react-icons/md";
 import './Profile.css'
 
 
+
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
 
@@ -34,7 +35,6 @@ const Profile: FC<IProps> = (props) => {
         username: '',
         name: '',
         email: '',
-        password: '',
         phone: '',
         cellPhone: '',
         city: '',
@@ -53,7 +53,7 @@ const Profile: FC<IProps> = (props) => {
 
     const [isTimeout, setIsTimeout] = useState<boolean>(false)
     const [passChange, setPassChange] = useState<boolean>(false)
-    const [newPassword, setNewPassword] = useState<PasswordChanger>({newPwd: '', old: ''})
+    const [newPassword, setNewPassword] = useState<PasswordChanger>({user: '', newPwd: '', old: ''})
     const [newPic, setNewPic] = useState<boolean>(false)
     const [feedback, setFeedback] = useState({pwd: ' ', confirm: '  '})
     const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
@@ -79,6 +79,7 @@ const Profile: FC<IProps> = (props) => {
             getUser(props.token, props.user, props.idiom.idiom).then(
                 response => {
                     setProfile(response.data)
+                    console.log(response.data)
                 },
                 err => {
 
@@ -177,7 +178,7 @@ const Profile: FC<IProps> = (props) => {
         let res = checker.evaluate(pwd).valueOf()
         setFeedback({...feedback, pwd: props.idiom.passEval[res]})
         if (res >= 4) {
-            setNewPassword({...newPassword, newPwd: pwd})
+            setNewPassword({...newPassword, newPwd: pwd, user: profile.username})
             fieldValidationErrors.pwd = props.idiom.passEval[res];
         } else
             setNewPassword({...newPassword, newPwd: ''})
@@ -185,7 +186,7 @@ const Profile: FC<IProps> = (props) => {
 
     const close = (feedback: boolean) => {
         if (feedback && props.token !== '') {
-            setPassword(props.token, props.user, newPassword, props.idiom.idiom).then(
+            setPassword(props.token, newPassword, props.idiom.idiom).then(
                 response => {
                     setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
                 },
@@ -197,7 +198,7 @@ const Profile: FC<IProps> = (props) => {
         }
         // reset
         setFeedback({pwd: ' ', confirm: '  '})
-        setNewPassword({newPwd: '', old: ''})
+        setNewPassword({user: '', newPwd: '', old: ''})
         setPassChange(false)
     }
     const picHandler = () => {
@@ -207,7 +208,7 @@ const Profile: FC<IProps> = (props) => {
 
     const changePic = (event: any) => {
         const data = new FormData()
-        data.append('picture', event.target.files[0])
+        data.append('file', event.target.files[0])
         console.log(data)
         if (props.token !== '')
             setProfilePic(props.token, props.user, data, props.idiom.idiom).then(
@@ -227,8 +228,16 @@ const Profile: FC<IProps> = (props) => {
             <div>
                 <div className="profile-menu-wrapper">
                     <div className='welcome-text'>{profile.username} </div>
-                    <MdAccountBox className='profile-icon'/>
-                    <img src={profile.pic}/>
+                    { profile.pic !== '' ?
+
+                        <img className='profile-pic' src={profile.pic}/>
+
+                        :
+
+                        <MdAccountBox className='profile-icon'/>
+
+                    }
+
 
                     <List className='profile-menu'>
                         <div className='buttons-wrapper'>
@@ -240,7 +249,7 @@ const Profile: FC<IProps> = (props) => {
                                     <>
                                 <input type="file" className="custom-file-input" id="customFile"
                                        onChange={(event: any) => changePic(event)}/>
-                                <label className="custom-file-label" htmlFor="img">{props.idiom.profile.choosePic}</label>
+                                <label className="custom-file-label" >{props.idiom.profile.choosePic}</label>
                                 </>
 
                             </div>

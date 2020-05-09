@@ -48,6 +48,7 @@ export interface RegisterForm {
 }
 
 export interface PasswordChanger {
+    user: string
     old: string
     newPwd: string
 }
@@ -56,7 +57,6 @@ export interface ProfileForm {
     username: string
     name: string
     email: string
-    password: string
     phone?: string
     cellPhone?: string
     city?: string

@@ -12,6 +12,8 @@ import Sidenav from "./Sidenav/Sidenav";
 import {validateAuthentication} from "../../App";
 import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
+import Logotipo from "./Logotipo.svg"
+
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -76,7 +78,7 @@ const Header: FC<IProps> = (props) => {
     const snackbarCallbackFunction = useCallback(
         () => {
             setSnackbar({...snackbar, open: false})
-        }, [snackbar] 
+        }, [snackbar]
     )
 
     const showSideNav = () => {
@@ -148,8 +150,13 @@ const Header: FC<IProps> = (props) => {
                 <div className='sidenav'>
                     <MdMenu onClick={showSideNav} style={{'cursor': 'pointer'}}></MdMenu>
                 </div>
+                <img  className='logo' src={Logotipo}/>
                 <div className='header-text'
-                     onClick={() => home(GeneralServices.paths.home)}>{props.idiom.header.title}</div>
+                     onClick={() => home(GeneralServices.paths.home)}>{props.idiom.header.title}
+
+                </div>
+
+
                 {props.isLogged ?
                     <div className='buttons-wrapper'>
                       <span onClick={() => home(GeneralServices.paths.profile)}>

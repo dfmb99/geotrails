@@ -1,5 +1,6 @@
-import {LoginForm, PasswordChanger, RegisterForm} from "./httpTypes";
+import {LoginForm, PasswordChanger, ProfileForm, RegisterForm} from "./httpTypes";
 import axios from 'axios';
+import base64url from "base64url";
 
 
 const server = 'https://geotrails.oa.r.appspot.com/rest/';
@@ -38,8 +39,9 @@ export async function loginUser(data: LoginForm, idioms: string) {
 
 export async function getUser(auth: string, user: string, idioms: string) {
     try {
-        console.log(auth)
-        const result = await axios.get(server + 'user/' + user, requestHeaders(auth, idioms))
+        const user64 = base64url.encode(user)
+        console.log(user64)
+        const result = await axios.get(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -58,16 +60,17 @@ export async function logoutUser(auth: string, idioms: string) {
 
 export async function deleteUser(auth: string, user: string, idioms: string) {
     try {
-        const result = await axios.delete(server  + 'user/' + user, requestHeaders(auth, idioms))
+        const user64 = base64url.encode(user)
+        const result = await axios.delete(server  + 'user/' + user64, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
     }
 }
 
-export async function updateUser(auth: string, data: RegisterForm,user: string, idioms: string) {
+export async function updateUser(auth: string, data: ProfileForm,user: string, idioms: string) {
     try {
-        const result = axios.put(server + 'user/'+user, data, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/', data, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -75,9 +78,9 @@ export async function updateUser(auth: string, data: RegisterForm,user: string, 
 }
 
 
-export async function setPassword(auth: string, user: string, pwdData: PasswordChanger, idioms: string) {
+export async function setPassword(auth: string, pwdData: PasswordChanger, idioms: string) {
     try {
-        const result = axios.put(server + 'user/password/' + user +"?old=" + pwdData.old+"&pwd="+pwdData.newPwd,null, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/password/',pwdData, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -86,7 +89,9 @@ export async function setPassword(auth: string, user: string, pwdData: PasswordC
 
 export async function setProfilePic(auth: string, user: string, pic: FormData, idioms: string) {
     try {
-        const result = axios.post(server + 'user/pic/' + user, pic, requestHeaders(auth, idioms))
+        const user64 = base64url.encode(user)
+        console.log(user64)
+        const result = axios.post(server + 'user/pic/' + user64, pic, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response

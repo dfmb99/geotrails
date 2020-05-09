@@ -8,8 +8,6 @@ import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import {registerUser} from "../../../http/http";
 import {PasswordChecker} from "../../utils/PasswordChecker";
 
-
-
 interface IProps extends IdiomProps {
     opened: boolean;
     callback: any;
@@ -183,13 +181,15 @@ const Register: FC<IProps> = (props) => {
                 setValidForm({ ...validForm, dateOfBirth: value })
                 break;
             }
-
             default: {
                 break;
             }
         }//switch end
     }
 
+    const updateDob = (date: any) => {
+        setValidForm({...validForm, dateOfBirth: date})
+    }
 
     const validateFocusFields = (e: any) => {
         const input = e.currentTarget;
@@ -342,9 +342,6 @@ const Register: FC<IProps> = (props) => {
             fieldValidationErrors.confirmation = "";
         }
 
-
-
-
         setFormError(fieldValidationErrors)
        setFormValid({ usernameValid: upd_usernameValid, emailValid: upd_emailValid, nameValid: upd_nameValid,  passwordValid: upd_passwordValid, confirmationValid: upd_confirmationValid,  addressValid: true, cityValid: true,districtValid: true, phoneValid: true, cellphoneValid: true, dateOfBirthValid: true })
 
@@ -492,7 +489,9 @@ const Register: FC<IProps> = (props) => {
                                   onChange={(event: any) =>  changeInputHandler(event)}
                                   onFocus={(event: any) => validateFocusFields(event)} />
                  </Form.Group>
+
               </Form>
+
           </div>
           </Modal.Body>
           <Modal.Footer>
