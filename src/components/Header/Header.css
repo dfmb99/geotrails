@@ -21,12 +21,16 @@
     padding-top: 3vh;
     font-family: "Lucida Sans Unicode", "Lucida Grande", sans-serif;
     font-size: 7vh;
+    cursor: pointer;
 }
 
+.header-wrapper .header-text .name-wrapper {
+    margin: 0 auto;
+}
 
 .header-wrapper .buttons-wrapper > * {
         width: 50%;
-        font-size: medium;
+        font-size: large;
         text-align: center;
         cursor: pointer;
         color: black;

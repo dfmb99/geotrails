@@ -1,6 +1,5 @@
 import React, {FC, useEffect} from 'react';
 import './App.css';
-import GeneralServices from "./services/GeneralServices.json"
 import {Route, RouteComponentProps, Switch, withRouter} from "react-router"
 import {dispatchToProps, stateToProps, StoreProps} from "./store/appStore";
 import {connect} from "react-redux";
@@ -15,7 +14,7 @@ import MapPage from "./components/MapPage/MapPage";
 import NotFound from "./components/NotFound/NotFound";
 import Profile from "./components/Profile/Profile";
 import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
-import ForgotPassword from "./components/ForgotPassword/ForgotPassword";
+import GeneralServices from "./services/GeneralServices.json"
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -30,6 +29,14 @@ export function changeIdiom(lang: string): Idiom {
         default:
             return require("./services/idioms/en.json")
 
+    }
+}
+
+export function validateAuthentication(path: string, logged: boolean, role: number, action1: Function, action2: Function) {
+    if(!logged && path !== GeneralServices.paths.home)
+        action1()
+    else if(logged && path.includes(GeneralServices.paths.admin) && role < 2) {
+        action2()
     }
 }
 
@@ -70,13 +77,12 @@ const App: FC<IProps> = (props) => {
             <Header />
             <main>
                 <Switch>
-                    <Route exact path={'/'} render={(props) => <Homepage {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.home} render={(props) => <Homepage {...props}/>}/>
                     <Route exact path={'/endpoints'} render={(props) => <Endpoints {...props}/>}/>
                     <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
-                    <Route exact path={'/map'} render={(props) => <MapPage {...props}/>}/>
-                    <Route exact path={'/profile'} render={(props) => <Profile {...props}/>}/>
-                    <Route exact path={'/confirm/:id'} render={(props) => <ConfirmEmail {...props}/>} />
-                    <Route exact path={'/forgot'} render={(props) => <ForgotPassword {...props}/>} />
+                    <Route exact path={GeneralServices.paths.map} render={(props) => <MapPage {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.confirm +'/:id'} render={(props) => <ConfirmEmail {...props}/>} />
                     <Route component={NotFound} />
                 </Switch>
             </main>

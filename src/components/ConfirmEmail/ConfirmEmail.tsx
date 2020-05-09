@@ -14,6 +14,8 @@ const ConfirmEmail: FC<IProps> = (props) => {
 
     return (
         <div className='confirm-wrapper'>
+            <img className='confirm-pic' src={require('./../../assets/geotrails.svg')}/>
+            <br/>
             {props.idiom.confirm + name + '.'}
         </div>
     );
