@@ -1,17 +1,33 @@
 package com.example.geotrails.UI;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.TimerTask;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.util.Collections;
+import java.util.concurrent.ExecutionException;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -52,7 +68,6 @@ public class LoginActivity extends AppCompatActivity {
                 Intent myIntent = new Intent(view.getContext(), MainPage.class);
                 startActivityForResult(myIntent, 0);
 
-                /**
                 if (loginData.isValid()) {
                     HttpHeaders headers = new HttpHeaders();
                     headers.setContentType(MediaType.APPLICATION_JSON);
@@ -66,23 +81,23 @@ public class LoginActivity extends AppCompatActivity {
 
                         if (r.getStatusCode().value() == 200) {
                             String token = r.getHeaders().get("Authorization").get(0);
-                            SharedPreferences preferences = MainActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                            SharedPreferences preferences = LoginActivity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
 
                             preferences.edit().putString("TOKEN", token).commit();
 
-                            Toast.makeText(MainActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
-                            Intent myIntent = new Intent(view.getContext(), DefaultActivity.class);
+                            Toast.makeText(LoginActivity.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
+                            myIntent = new Intent(view.getContext(), MainPage.class);
                             startActivityForResult(myIntent, 0);
                         } else {
                             JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                            Toast.makeText(MainActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                         }
                     } catch (ExecutionException | InterruptedException e) {
                         Log.e("Exception", e.toString());
                     }
                 } else {
-                    Toast.makeText(MainActivity.this, "Empty field", Toast.LENGTH_SHORT).show();
-                }*/
+                    Toast.makeText(LoginActivity.this, "Empty field", Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }
