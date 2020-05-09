@@ -54,6 +54,7 @@ const Profile: FC<IProps> = (props) => {
     const [isTimeout, setIsTimeout] = useState<boolean>(false)
     const [passChange, setPassChange] = useState<boolean>(false)
     const [newPassword, setNewPassword] = useState<PasswordChanger>({newPwd: '', old: ''})
+    const [newPic, setNewPic] = useState<boolean>(false)
     const [feedback, setFeedback] = useState({pwd: ' ', confirm: '  '})
     const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
 
@@ -129,6 +130,11 @@ const Profile: FC<IProps> = (props) => {
         )
     }
 
+    const delHandler = () => {
+        if(deletedInfo) setDeletedInfo(false)
+        else setDeletedInfo(true)
+    }
+
     const delProfile = () => {
         if (props.token !== '')
             deleteUser(props.token, props.user, props.idiom.idiom).then(
@@ -194,8 +200,12 @@ const Profile: FC<IProps> = (props) => {
         setNewPassword({newPwd: '', old: ''})
         setPassChange(false)
     }
+    const picHandler = () => {
+       if (!newPic) setNewPic(true)
+        else setNewPic(false)
+    }
 
-    const picHandler = (event: any) => {
+    const changePic = (event: any) => {
         const data = new FormData()
         data.append('picture', event.target.files[0])
         console.log(data)
@@ -204,6 +214,7 @@ const Profile: FC<IProps> = (props) => {
                 response => {
                     setProfile({...profile, pic: response.data})
                     setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                    setNewPic(false)
                 },
                 err => {
                 }
@@ -221,24 +232,37 @@ const Profile: FC<IProps> = (props) => {
 
                     <List className='profile-menu'>
                         <div className='buttons-wrapper'>
-                            <ListItem button>
-                                <span className='buttons-text'>Change Profile Picture</span>
+                            <ListItem button onClick={picHandler}>
+                                <span className='buttons-text'>{props.idiom.profile.changePic}</span>
                             </ListItem>
-                            <div className="custom-file">
+                            {newPic == true ?
+                            <div className="custom-file" >
+                                    <>
                                 <input type="file" className="custom-file-input" id="customFile"
-                                       onChange={(event: any) => picHandler(event)}/>
-                                <label className="custom-file-label" htmlFor="img">Choose image</label>
+                                       onChange={(event: any) => changePic(event)}/>
+                                <label className="custom-file-label" htmlFor="img">{props.idiom.profile.choosePic}</label>
+                                </>
 
                             </div>
+                                    : null}
                             <ListItem button onClick={() => setPassChange(true)}>
-                                <span className='buttons-text'>Update Password</span>
+                                <span className='buttons-text'>{props.idiom.profile.changePass}</span>
                             </ListItem>
                             <ListItem button onClick={logout}>
-                                <span className='buttons-text'>Logout</span>
+                                <span className='buttons-text'>{props.idiom.profile.logout}</span>
                             </ListItem>
-                            <ListItem button onClick={delProfile}>
-                                <span className='buttons-text'>Delete</span>
+                            <ListItem button onClick={delHandler}>
+                                <span className='buttons-text'>{props.idiom.profile.delete}</span>
                             </ListItem>
+                            {deletedInfo == true ?
+                                <div className='confirm-delete-buttons'>
+                                    <>
+                                        <button type='reset' className="delete-button" onClick={delProfile}>{props.idiom.profile.delete}</button>
+                                        <button className="delete-button" onClick={delHandler}>{props.idiom.profile.cancel}</button>
+                                    </>
+
+                                </div>
+                                : null}
                         </div>
                     </List>
                 </div>
@@ -246,42 +270,42 @@ const Profile: FC<IProps> = (props) => {
 
                 <div className='displays-flex-wrapper'>
                     <Form.Group controlId={NAME}>
-                        <Form.Text className="text-muted">{props.idiom.register.name}</Form.Text>
+                        <Form.Text className="text-muted">{props.idiom.profile.name}</Form.Text>
                         <Form.Control type="text" placeholder={profile.name}
                                       onChange={(event: any) => set(event)}/>
                     </Form.Group>
                     <Form.Group controlId={EMAIL}>
-                        <Form.Text className="text-muted">{props.idiom.register.email}</Form.Text>
+                        <Form.Text className="text-muted">{props.idiom.profile.email}</Form.Text>
                         <Form.Control type="text" placeholder={profile.email} disabled={true}/>
                     </Form.Group>
                     <Form.Group as={Form.Row}>
                         <Col>
                             <Form.Group controlId={PHONE}>
-                                <Form.Text className="text-muted">{props.idiom.register.phone}</Form.Text>
+                                <Form.Text className="text-muted">{props.idiom.profile.phone}</Form.Text>
                                 <Form.Control type="text" placeholder={profile.phone}
                                               onChange={(event: any) => set(event)}/>
                             </Form.Group>
                         </Col>
                         <Col>
                             <Form.Group controlId={CELLPHONE}>
-                                <Form.Text className="text-muted">{props.idiom.register.cellphone}</Form.Text>
+                                <Form.Text className="text-muted">{props.idiom.profile.cellphone}</Form.Text>
                                 <Form.Control type="text" placeholder={profile.cellPhone}
                                               onChange={(event: any) => set(event)}/>
                             </Form.Group>
                         </Col>
                     </Form.Group>
                     <Form.Group controlId={CITY}>
-                        <Form.Text className="text-muted">{props.idiom.register.city}</Form.Text>
+                        <Form.Text className="text-muted">{props.idiom.profile.city}</Form.Text>
                         <Form.Control type="text" placeholder={profile.city}
                                       onChange={(event: any) => set(event)}/>
                     </Form.Group>
                     <Form.Group controlId={DISTRICT}>
-                        <Form.Text className="text-muted">{props.idiom.register.district}</Form.Text>
+                        <Form.Text className="text-muted">{props.idiom.profile.district}</Form.Text>
                         <Form.Control type="text" placeholder={profile.district}
                                       onChange={(event: any) => set(event)}/>
                     </Form.Group>
                     <Form.Group controlId={ADDRESS}>
-                        <Form.Text className="text-muted">{props.idiom.register.address}</Form.Text>
+                        <Form.Text className="text-muted">{props.idiom.profile.address}</Form.Text>
                         <Form.Control type="text" placeholder={profile.address}
                                       onChange={(event: any) => set(event)}/>
                     </Form.Group>
@@ -291,7 +315,7 @@ const Profile: FC<IProps> = (props) => {
                         <DialogTitle>Change Password</DialogTitle>
                         <DialogContent>
                             <Form.Group controlId={OLD_PASSWORD}>
-                                <Form.Text className="text-muted">Old Password</Form.Text>
+                                <Form.Text className="text-muted">{props.idiom.profile.oldPass}</Form.Text>
                                 <Form.Control type="password" placeholder=''
                                               onChange={(event: any) => setNewPassword({
                                                   ...newPassword,
@@ -299,14 +323,14 @@ const Profile: FC<IProps> = (props) => {
                                               })}/>
                             </Form.Group>
                             <Form.Group controlId={PASSWORD}>
-                                <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
+                                <Form.Text className="text-muted">{props.idiom.profile.password}</Form.Text>
                                 <Form.Control type="password" placeholder=''
                                               onChange={(event: any) => setPwd(event)}/>
                                 <Form.Control.Feedback type="invalid">{feedback.pwd}</Form.Control.Feedback>
                                 <Form.Control.Feedback type="valid">!!!!!!</Form.Control.Feedback>
                             </Form.Group>
                             <Form.Group controlId={PASS_CONFIRM}>
-                                <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
+                                <Form.Text className="text-muted">{props.idiom.profile.confirmation}</Form.Text>
                                 <Form.Control type="password" placeholder=''
                                               onChange={(event: any) => setConfirm(event)}/>
                             </Form.Group>
@@ -314,13 +338,13 @@ const Profile: FC<IProps> = (props) => {
                         <DialogActions>
                             <Button variant="contained" color="primary"
                                     disabled={newPassword.old === '' || newPassword.newPwd === '' || feedback.confirm !== ' '}
-                                    onClick={() => close(true)}>save</Button>
+                                    onClick={() => close(true)}>{props.idiom.profile.save}</Button>
                             <Button variant="contained" color="primary"
-                                    onClick={() => close(false)}>cancel</Button>
+                                    onClick={() => close(false)}>{props.idiom.profile.cancel}</Button>
                         </DialogActions>
                     </Dialog>
                     <div className='update-button'>
-                        <Button onClick={update}>Save Changes</Button>
+                        <Button onClick={update}>{props.idiom.profile.saveChange}</Button>
                     </div>
                 </div>
 

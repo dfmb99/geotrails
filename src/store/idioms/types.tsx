@@ -25,6 +25,7 @@ export interface Idiom {
     },
     register: {
         title: string
+        newAccount: string
         username: string
         email: string
         name: string
@@ -75,6 +76,7 @@ export interface Idiom {
     },
     login:{
         title: string
+        username: string
         user: string
         password : string
         login : string
@@ -93,6 +95,7 @@ export interface Idiom {
         name: string
         password: string
         confirmation: string
+        oldPass: string
         phone: string
         cellphone: string
         city: string
@@ -105,6 +108,11 @@ export interface Idiom {
         retHome: string
         delete: string
         deleted: string
+        "saveChange": "Guardar Alterações",
+        "cancel": "Cancelar",
+        "changePic": "Alterar foto de perfil",
+        "choosePic": "Selecione foto",
+        "logout": "Terminar sessão"
     },
     passEval: string[]
 }

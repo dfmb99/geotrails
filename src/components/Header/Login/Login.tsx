@@ -82,17 +82,18 @@ const Login: FC<IProps> = (props) => {
     return (
         <Modal show={open} onHide={() => close(false)}
                onKeyPress={(event: any) => onKeyPress(event)}>
-            <Modal.Header>{props.idiom.login.title}</Modal.Header>
+            <Modal.Header className='login-header'>{props.idiom.login.title}</Modal.Header>
             <Modal.Body>
                 <div className='login-modal-inputs-wrapper'>
                     <Form>
                         <Form.Group controlId={NAME}>
-                            <Form.Label>Username</Form.Label>
+
+                            <Form.Text>{props.idiom.login.username}</Form.Text>
                             <Form.Control type="username" placeholder={props.idiom.login.insert}
                                           onChange={(event: any) => checkValidity(event)}/>
                         </Form.Group>
                         <Form.Group controlId={PASSWORD}>
-                            <Form.Label>{props.idiom.login.password}</Form.Label>
+                            <Form.Text>{props.idiom.login.password} </Form.Text>
                             <Form.Control type="password" placeholder={props.idiom.login.password}
                                           onChange={(event: any) => checkValidity(event)}/>
                             <span onClick={() => close('forgot')} style={
