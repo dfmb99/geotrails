@@ -3,3 +3,7 @@
     font-size: larger;
     margin: 8vh auto;
 }
+
+.confirm-pic {
+    max-height: 50vh;
+}

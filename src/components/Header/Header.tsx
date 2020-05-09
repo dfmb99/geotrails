@@ -1,7 +1,6 @@
 import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
 import './Header.css'
-import {connect} from "react-redux";
-import {Button} from "@material-ui/core";
+import {Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField} from "@material-ui/core";
 import {RouteComponentProps, withRouter} from "react-router";
 import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
@@ -10,9 +9,13 @@ import Login from "./Login/Login";
 import Register from "./Register/Register";
 import {MdMenu} from 'react-icons/md'
 import Sidenav from "./Sidenav/Sidenav";
+import {validateAuthentication} from "../../App";
+import GeneralServices from '../../services/GeneralServices.json'
+import {connect} from "react-redux";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
+
 function usePrevious(value: any) {
     const ref = useRef()
     useEffect(() => {
@@ -25,15 +28,29 @@ const Header: FC<IProps> = (props) => {
     const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
+    const [forgot, setForgot] = useState<boolean>(false)
+    const [email, setEmail] = useState<string>('')
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
         open: false,
         timeout: 3000,
         type: "success",
         message: ''
     })
-
-
     const prev = usePrevious(props.isLogged)
+
+    useEffect(() => {
+        if (props.location.pathname !== GeneralServices.paths.home) {
+            validateAuthentication(props.location.pathname, props.isLogged, props.role,
+                () => {
+                    if (!localStorage.getItem("token") && prev === props.isLogged)
+                        props.history.push(GeneralServices.paths.home)
+                    if (prev === props.isLogged)
+                        setOpenLogin(true)
+                }, () => {
+                    props.history.push(GeneralServices.paths.home)
+                })
+        }
+    }, [props.isLogged, props.location.pathname, props.role])
 
     useEffect(() => {
         window.addEventListener('scroll', () => {
@@ -59,13 +76,12 @@ const Header: FC<IProps> = (props) => {
     const snackbarCallbackFunction = useCallback(
         () => {
             setSnackbar({...snackbar, open: false})
-        }, [snackbar]
+        }, [snackbar] 
     )
 
     const showSideNav = () => {
         setOpenSide(true)
     }
-
 
     const sidenavCallbackFunction = useCallback(
         () => {
@@ -74,7 +90,6 @@ const Header: FC<IProps> = (props) => {
     )
 
     const doSession = (token: string) => {
-        console.log(token);
         if (token) {
             if (token.includes('Bearer')) {
                 setOpenRegister(false)
@@ -90,12 +105,14 @@ const Header: FC<IProps> = (props) => {
                 localStorage.setItem("user", parsedToken.username)
                 localStorage.setItem("role", parsedToken.role)
                 setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.loggedIn})
-            } else if (token === "422") {
-                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.wrongPassword})
             } else if (token === "409") {
-                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.alreadyExistsName})
+                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.exists})
+            } else if (token === "400") {
+                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notFilled})
+            } else if (token === "403") {
+                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.wrongPassword})
             } else if (token === "404") {
-                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notExist})
+                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notExists})
             }
         } else {
             setOpenRegister(false)
@@ -104,29 +121,69 @@ const Header: FC<IProps> = (props) => {
     }
     const loginCallbackFunction = useCallback(
         (callbackInfo: any) => {
-            doSession(callbackInfo)
+            if (callbackInfo === 'forgot') {
+                setOpenLogin(false)
+                setForgot(true)
+            } else
+                doSession(callbackInfo)
         }, []
     )
 
-    return (
+    const home = (path: string) => {
+        props.history.push(path)
+    }
 
-      <React.Fragment>
-          <header className='header-wrapper'>
-              <div className='sidenav'>
-            <MdMenu onClick={showSideNav} style={{'cursor': 'pointer'}}></MdMenu>
-              </div>
-            <div className='header-text'>{props.idiom.header.title}</div>
-              <div className='buttons-wrapper'>
-                  <Button onClick={loginHandler}>{props.idiom.header.login}</Button>
-                  <Button onClick={registerHandler}>{props.idiom.header.register}</Button>
-              </div>
-         </header>
-          <Login opened={openLogin} callback={loginCallbackFunction}/>
-          <Register opened={openRegister} callback={registerCallbackFunction}/>
-          <AutoSnackbar {...snackbar} callback={snackbarCallbackFunction}/>
-          <Sidenav history={props.history} location={props.location} match={props.match} callback={sidenavCallbackFunction} open={openSide}/>
-      </ React.Fragment >
-  );
+    const didntForget = (didntForget: boolean) => {
+        if (!didntForget) {
+            //sendEmail http function
+            setSnackbar({...snackbar, open: true, type: "info", message: props.idiom.header.mailSent})
+        }
+        setEmail('')
+        setForgot(false)
+    }
+
+    return (
+        <React.Fragment>
+            <header className='header-wrapper'>
+                <div className='sidenav'>
+                    <MdMenu onClick={showSideNav} style={{'cursor': 'pointer'}}></MdMenu>
+                </div>
+                <div className='header-text'
+                     onClick={() => home(GeneralServices.paths.home)}>{props.idiom.header.title}</div>
+                {props.isLogged ?
+                    <div className='buttons-wrapper'>
+                      <span onClick={() => home(GeneralServices.paths.profile)}>
+                          {props.user}
+                      </span>
+                    </div>
+                    :
+                    <div className='buttons-wrapper'>
+                        <Button onClick={loginHandler}>{props.idiom.header.login}</Button>
+                        <Button onClick={registerHandler}>{props.idiom.header.register}</Button>
+                    </div>
+                }
+            </header>
+            <Login opened={openLogin} callback={loginCallbackFunction}/>
+            <Register opened={openRegister} callback={registerCallbackFunction}/>
+            <AutoSnackbar {...snackbar} callback={snackbarCallbackFunction}/>
+            <Sidenav history={props.history} location={props.location} match={props.match}
+                     callback={sidenavCallbackFunction} open={openSide}/>
+            <Dialog open={forgot} onClose={() => didntForget(true)}>
+                <DialogTitle>{props.idiom.header.forgotEmail}</DialogTitle>
+                <DialogContent>
+                    <div dangerouslySetInnerHTML={{__html: props.idiom.header.forgotContent}}/>
+                    <TextField autoFocus margin="dense" label={props.idiom.header.email} type="email" fullWidth
+                               onChange={(event: any) => setEmail(event.currentTarget.value as string)}/>
+                </DialogContent>
+                <DialogActions>
+                    <Button onClick={() => didntForget(false)}
+                            color="primary">{props.idiom.header.forgotConfirm}</Button>
+                    <Button onClick={() => didntForget(true)} color="primary"
+                            autoFocus>{props.idiom.header.forgotCancel}</Button>
+                </DialogActions>
+            </Dialog>
+        </ React.Fragment>
+    );
 }
 
 export default connect(stateToProps, dispatchToProps)(withRouter(Header))

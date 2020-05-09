@@ -1,30 +1,19 @@
 import React, {FC, useCallback, useEffect, useState} from 'react';
 import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
-import { Modal, Form, Col, FormText, InputGroup } from 'react-bootstrap';
-import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
-import {RegisterForm, PasswordChanger, ProfileForm} from "../../http/httpTypes";
+import {AutoSnackbarProps} from "../utils/AutoSnackbar";
+import {Col, Form} from 'react-bootstrap';
+import {PasswordChanger, ProfileForm} from "../../http/httpTypes";
 import {PasswordChecker} from "../utils/PasswordChecker";
 import {deleteUser, getUser, logoutUser, setPassword, setProfilePic, updateUser} from "../../http/http";
-import {
-    Button,
-    Dialog, DialogActions,
-    DialogContent,
-    DialogContentText,
-    DialogTitle, List, ListItem,
-    TextField
-} from "@material-ui/core";
-import {MdDelete, MdSave, MdSecurity} from "react-icons/all";
+import {Button, Dialog, DialogActions, DialogContent, DialogTitle, List, ListItem} from "@material-ui/core";
 import {connect} from "react-redux";
 import {MdAccountBox} from "react-icons/md";
 import './Profile.css'
-import {KeyboardDatePicker} from "@material-ui/pickers";
-import MuiPickersUtilsProvider from "@material-ui/pickers/MuiPickersUtilsProvider";
 
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
-
 
 
 const Profile: FC<IProps> = (props) => {
@@ -48,11 +37,11 @@ const Profile: FC<IProps> = (props) => {
         password: '',
         phone: '',
         cellPhone: '',
-        city:'',
-        district:'',
+        city: '',
+        district: '',
         address: '',
         dateOfBirth: '',
-        pic:''
+        pic: ''
     })
 
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
@@ -65,7 +54,7 @@ const Profile: FC<IProps> = (props) => {
     const [isTimeout, setIsTimeout] = useState<boolean>(false)
     const [passChange, setPassChange] = useState<boolean>(false)
     const [newPassword, setNewPassword] = useState<PasswordChanger>({newPwd: '', old: ''})
-    const [feedback, setFeedback] = useState({ pwd: ' ', confirm: '  '})
+    const [feedback, setFeedback] = useState({pwd: ' ', confirm: '  '})
     const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
 
     const snackbarCallbackFunction = useCallback(
@@ -78,7 +67,7 @@ const Profile: FC<IProps> = (props) => {
         setDeletedInfo(false)
         setIsTimeout(false)
         setPassChange(false)
-   //     setNewPassword({newPwd: '', old: ''})
+        //     setNewPassword({newPwd: '', old: ''})
         setFeedback({pwd: ' ', confirm: ' '})
         props.history.push('/')
     }
@@ -157,7 +146,7 @@ const Profile: FC<IProps> = (props) => {
         setIsTimeout(true)
         setTimeout(() => setIsTimeout(false), 5000)
         if (props.token !== '')
-            updateUser(props.token, profile,props.user, props.idiom.idiom).then(
+            updateUser(props.token, profile, props.user, props.idiom.idiom).then(
                 response => {
                     setProfile(response.data)
                     setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.profile.edited})
@@ -171,7 +160,7 @@ const Profile: FC<IProps> = (props) => {
         if (pwd !== newPassword.newPwd) {
             setFeedback({...feedback, confirm: 'doesnt match'})
             fieldValidationErrors.pwd = 'dont match'
-        }else
+        } else
             setFeedback({...feedback, confirm: ' '})
     }
 
@@ -183,24 +172,24 @@ const Profile: FC<IProps> = (props) => {
         setFeedback({...feedback, pwd: props.idiom.passEval[res]})
         if (res >= 4) {
             setNewPassword({...newPassword, newPwd: pwd})
-            fieldValidationErrors.pwd =  props.idiom.passEval[res];
-        }else
+            fieldValidationErrors.pwd = props.idiom.passEval[res];
+        } else
             setNewPassword({...newPassword, newPwd: ''})
     }
 
     const close = (feedback: boolean) => {
-        if(feedback && props.token !== '') {
+        if (feedback && props.token !== '') {
             setPassword(props.token, props.user, newPassword, props.idiom.idiom).then(
                 response => {
                     setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
                 },
                 err => {
-                    if(err.status === 401)
+                    if (err.status === 403)
                         setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.profile.wrongpwd})
                 }
             )
         }
-        // rest
+        // reset
         setFeedback({pwd: ' ', confirm: '  '})
         setNewPassword({newPwd: '', old: ''})
         setPassChange(false)
@@ -210,7 +199,7 @@ const Profile: FC<IProps> = (props) => {
         const data = new FormData()
         data.append('picture', event.target.files[0])
         console.log(data)
-        if(props.token !== '')
+        if (props.token !== '')
             setProfilePic(props.token, props.user, data, props.idiom.idiom).then(
                 response => {
                     setProfile({...profile, pic: response.data})
@@ -222,132 +211,123 @@ const Profile: FC<IProps> = (props) => {
     }
 
 
-
-
-
     return (
-      <div className='my-profile-wrapper'>
+        <div className='my-profile-wrapper'>
+            <div>
+                <div className="profile-menu-wrapper">
+                    <div className='welcome-text'>{profile.username} </div>
+                    <MdAccountBox className='profile-icon'/>
+                    <img src={profile.pic}/>
 
-              {
-                  profile.username !== "" ?
-                      <>
-                      <div>
-                          <div className="profile-menu-wrapper">
-                              <div className='welcome-text'>{profile.username} </div>
-                              <MdAccountBox className='profile-icon' />
-                            <img src={profile.pic}/>
+                    <List className='profile-menu'>
+                        <div className='buttons-wrapper'>
+                            <ListItem button>
+                                <span className='buttons-text'>Change Profile Picture</span>
+                            </ListItem>
+                            <div className="custom-file">
+                                <input type="file" className="custom-file-input" id="customFile"
+                                       onChange={(event: any) => picHandler(event)}/>
+                                <label className="custom-file-label" htmlFor="img">Choose image</label>
 
-                          <List className='profile-menu' >
-                              <div className='buttons-wrapper'>
-                                  <ListItem button >
-                                      <span className='buttons-text'>Change Profile Picture</span>
-                                  </ListItem>
-                                  <div className="custom-file" >
-                                      <input type="file" className="custom-file-input" id="customFile"
-                                             onChange={(event: any) => picHandler(event)} />
-                                      <label className="custom-file-label" htmlFor="img">Choose image</label>
-
-                                  </div>
-                                        <ListItem button onClick={() => setPassChange(true)}>
-                                             <span className='buttons-text'>Update Password</span>
-                                        </ListItem>
-                                      <ListItem button onClick={logout}>
-                                             <span className='buttons-text'>Logout</span>
-                                      </ListItem>
-                                      <ListItem button onClick={delProfile}>
-                                              <span className='buttons-text'>Delete</span>
-                                       </ListItem>
-                              </div>
-                          </List>
-                          </div>
+                            </div>
+                            <ListItem button onClick={() => setPassChange(true)}>
+                                <span className='buttons-text'>Update Password</span>
+                            </ListItem>
+                            <ListItem button onClick={logout}>
+                                <span className='buttons-text'>Logout</span>
+                            </ListItem>
+                            <ListItem button onClick={delProfile}>
+                                <span className='buttons-text'>Delete</span>
+                            </ListItem>
+                        </div>
+                    </List>
+                </div>
 
 
-                          <div className='displays-flex-wrapper'>
-                              <Form.Group controlId={NAME} >
-                                  <Form.Text className="text-muted">{props.idiom.register.name}</Form.Text>
-                                  <Form.Control type="text" placeholder={profile.name}
-                                                onChange={(event: any) =>  set(event)}/>
-                              </Form.Group>
-                              <Form.Group controlId={EMAIL}>
-                                 <Form.Text className="text-muted">{props.idiom.register.email}</Form.Text>
-                                 <Form.Control type="text" placeholder={profile.email} disabled={true} />
-                              </Form.Group>
-                              <Form.Group as={Form.Row}>
-                              <Col>
-                              <Form.Group controlId={PHONE}>
-                                  <Form.Text className="text-muted">{props.idiom.register.phone}</Form.Text>
-                                  <Form.Control type="text" placeholder={profile.phone}
-                                                onChange={(event: any) =>  set(event)}/>
-                              </Form.Group>
-                          </Col>
-                          <Col>
-                              <Form.Group controlId={CELLPHONE}>
-                                  <Form.Text className="text-muted">{props.idiom.register.cellphone}</Form.Text>
-                                  <Form.Control type="text" placeholder={profile.cellPhone}
-                                                onChange={(event: any) =>  set(event)}/>
-                              </Form.Group>
-                          </Col>
-                          </Form.Group>
-                          <Form.Group controlId={CITY}>
-                                  <Form.Text className="text-muted">{props.idiom.register.city}</Form.Text>
-                                  <Form.Control type="text" placeholder={profile.city}
-                                                onChange={(event: any) =>  set(event)}/>
-                          </Form.Group>
-                          <Form.Group controlId={DISTRICT}>
-                                  <Form.Text className="text-muted">{props.idiom.register.district}</Form.Text>
-                                  <Form.Control type="text" placeholder={profile.district}
-                                                onChange={(event: any) =>  set(event)}/>
-                           </Form.Group>
-                      <Form.Group  controlId={ADDRESS}>
-                          <Form.Text className="text-muted">{props.idiom.register.address}</Form.Text>
-                          <Form.Control type="text" placeholder={profile.address}
-                                        onChange={(event: any) =>  set(event)}/>
-                      </Form.Group>
+                <div className='displays-flex-wrapper'>
+                    <Form.Group controlId={NAME}>
+                        <Form.Text className="text-muted">{props.idiom.register.name}</Form.Text>
+                        <Form.Control type="text" placeholder={profile.name}
+                                      onChange={(event: any) => set(event)}/>
+                    </Form.Group>
+                    <Form.Group controlId={EMAIL}>
+                        <Form.Text className="text-muted">{props.idiom.register.email}</Form.Text>
+                        <Form.Control type="text" placeholder={profile.email} disabled={true}/>
+                    </Form.Group>
+                    <Form.Group as={Form.Row}>
+                        <Col>
+                            <Form.Group controlId={PHONE}>
+                                <Form.Text className="text-muted">{props.idiom.register.phone}</Form.Text>
+                                <Form.Control type="text" placeholder={profile.phone}
+                                              onChange={(event: any) => set(event)}/>
+                            </Form.Group>
+                        </Col>
+                        <Col>
+                            <Form.Group controlId={CELLPHONE}>
+                                <Form.Text className="text-muted">{props.idiom.register.cellphone}</Form.Text>
+                                <Form.Control type="text" placeholder={profile.cellPhone}
+                                              onChange={(event: any) => set(event)}/>
+                            </Form.Group>
+                        </Col>
+                    </Form.Group>
+                    <Form.Group controlId={CITY}>
+                        <Form.Text className="text-muted">{props.idiom.register.city}</Form.Text>
+                        <Form.Control type="text" placeholder={profile.city}
+                                      onChange={(event: any) => set(event)}/>
+                    </Form.Group>
+                    <Form.Group controlId={DISTRICT}>
+                        <Form.Text className="text-muted">{props.idiom.register.district}</Form.Text>
+                        <Form.Control type="text" placeholder={profile.district}
+                                      onChange={(event: any) => set(event)}/>
+                    </Form.Group>
+                    <Form.Group controlId={ADDRESS}>
+                        <Form.Text className="text-muted">{props.idiom.register.address}</Form.Text>
+                        <Form.Control type="text" placeholder={profile.address}
+                                      onChange={(event: any) => set(event)}/>
+                    </Form.Group>
 
 
+                    <Dialog open={passChange} onClose={() => close(false)}>
+                        <DialogTitle>Change Password</DialogTitle>
+                        <DialogContent>
+                            <Form.Group controlId={OLD_PASSWORD}>
+                                <Form.Text className="text-muted">Old Password</Form.Text>
+                                <Form.Control type="password" placeholder=''
+                                              onChange={(event: any) => setNewPassword({
+                                                  ...newPassword,
+                                                  old: event.target.value
+                                              })}/>
+                            </Form.Group>
+                            <Form.Group controlId={PASSWORD}>
+                                <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
+                                <Form.Control type="password" placeholder=''
+                                              onChange={(event: any) => setPwd(event)}/>
+                                <Form.Control.Feedback type="invalid">{feedback.pwd}</Form.Control.Feedback>
+                                <Form.Control.Feedback type="valid">!!!!!!</Form.Control.Feedback>
+                            </Form.Group>
+                            <Form.Group controlId={PASS_CONFIRM}>
+                                <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
+                                <Form.Control type="password" placeholder=''
+                                              onChange={(event: any) => setConfirm(event)}/>
+                            </Form.Group>
+                        </DialogContent>
+                        <DialogActions>
+                            <Button variant="contained" color="primary"
+                                    disabled={newPassword.old === '' || newPassword.newPwd === '' || feedback.confirm !== ' '}
+                                    onClick={() => close(true)}>save</Button>
+                            <Button variant="contained" color="primary"
+                                    onClick={() => close(false)}>cancel</Button>
+                        </DialogActions>
+                    </Dialog>
+                    <div className='update-button'>
+                        <Button onClick={update}>Save Changes</Button>
+                    </div>
+                </div>
 
-                       <Dialog open={passChange} onClose={() => close(false)}>
-                           <DialogTitle>Change Password</DialogTitle>
-                           <DialogContent>
-                              <Form.Group  controlId={OLD_PASSWORD}>
-                                  <Form.Text className="text-muted">Old Password</Form.Text>
-                                  <Form.Control type="password" placeholder=''
-                                                onChange={(event: any) => setNewPassword({...newPassword, old: event.target.value})}/>
-                              </Form.Group>
-                              <Form.Group  controlId={PASSWORD}>
-                                  <Form.Text className="text-muted">{props.idiom.register.password}</Form.Text>
-                                  <Form.Control type="password" placeholder=''
-                                                onChange={(event: any) => setPwd(event)} />
-                                  <Form.Control.Feedback type="invalid">{feedback.pwd}</Form.Control.Feedback>
-                                  <Form.Control.Feedback type="valid">!!!!!!</Form.Control.Feedback>
-                              </Form.Group>
-                              <Form.Group  controlId={PASS_CONFIRM}>
-                                  <Form.Text className="text-muted">{props.idiom.register.confirmation}</Form.Text>
-                                  <Form.Control type="password" placeholder=''
-                                                onChange={(event: any) => setConfirm(event)}/>
-                              </Form.Group>
-                               </DialogContent>
-                           <DialogActions>
-                               <Button variant="contained" color="primary" disabled={newPassword.old === '' || newPassword.newPwd === '' || feedback.confirm !== ' '}
-                                       onClick={() => close(true)}>save</Button>
-                               <Button variant="contained" color="primary"
-                                       onClick={() => close(false)}>cancel</Button>
-                           </DialogActions>
-                           </Dialog>
-                              <div className = 'update-button'>
-                                  <Button onClick={update}>Save Changes</Button>
-                              </div>
-                          </div>
 
-
-                      </div>
-
-                      </>
-
-                      : <div className='welcome-text'>{props.idiom.profile.login}</div>}
-
-      </div>
-  );
+            </div>
+        </div>
+    );
 }
 
 export default connect(stateToProps, dispatchToProps)(withRouter(Profile));
