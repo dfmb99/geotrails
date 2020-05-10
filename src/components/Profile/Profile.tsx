@@ -101,11 +101,6 @@ const Profile: FC<IProps> = (props) => {
             )
     }, [props.token, props.user])
 
-    useEffect(() => {
-        if(props.token === '' || props.role <= 1) props.history.push('/')
-    }, [props.token, props.role, props.history])
-
-
     const set = (event: any) => {
         const input = event.currentTarget
         const value = input.value
@@ -158,15 +153,13 @@ const Profile: FC<IProps> = (props) => {
         }
     }
 
-
     const logout = () => {
         logoutUser(props.token, props.idiom.idiom).then(
             response => {
-                console.log(logout)
+                setSnackbar({...snackbar, open: true, type: "success", message: "success"})
                 localStorage.clear()
                 props.logout()
                 props.history.push('/')
-                setSnackbar({...snackbar, open: true, type: "success", message: "success"})
             },
             err => {
                 localStorage.clear()
@@ -198,7 +191,6 @@ const Profile: FC<IProps> = (props) => {
     const update = () => {
         setIsTimeout(true)
         setTimeout(() => setIsTimeout(false), 5000)
-        console.log(user)
         if (props.token !== '')
             updateUser(props.token, user, props.idiom.idiom).then(
                 response => {
@@ -249,6 +241,7 @@ const Profile: FC<IProps> = (props) => {
         setNewPassword({username: '', old: '', pwd: ''})
         setPassChange(false)
     }
+
     const picHandler = () => {
         if (!newPic) setNewPic(true)
         else setNewPic(false)

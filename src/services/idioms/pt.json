@@ -13,7 +13,8 @@
         "forgotConfirm": "Confirmar",
         "forgotCancel": "Cancelar",
         "mailSent": "O email para definir a nova password foi enviado.",
-        "email": "Insira o email da sua conta"
+        "email": "Insira o email da sua conta",
+        "edited": "Conta editada com sucesso!"
     },
     "footer" : "Powered by Geogrammers.",
     "register": {
@@ -81,7 +82,8 @@
         "home": "Página Inicial",
         "profile" : "Meu Perfil",
         "backoffice" : "Gestão de Sistema",
-        "paths" : "Os Meus Percursos"
+        "paths" : "Os Meus Percursos",
+        "admin": "Administração"
     },
     "profile": {
         "username": "Nome de Utilizador",
@@ -122,6 +124,13 @@
     "changepwd": {
         "confirm": "Confirmar",
         "confirmation": "Confirme palavra-passe",
-        "password": "Palavra-passe nova"
+        "password": "Palavra-passe nova",
+        "success": "A sua password foi mudada com sucesso!",
+        "text": "Para redefinir a sua password preencha os campos abaixo. Para garantir que não se esquce tente escolher algo simples de lembrar mas que ao mesmo tempo seja seguro. Bem vindo de volta!"
+    },
+    "admin": {
+        "welcome": "Bem vindo à Administração",
+        "genStats": "Estatísticas",
+        "documentation": "Documentação"
     }
 }

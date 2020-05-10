@@ -5,7 +5,7 @@ import {dispatchToProps, stateToProps, StoreProps} from "./store/appStore";
 import {connect} from "react-redux";
 import {Idiom} from "./store/idioms/types";
 import jwt_decode from 'jwt-decode';
-import Endpoints from "./components/Docs/Endpoints/Endpoints";
+import Endpoints from "./components/Admin/Endpoints/Endpoints";
 import Types from "./components/Docs/Types/Types";
 import Homepage from "./components/Homepage/Homepage";
 import Footer from "./components/Footer/Footer";
@@ -17,6 +17,7 @@ import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
 import GeneralServices from "./services/GeneralServices.json"
 import ChangePassword from "./components/ChangePassword/ChangePassword";
 import Backoffice from "./components/Backoffice/Backoffice";
+import Admin from "./components/Admin/Admin";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -35,9 +36,9 @@ export function changeIdiom(lang: string): Idiom {
 }
 
 export function validateAuthentication(path: string, logged: boolean, role: number, action1: Function, action2: Function) {
-    if(!logged && path !== GeneralServices.paths.home)
+    if(!logged && path !== GeneralServices.paths.home) {
         action1()
-    else if(logged && path.includes(GeneralServices.paths.admin) && role < 3) {
+    } else if(logged && path.includes(GeneralServices.paths.admin) && role < 3) {
         action2()
     }
 }
@@ -87,6 +88,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.confirm +'/:id'} render={(props) => <ConfirmEmail {...props}/>} />
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route exact path={'/backoffice'} render={(props) => <Backoffice {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>} />
                     <Route component={NotFound} />
                 </Switch>
             </main>

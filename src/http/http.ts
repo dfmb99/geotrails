@@ -90,7 +90,6 @@ export async function setPassword(auth: string, pwdData: PasswordChanger, idioms
 export async function setProfilePic(auth: string, user: string, pic: FormData, idioms: string) {
     try {
         const user64 = base64url.encode(user)
-        console.log(user64)
         const result = axios.post(server + 'user/pic/' + user64, pic, requestHeaders(auth, idioms))
         return result
     } catch (err) {
