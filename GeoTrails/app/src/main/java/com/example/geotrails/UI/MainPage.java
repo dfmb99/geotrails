@@ -6,7 +6,11 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -37,12 +41,12 @@ import java.util.Collections;
 public class MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     FusedLocationProviderClient mFusedLocationProviderClient;
     private DrawerLayout drawer;
+    private Menu action;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.trail_layout);
-
         // Construct a FusedLocationProviderClient.
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
@@ -52,6 +56,12 @@ public class MainPage extends AppCompatActivity implements NavigationView.OnNavi
         drawer = findViewById(R.id.drawer_layout);
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
+
+        SharedPreferences sharedPref = MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+        View headerView = navigationView.getHeaderView(0);
+        TextView navUsername = headerView.findViewById(R.id.header_username);
+        navUsername.setText(actualUser);
 
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         drawer.addDrawerListener(toggle);
@@ -63,10 +73,10 @@ public class MainPage extends AppCompatActivity implements NavigationView.OnNavi
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
         switch (menuItem.getItemId()) {
             case R.id.nav_home:
-                //getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
                 break;
             case R.id.nav_account:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Profile()).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_EditProfile()).commit();
                 break;
             case R.id.nav_directions:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Trail()).commit();

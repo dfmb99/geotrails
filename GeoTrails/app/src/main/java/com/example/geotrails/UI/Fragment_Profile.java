@@ -15,13 +15,11 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
-import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.UserUtil;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -34,8 +32,6 @@ import org.springframework.http.ResponseEntity;
 import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Collections;
-import java.util.Date;
-import java.util.Locale;
 
 public class Fragment_Profile extends Fragment {
 
@@ -50,7 +46,7 @@ public class Fragment_Profile extends Fragment {
         profileEditorButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), Activity_EditProfile.class);
+                Intent intent = new Intent(getActivity(), Fragment_EditProfile.class);
                 startActivity(intent);
             }
         });
@@ -68,20 +64,11 @@ public class Fragment_Profile extends Fragment {
         String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
         MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.GET, userEncoded, headers, UserUtil.class);
-        Log.d("CENAS", "Cenas e tal");
 
         try {
             ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
 
-            Log.d("CENAS", "VAI TENTAR");
-            Log.d("CENAS", String.valueOf(r.getStatusCode().value()));
-            Log.d("CENAS", "HEADERS" + r.getHeaders().toString());
-            Log.d("CENAS", "BODY" + r.getBody().toString());
-
-
             if (r.getStatusCode().value() == 200) {
-
-                Log.d("CENAS", "200!!!");
 
                 TextView username = mView.findViewById(R.id.username);
                 TextView name = mView.findViewById(R.id.nameValue);
@@ -95,7 +82,6 @@ public class Fragment_Profile extends Fragment {
                 TextView memberSince = mView.findViewById(R.id.dateRegistValue);
 
                 UserUtil u = r.getBody();
-                Log.d("CENAS", u.getName());
 
                 username.setText(u.getUsername());
                 name.setText(u.getName());
@@ -119,7 +105,7 @@ public class Fragment_Profile extends Fragment {
             }
 
         } catch (Exception e) {
-            Log.e("CENAS", e.toString());
+            Log.e("ERROR", e.toString());
         }
         return mView;
     }

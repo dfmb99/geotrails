@@ -8,6 +8,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,7 +36,10 @@ public class Activity_Login extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
+        eventListeners();
+    }
 
+    private void eventListeners() {
         TextView registButton = findViewById(R.id.ifNoAccount);
         registButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -57,16 +61,18 @@ public class Activity_Login extends AppCompatActivity {
         final Button loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
+                ProgressBar loading = findViewById(R.id.progress_circular);
+                loading.setVisibility(View.VISIBLE);
+                //Login button invisible
+                loginButton.setVisibility(View.INVISIBLE);
                 //blocks button for 3 seconds
                 TimerTask.blockButton(loginButton, 3000);
+
                 EditText user = findViewById(R.id.userBox);
                 EditText pwd = findViewById(R.id.pwdBox);
                 String username = user.getText().toString();
                 String password = pwd.getText().toString();
                 LoginUtil loginData = new LoginUtil(username, password);
-
-                Intent myIntent = new Intent(view.getContext(), MainPage.class);
-                startActivityForResult(myIntent, 0);
 
                 if (loginData.isValid()) {
                     HttpHeaders headers = new HttpHeaders();
@@ -78,27 +84,32 @@ public class Activity_Login extends AppCompatActivity {
 
                     try {
                         ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
-
+                        loading.setVisibility(View.INVISIBLE);
+                        loginButton.setVisibility(View.VISIBLE);
                         if (r.getStatusCode().value() == 200) {
                             String token = r.getHeaders().get("Authorization").get(0);
 
                             SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                             preferences.edit().putString("TOKEN", token).commit();
                             preferences.edit().putString("USER", loginData.getUsername()).commit();
-
                             Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
 
-                            myIntent = new Intent(view.getContext(), MainPage.class);
+                            Intent myIntent = new Intent(view.getContext(), MainPage.class);
                             startActivityForResult(myIntent, 0);
                         } else {
-                            JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                            Toast.makeText(Activity_Login.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                            if (r.getBody() != null) {
+                                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                                Toast.makeText(Activity_Login.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                            } else
+                                Toast.makeText(Activity_Login.this, String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_SHORT).show();
                         }
                     } catch (ExecutionException | InterruptedException e) {
                         Log.e("Exception", e.toString());
                     }
                 } else {
                     Toast.makeText(Activity_Login.this, "Empty field", Toast.LENGTH_SHORT).show();
+                    loading.setVisibility(View.INVISIBLE);
+                    loginButton.setVisibility(View.VISIBLE);
                 }
             }
         });

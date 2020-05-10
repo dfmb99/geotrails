@@ -12,6 +12,7 @@
         android:src="@drawable/ic_account_circle_black_24dp"/>
 
     <TextView
+        android:id="@+id/header_username"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:paddingTop="8dp"
@@ -19,8 +20,10 @@
         android:textAppearance="@style/TextAppearance.AppCompat.Body1"/>
 
     <TextView
+        android:id="@+id/header_email"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:visibility="invisible"
         android:text="email"/>
 
 </LinearLayout>

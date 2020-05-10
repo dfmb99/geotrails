@@ -122,4 +122,18 @@
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/logo_final" />
 
+    <ProgressBar
+        android:id="@+id/progress_circular"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="162dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="162dp"
+        android:progressDrawable="@drawable/ic_loading"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.469"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/pwdForgot" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
