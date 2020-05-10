@@ -42,15 +42,6 @@ public class Fragment_Profile extends Fragment {
 
         View mView = inflater.inflate(R.layout.profile_edit, container, false);
 
-        ImageView profileEditorButton = mView.findViewById(R.id.userSettings);
-        profileEditorButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), Fragment_EditProfile.class);
-                startActivity(intent);
-            }
-        });
-
         SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
         String retrievedToken = sharedPref.getString("TOKEN", "");
@@ -71,27 +62,23 @@ public class Fragment_Profile extends Fragment {
             if (r.getStatusCode().value() == 200) {
 
                 TextView username = mView.findViewById(R.id.username);
-                TextView name = mView.findViewById(R.id.nameValue);
                 TextView email = mView.findViewById(R.id.emailValue);
                 TextView phone = mView.findViewById(R.id.phoneValue);
                 TextView city = mView.findViewById(R.id.cityValue);
                 TextView district = mView.findViewById(R.id.districtValue);
                 TextView address = mView.findViewById(R.id.addressValue);
                 TextView country = mView.findViewById(R.id.countryValue);
-                TextView dateBirth = mView.findViewById(R.id.dateBirthValue);
                 TextView memberSince = mView.findViewById(R.id.dateRegistValue);
 
                 UserUtil u = r.getBody();
 
                 username.setText(u.getUsername());
-                name.setText(u.getName());
                 email.setText(u.getEmail());
                 phone.setText(u.getPhone());
                 city.setText(u.getCity());
                 district.setText(u.getDistrict());
                 address.setText(u.getAddress());
                 country.setText(u.getCountry());
-                dateBirth.setText(u.getDateOfBirth());
 
                 long timestamp = u.getStart();
                 SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
