@@ -74,14 +74,15 @@
         android:layout_marginStart="148dp"
         android:layout_marginTop="80dp"
         android:layout_marginEnd="103dp"
-        android:hint="email"
         android:text=""
-        android:textColor="@color/white"
-        android:textColorHint="@color/LightGrey"
+        android:textColor="@color/LightGrey"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/username" />
+        app:layout_constraintTop_toBottomOf="@+id/username"
+        android:singleLine="true"
+        android:lines="1"
+        android:maxLines="1"/>
 
     <TextView
         android:id="@+id/phone"
@@ -104,15 +105,15 @@
         android:layout_marginStart="148dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="103dp"
-        android:hint="phone"
-        android:textColor="@color/white"
-        android:textColorHint="@color/LightGrey"
+        android:textColor="@color/LightGrey"
         android:textSize="14sp"
-        android:text=""
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/emailValue"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        android:singleLine="true"
+        android:lines="1"
+        android:maxLines="1"/>
 
     <TextView
         android:id="@+id/city"
@@ -135,15 +136,15 @@
         android:layout_marginStart="148dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="103dp"
-        android:hint="city"
-        android:text=""
-        android:textColor="@color/white"
-        android:textColorHint="@color/LightGrey"
+        android:textColor="@color/LightGrey"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/phoneValue"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        android:singleLine="true"
+        android:lines="1"
+        android:maxLines="1"/>
 
     <TextView
         android:id="@+id/district"
@@ -166,15 +167,15 @@
         android:layout_marginStart="148dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="103dp"
-        android:hint="district"
-        android:text=""
-        android:textColor="@color/white"
-        android:textColorHint="@color/LightGrey"
+        android:textColor="@color/LightGrey"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cityValue"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        android:singleLine="true"
+        android:lines="1"
+        android:maxLines="1"/>
 
     <TextView
         android:id="@+id/address"
@@ -197,10 +198,7 @@
         android:layout_marginStart="148dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="103dp"
-        android:hint="address"
-        android:text=""
-        android:textColor="@color/white"
-        android:textColorHint="@color/LightGrey"
+        android:textColor="@color/LightGrey"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -228,15 +226,15 @@
         android:layout_marginStart="148dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="103dp"
-        android:hint="country"
-        android:text=""
-        android:textColor="@color/white"
-        android:textColorHint="@color/LightGrey"
+        android:textColor="@color/LightGrey"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/addressValue"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        android:singleLine="true"
+        android:lines="1"
+        android:maxLines="1"/>
 
     <TextView
         android:id="@+id/dateRegist"
@@ -281,6 +279,9 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.57"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        android:singleLine="true"
+        android:lines="1"
+        android:maxLines="1"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

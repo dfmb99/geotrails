@@ -78,9 +78,8 @@ public class Activity_CompleteRegist extends Activity {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(Activity_CompleteRegist.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
-                        Intent myIntent = new Intent(v.getContext(), Fragment_Profile.class);
-                        myIntent.putExtra("username", newProfile.getUsername());
-                        startActivityForResult(myIntent, 0);
+                        Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
+                        startActivity(myIntent);
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                         Toast.makeText(Activity_CompleteRegist.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
@@ -108,9 +107,8 @@ public class Activity_CompleteRegist extends Activity {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(Activity_CompleteRegist.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
-                        Intent myIntent = new Intent(v.getContext(), Fragment_Profile.class);
-                        myIntent.putExtra("username", newProfile.getUsername());
-                        startActivityForResult(myIntent, 0);
+                        Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
+                        startActivity(myIntent);
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                         Toast.makeText(Activity_CompleteRegist.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
