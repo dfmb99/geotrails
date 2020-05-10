@@ -25,6 +25,8 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.logged;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
+
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Optional;
 import java.util.UUID;
@@ -84,7 +86,7 @@ public class UserService {
 		if (repository.existsById(user.getUsername()))
 			throw new ConflictException(alreadyExists(USER, user.getUsername()));
 		if (repository.existsByEmail(user.getEmail()))
-			throw new ConflictException(alreadyExists(USER, user.getEmail()));	
+			throw new ConflictException(alreadyExists(USER, user.getEmail()));
 		logs.save(new LogDAO(user.getUsername(), request));
 		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), request.getHeader(LANG));
 		repository.save(user);
@@ -172,21 +174,21 @@ public class UserService {
 		UserDAO user = getUser(username);
 		user.setBlocked(true);
 		user.getUuids().clear();
-		String uuid = UUID.randomUUID().toString() + "," + Utils.encode(user.getUsername());
-		log.info(uuid);
+		String uuid = UUID.randomUUID().toString();
+		String token = uuid + "," + Utils.encode(user.getUsername());
 		user.addUUID(uuid);
-		Notifications.resetPassword(uuid, user.getEmail(), lang);
+		Notifications.resetPassword(token, user.getEmail(), lang);
 		repository.save(user);
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<Void> doResetPassword(String token, String pwd) {
 		String[] tokenizer = token.split(",");
-		String uuid = tokenizer[0];
-		String username = Utils.decode(tokenizer[1]);
+		String uuid = tokenizer[0].trim();
+		String username = Utils.decode(tokenizer[1].trim());
 		UserDAO user = doGet(username).get();
-		if(!user.getUuids().contains(uuid))
+		if (!user.getUuids().contains(uuid))
 			throw new ForbiddenException("UUID not found.");
 		user.setHashedPassword(DigestUtils.sha512Hex(pwd));
 		user.setBlocked(false);
@@ -230,7 +232,8 @@ public class UserService {
 	@Async
 	public Future<String> profilePic(String username, MultipartFile file) {
 		getUser(username);
-		return new AsyncResult<>(CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, CloudStorageType.IMAGES, file));
+		return new AsyncResult<>(
+				CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, CloudStorageType.IMAGES, file));
 	}
 
 	@Async
@@ -246,7 +249,7 @@ public class UserService {
 		}
 		return null;
 	}
-	
+
 	private Optional<UserDAO> doGet(String username) {
 		return repository.findById(username);
 	}

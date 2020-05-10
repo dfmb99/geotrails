@@ -2,6 +2,7 @@ package pt.unl.fct.di.apdc.geotrails;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -18,6 +19,8 @@ import com.google.appengine.api.datastore.DatastoreService;
 import com.google.appengine.api.datastore.DatastoreServiceFactory;
 import com.google.appengine.api.datastore.Entity;
 import com.google.appengine.api.datastore.Query;
+
+import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 
 @SpringBootApplication(exclude = { JacksonAutoConfiguration.class })
 @EnableScheduling
@@ -53,11 +56,12 @@ public class Backend {
 
 		Logger l = LoggerFactory.getLogger(CMD.class);
 		
+		@Autowired
+		UserRepository repo;
+		
 		@Override
 		public void run(String... args) throws Exception {
-			DatastoreService datastore = DatastoreServiceFactory.getDatastoreService();
-		    Entity globalStat = datastore.prepare(new Query("__Stat_Total__")).asSingleEntity();
-			l.info(Boolean.toString(globalStat == null));
+			repo.findById()
 		}
 		
 	}*/
