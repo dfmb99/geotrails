@@ -2,21 +2,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
 		<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
-		
-		<script type="text/javascript">
-		
-			function confirm() {
-				var request = new XMLHttpRequest();
-				request.onreadystatechange = function() {
-					if(this.readyState == 4 && this.status == 200) 
-						window.open('https\://geotrails.oa.r.appspot.com/confirm/$name', '_blank')
-				}
-				request.open("PUT", "https\://geotrails.oa.r.appspot.com/rest/user/confirm/$name")
-				request.send()
-			} 
-		
-		</script>
-
 		<style type="text/css">
 			.nav-wrapper {
 				background-image: linear-gradient(lightgrey, white);
@@ -61,25 +46,7 @@
 
 			.button-div-wrapper {
 				text-align: center;
-			}
-
-			.button-div-wrapper .button-wrapper {
-				background-color: black;
-				color: white;
-				border-radius: 12px;
-				border: 2px solid green;
-				font-size: 4vh;
-				margin-top: 2vh;
-				padding: 1vh 2vh;
-				cursor: pointer;
-				text-align: center;
-				user-select: none;
-			}
-
-			.button-div-wrapper .button-wrapper:hover {
-				background-color: white;
-				color: black;
-				user-select: none;
+				margin: 0 auto;
 			}
 
 			.end-warning {
@@ -96,7 +63,6 @@
     			text-align: center;
     			font-family: Courier;
 			}
-
 		</style>
 	</head>
 	<header>
@@ -110,16 +76,17 @@
 				<img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg"/>
 				<br/>
 				<div class="intro-text">
-					Obrigado por confirmar o seu email $name! Daqui em diante poderá aceder ao nosso site sem ter de passar por aqui. Disfrute!
+					Está a um passo de confirmar o seu email, $name! Daqui em diante poderá aceder ao nosso site sem ter de passar por aqui. Disfrute!
+					Para confirmar, carregue no link!
 				</div>
 				<br/>
 				<div class="button-div-wrapper">
-					<button class="button-wrapper" onclick="confirm()">CONFIRMAR</button>
+					<a href="https://geotrails.oa.r.appspot.com/confirm/$path">https://geotrails.oa.r.appspot.com/confirm/$path</a>
 				</div>
 			</div>
 			<p class="end-warning">
-				Recebeu este email porque o seu endereço de email foi utilizado para registo no site GeoTrails.<br>
-				Se recebeu este email e não sabe porquê, por favor ignore.<br>
+				Recebeu este email porque o seu endereço de email foi utilizado para registo no site GeoTrails.<br/>
+				Se recebeu este email e não sabe porquê, por favor ignore.<br/>
 				Copyright © 2020 "GeoTrails". Todos os direitos reservados e protegidos por lei.
 			</p>
 		</div>

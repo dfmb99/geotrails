@@ -53,7 +53,6 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 
-@Slf4j
 public class Utils {
 
 	public static int DURATION = 1000 * 60 * 60 * 15;
@@ -71,6 +70,10 @@ public class Utils {
 
 	public static String decode(String str) {
 		return new String(Base64.getUrlDecoder().decode(str), StandardCharsets.UTF_8);
+	}
+	
+	public static String encode(String str) {
+		return new String(Base64.getUrlEncoder().encode(str.getBytes()), StandardCharsets.UTF_8);
 	}
 	
 	/**

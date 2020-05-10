@@ -30,7 +30,7 @@ public class SystemService {
 	public Future<Page<LogDAO>> findLogs(String by, String value, Integer page, Integer size, String order) {
 		Pageable pageable = Utils.logsPage(page, by, size, order);
 		switch (by) {
-		case "id":
+		case "key":
 			return new AsyncResult<Page<LogDAO>>(logs.findAll(pageable));
 		case "username":
 			return new AsyncResult<Page<LogDAO>>(logs.findByUsername(value, pageable));

@@ -2,21 +2,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
 		<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
-		
-		<script type="text/javascript">
-		
-			function confirm() {
-				var request = new XMLHttpRequest();
-				request.onreadystatechange = function() {
-					if(this.readyState == 4 && this.status == 200) 
-						window.open('https\://geotrails.oa.r.appspot.com/confirm/$name', '_blank')
-				}
-				request.open("PUT", "https\://geotrails.oa.r.appspot.com/rest/user/confirm/$name")
-				request.send()
-			} 
-		
-		</script>
-
 		<style type="text/css">
 			.nav-wrapper {
 				background-image: linear-gradient(lightgrey, white);
@@ -56,8 +41,7 @@
 				font-family: "Times New Roman", Times, serif;
 				width: 90%;
 				margin: 0 auto;
-				text-align: justify;
-				text-justify: inter-word;
+				text-align: center;
 			}
 
 			.button-div-wrapper {
@@ -109,12 +93,13 @@
 			<div class="body-wrapper-style">
 				<img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg"/>
 				<br/>
-				<span class="intro-text">
-					Thank you for confirming your email $name! From now on you can just access our website without this email. Enjoy!
-				</span>
+				<div class="intro-text">
+					You are one step away from confirming your email $name! From now on you can just access our website without this email. Enjoy!
+					To confirm, click the link!
+				</div>
 				<br/>
 				<div class="button-div-wrapper">
-					<button class="button-wrapper" onclick="confirm()">CONFIRM</button>
+					<a href="https://geotrails.oa.r.appspot.com/confirm/$path">https://geotrails.oa.r.appspot.com/confirm/$path</a>
 				</div>
 			</div>
 			<p class="end-warning">

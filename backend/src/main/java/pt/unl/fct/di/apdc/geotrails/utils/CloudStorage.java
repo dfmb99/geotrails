@@ -99,7 +99,7 @@ public class CloudStorage {
 		Blob blob = storage.get(id(folder.toString() + base64));
 		if (blob != null) {
 			log.info(got(FILE, name));
-			return parse(base64);
+			return parse(folder.toString() + base64);
 		}
 		log.info(notFound(FILE, name));
 		return null;

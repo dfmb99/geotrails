@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.encode;
 import static java.lang.String.format;
 import static javax.mail.Message.RecipientType.TO;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Email.*;
@@ -27,20 +28,20 @@ import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 public class Notifications {
 
 	public static void confirmationEmail(String name, String email, String lang) {
-		doSendHTML(email, name, lang.equals(EN) ? CONFIRMATION_EN : CONFIRMATION_PT,
+		doSendHTML(email, name, encode(name), lang.equals(EN) ? CONFIRMATION_EN : CONFIRMATION_PT,
 				format("confirmation-%s.html", lang));
 	}
 
 	public static void resetEmail(String name, String email, String lang) {
-		doSendHTML(email, name, lang.equals(EN) ? RESET_EN : RESET_PT, format("reset-%s.html", lang));
+		doSendHTML(email, name, encode(name), lang.equals(EN) ? RESET_EN : RESET_PT, format("reset-%s.html", lang));
 	}
 
 	public static void resetPassword(String token, String email, String lang) {
-		doSendHTML(email, token, lang.equals(EN) ? RESET_PWD_EN : RESET_PWD_PT,
+		doSendHTML(email, token, token, lang.equals(EN) ? RESET_PWD_EN : RESET_PWD_PT,
 				format("reset-pwd-%s.html", lang));
 	}
 
-	private static void doSendHTML(String email, String name, String subject, String file) {
+	private static void doSendHTML(String email, String name, String path, String subject, String file) {
 		Session session = Session.getDefaultInstance(new Properties(), null);
 		try {
 			Message msg = new MimeMessage(session);
@@ -51,6 +52,7 @@ public class Notifications {
 					StandardCharsets.UTF_8);
 			log.info("ola");
 			data = data.replaceAll(Pattern.quote("$name"), name);
+			data = data.replaceAll(Pattern.quote("$path"), path);
 			Multipart multi = new MimeMultipart();
 			MimeBodyPart html = new MimeBodyPart();
 			html.setContent(data, "text/html");

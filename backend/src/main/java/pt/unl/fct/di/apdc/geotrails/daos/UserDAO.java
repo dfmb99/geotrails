@@ -58,7 +58,7 @@ public class UserDAO implements DAO {
 		this.address = dto.getAddress();
 		this.dob = dto.getDateOfBirth();
 		this.role = 1;
-		this.start = Utils.toString(LocalDateTime.now());
+		this.start = Long.toString(System.currentTimeMillis());
 		this.uuids = new HashSet<>();
 		this.photo = null;
 		this.confirmed = false;
