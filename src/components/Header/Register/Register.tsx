@@ -267,7 +267,6 @@ const Register: FC<IProps> = (props) => {
         let upd_dateOfBirthValid = formValid.dateOfBirthValid;
 
 
-
         /*USERNAME VALIDATION*/
         if (validForm.username === '') {
             upd_usernameValid = false;
@@ -316,9 +315,6 @@ const Register: FC<IProps> = (props) => {
         else {
             upd_passwordValid = true;
             fieldValidationErrors.password = props.idiom.passEval[res];
-
-
-
 
         }
 
