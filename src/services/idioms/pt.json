@@ -36,11 +36,7 @@
         "weakPass" : "Palavra passe deve conter: mínimo 6 caracteres, números e letras maiúsculas",
         "strongPass": "Palavra passe forte",
         "wrongConfirmation": "As palavras-passe não coincidem!",
-        "invalidBirth" : "A data de nascimento não pode ser no futuro",
-        "weak": "fraca",
-        "ok": "moderada",
-        "strong": "forte",
-        "veryStrong": "muito forte"
+        "invalidBirth" : "A data de nascimento não pode ser no futuro"
     },
     "docs": {
         "title": "Documentação",
@@ -107,7 +103,12 @@
         "delete": "Apagar Conta",
         "deleted":"Conta Eliminada",
         "changePic": "Alterar foto de perfil",
-        "choosePic": "Selecionar foto"
+        "choosePic": "Selecionar foto,",
+        "cancel": "Cancelar",
+        "sure": "Quer mesmo apagar a sua conta?",
+        "confDelete": "Apagar",
+        "badConfirm": "As palavras-passe não coincidem!",
+        "wrongPass": "Palavra-passe errada"
     },
     "path": {
         "title" : "Título",
@@ -152,7 +153,7 @@
         "confirmation": "Confirme palavra-passe",
         "password": "Palavra-passe nova",
         "success": "A sua password foi mudada com sucesso!",
-        "text": "Para redefinir a sua password preencha os campos abaixo. Para garantir que não se esquce tente escolher algo simples de lembrar mas que ao mesmo tempo seja seguro. Bem vindo de volta!"
+        "text": "Para redefinir a sua password preencha os campos abaixo. Para garantir que não se esquece tente escolher algo simples de lembrar mas que ao mesmo tempo seja seguro. Bem vindo de volta!"
     },
     "admin": {
         "welcome": "Bem vindo à Administração",
