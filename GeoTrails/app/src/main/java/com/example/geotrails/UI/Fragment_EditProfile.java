@@ -111,6 +111,7 @@ public class Fragment_EditProfile extends Fragment {
                 address.setFocusable(false);
                 country.setFocusable(false);
                 imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
+                editProfile();
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
@@ -233,38 +234,34 @@ public class Fragment_EditProfile extends Fragment {
 
         String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.GET, userEncoded, headers, UserUtil.class);
+        EditText email = mView.findViewById(R.id.emailValue);
+        EditText phone = mView.findViewById(R.id.phoneValue);
+        EditText city = mView.findViewById(R.id.cityValue);
+        EditText district = mView.findViewById(R.id.districtValue);
+        EditText address = mView.findViewById(R.id.addressValue);
+        EditText country = mView.findViewById(R.id.countryValue);
+        UserUtil u = new UserUtil();
+        if(email.getText().toString() != "")
+            u.setEmail(email.getText().toString());
+        if(phone.getText().toString() != "")
+            u.setCellPhone(phone.getText().toString());
+        if(city.getText().toString() != "")
+            u.setCity(city.getText().toString());
+        if(district.getText().toString() != "")
+            u.setDistrict(district.getText().toString());
+        if(address.getText().toString() != "")
+            u.setAddress(address.getText().toString());
+        if(country.getText().toString() != "")
+            u.setCountry(country.getText().toString());
+
+        MyTaskParams params = new MyTaskParams("/rest/user/update/", HttpMethod.PUT, userEncoded, u, headers, UserUtil.class);
 
         try {
             ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
-
-                TextView username = mView.findViewById(R.id.username);
-                EditText email = mView.findViewById(R.id.emailValue);
-                EditText phone = mView.findViewById(R.id.phoneValue);
-                EditText city = mView.findViewById(R.id.cityValue);
-                EditText district = mView.findViewById(R.id.districtValue);
-                EditText address = mView.findViewById(R.id.addressValue);
-                EditText country = mView.findViewById(R.id.countryValue);
-                TextView memberSince = mView.findViewById(R.id.dateRegistValue);
-
-                UserUtil u = r.getBody();
-
-                username.setText(u.getUsername());
-                email.setHint(u.getEmail());
-                phone.setHint(u.getPhone());
-                city.setHint(u.getCity());
-                district.setHint(u.getDistrict());
-                address.setHint(u.getAddress());
-                country.setHint(u.getCountry());
-
-                long timestamp = u.getStart();
-                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-                String dateStr = sdf.format(timestamp);
-
-                memberSince.setText(dateStr);
-
+                Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
+                showUserDetails();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
