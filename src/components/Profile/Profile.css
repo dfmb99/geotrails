@@ -106,3 +106,7 @@
 .my-profile-wrapper .profile-menu-wrapper .profile-menu .buttons-wrapper >* {
     text-align: center;
 }
+
+.confirm-delete-buttons >*{
+    width: 50%;
+}

@@ -15,6 +15,22 @@ import './Profile.css'
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
 
+interface IFormError {
+    old: string;
+    pwd: string;
+    confirm: string;
+}
+interface IFormValid {
+    old:boolean
+    pwd: boolean;
+    confirm: boolean;
+}
+interface IFormFocus {
+    old:boolean;
+    pwd: boolean;
+    confirm: boolean;
+}
+
 
 const Profile: FC<IProps> = (props) => {
 
@@ -68,7 +84,10 @@ const Profile: FC<IProps> = (props) => {
     const [passChange, setPassChange] = useState<boolean>(false)
     const [newPassword, setNewPassword] = useState<PasswordChanger>({username: '', old: '', pwd: ''})
     const [newPic, setNewPic] = useState<boolean>(false)
-    const [feedback, setFeedback] = useState({pwd: ' ', confirm: '  '})
+    const [feedback, setFeedback] = useState<IFormError>({old: ' ', pwd: ' ', confirm: '  '})
+    const [passValid, setPassValid] = useState<IFormValid>({old: false, pwd: false, confirm: false})
+    const [passFocus, setPassFocus] = useState<IFormFocus>({old: false, pwd: false, confirm: false})
+
     const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
 
     const snackbarCallbackFunction = useCallback(
@@ -82,7 +101,9 @@ const Profile: FC<IProps> = (props) => {
         setIsTimeout(false)
         setPassChange(false)
         //     setNewPassword({newPwd: '', old: ''})
-        setFeedback({pwd: ' ', confirm: ' '})
+        setFeedback({old: '',pwd: ' ', confirm: ' '})
+        setPassFocus({old: false, pwd: false, confirm: false})
+        setPassValid({old: false, pwd: false, confirm: false})
         props.history.push('/')
     }
 
@@ -201,27 +222,37 @@ const Profile: FC<IProps> = (props) => {
             )
     }
 
+
     const setConfirm = (event: any) => {
         let fieldValidationErrors = feedback;
         let pwd = event.target.value as string
         if (pwd !== newPassword.pwd) {
-            setFeedback({...feedback, confirm: 'doesnt match'})
-            fieldValidationErrors.pwd = 'dont match'
-        } else
+            setPassFocus({...passFocus, confirm: true})
+            setPassValid({...passValid, confirm: false})
+            fieldValidationErrors.confirm = props.idiom.profile.badConfirm
+            setFeedback({...feedback, confirm: props.idiom.profile.badConfirm})
+        } else {
             setFeedback({...feedback, confirm: ' '})
+            setPassFocus({...passFocus, confirm: false})
+            setPassValid({...passValid, confirm: true})
+        }
     }
 
     const setPwd = (event: any) => {
         let fieldValidationErrors = feedback;
-
         let pwd = event.target.value as string
         let res = checker.evaluate(pwd).valueOf()
         setFeedback({...feedback, pwd: props.idiom.passEval[res]})
+        fieldValidationErrors.pwd = props.idiom.passEval[res];
         if (res >= 4) {
             setNewPassword({...newPassword, pwd: pwd, username: profile.username})
-            fieldValidationErrors.pwd = props.idiom.passEval[res];
-        } else
+            setPassFocus({...passFocus, pwd: false})
+            setPassValid({...passValid, pwd: true})
+        } else {
             setNewPassword({...newPassword, pwd: ''})
+            setPassFocus({...passFocus, pwd: true})
+            setPassValid({...passValid, pwd: false})
+        }
     }
 
     const close = (feedback: boolean) => {
@@ -237,7 +268,9 @@ const Profile: FC<IProps> = (props) => {
             )
         }
         // reset
-        setFeedback({pwd: ' ', confirm: '  '})
+        setFeedback({old: '',pwd: ' ', confirm: ' '})
+        setPassFocus({old: false, pwd: false, confirm: false})
+        setPassValid({old: false, pwd: false, confirm: false})
         setNewPassword({username: '', old: '', pwd: ''})
         setPassChange(false)
     }
@@ -305,9 +338,9 @@ const Profile: FC<IProps> = (props) => {
 
                             {deletedInfo == true ?
                                 <div className='confirm-delete-buttons'>
-                                    <>
+                                    <>{props.idiom.profile.sure}
                                         <button type='reset' className="delete-button"
-                                                onClick={delProfile}>{props.idiom.profile.delete}</button>
+                                                onClick={delProfile}>{props.idiom.profile.confDelete}</button>
                                         <button className="delete-button"
                                                 onClick={delHandler}>{props.idiom.profile.cancel}</button>
                                     </>
@@ -363,22 +396,32 @@ const Profile: FC<IProps> = (props) => {
                             <Form.Group controlId={OLD_PASSWORD}>
                                 <Form.Text className="text-muted">{props.idiom.profile.oldPass}</Form.Text>
                                 <Form.Control type="password" placeholder=''
-                                              onChange={(event: any) => setNewPassword({
-                                                  ...newPassword,
-                                                  old: event.target.value
-                                              })}/>
+                                              onChange={(event: any) =>  setNewPassword(
+                                                  {...newPassword, old: event.target.value})}
+                                              isValid={passValid.old}
+                                              isInvalid={passFocus.old && !passValid.old}/>
+                                <Form.Control.Feedback type="invalid">{feedback.old}</Form.Control.Feedback>
+                                <Form.Control.Feedback type="valid">{feedback.old}</Form.Control.Feedback>
                             </Form.Group>
                             <Form.Group controlId={PASSWORD}>
                                 <Form.Text className="text-muted">{props.idiom.profile.password}</Form.Text>
                                 <Form.Control type="password" placeholder=''
-                                              onChange={(event: any) => setPwd(event)}/>
+                                              onChange={(event: any) => setPwd(event)}
+                                              isValid={passValid.pwd}
+                                              isInvalid={passFocus.pwd && !passValid.pwd}/>
+
                                 <Form.Control.Feedback type="invalid">{feedback.pwd}</Form.Control.Feedback>
-                                <Form.Control.Feedback type="valid">!!!!!!</Form.Control.Feedback>
+                                <Form.Control.Feedback type="valid">{feedback.pwd}</Form.Control.Feedback>
                             </Form.Group>
                             <Form.Group controlId={PASS_CONFIRM}>
                                 <Form.Text className="text-muted">{props.idiom.profile.confirmation}</Form.Text>
                                 <Form.Control type="password" placeholder=''
-                                              onChange={(event: any) => setConfirm(event)}/>
+                                              onChange={(event: any) => setConfirm(event)}
+                                              isValid={passValid.confirm}
+                                              isInvalid={passFocus.confirm && !passValid.confirm}/>
+
+                                <Form.Control.Feedback type="invalid">{feedback.confirm}</Form.Control.Feedback>
+                                <Form.Control.Feedback type="valid">{feedback.confirm}</Form.Control.Feedback>
                             </Form.Group>
                         </DialogContent>
                         <DialogActions>
