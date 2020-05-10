@@ -65,7 +65,7 @@ public class Activity_CompleteRegist extends Activity {
             public void onClick(View v) {
                 TimerTask.blockButton(complete, 3000);
                 TimerTask.blockText(skip, 3000);
-                newProfile.addOpcionalFields(phone, city, district, country, address, birthDate, null);
+                newProfile.addOptionalFields(phone, city, district, address, birthDate, null);
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);
                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -78,7 +78,7 @@ public class Activity_CompleteRegist extends Activity {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(Activity_CompleteRegist.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
-                        Intent myIntent = new Intent(v.getContext(), Fragment_Profile.class);
+                        Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
                         myIntent.putExtra("username", newProfile.getUsername());
                         startActivityForResult(myIntent, 0);
                     } else {
@@ -96,7 +96,7 @@ public class Activity_CompleteRegist extends Activity {
             public void onClick(View v) {
                 TimerTask.blockButton(complete, 3000);
                 TimerTask.blockText(skip, 3000);
-                newProfile.addOpcionalFields(phone, city, district, country, address, birthDate, null);
+                newProfile.addOptionalFields(phone, city, district, address, birthDate, null);
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);
                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -108,7 +108,7 @@ public class Activity_CompleteRegist extends Activity {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(Activity_CompleteRegist.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
-                        Intent myIntent = new Intent(v.getContext(), Fragment_Profile.class);
+                        Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
                         myIntent.putExtra("username", newProfile.getUsername());
                         startActivityForResult(myIntent, 0);
                     } else {

@@ -3,6 +3,7 @@ package com.example.geotrails.UI;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -16,6 +17,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
@@ -23,12 +25,15 @@ import com.example.geotrails.R;
 import com.example.geotrails.Utils.UserUtil;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.io.InputStream;
+import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Collections;
@@ -61,16 +66,17 @@ public class Fragment_Profile extends Fragment {
 
             if (r.getStatusCode().value() == 200) {
 
+                ImageView avatar = mView.findViewById(R.id.userAvatar);
                 TextView username = mView.findViewById(R.id.username);
                 TextView email = mView.findViewById(R.id.emailValue);
                 TextView phone = mView.findViewById(R.id.phoneValue);
                 TextView city = mView.findViewById(R.id.cityValue);
                 TextView district = mView.findViewById(R.id.districtValue);
                 TextView address = mView.findViewById(R.id.addressValue);
-                TextView country = mView.findViewById(R.id.countryValue);
                 TextView memberSince = mView.findViewById(R.id.dateRegistValue);
 
                 UserUtil u = r.getBody();
+                Picasso.with(getActivity()).load("https://cdn.mos.cms.futurecdn.net/QjuZKXnkLQgsYsL98uhL9X-650-80.jpg").placeholder(R.drawable.profile_picture).into(avatar);
 
                 username.setText(u.getUsername());
                 email.setText(u.getEmail());
@@ -78,7 +84,6 @@ public class Fragment_Profile extends Fragment {
                 city.setText(u.getCity());
                 district.setText(u.getDistrict());
                 address.setText(u.getAddress());
-                country.setText(u.getCountry());
 
                 long timestamp = u.getStart();
                 SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
@@ -96,5 +101,6 @@ public class Fragment_Profile extends Fragment {
         }
         return mView;
     }
+
 }
 

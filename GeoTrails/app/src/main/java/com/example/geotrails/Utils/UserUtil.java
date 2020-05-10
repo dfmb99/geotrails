@@ -14,12 +14,12 @@ public class UserUtil implements Serializable {
     private String district;
     private String address;
     private String dateOfBirth;
-    private String country;
     private String photo;
     private long start;
     private int role;
 
-    public UserUtil() { }
+    public UserUtil() {
+    }
 
     public UserUtil(String username, String name, String email, String pwd) {
         this.username = username;
@@ -52,15 +52,11 @@ public class UserUtil implements Serializable {
         this.address = address;
     }
 
-    public void setCountry(String country) {
-        this.country = country;
-    }
 
-    public void addOpcionalFields(String phone, String city, String district, String country, String address, String birthDate, String photo) {
+    public void addOptionalFields(String phone, String city, String district, String address, String birthDate, String photo) {
         this.phone = phone;
         this.city = city;
         this.district = district;
-        this.country = country;
         this.address = address;
         this.dateOfBirth = birthDate;
         this.photo = photo;
@@ -98,14 +94,12 @@ public class UserUtil implements Serializable {
         return this.dateOfBirth;
     }
 
-    public String getCountry() {
-        return this.country;
-    }
-
     public Long getStart() {
         return this.start;
     }
 
-    public String getPhoto(){return this.photo;}
+    public String getPhoto() {
+        return this.photo;
+    }
 
 }

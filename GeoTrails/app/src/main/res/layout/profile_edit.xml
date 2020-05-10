@@ -8,6 +8,7 @@
     tools:context=".UI.Fragment_EditProfile">
 
     <ImageView
+        android:src="@drawable/profile_picture"
         android:id="@+id/userAvatar"
         android:layout_width="123dp"
         android:layout_height="112dp"
@@ -208,50 +209,19 @@
         tools:ignore="MissingConstraints" />
 
     <TextView
-        android:id="@+id/country"
-        android:layout_width="wrap_content"
-        android:layout_height="35dp"
-        android:layout_marginStart="52dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="47dp"
-        android:text="Country"
-        android:textColor="@color/white"
-        app:layout_constraintEnd_toStartOf="@+id/countryValue"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/address"
-        tools:ignore="MissingConstraints" />
-
-    <EditText
-        android:id="@+id/countryValue"
-        android:layout_width="160dp"
-        android:layout_height="35dp"
-        android:layout_marginStart="148dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="103dp"
-        android:hint="country"
-        android:text=""
-        android:textColor="@color/white"
-        android:textColorHint="@color/LightGrey"
-        android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/addressValue"
-        tools:ignore="MissingConstraints" />
-
-    <TextView
         android:id="@+id/dateRegist"
         android:layout_width="wrap_content"
         android:layout_height="35dp"
         android:layout_marginStart="52dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="6dp"
-        android:layout_marginBottom="108dp"
+        android:layout_marginBottom="159dp"
         android:text="Member since"
         android:textColor="@color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/dateRegistValue"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/country"
+        app:layout_constraintTop_toBottomOf="@+id/address"
         tools:ignore="MissingConstraints" />
 
     <TextView
@@ -261,18 +231,21 @@
         android:layout_marginStart="148dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="103dp"
+        android:layout_marginBottom="159dp"
         android:textColorHint="@color/LightGrey"
         android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/countryValue"
+        app:layout_constraintTop_toBottomOf="@+id/addressValue"
         tools:ignore="MissingConstraints" />
 
     <Button
         android:id="@+id/deleteAccountButton"
         android:layout_width="160dp"
         android:layout_height="25dp"
+        android:layout_marginTop="90dp"
         android:layout_marginBottom="44dp"
         android:background="@drawable/button_round_red"
         android:text="Delete Account"
@@ -281,6 +254,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.57"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dateRegistValue" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

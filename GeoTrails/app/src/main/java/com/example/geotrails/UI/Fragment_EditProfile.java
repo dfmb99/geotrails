@@ -73,7 +73,6 @@ public class Fragment_EditProfile extends Fragment {
         EditText city = mView.findViewById(R.id.cityValue);
         EditText district = mView.findViewById(R.id.districtValue);
         EditText address = mView.findViewById(R.id.addressValue);
-        EditText country = mView.findViewById(R.id.countryValue);
         switch (item.getItemId()) {
             case R.id.menu_edit:
                 email.setFocusableInTouchMode(true);
@@ -81,13 +80,11 @@ public class Fragment_EditProfile extends Fragment {
                 city.setFocusableInTouchMode(true);
                 district.setFocusableInTouchMode(true);
                 address.setFocusableInTouchMode(true);
-                country.setFocusableInTouchMode(true);
                 email.setFocusable(true);
                 phone.setFocusable(true);
                 city.setFocusable(true);
                 district.setFocusable(true);
                 address.setFocusable(true);
-                country.setFocusable(true);
                 imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY);
                 action.findItem(R.id.menu_edit).setVisible(false);
                 action.findItem(R.id.menu_save).setVisible(true);
@@ -103,13 +100,11 @@ public class Fragment_EditProfile extends Fragment {
                 city.setFocusableInTouchMode(false);
                 district.setFocusableInTouchMode(false);
                 address.setFocusableInTouchMode(false);
-                country.setFocusableInTouchMode(false);
                 email.setFocusable(false);
                 phone.setFocusable(false);
                 city.setFocusable(false);
                 district.setFocusable(false);
                 address.setFocusable(false);
-                country.setFocusable(false);
                 imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
                 editProfile();
                 return true;
@@ -191,7 +186,6 @@ public class Fragment_EditProfile extends Fragment {
                 EditText city = mView.findViewById(R.id.cityValue);
                 EditText district = mView.findViewById(R.id.districtValue);
                 EditText address = mView.findViewById(R.id.addressValue);
-                EditText country = mView.findViewById(R.id.countryValue);
                 TextView memberSince = mView.findViewById(R.id.dateRegistValue);
 
                 UserUtil u = r.getBody();
@@ -202,7 +196,6 @@ public class Fragment_EditProfile extends Fragment {
                 city.setHint(u.getCity());
                 district.setHint(u.getDistrict());
                 address.setHint(u.getAddress());
-                country.setHint(u.getCountry());
 
                 long timestamp = u.getStart();
                 SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
@@ -239,7 +232,6 @@ public class Fragment_EditProfile extends Fragment {
         EditText city = mView.findViewById(R.id.cityValue);
         EditText district = mView.findViewById(R.id.districtValue);
         EditText address = mView.findViewById(R.id.addressValue);
-        EditText country = mView.findViewById(R.id.countryValue);
         UserUtil u = new UserUtil();
         if(email.getText().toString() != "")
             u.setEmail(email.getText().toString());
@@ -251,10 +243,8 @@ public class Fragment_EditProfile extends Fragment {
             u.setDistrict(district.getText().toString());
         if(address.getText().toString() != "")
             u.setAddress(address.getText().toString());
-        if(country.getText().toString() != "")
-            u.setCountry(country.getText().toString());
 
-        MyTaskParams params = new MyTaskParams("/rest/user/update/", HttpMethod.PUT, userEncoded, u, headers, UserUtil.class);
+        MyTaskParams params = new MyTaskParams("/rest/user/update/", HttpMethod.PUT, null, u, headers, UserUtil.class);
 
         try {
             ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
