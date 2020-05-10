@@ -37,6 +37,7 @@
     margin-top: 10vh ;
     max-height: 20vh;
     max-width: 15vw;
+    transform: scale(1.8);
 }
 
 .buttons-wrapper {
