@@ -8,7 +8,6 @@
     tools:context=".UI.Fragment_EditProfile">
 
     <ImageView
-        android:src="@drawable/profile_picture"
         android:id="@+id/userAvatar"
         android:layout_width="123dp"
         android:layout_height="112dp"
@@ -21,7 +20,7 @@
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/user_avatar"
+        android:src="@drawable/profile_picture"
         tools:ignore="MissingConstraints" />
 
     <TextView

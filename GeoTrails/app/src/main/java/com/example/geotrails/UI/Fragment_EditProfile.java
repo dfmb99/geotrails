@@ -32,6 +32,7 @@ import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.maps.MapView;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -180,6 +181,7 @@ public class Fragment_EditProfile extends Fragment {
 
             if (r.getStatusCode().value() == 200) {
 
+                ImageView avatar = mView.findViewById(R.id.userAvatar);
                 TextView username = mView.findViewById(R.id.username);
                 EditText email = mView.findViewById(R.id.emailValue);
                 EditText phone = mView.findViewById(R.id.phoneValue);
@@ -189,6 +191,8 @@ public class Fragment_EditProfile extends Fragment {
                 TextView memberSince = mView.findViewById(R.id.dateRegistValue);
 
                 UserUtil u = r.getBody();
+
+                Picasso.with(avatar.getContext()).load(u.getPhoto()).into(avatar);
                 username.setText(u.getUsername());
                 email.setHint(u.getEmail());
                 phone.setHint(u.getPhone());

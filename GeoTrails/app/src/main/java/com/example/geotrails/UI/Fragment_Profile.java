@@ -66,7 +66,6 @@ public class Fragment_Profile extends Fragment {
 
             if (r.getStatusCode().value() == 200) {
 
-                ImageView avatar = mView.findViewById(R.id.userAvatar);
                 TextView username = mView.findViewById(R.id.username);
                 TextView email = mView.findViewById(R.id.emailValue);
                 TextView phone = mView.findViewById(R.id.phoneValue);
@@ -76,7 +75,10 @@ public class Fragment_Profile extends Fragment {
                 TextView memberSince = mView.findViewById(R.id.dateRegistValue);
 
                 UserUtil u = r.getBody();
-                Picasso.with(getActivity()).load("https://cdn.mos.cms.futurecdn.net/QjuZKXnkLQgsYsL98uhL9X-650-80.jpg").placeholder(R.drawable.profile_picture).into(avatar);
+
+                String imageUri = "https://i.imgur.com/tGbaZCY.jpg";
+                ImageView avatar = mView.findViewById(R.id.userAvatar);
+                Picasso.with(avatar.getContext()).load(imageUri).into(avatar);
 
                 username.setText(u.getUsername());
                 email.setText(u.getEmail());
