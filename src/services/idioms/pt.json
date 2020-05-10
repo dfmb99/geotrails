@@ -111,7 +111,7 @@
         "desc" : "Descrição",
         "titleBar": "Exemplo: Visita ao parque natural da Arrábida",
         "descBar" : "Descreva o seu percurso (máx 500 carateres)",
-        "submit" : "Submeter"
+        "submit" : "Submeter",
         "delete": "Apagar conta",
         "deleted":"Conta Eliminada",
         "cancel": "Cancelar",

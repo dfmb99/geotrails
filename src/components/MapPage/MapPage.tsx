@@ -78,7 +78,7 @@ const MapPage : FC<IProps> = (props)=> {
                   <Form>
                       <Form.Group controlId={TITLE}>
                           <Form.Label>{props.idiom.path.title}</Form.Label>
-                          <Form.Control type="username" placeholder={props.idiom.path.titleBar}
+                          <Form.Control type="username" maxLength = {12} placeholder={props.idiom.path.titleBar}
                                         onChange={(event: any) => checkValidity(event)}/>
                       </Form.Group>
                       <Form.Group controlId={DESCRIPTION}>
