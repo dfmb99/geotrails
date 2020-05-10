@@ -3,6 +3,8 @@ package com.example.geotrails.UI;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Resources;
+import android.graphics.Color;
 import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
@@ -12,10 +14,12 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
@@ -31,6 +35,9 @@ import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.maps.model.PolygonOptions;
+import com.google.android.gms.maps.model.Polyline;
+import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.gson.JsonObject;
@@ -122,6 +129,13 @@ public class Fragment_Trail extends Fragment implements OnMapReadyCallback {
                     avgY += i.longitude;
                     ciclo++;
                 }
+
+                PolylineOptions polylineOptions = new PolylineOptions().addAll(trail.getPoints())
+                        .color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
+                        .width(5f)
+                        .clickable(true);
+                mMap.addPolyline(polylineOptions);
+
                 avgX /= ciclo;
                 avgY /= ciclo;
 
