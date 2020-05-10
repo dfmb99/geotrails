@@ -27,8 +27,9 @@ const MapPage : FC<IProps> = (props)=> {
     const [validForm, setValidForm] = useState<PathForm>({title: '', desc: ''})
 
     const handleClick = (event:ClickEventValue) =>{
-        setPath({...path,points:[...path.points,{lat : event.lat , lng:event.lng}]});
-        console.log(path);
+        if(path.points.length < 2)
+            setPath({...path,points:[...path.points,{lat : event.lat , lng:event.lng}]});
+
     }
     /*
     const close = (feedback: any) => {
@@ -37,6 +38,10 @@ const MapPage : FC<IProps> = (props)=> {
         setValidForm({title: '', desc: ''})
         setHasChanged({title: false, desc: false})
     }*/
+    const handleMarker = (index: number)=>{
+        path.points.splice(index,1);
+        setPath({...path,points:path.points})
+    }
 
     const onKeyPress = (event: any) => {
         if (event.key === 'Enter' && validForm.title !== '' && validForm.desc !== '')
@@ -95,7 +100,7 @@ const MapPage : FC<IProps> = (props)=> {
               </div>
 
 
-        <div style={{ height: '100vh', width: '100%' }}>
+        <div style={{ height: '100vh', width: '90%', marginLeft: '10vh',border:'4.5px solid #3e8e41'}}>
             <GoogleMapReact
                 bootstrapURLKeys={{ key: GeneralServices.apiKeys.mapsJs}}
                 defaultCenter={{lat:38.767130, lng:-9.101929}}
@@ -103,8 +108,9 @@ const MapPage : FC<IProps> = (props)=> {
                 onClick={(event:ClickEventValue) => handleClick(event)}
             >
 
-                {path.points.map((p)=>(
-                    <Marker lat = {p.lat} lng = {p.lng}/>
+                {path.points.map((p,index)=>(
+                    <Marker lat = {p.lat} lng = {p.lng}
+                    onClick={()=> handleMarker(index)}/>
                 ))}
 
             </GoogleMapReact>

@@ -18,6 +18,7 @@ import GeneralServices from "./services/GeneralServices.json"
 import ChangePassword from "./components/ChangePassword/ChangePassword";
 import Backoffice from "./components/Backoffice/Backoffice";
 import Admin from "./components/Admin/Admin";
+import Paths from "./components/Paths/Paths";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -89,6 +90,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route exact path={GeneralServices.paths.backoffice} render={(props) => <Backoffice {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>} />
+                    <Route exact path={GeneralServices.paths.pathpage} render={(props) => <Paths {...props}/>}/>
                     <Route component={NotFound} />
                 </Switch>
             </main>
