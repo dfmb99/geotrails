@@ -1,0 +1,55 @@
+.mapPage-modal-wrapper {
+
+}
+
+
+
+.mapPage-modal-wrapper .mapPage-modal-header-wrapper .mapPage-modal-title {
+    font-family: "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+    color: white;
+    font-size: 2.5vmax;
+    font-weight: bold;
+    padding: 1% 0 0 3%;
+    width: 20%;
+}
+
+.mapPage-modal-wrapper .mapPage-modal-header-wrapper .mapPage-modal-cross {
+    width: 10%;
+    margin-left: 65%;
+    font-size: 3vmax;
+    margin-top: 0.5vmax;
+    color: white;
+    cursor: pointer;
+}
+
+.mapPage-modal-wrapper .mapPage-modal-header-wrapper .mapPage-modal-cross:hover {
+    transform: scale(1.1);
+    font-weight: bold;
+}
+
+.mapPage-modal-wrapper .mapPage-modal-inputs-wrapper {
+    width: 50%;
+    padding: 3% 0 0 3%;
+}
+
+.mapPage-modal-wrapper .mapPage-buttons-wrapper {
+    padding: 0 0 0 3%;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+    justify-content: space-evenly;
+}
+
+.mapPage-modal-wrapper .mapPage-buttons-wrapper > * {
+    margin: 0 0 3% 0;
+    width: 30%;
+}
+
+

@@ -1,3 +1,5 @@
+
+
 export interface User {
     username: string
     name: string
@@ -45,4 +47,22 @@ export interface RegisterForm {
     district?: string
     address?: string
     dateOfBirth?: string
+}
+export interface LatLng{
+    lat : number
+    lng : number
+}
+export interface Path{
+    id?:number
+    owner: string
+    description?: string
+    euclidean?: number
+    diff?: number
+    title:string
+    topics:string[]
+    points:LatLng[]
+}
+export interface PathForm{
+    title:string
+    desc:string
 }

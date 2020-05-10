@@ -88,5 +88,12 @@
         "retHome": "Esperamos vê-lo em breve!",
         "delete": "Apagar Conta",
         "deleted":"Conta Eliminada"
+    },
+    "path": {
+        "title" : "Título",
+        "desc" : "Descrição",
+        "titleBar": "Exemplo: Visita ao parque natural da Arrábida",
+        "descBar" : "Descreva o seu percurso (máx 500 carateres)",
+        "submit" : "Submeter"
     }
 }

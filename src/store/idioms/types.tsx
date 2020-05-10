@@ -42,5 +42,10 @@ export interface Idiom {
         password : string
         login : string
         insert : string
+    },
+    paths:{
+        title:string
+        desc : string
     }
+
 }
