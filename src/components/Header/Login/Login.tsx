@@ -4,19 +4,19 @@ import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import {LoginForm} from "../../../http/httpTypes";
 import {loginUser} from "../../../http/http";
 import "./Login.css";
-import { Modal, Button, Form, InputGroup } from 'react-bootstrap';
-
-import {MdClose} from "react-icons/all";
+import {Button, Form, Modal} from 'react-bootstrap';
 
 interface IProps extends IdiomProps {
     opened: boolean
     callback: any
 }
+
 interface Changed {
     username: boolean
     password: boolean
 }
-const Login : FC<IProps> = (props) => {
+
+const Login: FC<IProps> = (props) => {
 
     const NAME = "NAME_GROUP"
     const PASSWORD = "PASSWORD_GROUP"
@@ -52,7 +52,7 @@ const Login : FC<IProps> = (props) => {
         )
     }
 
-    const checkValidity = (event : any) =>{
+    const checkValidity = (event: any) => {
         event.preventDefault()
         event.stopPropagation()
         const input = event.currentTarget
@@ -79,35 +79,40 @@ const Login : FC<IProps> = (props) => {
         if (event.key === 'Enter' && validForm.username !== '' && validForm.password !== '')
             submit()
     }
-  return (
-      <Modal show={open} onHide={() => close(false)}
-              onKeyPress={(event: any) => onKeyPress(event)}>
-          <Modal.Header>{props.idiom.login.title}</Modal.Header>
-          <Modal.Body>
-              <div className = 'login-modal-inputs-wrapper'>
-              <Form>
-              <Form.Group controlId={NAME}>
-                  <Form.Label>Username</Form.Label>
-                  <Form.Control type="username" placeholder={props.idiom.login.insert}
-                                onChange={(event: any) => checkValidity(event)}/>
-              </Form.Group>
-              <Form.Group controlId={PASSWORD}>
-                  <Form.Label>{props.idiom.login.password}</Form.Label>
-                  <Form.Control type="password" placeholder={props.idiom.login.password}
-                                onChange={(event: any) => checkValidity(event)}/>
-              </Form.Group>
-          </Form>
-              </div>
-          </Modal.Body>
-          <Modal.Footer>
-              <div className = 'login-buttons-wrapper'>
-              <Button  type="submit" onClick = {submit}>
-                  {props.idiom.login.login}
-            </Button>
-              </div>
-          </Modal.Footer>
-      </Modal>
-  );
+    return (
+        <Modal show={open} onHide={() => close(false)}
+               onKeyPress={(event: any) => onKeyPress(event)}>
+            <Modal.Header className='login-header'>{props.idiom.login.title}</Modal.Header>
+            <Modal.Body>
+                <div className='login-modal-inputs-wrapper'>
+                    <Form>
+                        <Form.Group controlId={NAME}>
+
+                            <Form.Text>{props.idiom.login.username}</Form.Text>
+                            <Form.Control type="username" placeholder={props.idiom.login.insert}
+                                          onChange={(event: any) => checkValidity(event)}/>
+                        </Form.Group>
+                        <Form.Group controlId={PASSWORD}>
+                            <Form.Text>{props.idiom.login.password} </Form.Text>
+                            <Form.Control type="password" placeholder={props.idiom.login.password}
+                                          onChange={(event: any) => checkValidity(event)}/>
+                            <span onClick={() => close('forgot')} style={
+                                {color: 'dodgerblue', textDecoration: 'underline', cursor: 'pointer', fontSize: 'small'}
+                            }>{props.idiom.login.forgot}</span>
+                        </Form.Group>
+                    </Form>
+
+                </div>
+            </Modal.Body>
+            <Modal.Footer>
+                <div className='login-buttons-wrapper'>
+                    <Button type="submit" onClick={submit}>
+                        {props.idiom.login.login}
+                    </Button>
+                </div>
+            </Modal.Footer>
+        </Modal>
+    );
 }
 
 

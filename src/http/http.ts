@@ -1,5 +1,6 @@
-import {LoginForm, RegisterForm} from "./httpTypes";
+import {LoginForm, PasswordChanger, ProfileForm, RegisterForm, User} from "./httpTypes";
 import axios from 'axios';
+import base64url from "base64url";
 
 
 const server = 'https://geotrails.oa.r.appspot.com/rest/';
@@ -9,8 +10,7 @@ function requestHeaders(auth: string | null, idioms: string) {
         headers: {
             'Content-Type': 'application/json',
             'Authorization': auth,
-            'Accept-Language': idioms,
-            'User-Agent' : 'web'
+            'Accept-Language': idioms
         }
     }
 }
@@ -38,8 +38,10 @@ export async function loginUser(data: LoginForm, idioms: string) {
 
 export async function getUser(auth: string, user: string, idioms: string) {
     try {
+        const user64 = base64url.encode(user)
+        console.log(user64)
         console.log(auth)
-        const result = await axios.get(server + 'user/' + user, requestHeaders(auth, idioms))
+        const result = await axios.get(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -58,16 +60,65 @@ export async function logoutUser(auth: string, idioms: string) {
 
 export async function deleteUser(auth: string, user: string, idioms: string) {
     try {
-        const result = await axios.delete(server  + 'user/' + user, requestHeaders(auth, idioms))
+        const user64 = base64url.encode(user)
+        const result = await axios.delete(server  + 'user/' + user64, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
     }
 }
 
-export async function updateUser(auth: string, data: RegisterForm,user: string, idioms: string) {
+export async function updateUser(auth: string, data: User, idioms: string) {
     try {
-        const result = axios.put(server + 'user/'+user, data, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/update/', data, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+
+export async function setPassword(auth: string, pwdData: PasswordChanger, idioms: string) {
+    try {
+        const result = axios.put(server + 'user/password/update/',pwdData, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function setProfilePic(auth: string, user: string, pic: FormData, idioms: string) {
+    try {
+        const user64 = base64url.encode(user)
+        const result = axios.post(server + 'user/pic/' + user64, pic, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function getUsers(auth: string, page: number, elements: number, idioms: string) {
+    try {
+        const result = axios.get(server + 'user/all?by=name&value=Matilde&page=0&size=15&order="name"', requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function getLogs(auth: string, page: number, elements: number, idioms: string) {
+    try {
+        const result = axios.get(server + 'system/logs?page=0&size=15&order="name"', requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function resetPassword(token: string, password: string) {
+    try {
+        const pwd64 = base64url.encode(password)
+        const result = axios.put(server + '/user/password/reset/' + token + '/' + pwd64, null, requestHeaders(null, "pt"))
         return result
     } catch (err) {
         throw err.response

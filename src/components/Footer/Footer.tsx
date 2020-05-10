@@ -11,7 +11,7 @@ const Footer: FC<IProps> = (props) => {
 
     return (
         <div className='wrapper-footer'>
-            <div className='footer-text'>Powered by Geogrammers.</div>
+            <div className='footer-text'>{props.idiom.footer}</div>
         </div>
     );
 }

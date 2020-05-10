@@ -2,11 +2,24 @@
     "header": {
         "title": "GeoTrails",
         "login": "Entrar",
-        "register": "Registar"
+        "register": "Registar",
+        "loggedIn": "Log in com sucesso!",
+        "exists": "Esse utilizador já existe...",
+        "notExists": "Esse utilizador não existe!",
+        "notFilled": "Preencha tudo por favor.",
+        "wrongPassword": "Password Errada...",
+        "forgotEmail": "Esqueceu-se da sua password...",
+        "forgotContent": "<span>Para repor a sua password, enviaremos-lhe um email. A partir desse email será redirecionado para uma página onde poderá repor a sua password.</span><br/><span style=\"color: red; font-weight: bold;\">Cuidado:</span><span> A partir do momento em que este email seja enviado, terá mesmo de fazer reset à sua password e a sua conta ficará bloqueada até então!</span>",
+        "forgotConfirm": "Confirmar",
+        "forgotCancel": "Cancelar",
+        "mailSent": "O email para definir a nova password foi enviado.",
+        "email": "Insira o email da sua conta",
+        "edited": "Conta editada com sucesso!"
     },
-    "footer" : "GeoTrails",
+    "footer" : "Powered by Geogrammers.",
     "register": {
         "title": "Registar",
+        "newAccount": "Criar Nova Conta",
         "username": "Nome de Utilizador",
         "email": "Email",
         "name": "Nome",
@@ -57,18 +70,20 @@
     },
     "login": {
         "title": "Entre na sua conta",
+        "username": "Nome de Utilizador",
         "user" : "username",
-        "insert" : "Insira o seu username",
+        "insert" : "Insira o seu Nome de Utilizador",
         "password" : "Password",
-        "login" : "Login"
-
+        "login" : "Login",
+        "forgot": "Esqueci-me da minha password..."
     },
     "idiom": "pt",
     "sidenav": {
         "home": "Página Inicial",
         "profile" : "Meu Perfil",
         "backoffice" : "Gestão de Sistema",
-        "paths" : "Os Meus Percursos"
+        "paths" : "Os Meus Percursos",
+        "admin": "Administração"
     },
     "profile": {
         "username": "Nome de Utilizador",
@@ -76,6 +91,7 @@
         "name": "Nome",
         "password": "Palavra-Passe",
         "confirmation": "Confirme palavra-passe",
+        "oldPass": "Palavra-Passe antiga",
         "phone": "Telefone",
         "cellphone": "Telemóvel",
         "city": "Cidade",
@@ -83,8 +99,9 @@
         "address": "Morada",
         "dateOfBirth": "Data de Nascimento",
         "login": "Sem sessão iniciada. Por favor, inicie sessão ou crie conta.",
-        "changePass": "Alterar Palavra-Passe",
+        "changePass": "Alterar palavra-passe",
         "save": "Guardar",
+        "saveChange": "Guardar alterações",
         "retHome": "Esperamos vê-lo em breve!",
         "delete": "Apagar Conta",
         "deleted":"Conta Eliminada"
@@ -95,5 +112,46 @@
         "titleBar": "Exemplo: Visita ao parque natural da Arrábida",
         "descBar" : "Descreva o seu percurso (máx 500 carateres)",
         "submit" : "Submeter"
+        "delete": "Apagar conta",
+        "deleted":"Conta Eliminada",
+        "cancel": "Cancelar",
+        "changePic": "Alterar foto de perfil",
+        "choosePic": "Selecione foto",
+        "logout": "Terminar sessão"
+    },
+    "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
+    "passEval": [
+        "Comum",
+        "Pequena",
+        "Insegura",
+        "Fraca",
+        "Ok",
+        "Moderada",
+        "Forte",
+        "Muito Forte"
+    ],
+    "allLogs": {
+        "title": "Todos os Logs",
+        "username": "Nome",
+        "ip": "IP",
+        "host": "Servidor",
+        "latlong": "Localização",
+        "city": "Cidade",
+        "country": "País",
+        "instant": "Instante",
+        "rowsPerPage": "Logs por Página"
+    },
+    "changepwd": {
+        "confirm": "Confirmar",
+        "confirmation": "Confirme palavra-passe",
+        "password": "Palavra-passe nova",
+        "success": "A sua password foi mudada com sucesso!",
+        "text": "Para redefinir a sua password preencha os campos abaixo. Para garantir que não se esquce tente escolher algo simples de lembrar mas que ao mesmo tempo seja seguro. Bem vindo de volta!"
+    },
+    "admin": {
+        "welcome": "Bem vindo à Administração",
+        "genStats": "Estatísticas",
+        "documentation": "Documentação"
+
     }
 }

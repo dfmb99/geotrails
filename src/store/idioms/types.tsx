@@ -10,6 +10,56 @@ export type SetIdiomType = SetIdiomAction
 export interface Idiom {
     footer:string
     idiom: string
+    confirm: string
+    admin: {
+        welcome: string
+        genStats: string
+        documentation: string
+    }
+    changepwd: {
+        confirm: string
+        confirmation: string
+        password: string
+        success: string
+        text: string
+    }
+    header: {
+        title: string,
+        login: string,
+        register: string
+        loggedIn: string
+        exists: string
+        notExists: string
+        notFilled: string
+        wrongPassword: string
+        mailSent: string
+        email: string
+    },
+    register: {
+        title: string
+        newAccount: string
+        username: string
+        email: string
+        name: string
+        password: string
+        confirmation: string
+        phone: string
+        cellphone: string
+        city: string
+        district: string
+        address: string
+        dateOfBirth: string
+        needed: string
+        invalidMail : string
+        weakPass : string
+        strongPass: string
+        wrongConfirmation: string
+        invalidBirth : string
+        weak: string
+        ok: string
+        strong: string
+        veryStrong: string
+    }
     docs: {
         title: string
         endpoints: string
@@ -38,6 +88,7 @@ export interface Idiom {
     },
     login:{
         title: string
+        username: string
         user: string
         password : string
         login : string
@@ -46,6 +97,39 @@ export interface Idiom {
     paths:{
         title:string
         desc : string
-    }
+    },
+
+
+    forgot: string
+
+    sidenav: {
+        home: string,
+        profile : string,
+        backoffice : string,
+        paths : string
+        admin: string
+    },
+    profile: {
+        username: string
+        email: string
+        name: string
+        password: string
+        confirmation: string
+        oldPass: string
+        phone: string
+        cellphone: string
+        city: string
+        district: string
+        address: string
+        dateOfBirth: string
+        login: string
+        changePass: string
+        save: string
+        retHome: string
+        delete: string
+        deleted: string
+        edited: string
+    },
+    passEval: string[]
 
 }

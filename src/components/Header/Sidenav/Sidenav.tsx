@@ -4,9 +4,11 @@ import {connect} from "react-redux";
 import {CSSProperties} from '@material-ui/styles';
 import {Drawer, IconButton, List, ListItem, ListItemIcon} from '@material-ui/core';
 import './Sidenav.css'
-import {MdMenu, MdAccountCircle, MdExplore} from "react-icons/md";
+import {MdMenu, MdAccountCircle, MdExplore, MdSecurity} from "react-icons/md";
 import {FaHome, FaTools} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
+import GeneralServices from './../../../services/GeneralServices.json'
+import {RiAdminLine} from "react-icons/all";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -46,29 +48,41 @@ const Sidenav: FC<IProps> = (props) => {
                 <div className='menu-wrapper'>
                     <List>
                         <div className='menu-navlink' >
-                            <ListItem button onClick={() => goto('/')}>
+                            <ListItem button onClick={() => goto(GeneralServices.paths.home)}>
                                 <ListItemIcon className='menu-link-icon'><FaHome/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.home}</span>
                             </ListItem>
                         </div><p/>
                         <div className='menu-navlink'>
-                            <ListItem button onClick={() => goto('/profile')}>
+                            <ListItem button onClick={() => goto(GeneralServices.paths.profile)}>
                                 <ListItemIcon className='menu-link-icon'><MdAccountCircle/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.profile}</span>
                             </ListItem>
                         </div><p/>
                         <div className='menu-navlink'>
-                            <ListItem button onClick={() => goto('/Map')}>
+                            <ListItem button onClick={() => goto(GeneralServices.paths.map)}>
                                 <ListItemIcon className='menu-link-icon'><MdExplore/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.paths}</span>
                             </ListItem>
                         </div><p/>
+
+                        {props.role == 3 ?
                             <div className='menu-navlink'>
                                 <ListItem button onClick={() => goto('/backoffice')}>
                                     <ListItemIcon className='menu-link-icon'><FaTools/></ListItemIcon>
                                     <span className='menu-link-text'>{props.idiom.sidenav.backoffice}</span>
                                 </ListItem>
                             </div>
+                             : null }                                                      
+
+                        {props.role == 4 ?
+                        <div className='menu-navlink' >
+                            <ListItem button onClick={() => goto('/Admin')}>
+                                <ListItemIcon className='menu-link-icon'><MdSecurity/></ListItemIcon>
+                                <span className='menu-link-text'>{props.idiom.sidenav.admin}</span>
+                            </ListItem>
+                        </div>
+                            : null}
 
                     </List>
                 </div>

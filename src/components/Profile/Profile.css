@@ -1,22 +1,26 @@
 .my-profile-wrapper {
     background-color: white;
-    height:100vh;
+    height:90vh;
 }
+
 
 .my-profile-wrapper .profile-menu-wrapper {
     background-color:transparent;
-    position: fixed;
     top: 0vh;
     left: 0vw;
     width: 25vw;
-    margin-top: 15vh;
-    height:100vh;
+    position: absolute;
+    margin-top: 17vh;
+    height: 100%;
+}
+.profile-menu-wrapper{
     text-align: center;
 }
 
 .profile-menu-wrapper .welcome-text{
     font-size: larger;
     font-weight: bold;
+    text-align: center;
 }
 
 .profile-menu{
@@ -29,19 +33,28 @@
     margin-top: 10vh ;
 }
 
+.profile-pic {
+    margin-top: 10vh ;
+    max-height: 20vh;
+    max-width: 15vw;
+    transform: scale(1.8);
+}
+
 .buttons-wrapper {
     margin-top: 10vh;
 }
 
-.buttons-wrapper .custom-file{
+.profile-menu-wrapper .profile-menu .buttons-wrapper .custom-file > * {
     text-align: left;
-    margin-left:2vw;
+    font-size: smaller;
 }
 
 
+
 .buttons-wrapper {
-   text-align: center;
+    text-align: center;
     width: auto;
+    margin-left:3vw;
 }
 
 
@@ -49,10 +62,46 @@
     width: 80%;
     font-weight: bold;
     font-size: medium;
-    margin-left: 6vw;
 }
 
-.displays-flex-wrapper{
+
+.displays-flex-wrapper {
     margin-left: 30vw;
+    margin-right: 5vw;
+
 }
 
+.displays-flex-wrapper  .update-button{
+
+}
+
+
+.displays-flex-wrapper  .update-button > * {
+    text-align: center;
+    color: black;
+    background-color: #ddd;
+    border-color: #3e8e41;
+    transition: 0.3s;
+    opacity: 1;
+    font-size: 2vh;
+
+}
+.displays-flex-wrapper .update-button:hover > *{
+    background-color: #3e8e41;
+    color: white;
+    opacity: 1;
+    font-size: 2vh;
+}
+.displays-flex-wrapper .update-button {
+    text-align: right;
+}
+
+@media(max-width: 1100px){
+    .my-profile-wrapper .profile-menu-wrapper {
+        text-align: center;
+    }
+
+}
+.my-profile-wrapper .profile-menu-wrapper .profile-menu .buttons-wrapper >* {
+    text-align: center;
+}

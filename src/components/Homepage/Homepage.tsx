@@ -12,7 +12,6 @@ interface IProps extends RouteComponentProps<any>, StoreProps {
 const Homepage : FC<IProps> = (props) => {
   return (
     <div className="homepage-wrapper">
-        <Button onClick={() => props.history.push('/endpoints')}>Endpoints</Button>
         <Button onClick={() => props.history.push('/types')}>Types</Button>
         <Button onClick={() => props.history.push('/map')}><MapOutlinedIcon/> Map</Button>
     </div>

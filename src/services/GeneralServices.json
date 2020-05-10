@@ -8,5 +8,13 @@
   },
   "apiKeys": {
     "mapsJs" : "AIzaSyBnzqBRgsVN1ttJyDaaCFV2HqEAndXUt9o"
+  },
+  "paths": {
+    "home": "/",
+    "admin": "/admin",
+    "map": "/map",
+    "profile": "/profile",
+    "confirm": "/confirm",
+    "reset": "/reset"
   }
 }

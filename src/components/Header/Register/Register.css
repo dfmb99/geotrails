@@ -17,7 +17,6 @@
 .register-modal-input-wrapper{
     width: 100%;
     padding: 3% 0 0 3%;
-    color: #1EB954;
     font-size: 3vm;
 }
 
@@ -32,6 +31,7 @@
  .register-button:hover > *{
     background-color: #3e8e41;
     color: white;
+     border-color: #3e8e41;
     opacity: 1;
 }
 
