@@ -133,7 +133,7 @@ public class UserService {
 	}
 
 	public UserDAO getUser(String username) {
-		Optional<UserDAO> user = repository.findById(username);
+		Optional<UserDAO> user = doGet(username);
 		if (user.isPresent()) {
 			log.info(got(USER, username));
 			UserDAO u = user.get();
@@ -186,7 +186,7 @@ public class UserService {
 		String uuid = tokenizer[0];
 		String username = tokenizer[1];
 		log.info(token + " : " + username);
-		UserDAO user = getUser(username);
+		UserDAO user = doGet(username).get();
 		if(!user.getUuids().contains(uuid))
 			throw new ForbiddenException("UUID not found.");
 		user.setHashedPassword(DigestUtils.sha512Hex(pwd));
@@ -197,7 +197,7 @@ public class UserService {
 
 	@Transactional
 	public Optional<UserDAO> updateEmail(EmailChangeDTO change, HttpServletRequest request) {
-		UserDAO user = getUser(change.getUsername());
+		UserDAO user = doGet(change.getUsername()).get();
 		user.setEmail(change.getEmail());
 		user.setConfirmed(false);
 		Notifications.resetEmail(change.getUsername(), user.getEmail(), request.getHeader(LANG));
@@ -216,7 +216,7 @@ public class UserService {
 
 	@Transactional
 	public Optional<Void> confirmEmail(String username) {
-		UserDAO user = getUser(username);
+		UserDAO user = doGet(username).get();
 		user.setConfirmed(true);
 		log.info(modified(USER, username));
 		repository.save(user);
@@ -246,5 +246,9 @@ public class UserService {
 			return new AsyncResult<Page<UserDAO>>(repository.findByRole(Integer.parseInt(value), pageable));
 		}
 		return null;
+	}
+	
+	private Optional<UserDAO> doGet(String username) {
+		return repository.findById(username);
 	}
 }
