@@ -1,73 +1,72 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {CSSProperties, FC, useState} from 'react';
+import {RouteComponentProps} from "react-router";
+import {IdiomProps, idiomToProps} from "../../store/appStore";
 import {connect} from "react-redux";
-import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
-import {RouteComponentProps, withRouter} from "react-router";
+import {Tab, Tabs, Typography} from "@material-ui/core";
+import GeneralStats from "./GeneralStats/GeneralStats";
+import {IoMdStats, TiDocument} from "react-icons/all";
 import './Admin.css'
-import { Nav, Button, Tab, Col, Row } from 'react-bootstrap';
-import AllUsers from "./AllUsers/AllUsers";
-import AllLogs from "./AllLogs/AllLogs";
+import Endpoints from "./Endpoints/Endpoints";
 
-interface IProps extends  RouteComponentProps<any>, StoreProps {
+interface IProps extends RouteComponentProps<any>, IdiomProps {
+
 }
 
+interface TabPanelProps {
+    children?: React.ReactNode,
+    index: number,
+    value: number
+}
+
+const TabStyle : CSSProperties = {
+    color: '#3e8e41',
+    outline: 'none'
+}
 
 const Admin: FC<IProps> = (props) => {
 
+    const [tab, setTab] = useState<number>(0)
 
+    const tabProps = (index: number) => {
+        return {
+            id: `scrollable-prevent-tab-${index}`,
+            'aria-controls': `scrollable-prevent-tabpanel-${index}`,
+        }
+    }
 
+    const changeTab = (event: React.ChangeEvent<{}>, newValue: number) => {
+        setTab(newValue)
+    }
 
+    const tabPanel = (properties: TabPanelProps) => {
+        const {children, value, index, ...other} = properties
+        return (
+            <Typography component='div' role='tabpanel' aria-labelledby={`scrollable-prevent-tab-${index}`}
+                        id={`scrollable-prevent-tabpanel-${index}`} hidden={value !== index} {...other}>
+                {index === 0 ? <GeneralStats/> : null}
+                {index === 1 ? <Endpoints {...props}/> : null}
+            </Typography>
+        )
+    }
 
     return (
-    <div className='admin-wrapper'>
-      Admin
-            <div className='admin-buttons-wrapper' >
-
-                <Tab.Container id="left-tabs-example" defaultActiveKey="first">
-                    <Row>
-                        <Col sm={4}>
-                            <Nav variant="pills" className="flex-column">
-                                <Nav.Item>
-                                    <Nav.Link eventKey="first">Lista de Utilizadores</Nav.Link>
-                                </Nav.Item>
-                                <Nav.Item>
-                                    <Nav.Link eventKey="second">Histórico de Logs</Nav.Link>
-                                </Nav.Item>
-                                <Nav.Item>
-                                    <Nav.Link eventKey="third">Alterar dados de Utilizador</Nav.Link>
-                                </Nav.Item>
-                                <Nav.Item>
-                                    <Nav.Link eventKey="fourth">Apagar Utilizador</Nav.Link>
-                                </Nav.Item>
-                            </Nav>
-                        </Col>
-                        <Col sm={8}>
-                            <Tab.Content>
-                                <Tab.Pane eventKey="first">
-                                    <AllUsers/>
-                                </Tab.Pane>
-                                <Tab.Pane eventKey="second">
-                                    <AllLogs />
-                                </Tab.Pane>
-                                <Tab.Pane eventKey="third">
-                                    <div>
-                                    <Button>Update User</Button>
-                                    <Button>Update Password</Button>
-                                    <Button>Update Email</Button>
-                                    </div>
-                                </Tab.Pane>
-                                <Tab.Pane eventKey="fourth">
-                                    <div>deleteUser</div>
-                                </Tab.Pane>
-                            </Tab.Content>
-                        </Col>
-                    </Row>
-                </Tab.Container>
-
+        <div className='admin-wrapper'>
+            <div className='center-container'>
+                <span className='welcome-container'>{props.idiom.admin.welcome}</span>
+                <Tabs value={tab} onChange={changeTab} variant='fullWidth' indicatorColor='primary'
+                      TabIndicatorProps={{style: {backgroundColor: "black"}}}
+                      textColor='primary' className='tabs-wrapper'>
+                    <Tab style={TabStyle} label={props.idiom.admin.genStats}
+                         icon={<IoMdStats style={{transform: 'scale(1.6)'}}/>} {...tabProps(0)}/>
+                    <Tab style={TabStyle} label={props.idiom.admin.documentation}
+                         icon={<TiDocument style={{transform: 'scale(1.6)'}}/>} {...tabProps(1)}/>
+                </Tabs>
+                {tabPanel({index: 0, value: tab})}
+                {tabPanel({index: 1, value: tab})}
+            </div>
         </div>
-    </div>
-  );
+    );
 }
 
-
-
-export default connect(stateToProps, dispatchToProps)(withRouter(Admin));
+export default connect(idiomToProps)(Admin);
+  

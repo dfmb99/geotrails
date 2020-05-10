@@ -1,0 +1,25 @@
+.admin-wrapper {
+    width: 100%;
+    padding-top: 6vh;
+    padding-bottom: 6vh;
+    min-height: 68vh;
+}
+
+.admin-wrapper .center-container {
+    width: 95%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.admin-wrapper .center-container .welcome-container {
+    font-size: larger;
+    font-weight: bold;
+}
+
+.admin-wrapper .center-container .welcome-container .tabs-wrapper {
+    overflow-x: scroll;
+}
+
+.admin-wrapper .center-container .welcome-container .tabs-wrapper .icon-wrapper {
+    transform: scale(1.5);
+}

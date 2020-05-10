@@ -7,6 +7,8 @@ import './Sidenav.css'
 import {MdMenu, MdAccountCircle, MdExplore, MdSecurity} from "react-icons/md";
 import {FaHome, FaTools} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
+import GeneralServices from './../../../services/GeneralServices.json'
+import {RiAdminLine} from "react-icons/all";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -46,19 +48,19 @@ const Sidenav: FC<IProps> = (props) => {
                 <div className='menu-wrapper'>
                     <List>
                         <div className='menu-navlink' >
-                            <ListItem button onClick={() => goto('/')}>
+                            <ListItem button onClick={() => goto(GeneralServices.paths.home)}>
                                 <ListItemIcon className='menu-link-icon'><FaHome/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.home}</span>
                             </ListItem>
                         </div><p/>
                         <div className='menu-navlink'>
-                            <ListItem button onClick={() => goto('/profile')}>
+                            <ListItem button onClick={() => goto(GeneralServices.paths.profile)}>
                                 <ListItemIcon className='menu-link-icon'><MdAccountCircle/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.profile}</span>
                             </ListItem>
                         </div><p/>
                         <div className='menu-navlink'>
-                            <ListItem button onClick={() => goto('/Map')}>
+                            <ListItem button onClick={() => goto(GeneralServices.paths.map)}>
                                 <ListItemIcon className='menu-link-icon'><MdExplore/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.paths}</span>
                             </ListItem>
@@ -71,7 +73,7 @@ const Sidenav: FC<IProps> = (props) => {
                                     <span className='menu-link-text'>{props.idiom.sidenav.backoffice}</span>
                                 </ListItem>
                             </div>
-                                : null }
+                             : null }                                                      
 
                         {props.role == 4 ?
                         <div className='menu-navlink' >

@@ -11,6 +11,18 @@ export interface Idiom {
     footer:string
     idiom: string
     confirm: string
+    admin: {
+        welcome: string
+        genStats: string
+        documentation: string
+    }
+    changepwd: {
+        confirm: string
+        confirmation: string
+        password: string
+        success: string
+        text: string
+    }
     header: {
         title: string,
         login: string,
@@ -88,6 +100,7 @@ export interface Idiom {
         profile : string,
         backoffice : string,
         paths : string
+        admin: string
     },
     profile: {
         username: string
@@ -108,11 +121,7 @@ export interface Idiom {
         retHome: string
         delete: string
         deleted: string
-        "saveChange": "Guardar Alterações",
-        "cancel": "Cancelar",
-        "changePic": "Alterar foto de perfil",
-        "choosePic": "Selecione foto",
-        "logout": "Terminar sessão"
+        edited: string
     },
     passEval: string[]
 }

@@ -10,8 +10,7 @@ function requestHeaders(auth: string | null, idioms: string) {
         headers: {
             'Content-Type': 'application/json',
             'Authorization': auth,
-            'Accept-Language': idioms,
-            'User-Agent' : 'web'
+            'Accept-Language': idioms
         }
     }
 }
@@ -91,7 +90,6 @@ export async function setPassword(auth: string, pwdData: PasswordChanger, idioms
 export async function setProfilePic(auth: string, user: string, pic: FormData, idioms: string) {
     try {
         const user64 = base64url.encode(user)
-        console.log(user64)
         const result = axios.post(server + 'user/pic/' + user64, pic, requestHeaders(auth, idioms))
         return result
     } catch (err) {
@@ -111,6 +109,16 @@ export async function getUsers(auth: string, page: number, elements: number, idi
 export async function getLogs(auth: string, page: number, elements: number, idioms: string) {
     try {
         const result = axios.get(server + 'system/logs?page=0&size=15&order="name"', requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function resetPassword(token: string, password: string) {
+    try {
+        const pwd64 = base64url.encode(password)
+        const result = axios.put(server + '/user/password/reset/' + token + '/' + pwd64, null, requestHeaders(null, "pt"))
         return result
     } catch (err) {
         throw err.response

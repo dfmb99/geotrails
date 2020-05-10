@@ -1,7 +1,7 @@
 import React, {FC, useCallback, useEffect, useState} from 'react';
 import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
-import {AutoSnackbarProps} from "../utils/AutoSnackbar";
+import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
 import {Col, Form} from 'react-bootstrap';
 import {PasswordChanger, ProfileForm, User} from "../../http/httpTypes";
 import {PasswordChecker} from "../utils/PasswordChecker";
@@ -10,7 +10,6 @@ import {Button, Dialog, DialogActions, DialogContent, DialogTitle, List, ListIte
 import {connect} from "react-redux";
 import {MdAccountBox} from "react-icons/md";
 import './Profile.css'
-
 
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
@@ -102,11 +101,6 @@ const Profile: FC<IProps> = (props) => {
             )
     }, [props.token, props.user])
 
-    useEffect(() => {
-        if(props.token === '' || props.role <= 1) props.history.push('/')
-    }, [props.token, props.role, props.history])
-
-
     const set = (event: any) => {
         const input = event.currentTarget
         const value = input.value
@@ -159,15 +153,13 @@ const Profile: FC<IProps> = (props) => {
         }
     }
 
-
     const logout = () => {
         logoutUser(props.token, props.idiom.idiom).then(
             response => {
-                console.log(logout)
+                setSnackbar({...snackbar, open: true, type: "success", message: "success"})
                 localStorage.clear()
                 props.logout()
                 props.history.push('/')
-                setSnackbar({...snackbar, open: true, type: "success", message: "success"})
             },
             err => {
                 localStorage.clear()
@@ -179,7 +171,7 @@ const Profile: FC<IProps> = (props) => {
     }
 
     const delHandler = () => {
-        if(deletedInfo) setDeletedInfo(false)
+        if (deletedInfo) setDeletedInfo(false)
         else setDeletedInfo(true)
     }
 
@@ -199,7 +191,6 @@ const Profile: FC<IProps> = (props) => {
     const update = () => {
         setIsTimeout(true)
         setTimeout(() => setIsTimeout(false), 5000)
-        console.log(user)
         if (props.token !== '')
             updateUser(props.token, user, props.idiom.idiom).then(
                 response => {
@@ -250,8 +241,9 @@ const Profile: FC<IProps> = (props) => {
         setNewPassword({username: '', old: '', pwd: ''})
         setPassChange(false)
     }
+
     const picHandler = () => {
-       if (!newPic) setNewPic(true)
+        if (!newPic) setNewPic(true)
         else setNewPic(false)
     }
 
@@ -271,7 +263,6 @@ const Profile: FC<IProps> = (props) => {
             )
     }
 
-
     return (
         <div className='my-profile-wrapper'>
             <div>
@@ -282,23 +273,20 @@ const Profile: FC<IProps> = (props) => {
                         :
                         <MdAccountBox className='profile-icon'/>
                     }
-
-
                     <List className='profile-menu'>
                         <div className='buttons-wrapper'>
                             <ListItem button onClick={picHandler}>
                                 <span className='buttons-text'>{props.idiom.profile.changePic}</span>
                             </ListItem>
                             {newPic == true ?
-                            <div className="custom-file" >
+                                <div className="custom-file">
                                     <>
-                                <input type="file" className="custom-file-input" id="customFile"
-                                       onChange={(event: any) => changePic(event)}/>
-                                <label className="custom-file-label" >{props.idiom.profile.choosePic}</label>
-                                </>
-
-                            </div>
-                                    : null}
+                                        <input type="file" className="custom-file-input" id="customFile"
+                                               onChange={(event: any) => changePic(event)}/>
+                                        <label className="custom-file-label">{props.idiom.profile.choosePic}</label>
+                                    </>
+                                </div>
+                                : null}
                             <ListItem button onClick={() => setPassChange(true)}>
                                 <span className='buttons-text'>{props.idiom.profile.changePass}</span>
                             </ListItem>
@@ -311,17 +299,16 @@ const Profile: FC<IProps> = (props) => {
                             {deletedInfo == true ?
                                 <div className='confirm-delete-buttons'>
                                     <>
-                                        <button type='reset' className="delete-button" onClick={delProfile}>{props.idiom.profile.delete}</button>
-                                        <button className="delete-button" onClick={delHandler}>{props.idiom.profile.cancel}</button>
+                                        <button type='reset' className="delete-button"
+                                                onClick={delProfile}>{props.idiom.profile.delete}</button>
+                                        <button className="delete-button"
+                                                onClick={delHandler}>{props.idiom.profile.cancel}</button>
                                     </>
-
                                 </div>
                                 : null}
                         </div>
                     </List>
                 </div>
-
-
                 <div className='displays-flex-wrapper'>
                     <Form.Group controlId={NAME}>
                         <Form.Text className="text-muted">{props.idiom.profile.name}</Form.Text>
@@ -363,8 +350,6 @@ const Profile: FC<IProps> = (props) => {
                         <Form.Control type="text" placeholder={user.address}
                                       onChange={(event: any) => setUpdate(event)}/>
                     </Form.Group>
-
-
                     <Dialog open={passChange} onClose={() => close(false)}>
                         <DialogTitle>Change Password</DialogTitle>
                         <DialogContent>
@@ -401,9 +386,8 @@ const Profile: FC<IProps> = (props) => {
                         <Button onClick={update}>{props.idiom.profile.saveChange}</Button>
                     </div>
                 </div>
-
-
             </div>
+            <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar}/>
         </div>
     );
 }
