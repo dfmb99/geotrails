@@ -312,7 +312,7 @@ const Register: FC<IProps> = (props) => {
         if (validForm.password === '') {
             fieldValidationErrors.password = props.idiom.register.needed +"password";
         } else if (res < 4 )
-            fieldValidationErrors.password = props.idiom.passEval[res];
+            fieldValidationErrors.password = props.idiom.register.weakPass;
         else {
             upd_passwordValid = true;
             fieldValidationErrors.password = props.idiom.passEval[res];
