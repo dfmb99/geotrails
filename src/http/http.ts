@@ -99,6 +99,24 @@ export async function setProfilePic(auth: string, user: string, pic: FormData, i
     }
 }
 
+export async function getUsers(auth: string, page: number, elements: number, idioms: string) {
+    try {
+        const result = axios.get(server + 'user/all?by=name&value=Matilde&page=0&size=15&order="name"', requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function getLogs(auth: string, page: number, elements: number, idioms: string) {
+    try {
+        const result = axios.get(server + 'system/logs?page=0&size=15&order="name"', requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
 export async function docs(type: string) {
     try {
         const result = axios.get(server + 'system/docs/' + type)

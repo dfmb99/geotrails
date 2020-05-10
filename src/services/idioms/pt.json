@@ -80,8 +80,9 @@
     "sidenav": {
         "home": "Página Inicial",
         "profile" : "Meu Perfil",
-        "backoffice" : "Gestão de Sistema",
-        "paths" : "Os Meus Percursos"
+        "backoffice" : "Backoffice",
+        "paths" : "Os Meus Percursos",
+        "admin": "Gestão de Sistema"
     },
     "profile": {
         "username": "Nome de Utilizador",
@@ -118,5 +119,16 @@
         "Moderada",
         "Forte",
         "Muito Forte"
-]
+    ],
+    "allLogs": {
+        "title": "Todos os Logs",
+        "username": "Nome",
+        "ip": "IP",
+        "host": "Servidor",
+        "latlong": "Localização",
+        "city": "Cidade",
+        "country": "País",
+        "instant": "Instante",
+        "rowsPerPage": "Logs por Página"
+    }
 }

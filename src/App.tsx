@@ -16,6 +16,7 @@ import Profile from "./components/Profile/Profile";
 import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
 import GeneralServices from "./services/GeneralServices.json"
 import Backoffice from "./components/Backoffice/Backoffice";
+import Admin from "./components/Admin/Admin";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -85,6 +86,8 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
                     <Route exact path={GeneralServices.paths.confirm +'/:id'} render={(props) => <ConfirmEmail {...props}/>} />
                     <Route exact path={'/backoffice'} render={(props) => <Backoffice {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>
+
                     <Route component={NotFound} />
                 </Switch>
             </main>

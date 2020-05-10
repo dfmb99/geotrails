@@ -50,3 +50,14 @@ export interface ProfileForm {
     address?: string
     dateOfBirth?: string
 }
+export interface Log {
+    key: number
+    username: string
+    ip: string
+    host: string
+    loginLatLon: string
+    city: string
+    country: string
+    type: string
+    loginInstant: number
+}
