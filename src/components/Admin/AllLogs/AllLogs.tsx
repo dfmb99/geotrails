@@ -25,11 +25,11 @@ const AllLogs: FC<IProps> = (props) => {
     }
 
     useEffect(() => {
-        console.log(props.token)
+        console.log("token" + props.token)
         if (props.token !== '')
             getLogs(props.token, page, nElements, props.idiom.idiom).then(
                 response => {
-                    console.log("content"+ response.data.content)
+                    console.log(response)
                     setRows(response.data.content)
                     setTotal(response.data.total)
                 }
@@ -48,9 +48,12 @@ const AllLogs: FC<IProps> = (props) => {
                         <TableCell>{props.idiom.allLogs.city}</TableCell>
                         <TableCell>{props.idiom.allLogs.country}</TableCell>
                         <TableCell>{props.idiom.allLogs.instant}</TableCell>
+                        <TableCell>Tipo</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
+                    {rows !== undefined ?
+                     <>
                     {rows.map((row) => (
                         <TableRow className='general-table-cell-wrapper'>
                             <TableCell>{row.username}</TableCell>
@@ -60,12 +63,18 @@ const AllLogs: FC<IProps> = (props) => {
                             <TableCell>{row.city}</TableCell>
                             <TableCell>{row.country}</TableCell>
                             <TableCell>{row.loginInstant}</TableCell>
+                            <TableCell>{row.type}</TableCell>
                         </TableRow>
                     ))}
+                    </>
+                    : null }
                 </TableBody>
                 <TableFooter>
                     <TableRow>
-
+                        <TablePagination onChangePage={changePage} count={total}
+                                         rowsPerPageOptions={[10, 20, 50]} rowsPerPage={nElements} page={page}
+                                         labelRowsPerPage={props.idiom.allLogs.rowsPerPage}
+                                         onChangeRowsPerPage={changePageSize} className='table-head-cells-wrapper'/>
                     </TableRow>
                 </TableFooter>
             </Table>

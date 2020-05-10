@@ -87,6 +87,7 @@ const Profile: FC<IProps> = (props) => {
     const [feedback, setFeedback] = useState<IFormError>({old: ' ', pwd: ' ', confirm: '  '})
     const [passValid, setPassValid] = useState<IFormValid>({old: false, pwd: false, confirm: false})
     const [passFocus, setPassFocus] = useState<IFormFocus>({old: false, pwd: false, confirm: false})
+    const [updated, setUpdated] = useState<boolean>(false)
 
     const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
 
@@ -287,14 +288,17 @@ const Profile: FC<IProps> = (props) => {
         if (props.token !== '')
             setProfilePic(props.token, props.user, data, props.idiom.idiom).then(
                 response => {
+                    console.log(response.data)
                     setUser({...user, photo: response.data})
                     setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
                     setNewPic(false)
+                    window.location.reload()
                 },
                 err => {
                 }
             )
     }
+
 
     return (
         <div className='my-profile-wrapper'>

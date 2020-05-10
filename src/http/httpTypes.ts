@@ -33,6 +33,7 @@ export interface RegisterForm {
     district?: string
     address?: string
     dateOfBirth?: string
+    role: number
 }
 
 export interface LatLng{

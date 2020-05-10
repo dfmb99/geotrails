@@ -21,4 +21,3 @@ const Marker: FC<IProps> = (props)=>{
 }
 
 export default Marker;
-  
