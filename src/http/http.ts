@@ -115,10 +115,19 @@ export async function getLogs(auth: string, page: number, elements: number, idio
     }
 }
 
-export async function resetPassword(token: string, password: string) {
+export async function resetPassword(user: string) {
+    try {
+        const result = axios.put(server + 'user/password/reset/' + base64url.encode(user), null, requestHeaders(null, "pt"))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function doResetPassword(token: string, password: string) {
     try {
         const pwd64 = base64url.encode(password)
-        const result = axios.put(server + '/user/password/reset/' + token + '/' + pwd64, null, requestHeaders(null, "pt"))
+        const result = axios.put(server + 'user/password/reset/' + token + '/' + pwd64, null, requestHeaders(null, "pt"))
         return result
     } catch (err) {
         throw err.response

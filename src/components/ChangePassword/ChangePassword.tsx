@@ -6,7 +6,7 @@ import {PasswordChecker} from "../utils/PasswordChecker";
 import {connect} from "react-redux";
 import {Button} from "@material-ui/core";
 import './ChangePassword.css'
-import {resetPassword} from "../../http/http";
+import {doResetPassword, resetPassword} from "../../http/http";
 import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
 
 interface IProps extends RouteComponentProps<any>, IdiomProps {
@@ -59,9 +59,12 @@ const ChangePassword: FC<IProps> = (props) => {
     }
 
     const submit = () => {
-        resetPassword(token, newPassword).then(
+        doResetPassword(token, newPassword).then(
             response => {
-                setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.changepwd.success})
+                alert("YUP")
+            },
+            err => {
+                alert("NOPE")
             }
         )
     }

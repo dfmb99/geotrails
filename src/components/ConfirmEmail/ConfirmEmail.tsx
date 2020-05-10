@@ -16,14 +16,7 @@ const ConfirmEmail: FC<IProps> = (props) => {
     const name: string = props.match.params.id
 
     useEffect(() => {
-        doConfirm(name).then(
-            response => {
-                alert("YUP")
-            },
-            err => {
-                alert("NOPE")
-            }
-        )
+        doConfirm(name).then(response => {})
     })
 
     return (
