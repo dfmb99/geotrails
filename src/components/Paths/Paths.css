@@ -1,0 +1,7 @@
+.pathsPage-wrapper {
+    width: 100%;
+    height: 75vh;
+    z-index: 1000;
+    user-select: none;
+    background-color: white;
+}
