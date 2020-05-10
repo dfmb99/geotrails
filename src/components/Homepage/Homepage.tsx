@@ -13,7 +13,7 @@ const Homepage : FC<IProps> = (props) => {
   return (
     <div className="homepage-wrapper">
         <Button onClick={() => props.history.push('/types')}>Types</Button>
-        <Button onClick={() => props.history.push('/map')}><MapOutlinedIcon/> Map</Button>
+        <Button onClick={() => props.history.push('/pathpage')}><MapOutlinedIcon/>Geo trail</Button>
     </div>
   );
 }

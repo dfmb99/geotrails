@@ -13,7 +13,7 @@ import {validateAuthentication} from "../../App";
 import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
-
+import {resetPassword} from "../../http/http";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -31,7 +31,7 @@ const Header: FC<IProps> = (props) => {
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
     const [forgot, setForgot] = useState<boolean>(false)
-    const [email, setEmail] = useState<string>('')
+    const [username, setUsername] = useState<string>('')
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
         open: false,
         timeout: 3000,
@@ -137,10 +137,16 @@ const Header: FC<IProps> = (props) => {
 
     const didntForget = (didntForget: boolean) => {
         if (!didntForget) {
-            //sendEmail http function
-            setSnackbar({...snackbar, open: true, type: "info", message: props.idiom.header.mailSent})
+            resetPassword(username).then(
+                response => {
+                    setSnackbar({...snackbar, open: true, type: "info", message: props.idiom.header.mailSent})
+                },
+                err => {
+                    alert(err.code)
+                }
+            )
         }
-        setEmail('')
+        setUsername('')
         setForgot(false)
     }
 
@@ -179,8 +185,8 @@ const Header: FC<IProps> = (props) => {
                 <DialogTitle>{props.idiom.header.forgotEmail}</DialogTitle>
                 <DialogContent>
                     <div dangerouslySetInnerHTML={{__html: props.idiom.header.forgotContent}}/>
-                    <TextField autoFocus margin="dense" label={props.idiom.header.email} type="email" fullWidth
-                               onChange={(event: any) => setEmail(event.currentTarget.value as string)}/>
+                    <TextField autoFocus margin="dense" label={props.idiom.header.user} type="text" fullWidth
+                               onChange={(event: any) => setUsername(event.currentTarget.value as string)}/>
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={() => didntForget(false)}

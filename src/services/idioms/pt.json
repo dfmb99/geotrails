@@ -13,7 +13,7 @@
         "forgotConfirm": "Confirmar",
         "forgotCancel": "Cancelar",
         "mailSent": "O email para definir a nova password foi enviado.",
-        "email": "Insira o email da sua conta",
+        "user": "Insira o seu username.",
         "edited": "Conta editada com sucesso!"
     },
     "footer" : "Powered by Geogrammers.",

@@ -33,7 +33,7 @@ export interface Idiom {
         notFilled: string
         wrongPassword: string
         mailSent: string
-        email: string
+        user: string
     },
     register: {
         title: string
