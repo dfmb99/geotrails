@@ -40,7 +40,7 @@ public class Fragment_Profile extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
-        View mView = inflater.inflate(R.layout.profile, container, false);
+        View mView = inflater.inflate(R.layout.profile_edit, container, false);
 
         ImageView profileEditorButton = mView.findViewById(R.id.userSettings);
         profileEditorButton.setOnClickListener(new View.OnClickListener() {
