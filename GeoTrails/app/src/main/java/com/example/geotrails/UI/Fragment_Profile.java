@@ -80,7 +80,7 @@ public class Fragment_Profile extends Fragment {
 
                 username.setText(u.getUsername());
                 email.setText(u.getEmail());
-                phone.setText(u.getPhone());
+                phone.setText(u.getCellPhone());
                 city.setText(u.getCity());
                 district.setText(u.getDistrict());
                 address.setText(u.getAddress());

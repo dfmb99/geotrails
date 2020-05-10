@@ -189,7 +189,6 @@ public class Fragment_EditProfile extends Fragment {
                 TextView memberSince = mView.findViewById(R.id.dateRegistValue);
 
                 UserUtil u = r.getBody();
-
                 username.setText(u.getUsername());
                 email.setHint(u.getEmail());
                 phone.setHint(u.getPhone());
@@ -202,7 +201,6 @@ public class Fragment_EditProfile extends Fragment {
                 String dateStr = sdf.format(timestamp);
 
                 memberSince.setText(dateStr);
-
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
@@ -232,23 +230,18 @@ public class Fragment_EditProfile extends Fragment {
         EditText city = mView.findViewById(R.id.cityValue);
         EditText district = mView.findViewById(R.id.districtValue);
         EditText address = mView.findViewById(R.id.addressValue);
-        UserUtil u = new UserUtil();
-        if(email.getText().toString() != "")
-            u.setEmail(email.getText().toString());
-        if(phone.getText().toString() != "")
-            u.setCellPhone(phone.getText().toString());
-        if(city.getText().toString() != "")
-            u.setCity(city.getText().toString());
-        if(district.getText().toString() != "")
-            u.setDistrict(district.getText().toString());
-        if(address.getText().toString() != "")
-            u.setAddress(address.getText().toString());
+        EditText country = mView.findViewById(R.id.countryValue);
+        UserUtil u = new UserUtil(actualUser);
+        u.setEmail(email.getText().toString());
+        u.setCellPhone(phone.getText().toString());
+        u.setCity(city.getText().toString());
+        u.setDistrict(district.getText().toString());
+        u.setAddress(address.getText().toString());
 
-        MyTaskParams params = new MyTaskParams("/rest/user/update/", HttpMethod.PUT, null, u, headers, UserUtil.class);
+        MyTaskParams params = new MyTaskParams("/rest/user/update", HttpMethod.PUT, "", u, headers, UserUtil.class);
 
         try {
             ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
-
             if (r.getStatusCode().value() == 200) {
                 Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
                 showUserDetails();
