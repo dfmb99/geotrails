@@ -172,7 +172,7 @@ public class UserService {
 		UserDAO user = getUser(username);
 		user.setBlocked(true);
 		user.getUuids().clear();
-		String uuid = UUID.randomUUID().toString() + "," + user.getUsername();
+		String uuid = UUID.randomUUID().toString() + "," + Utils.encode(user.getUsername());
 		log.info(uuid);
 		user.addUUID(uuid);
 		Notifications.resetPassword(uuid, user.getEmail(), lang);
@@ -184,8 +184,7 @@ public class UserService {
 	public Optional<Void> doResetPassword(String token, String pwd) {
 		String[] tokenizer = token.split(",");
 		String uuid = tokenizer[0];
-		String username = tokenizer[1];
-		log.info(token + " : " + username);
+		String username = Utils.decode(tokenizer[1]);
 		UserDAO user = doGet(username).get();
 		if(!user.getUuids().contains(uuid))
 			throw new ForbiddenException("UUID not found.");
@@ -238,7 +237,7 @@ public class UserService {
 	public Future<Page<UserDAO>> find(String by, String value, Integer page, Integer size, String order) {
 		Pageable pageable = Utils.usersPage(by, page, size, order);
 		switch (by) {
-		case "id":
+		case "username":
 			return new AsyncResult<Page<UserDAO>>(repository.findAll(pageable));
 		case "name":
 			return new AsyncResult<Page<UserDAO>>(repository.findByName(value, pageable));

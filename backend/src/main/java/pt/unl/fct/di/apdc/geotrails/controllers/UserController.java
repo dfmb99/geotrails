@@ -22,6 +22,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+
+import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
@@ -125,9 +127,9 @@ public class UserController {
 	}
 
 	@GetMapping("/all")
-	public ResponseEntity<Page<UserDTO>> find(@RequestParam(defaultValue = "id") String by,
+	public ResponseEntity<Page<UserDTO>> find(@RequestParam(defaultValue = "username") String by,
 			@RequestParam(defaultValue = "") String value, Integer page,
-			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
+			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "username") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
 		return asResponse(Utils.toUserDTO(service.find(by, decode(value), page, size, order).get()));

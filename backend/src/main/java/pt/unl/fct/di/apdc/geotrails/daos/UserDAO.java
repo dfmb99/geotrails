@@ -1,7 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
-import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 import org.apache.commons.codec.digest.DigestUtils;
@@ -9,7 +8,6 @@ import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,7 +15,6 @@ import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
-import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Getter
 @Setter
@@ -31,10 +28,10 @@ public class UserDAO implements DAO {
 	@Id
 	private String username;
 
-	private String email;
+	private String email, name;
 
 	@Unindexed
-	private String hashedPassword, name, phone, cellPhone, city, district, address, dob, start;
+	private String hashedPassword, phone, cellPhone, city, district, address, dob, start;
 	
 	@Transient
 	private String photo;

@@ -53,6 +53,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 
+@Slf4j
 public class Utils {
 
 	public static int DURATION = 1000 * 60 * 60 * 15;
@@ -149,6 +150,7 @@ public class Utils {
 
 	public static Page<UserDTO> toUserDTO(Page<UserDAO> page) {
 		List<UserDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		log.info(Long.toString(page.get().count()));
 		page.get().forEach((obj) -> dtos.add(new UserDTO(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
