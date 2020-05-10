@@ -133,3 +133,12 @@ export async function docs(type: string) {
         throw err.response;
     }
 }
+
+export async function doConfirm(name: string) {
+    try {
+        const result = axios.put(server + 'user/confirm/' + name, null, requestHeaders(null, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
