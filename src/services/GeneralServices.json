@@ -15,6 +15,7 @@
     "map": "/map",
     "profile": "/profile",
     "confirm": "/confirm",
-    "reset": "/reset"
+    "reset": "/reset",
+    "backoffice": "/backoffice"
   }
 }

@@ -91,4 +91,3 @@ const ChangePassword: FC<IProps> = (props) => {
 }
 
 export default connect(idiomToProps)(ChangePassword);
-  

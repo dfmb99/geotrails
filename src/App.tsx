@@ -87,7 +87,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
                     <Route exact path={GeneralServices.paths.confirm +'/:id'} render={(props) => <ConfirmEmail {...props}/>} />
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
-                    <Route exact path={'/backoffice'} render={(props) => <Backoffice {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.backoffice} render={(props) => <Backoffice {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>} />
                     <Route component={NotFound} />
                 </Switch>

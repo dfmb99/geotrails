@@ -50,6 +50,19 @@
 .mapPage-modal-wrapper .mapPage-buttons-wrapper > * {
     margin: 0 0 3% 0;
     width: 30%;
+    color: black;
+    background-color: #ddd;
+    border-color: #3e8e41;
+    transition: 0.3s;
+
+}
+
+.mapPage-modal-wrapper .mapPage-buttons-wrapper:hover > * {
+    margin: 0 0 3% 0;
+    width: 30%;
+    background-color: #3e8e41;
+    color: white;
+    opacity: 1;
 }
 
 

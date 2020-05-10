@@ -268,16 +268,19 @@ const Profile: FC<IProps> = (props) => {
             <div>
                 <div className="profile-menu-wrapper">
                     <div className='welcome-text'>{profile.username} </div>
+
                     { user.photo !== '' ?
-                        <img className='profile-pic' src={user.photo}/>
+                        <> <img className='profile-pic' src={user.photo}/> </>
                         :
-                        <MdAccountBox className='profile-icon'/>
+                        <> <MdAccountBox className='profile-icon'/> </>
                     }
+
                     <List className='profile-menu'>
                         <div className='buttons-wrapper'>
                             <ListItem button onClick={picHandler}>
                                 <span className='buttons-text'>{props.idiom.profile.changePic}</span>
                             </ListItem>
+
                             {newPic == true ?
                                 <div className="custom-file">
                                     <>
@@ -287,6 +290,8 @@ const Profile: FC<IProps> = (props) => {
                                     </>
                                 </div>
                                 : null}
+
+
                             <ListItem button onClick={() => setPassChange(true)}>
                                 <span className='buttons-text'>{props.idiom.profile.changePass}</span>
                             </ListItem>
@@ -296,6 +301,8 @@ const Profile: FC<IProps> = (props) => {
                             <ListItem button onClick={delHandler}>
                                 <span className='buttons-text'>{props.idiom.profile.delete}</span>
                             </ListItem>
+
+
                             {deletedInfo == true ?
                                 <div className='confirm-delete-buttons'>
                                     <>
