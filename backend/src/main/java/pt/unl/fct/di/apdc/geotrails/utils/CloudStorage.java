@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.encode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.FILE;
@@ -8,7 +9,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import java.io.IOException;
 import java.net.URI;
-import java.util.Base64;
 import org.springframework.web.multipart.MultipartFile;
 import com.google.cloud.storage.Blob;
 import com.google.cloud.storage.Blob.BlobSourceOption;
@@ -116,7 +116,8 @@ public class CloudStorage {
 	}
 
 	public static void delete(String name, CloudStorageFolder folder) {
-		if (!storage.delete(id(encode(folder.toString() + name)))) {
+		String base64 = encode(name);
+		if (!storage.delete(id(folder.toString() + base64))) {
 			throw new NotFoundException(notFound(FILE, name));
 		}
 		log.info(deleted(FILE, name));
@@ -145,10 +146,6 @@ public class CloudStorage {
 
 	private static BlobId id(String id) {
 		return BlobId.of(BUCKET, id);
-	}
-
-	private static String encode(String s) {
-		return Base64.getUrlEncoder().encodeToString(s.getBytes());
 	}
 
 	private static void validate(String file, CloudStorageType type) {
