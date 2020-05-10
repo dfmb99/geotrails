@@ -99,12 +99,15 @@
         "address": "Morada",
         "dateOfBirth": "Data de Nascimento",
         "login": "Sem sessão iniciada. Por favor, inicie sessão ou crie conta.",
+        "logout": "Terminar sessão",
         "changePass": "Alterar palavra-passe",
         "save": "Guardar",
         "saveChange": "Guardar alterações",
         "retHome": "Esperamos vê-lo em breve!",
         "delete": "Apagar Conta",
-        "deleted":"Conta Eliminada"
+        "deleted":"Conta Eliminada",
+        "changePic": "Alterar foto de perfil",
+        "choosePic": "Selecionar foto"
     },
     "path": {
         "title" : "Título",
