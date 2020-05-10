@@ -281,7 +281,7 @@ const Profile: FC<IProps> = (props) => {
                                 <span className='buttons-text'>{props.idiom.profile.changePic}</span>
                             </ListItem>
 
-                            {newPic == true ?
+                            {newPic === true ?
                                 <div className="custom-file">
                                     <>
                                         <input type="file" className="custom-file-input" id="customFile"
@@ -303,7 +303,7 @@ const Profile: FC<IProps> = (props) => {
                             </ListItem>
 
 
-                            {deletedInfo == true ?
+                            {deletedInfo === true ?
                                 <div className='confirm-delete-buttons'>
                                     <>
                                         <button type='reset' className="delete-button"
