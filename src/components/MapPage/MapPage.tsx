@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useCallback, useEffect, useState} from 'react';
 import {Button, Form, InputGroup } from 'react-bootstrap';
 import GoogleMapReact, {ClickEventValue} from 'google-map-react';
 import {IdiomProps, idiomToProps} from "../../../src/store/appStore";
@@ -7,6 +7,7 @@ import GeneralServices from "../../../src/services/GeneralServices.json";
 import Marker from "../Marker/Marker";
 import {LatLng, LoginForm, Path, PathForm} from "../../http/httpTypes";
 import "./MapPage.css";
+import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
 
 
 interface IProps extends IdiomProps {
@@ -25,11 +26,24 @@ const MapPage : FC<IProps> = (props)=> {
     const [open, setOpen] = useState<boolean>(false)
     const [hasChanged, setHasChanged] = useState<Changed>({title: false, desc: false})
     const [validForm, setValidForm] = useState<PathForm>({title: '', desc: ''})
+    const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
+        open: false,
+        timeout: 3000,
+        type: "success",
+        message: ''
+    })
+
+    const snackbarCallbackFunction = useCallback(
+        () => {
+            setSnackbar({...snackbar, open: false})
+        }, [snackbar]
+    )
 
     const handleClick = (event:ClickEventValue) =>{
         if(path.points.length < 2)
             setPath({...path,points:[...path.points,{lat : event.lat , lng:event.lng}]});
-
+        else
+            setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.maxed})
     }
     /*
     const close = (feedback: any) => {
@@ -115,7 +129,7 @@ const MapPage : FC<IProps> = (props)=> {
 
             </GoogleMapReact>
         </div>
-
+        <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
       </div>
     );
 }

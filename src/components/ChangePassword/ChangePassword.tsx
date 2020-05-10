@@ -59,14 +59,15 @@ const ChangePassword: FC<IProps> = (props) => {
     }
 
     const submit = () => {
-
         alert(token)
         doResetPassword(token, newPassword).then(
             response => {
-                alert("YUP")
+                setSnackbar({...snackbar, open: true, message: props.idiom.changepwd.success, type: "success"})
             },
             err => {
-                alert("NOPE")
+                if(err.status === 426) {
+                    setSnackbar({...snackbar, open: true, message: props.idiom.changepwd.already, type: "error"})
+                }
             }
         )
     }
