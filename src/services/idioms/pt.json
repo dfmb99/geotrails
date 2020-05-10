@@ -160,5 +160,28 @@
         "genStats": "Estatísticas",
         "documentation": "Documentação"
 
+    },
+    "allUsers": {
+        "username": "Nome",
+        "email": "Email",
+        "dateOfBirth": "Data de Nascimento",
+        "city": "Cidade",
+        "district": "Distrito",
+        "cellPhone": "Telemóvel",
+        "phone": "Telefone",
+        "address": "Morada",
+        "actions": "Ações",
+        "areYouSure": "De certeza que quer apagar o utilizador?",
+        "areYouSureText": "Apagar este utilizador é uma ação irrevertível. Apagando agora, não será possível restaurar a conta e os dados da mesma.",
+        "yes": "Sim",
+        "no": "Não",
+        "promote":  "Promover utilizador",
+        "promoteText": "Para promover um utilizador, tem de escolher o novo role do user. ATENÇÃO: Só poderá promover para roles inferiores ou iguais ao seu.",
+        "confirm": "Confirmar",
+        "cancel": "Cancelar",
+        "role": "Role",
+        "promoted": "Promovido com sucesso.",
+        "deleted": "Removido com sucesso.",
+        "error": "Houve um erro inesperado."
     }
 }

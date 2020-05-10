@@ -99,7 +99,7 @@ export async function setProfilePic(auth: string, user: string, pic: FormData, i
 
 export async function getUsers(auth: string, page: number, elements: number, idioms: string) {
     try {
-        const result = axios.get(server + 'user/all?by=name&value=Matilde&page=0&size=15&order="name"', requestHeaders(auth, idioms))
+        const result = axios.get(server + 'user/all?&page=0', requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -108,7 +108,7 @@ export async function getUsers(auth: string, page: number, elements: number, idi
 
 export async function getLogs(auth: string, page: number, elements: number, idioms: string) {
     try {
-        const result = axios.get(server + 'system/logs?page=0&size=15&order="name"', requestHeaders(auth, idioms))
+        const result = axios.get(server + 'system/logs?page='+ page +'&size='+elements, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -124,6 +124,16 @@ export async function resetPassword(token: string, password: string) {
         throw err.response
     }
 }
+
+export async function promoteUser(auth: string, user: string, newRole: number, idioms: string) {
+    try {
+        const result = axios.put(server + 'users/promote/' + user + '?value=' + newRole, null, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
 
 export async function docs(type: string) {
     try {

@@ -4,9 +4,11 @@ import {IdiomProps, idiomToProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import {Tab, Tabs, Typography} from "@material-ui/core";
 import GeneralStats from "./GeneralStats/GeneralStats";
-import {IoMdStats, TiDocument} from "react-icons/all";
+import {IoMdStats, TiDocument, FaUsersCog, AiFillProfile} from "react-icons/all";
 import './Admin.css'
 import Endpoints from "./Endpoints/Endpoints";
+import AllLogs from "./AllLogs/AllLogs";
+import AllUsers from "./AllUsers/AllUsers";
 
 interface IProps extends RouteComponentProps<any>, IdiomProps {
 
@@ -44,7 +46,9 @@ const Admin: FC<IProps> = (props) => {
             <Typography component='div' role='tabpanel' aria-labelledby={`scrollable-prevent-tab-${index}`}
                         id={`scrollable-prevent-tabpanel-${index}`} hidden={value !== index} {...other}>
                 {index === 0 ? <GeneralStats/> : null}
-                {index === 1 ? <Endpoints {...props}/> : null}
+                {index === 1 ? <AllUsers {...props}/> : null}
+                {index === 2 ? <AllLogs {...props}/> : null}
+                {index === 3 ? <Endpoints {...props}/> : null}
             </Typography>
         )
     }
@@ -58,15 +62,21 @@ const Admin: FC<IProps> = (props) => {
                       textColor='primary' className='tabs-wrapper'>
                     <Tab style={TabStyle} label={props.idiom.admin.genStats}
                          icon={<IoMdStats style={{transform: 'scale(1.6)'}}/>} {...tabProps(0)}/>
+                    <Tab style={TabStyle} label='Utilizadores'
+                         icon={<FaUsersCog style={{transform: 'scale(1.6)'}}/>} {...tabProps(1)}/>
+                    <Tab style={TabStyle} label='Histórico de Logins'
+                         icon={<AiFillProfile style={{transform: 'scale(1.6)'}}/>} {...tabProps(2)}/>
                     <Tab style={TabStyle} label={props.idiom.admin.documentation}
-                         icon={<TiDocument style={{transform: 'scale(1.6)'}}/>} {...tabProps(1)}/>
+                         icon={<TiDocument style={{transform: 'scale(1.6)'}}/>} {...tabProps(3)}/>
                 </Tabs>
                 {tabPanel({index: 0, value: tab})}
                 {tabPanel({index: 1, value: tab})}
+                {tabPanel({index: 2, value: tab})}
+                {tabPanel({index: 3, value: tab})}
             </div>
         </div>
     );
 }
 
 export default connect(idiomToProps)(Admin);
-  
+
