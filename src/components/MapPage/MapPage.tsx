@@ -73,7 +73,6 @@ const MapPage : FC<IProps> = (props)=> {
 
 
       <div className = "mapPage-modal-wrapper">
-
               <div className = "mapPage-modal-inputs-wrapper" >
                   <Form>
                       <Form.Group controlId={TITLE}>
