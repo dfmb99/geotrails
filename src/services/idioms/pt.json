@@ -103,12 +103,15 @@
         "delete": "Apagar Conta",
         "deleted":"Conta Eliminada",
         "changePic": "Alterar foto de perfil",
-        "choosePic": "Selecionar foto,",
+        "choosePic": "Selecionar foto",
         "cancel": "Cancelar",
         "sure": "Quer mesmo apagar a sua conta?",
         "confDelete": "Apagar",
         "badConfirm": "As palavras-passe não coincidem!",
-        "wrongPass": "Palavra-passe errada"
+        "wrongPass": "Palavra-passe errada",
+        "deletePic": "Apagar foto de perfil",
+        "error": "Ocorreu um erro",
+        "changed": "Alterações efetuadas com sucesso"
     },
     "path": {
         "title" : "Título",

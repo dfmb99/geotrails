@@ -97,9 +97,21 @@ export async function setProfilePic(auth: string, user: string, pic: FormData, i
     }
 }
 
+export async function deleteProfilePic(auth: string, user: string, idioms: string) {
+    try {
+        const user64 = base64url.encode(user)
+        const result = axios.delete(server + 'user/pic/' + user64, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
 export async function getUsers(auth: string, page: number, elements: number, idioms: string) {
     try {
-        const result = axios.get(server + 'user/all?&page=0', requestHeaders(auth, idioms))
+        const value64= base64url.encode("Matilde Lucas")
+        const result = axios.get(server + 'user/all?value='+ value64+'&page=0&size=15&order=username', requestHeaders(auth, idioms))
+        console.log(result)
         return result
     } catch (err) {
         throw err.response
