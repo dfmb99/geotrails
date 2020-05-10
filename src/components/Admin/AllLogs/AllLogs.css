@@ -1,0 +1,14 @@
+.wrapper-all-logs {
+    margin-top: 1vh;
+    width:100%;
+    overflow-x: auto;
+}
+
+.wrapper-all-logs .table-head-cells-wrapper > * {
+    background-color: #3e8e41;
+    color: white;
+}
+
+.wrapper-all-logs .general-table-cell-wrapper > * {
+    background-color: white;
+}
