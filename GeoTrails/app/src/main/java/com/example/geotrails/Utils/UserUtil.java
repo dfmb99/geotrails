@@ -9,6 +9,7 @@ public class UserUtil implements Serializable {
     private String name;
     private String password;
     private String cellPhone;
+    private String phone;
     private String city;
     private String district;
     private String address;
@@ -28,13 +29,16 @@ public class UserUtil implements Serializable {
         this.password = pwd;
     }
 
-
     public void setEmail(String email) {
         this.email = email;
     }
 
     public void setCellPhone(String cellPhone) {
         this.cellPhone = cellPhone;
+    }
+
+    public void setPhone(String phone){
+        this.phone = phone;
     }
 
     public void setCity(String city) {
@@ -84,6 +88,8 @@ public class UserUtil implements Serializable {
     public String getAddress() {
         return this.address;
     }
+
+    public String getPhone(){return this.phone;}
 
     public String getDateOfBirth() {
         return this.dateOfBirth;

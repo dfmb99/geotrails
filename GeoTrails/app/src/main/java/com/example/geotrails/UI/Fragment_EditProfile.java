@@ -230,7 +230,6 @@ public class Fragment_EditProfile extends Fragment {
         EditText city = mView.findViewById(R.id.cityValue);
         EditText district = mView.findViewById(R.id.districtValue);
         EditText address = mView.findViewById(R.id.addressValue);
-        EditText country = mView.findViewById(R.id.countryValue);
         UserUtil u = new UserUtil(actualUser);
         u.setEmail(email.getText().toString());
         u.setCellPhone(phone.getText().toString());
