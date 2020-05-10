@@ -30,10 +30,11 @@
         <activity android:name=".UI.Activity_CompleteRegist"></activity>
         <activity android:name=".UI.Activity_RecoverPassword"></activity>
         <activity android:name=".UI.Fragment_EditProfile"></activity>
-        <activity
-            android:name=".UI.Fragment_Profile"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.FullScreen" />
-        <activity android:name=".UI.MainPage"/>
+        <activity android:name=".UI.MainPage"></activity>
+        <activity android:name=".UI.Trail_Details_Activity"
+            android:parentActivityName=".UI.MainPage"
+            android:theme="@style/Theme.AppCompat.Light.ActionBar.FullScreen"
+            android:label="TrailDetails"></activity>
     </application>
 
 </manifest>

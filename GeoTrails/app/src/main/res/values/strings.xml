@@ -6,4 +6,24 @@
     <string name="home_page">Página Inicial</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string-array name="trails_title">
+        <item>Trail 1</item>
+        <item>Trail 2</item>
+        <item>Trail 3</item>
+        <item>Trail 4</item>
+        <item>Trail 5</item>
+        <item>Trail 6</item>
+        <item>Trail 7</item>
+        <item>Trail 8</item>
+    </string-array>
+    <string-array name="trails_desc">
+        <item>Description 1</item>
+        <item>Description 2</item>
+        <item>Description 3</item>
+        <item>Description 4</item>
+        <item>Description 5</item>
+        <item>Description 6</item>
+        <item>Description 7</item>
+        <item>Description 8</item>
+    </string-array>
 </resources>
