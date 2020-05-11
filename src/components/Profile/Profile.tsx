@@ -1,10 +1,10 @@
 import React, {FC, useCallback, useEffect, useState} from 'react';
 import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
-import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
+import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 import {Col, Form, InputGroup} from 'react-bootstrap';
 import {PasswordChanger, User} from "../../http/httpTypes";
-import {PasswordChecker} from "../utils/PasswordChecker";
+import {PasswordChecker} from "../../utils/PasswordChecker";
 import {
     deleteProfilePic,
     deleteUser,

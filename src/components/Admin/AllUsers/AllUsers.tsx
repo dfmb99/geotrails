@@ -27,7 +27,7 @@ import {AllUsersOrder, RegisterForm} from "../../../http/httpTypes";
 import {deleteUser, getUsers, promoteUser} from "../../../http/http";
 import {MdDelete, MdSecurity, } from 'react-icons/md'
 import './AllUsers.css'
-import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
+import AutoSnackbar, {AutoSnackbarProps} from "../../../utils/AutoSnackbar";
 import {RouteComponentProps, withRouter} from "react-router";
 import {GoTriangleDown, GoSearch} from "react-icons/go";
 import {GiArrowCursor} from "react-icons/gi";

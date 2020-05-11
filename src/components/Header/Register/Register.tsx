@@ -6,7 +6,7 @@ import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
 import {connect} from "react-redux";
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import {registerUser} from "../../../http/http";
-import {PasswordChecker} from "../../utils/PasswordChecker";
+import {PasswordChecker} from "../../../utils/PasswordChecker";
 
 interface IProps extends IdiomProps {
     opened: boolean;
