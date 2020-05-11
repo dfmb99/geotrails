@@ -22,8 +22,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
-import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
