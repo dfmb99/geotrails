@@ -117,7 +117,13 @@ export async function getUsers(auth: string, page: number, elements: number, val
             path = path + '&size=' + elements;
 
         if(value.by !== ''){
-            const value64= base64url.encode(value.value)
+            var value64;
+
+            if(value.value > 0 && value.value < 5)
+                value64= value.value
+           else
+               value64= base64url.encode(value.value)
+
             path = path + '&by=' + value.by + '&value=' + value64;
         }
         if(value.order !== '')

@@ -1,3 +1,8 @@
+.search-wrapper{
+    margin-top: 2vh;
+}
+
+
 .wrapper-all-users {
     width:100%;
     overflow-x: auto;
@@ -10,7 +15,7 @@
 }
 
 .click-cell > *{
-    color: white;
+    color: white ;
     font-weight: bold;
 }
 
