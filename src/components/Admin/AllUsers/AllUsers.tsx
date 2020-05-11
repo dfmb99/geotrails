@@ -189,7 +189,7 @@ const AllUsers: FC<IProps> = (props) => {
         <div>
             <div className = "search-wrapper">
              <IconButton disabled={isTimeout}>
-                <GoSearch onClick={() => setSearchDialog(true)}/>
+                <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
              </IconButton>
                 <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
                     <DialogTitle>Procurar um Utilizador</ DialogTitle>

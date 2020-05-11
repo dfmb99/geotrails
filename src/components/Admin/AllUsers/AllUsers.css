@@ -2,6 +2,10 @@
     margin-top: 2vh;
 }
 
+.search-wrapper .search-icon{
+    color: black;
+}
+
 
 .wrapper-all-users {
     width:100%;
