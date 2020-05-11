@@ -125,7 +125,6 @@ const AllUsers: FC<IProps> = (props) => {
             setTimeout(() => setIsTimeout(false), 3000)
             setSearchDialog(false)
 
-            reorder()
 
         }
     }

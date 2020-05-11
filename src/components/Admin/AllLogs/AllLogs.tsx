@@ -1,10 +1,24 @@
 import React, {FC, useEffect, useState} from 'react';
 import {StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
-import {Log} from "../../../http/httpTypes";
+import {AllUsersOrder, Log} from "../../../http/httpTypes";
 import {getLogs} from "../../../http/http";
 import './AllLogs.css'
-import {Paper, Table, TableBody, TableCell, TableFooter, TableHead, TablePagination, TableRow} from "@material-ui/core";
+import {
+    Button,
+    Dialog, DialogActions, DialogContent, DialogTitle,
+    IconButton,
+    Paper,
+    Table,
+    TableBody,
+    TableCell,
+    TableFooter,
+    TableHead,
+    TablePagination,
+    TableRow
+} from "@material-ui/core";
+import {GoSearch} from "react-icons/go";
+import TextField from "@material-ui/core/TextField";
 
 interface IProps extends StateProps {
 }
@@ -15,6 +29,8 @@ const AllLogs: FC<IProps> = (props) => {
     const [page, setPage] = useState<number>(0)
     const [nElements, setNElements] = useState<number>(10)
     const [total, setTotal] = useState<number>(0)
+    const [searchDialog, setSearchDialog] = useState<boolean>(false)
+    const [order, setOrder] = useState<AllUsersOrder>({by:'', value:'', order:''})
 
     const changePageSize = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setNElements(parseInt(event.target.value, 10))
@@ -24,17 +40,51 @@ const AllLogs: FC<IProps> = (props) => {
         setPage(page)
     }
 
+    const closeSearchDialog = (feedback: boolean) => {
+        if (props.token !== '') {
+            setSearchDialog(false)
+        }
+    }
+
+    const searchHandler = (event: any) => {
+        const input = event.currentTarget
+        const value = input.value
+        const id = input.id
+
+        if(event.currentTarget.value !== '') {
+            setOrder({order: '', by: 'username', value: event.currentTarget.value})
+            console.log(order)
+        }
+    }
+
+
     useEffect(() => {
         if (props.token !== '')
-            getLogs(props.token, page, nElements, props.idiom.idiom).then(
+            getLogs(props.token, page, nElements,order, props.idiom.idiom).then(
                 response => {
                     setRows(response.data.content)
                     setTotal(response.data.total)
                 }
             )
-    }, [page, props.token, nElements])
+    }, [page, props.token, nElements, order])
 
     return (
+        <div>
+        <div className = "search-wrapper">
+            <IconButton>
+                <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
+            </IconButton>
+            <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
+                <DialogTitle>Procurar um Utilizador</ DialogTitle>
+                <DialogContent>
+                    <TextField id='user' label="insira o utilizador" onChange={(event: any) => searchHandler(event)}></TextField>
+                </DialogContent>
+                <DialogActions>
+                    <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
+                            onClick={() => closeSearchDialog(true)}>Procurar</Button>
+                </DialogActions>
+            </Dialog>
+        </div>
         <Paper className='wrapper-all-logs'>
             <Table stickyHeader>
                 <TableHead>
@@ -78,6 +128,7 @@ const AllLogs: FC<IProps> = (props) => {
                 </TableFooter>
             </Table>
         </Paper>
+        </div>
     )
 }
 

@@ -138,9 +138,27 @@ export async function getUsers(auth: string, page: number, elements: number, val
     }
 }
 
-export async function getLogs(auth: string, page: number, elements: number, idioms: string) {
+export async function getLogs(auth: string, page: number, elements: number, value: AllUsersOrder, idioms: string) {
     try {
-        const result = axios.get(server + 'system/logs?page='+ page +'&size='+elements, requestHeaders(auth, idioms))
+        var path = 'page=' + page;
+
+        if(elements !== 0 &&  elements !== undefined)
+            path = path + '&size=' + elements;
+
+        if(value.by !== ''){
+            var value64;
+
+            if(value.value > 0 && value.value < 5)
+                value64= value.value
+            else
+                value64= base64url.encode(value.value)
+
+            path = path + '&by=' + value.by + '&value=' + value64;
+        }
+        if(value.order !== '')
+            path = path + '&order=' + value.order;
+
+        const result = axios.get(server + 'system/logs?' + path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
