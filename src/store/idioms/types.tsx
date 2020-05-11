@@ -22,6 +22,7 @@ export interface Idiom {
         password: string
         success: string
         text: string
+        already: string
     }
     header: {
         title: string,
@@ -98,10 +99,24 @@ export interface Idiom {
         title:string
         desc : string
     },
-
-
+    path: {
+        title: string
+        desc: string
+        titleBar: string
+        descBar: string
+        submit: string
+        newPath: string
+        listUserPaths: string
+        listPaths: string
+        delete: string
+        deleted: string
+        cancel: string
+        changePic: string
+        choosePic: string
+        logout: string
+        maxed: string
+    }
     forgot: string
-
     sidenav: {
         home: string,
         profile : string,

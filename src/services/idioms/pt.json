@@ -127,7 +127,8 @@
         "cancel": "Cancelar",
         "changePic": "Alterar foto de perfil",
         "choosePic": "Selecione foto",
-        "logout": "Terminar sessão"
+        "logout": "Terminar sessão",
+        "maxed": "O máximo de pontos já foi atingido."
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
@@ -156,6 +157,7 @@
         "confirmation": "Confirme palavra-passe",
         "password": "Palavra-passe nova",
         "success": "A sua password foi mudada com sucesso!",
+        "already": "O email já foi enviado...",
         "text": "Para redefinir a sua password preencha os campos abaixo. Para garantir que não se esquece tente escolher algo simples de lembrar mas que ao mesmo tempo seja seguro. Bem vindo de volta!"
     },
     "admin": {

@@ -123,7 +123,7 @@ const Register: FC<IProps> = (props) => {
         setTimeout(() => setSubmitActive(true), 5000)
         registerUser(validForm, props.idiom.idiom).then(
             response => {
-                close(response.headers.authorization)
+                close("done")
             },
             err => {
                 props.callback(err.status.toString())
