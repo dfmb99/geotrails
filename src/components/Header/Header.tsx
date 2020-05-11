@@ -13,7 +13,7 @@ import {validateAuthentication} from "../../App";
 import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
-
+import {resetPassword} from "../../http/http";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -31,7 +31,7 @@ const Header: FC<IProps> = (props) => {
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
     const [forgot, setForgot] = useState<boolean>(false)
-    const [email, setEmail] = useState<string>('')
+    const [username, setUsername] = useState<string>('')
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
         open: false,
         timeout: 3000,
@@ -67,7 +67,13 @@ const Header: FC<IProps> = (props) => {
 
     const registerCallbackFunction = useCallback(
         (callbackInfo: any) => {
-            doSession(callbackInfo)
+                if(callbackInfo === "done")
+                    setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.loggedIn})
+                else if (callbackInfo === "409")
+                    setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.exists})
+                else if (callbackInfo === "400")
+                    setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notFilled})
+            setOpenRegister(false)
         }, []
     )
 
@@ -91,43 +97,37 @@ const Header: FC<IProps> = (props) => {
         }, []
     )
 
-    const doSession = (token: string) => {
-        if (token) {
-            if (token.includes('Bearer')) {
-                setOpenRegister(false)
-                setOpenLogin(false)
-                const parsedToken: any = jwt_decode(token)
-                props.login({
-                    token: token,
-                    user: parsedToken.username,
-                    role: parsedToken.role
-                })
-
-                localStorage.setItem("token", token)
-                localStorage.setItem("user", parsedToken.username)
-                localStorage.setItem("role", parsedToken.role)
-                setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.loggedIn})
-            } else if (token === "409") {
-                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.exists})
-            } else if (token === "400") {
-                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notFilled})
-            } else if (token === "403") {
-                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.wrongPassword})
-            } else if (token === "404") {
-                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notExists})
-            }
-        } else {
-            setOpenRegister(false)
-            setOpenLogin(false)
-        }
-    }
     const loginCallbackFunction = useCallback(
         (callbackInfo: any) => {
             if (callbackInfo === 'forgot') {
                 setOpenLogin(false)
                 setForgot(true)
-            } else
-                doSession(callbackInfo)
+            } else {
+                if (callbackInfo) {
+                    if (callbackInfo.includes('Bearer')) {
+                        setOpenRegister(false)
+                        setOpenLogin(false)
+                        const parsedToken: any = jwt_decode(callbackInfo)
+                        props.login({
+                            token: callbackInfo,
+                            user: parsedToken.username,
+                            role: parsedToken.role
+                        })
+                        localStorage.setItem("token", callbackInfo)
+                        localStorage.setItem("user", parsedToken.username)
+                        localStorage.setItem("role", parsedToken.role)
+                        setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.loggedIn})
+                    } else if (callbackInfo === "400") {
+                        setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notFilled})
+                    } else if (callbackInfo === "403") {
+                        setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.wrongPassword})
+                    } else if (callbackInfo === "404") {
+                        setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notExists})
+                    }
+                } else {
+                    setOpenLogin(false)
+                }
+            }
         }, []
     )
 
@@ -137,10 +137,16 @@ const Header: FC<IProps> = (props) => {
 
     const didntForget = (didntForget: boolean) => {
         if (!didntForget) {
-            //sendEmail http function
-            setSnackbar({...snackbar, open: true, type: "info", message: props.idiom.header.mailSent})
+            resetPassword(username).then(
+                response => {
+                    setSnackbar({...snackbar, open: true, type: "info", message: props.idiom.header.mailSent})
+                },
+                err => {
+                    alert(err.code)
+                }
+            )
         }
-        setEmail('')
+        setUsername('')
         setForgot(false)
     }
 
@@ -153,10 +159,7 @@ const Header: FC<IProps> = (props) => {
                 <img  className='logo' src={Logotipo}/>
                 <div className='header-text'
                      onClick={() => home(GeneralServices.paths.home)}>{props.idiom.header.title}
-
                 </div>
-
-
                 {props.isLogged ?
                     <div className='buttons-wrapper'>
                       <span onClick={() => home(GeneralServices.paths.profile)}>
@@ -179,8 +182,8 @@ const Header: FC<IProps> = (props) => {
                 <DialogTitle>{props.idiom.header.forgotEmail}</DialogTitle>
                 <DialogContent>
                     <div dangerouslySetInnerHTML={{__html: props.idiom.header.forgotContent}}/>
-                    <TextField autoFocus margin="dense" label={props.idiom.header.email} type="email" fullWidth
-                               onChange={(event: any) => setEmail(event.currentTarget.value as string)}/>
+                    <TextField autoFocus margin="dense" label={props.idiom.header.user} type="text" fullWidth
+                               onChange={(event: any) => setUsername(event.currentTarget.value as string)}/>
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={() => didntForget(false)}

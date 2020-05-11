@@ -34,6 +34,7 @@
 }
 
 .profile-pic {
+    margin-left: 1vw;
     margin-top: 10vh ;
     max-height: 20vh;
     max-width: 15vw;
@@ -63,6 +64,16 @@
     font-weight: bold;
     font-size: medium;
     color: black;
+    text-align: center;
+}
+.custom-file{
+    text-align: center;
+}
+
+.buttons-text-deletePic {
+    color: dimgrey;
+    text-align: center;
+    margin-left: 2.8vw;
 }
 
 

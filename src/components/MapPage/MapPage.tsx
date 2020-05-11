@@ -1,5 +1,6 @@
-import React, {FC, useEffect, useState} from 'react';
+
 import {Button, Form, InputGroup,Dropdown } from 'react-bootstrap';
+import React, {FC, useCallback, useEffect, useState} from 'react';
 import GoogleMapReact, {ClickEventValue} from 'google-map-react';
 import { StateProps, stateToProps} from "../../../src/store/appStore";
 import {connect} from "react-redux";
@@ -9,6 +10,8 @@ import {LatLng, Path,PathForm} from "../../http/httpTypes";
 import "./MapPage.css";
 import {postPath} from "../../http/http";
 import {RouteComponentProps} from "react-router";
+import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
+
 
 
 
@@ -30,11 +33,24 @@ const MapPage : FC<IProps> = (props)=> {
     const [open, setOpen] = useState<boolean>(false)
     const [hasChanged, setHasChanged] = useState<Changed>({title: false, desc: false})
     const [validForm, setValidForm] = useState<PathForm>({title: '', desc: ''})
+    const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
+        open: false,
+        timeout: 3000,
+        type: "success",
+        message: ''
+    })
+
+    const snackbarCallbackFunction = useCallback(
+        () => {
+            setSnackbar({...snackbar, open: false})
+        }, [snackbar]
+    )
 
     const handleClick = (event:ClickEventValue) =>{
         if(path.points.length < 2)
             setPath({...path,points:[...path.points,{lat : event.lat , lng:event.lng}]});
-
+        else
+            setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.maxed})
     }
 
     const handleMarker = (index: number)=>{
@@ -132,7 +148,7 @@ const MapPage : FC<IProps> = (props)=> {
 
             </GoogleMapReact>
         </div>
-
+        <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
       </div>
     );
 }

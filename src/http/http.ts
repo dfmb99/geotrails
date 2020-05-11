@@ -1,4 +1,6 @@
-import {LoginForm, PasswordChanger, Path, ProfileForm, RegisterForm, User} from "./httpTypes";
+
+import {AllUsersOrder, LoginForm, PasswordChanger, RegisterForm, User,Path} from "./httpTypes";
+
 import axios from 'axios';
 import base64url from "base64url";
 
@@ -97,9 +99,33 @@ export async function setProfilePic(auth: string, user: string, pic: FormData, i
     }
 }
 
-export async function getUsers(auth: string, page: number, elements: number, idioms: string) {
+export async function deleteProfilePic(auth: string, user: string, idioms: string) {
     try {
-        const result = axios.get(server + 'user/all?&page=0', requestHeaders(auth, idioms))
+        const user64 = base64url.encode(user)
+        const result = axios.delete(server + 'user/pic/' + user64, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function getUsers(auth: string, page: number, elements: number, value: AllUsersOrder, idioms: string) {
+    try {
+        var path = 'page=' + page;
+
+        if(elements !== 0 &&  elements !== undefined)
+            path = path + '&size=' + elements;
+
+        if(value.by !== ''){
+            const value64= base64url.encode(value.value)
+            path = path + '&by=' + value.by + '&value=' + value64;
+        }
+        if(value.order !== '')
+            path = path + '&order=' + value.order;
+
+        console.log(path)
+
+        const result = axios.get(server + 'user/all?' + path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -115,10 +141,19 @@ export async function getLogs(auth: string, page: number, elements: number, idio
     }
 }
 
-export async function resetPassword(token: string, password: string) {
+export async function resetPassword(user: string) {
+    try {
+        const result = axios.put(server + 'user/password/reset/' + base64url.encode(user), null, requestHeaders(null, "pt"))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function doResetPassword(token: string, password: string) {
     try {
         const pwd64 = base64url.encode(password)
-        const result = axios.put(server + '/user/password/reset/' + token + '/' + pwd64, null, requestHeaders(null, "pt"))
+        const result = axios.put(server + 'user/password/reset/' + token + '/' + pwd64, null, requestHeaders(null, "pt"))
         return result
     } catch (err) {
         throw err.response
@@ -152,6 +187,7 @@ export async function doConfirm(name: string) {
         throw err.response;
     }
 }
+
 export async function postPath(auth: string, path: Path) {
     try {
         const result = axios.put(server + 'path/', path, requestHeaders(auth, 'pt'))
@@ -160,3 +196,4 @@ export async function postPath(auth: string, path: Path) {
         throw err.response;
     }
 }
+

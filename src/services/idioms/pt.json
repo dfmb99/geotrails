@@ -13,7 +13,7 @@
         "forgotConfirm": "Confirmar",
         "forgotCancel": "Cancelar",
         "mailSent": "O email para definir a nova password foi enviado.",
-        "email": "Insira o email da sua conta",
+        "user": "Insira o seu username.",
         "edited": "Conta editada com sucesso!"
     },
     "footer" : "Powered by Geogrammers.",
@@ -103,12 +103,15 @@
         "delete": "Apagar Conta",
         "deleted":"Conta Eliminada",
         "changePic": "Alterar foto de perfil",
-        "choosePic": "Selecionar foto,",
+        "choosePic": "Selecionar foto",
         "cancel": "Cancelar",
         "sure": "Quer mesmo apagar a sua conta?",
         "confDelete": "Apagar",
         "badConfirm": "As palavras-passe não coincidem!",
-        "wrongPass": "Palavra-passe errada"
+        "wrongPass": "Palavra-passe errada",
+        "deletePic": "Apagar foto de perfil",
+        "error": "Ocorreu um erro",
+        "changed": "Alterações efetuadas com sucesso"
     },
     "path": {
         "title" : "Título",
@@ -125,13 +128,16 @@
         "changePic": "Alterar foto de perfil",
         "choosePic": "Selecione foto",
         "logout": "Terminar sessão",
+
         "topicsBar": "Adicione alguns tópicos relacionados com o seu percurso.",
         "topics": "Tópicos",
         "difficulty": "Dificuldade",
         "diffEmpty": "Selecione",
         "diffEasy": "Fácil",
         "diffMedium": "Médio",
-        "diffHard": "Difícil"
+        "diffHard": "Difícil",
+        "maxed": "O máximo de pontos já foi atingido."
+
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
@@ -160,6 +166,7 @@
         "confirmation": "Confirme palavra-passe",
         "password": "Palavra-passe nova",
         "success": "A sua password foi mudada com sucesso!",
+        "already": "O email já foi enviado...",
         "text": "Para redefinir a sua password preencha os campos abaixo. Para garantir que não se esquece tente escolher algo simples de lembrar mas que ao mesmo tempo seja seguro. Bem vindo de volta!"
     },
     "admin": {
@@ -189,6 +196,7 @@
         "role": "Role",
         "promoted": "Promovido com sucesso.",
         "deleted": "Removido com sucesso.",
-        "error": "Houve um erro inesperado."
+        "error": "Houve um erro inesperado.",
+        "usersPerPage": "Utilizadores por Página"
     }
 }

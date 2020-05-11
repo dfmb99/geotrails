@@ -20,12 +20,13 @@ import {
     TablePagination,
     TableRow
 } from "@material-ui/core";
-import {RegisterForm} from "../../../http/httpTypes";
+import {AllUsersOrder, RegisterForm} from "../../../http/httpTypes";
 import {deleteUser, getUsers, promoteUser} from "../../../http/http";
-import {MdDelete, MdSecurity} from 'react-icons/md'
+import {MdDelete, MdSecurity, } from 'react-icons/md'
 import './AllUsers.css'
 import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 import {RouteComponentProps, withRouter} from "react-router";
+import {GoTriangleDown} from "react-icons/go";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -49,6 +50,7 @@ const AllUsers: FC<IProps> = (props) => {
     const [deleteDialog, setDeleteDialog] = useState<DeleteDialog>({open: false, index: -1})
     const [promoteDialog, setPromoteDialog] = useState<PromoteDialog>({open: false, index: -1, newRole: -1})
     const [change, setChange] = useState<boolean>(false)
+    const [order, setOrder] = useState<AllUsersOrder>({by:'', value:'', order:''})
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
         open: false,
         timeout: 3000,
@@ -119,20 +121,36 @@ const AllUsers: FC<IProps> = (props) => {
             case 3:
                 return "Backoffice"
             case 4:
-                return "SuperUser"
+                return "Superuser"
         }
     }
 
     useEffect(() => {
         if (props.token !== '')
-            getUsers(props.token, page, nElements, props.idiom.idiom).then(
+            getUsers(props.token, page, nElements,order, props.idiom.idiom).then(
                 response => {
                     setRows(response.data.content)
                     setTotal(response.data.total)
                 }
             )
-    }, [page, props.token, change, nElements])
+    }, [page, props.token, change, nElements, order])
 
+
+    const reorder = () => {
+        if (props.token !== '')
+            getUsers(props.token, page, nElements,order, props.idiom.idiom).then(
+                response => {
+                    setRows(response.data.content)
+                    setTotal(response.data.total)
+                }
+            )
+    }
+
+    const orderHandler = (event: any, id:string) => {
+        setOrder({...order, order: id})
+        console.log(order.order)
+        reorder()
+    }
 
     return (
         <Paper className='wrapper-all-users'>
@@ -140,8 +158,18 @@ const AllUsers: FC<IProps> = (props) => {
                 <TableHead>
                     <TableRow className='table-users-head-cells-wrapper'>
                         <TableCell style={{minWidth: '96px'}}>{props.idiom.allUsers.actions}</TableCell>
-                        <TableCell>{props.idiom.allUsers.username}</TableCell>
-                        <TableCell>{props.idiom.allUsers.role}</TableCell>
+                        <TableCell >
+                            <Button  className='click-cell'
+                                     onClick={(event: any) => orderHandler(event, 'username')}>
+                                     {props.idiom.allUsers.username}<GoTriangleDown />
+                            </Button>
+                        </TableCell>
+                        <TableCell>
+                            <Button className='click-cell'
+                                    onClick={(event: any) => orderHandler(event, 'role')}>
+                                    {props.idiom.allUsers.role}<GoTriangleDown />
+                            </Button>
+                        </TableCell>
                         <TableCell>{props.idiom.allUsers.email}</TableCell>
                         <TableCell>{props.idiom.allUsers.dateOfBirth}</TableCell>
                         <TableCell>{props.idiom.allUsers.city}</TableCell>
@@ -182,7 +210,7 @@ const AllUsers: FC<IProps> = (props) => {
                     <TableRow>
                         <TablePagination onChangePage={changePage} count={total}
                                          rowsPerPageOptions={[10, 20, 50]} rowsPerPage={nElements} page={page}
-                                         labelRowsPerPage={props.idiom.allLogs.rowsPerPage}
+                                         labelRowsPerPage={props.idiom.allUsers.usersPerPage}
                                          onChangeRowsPerPage={changePageSize}
                                          className='table-users-head-cells-wrapper'/>
                     </TableRow>

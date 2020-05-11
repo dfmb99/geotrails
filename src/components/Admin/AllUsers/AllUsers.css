@@ -1,0 +1,30 @@
+.wrapper-all-users {
+    width:100%;
+    overflow-x: auto;
+    margin-top: 1vh;
+}
+
+.wrapper-all-users .table-users-head-cells-wrapper > * {
+    background-color: #3e8e41;
+    color: white;
+}
+
+.click-cell > *{
+    color: white;
+    font-weight: bold;
+}
+
+.wrapper-all-users .table-users-head-cells-wrapper .users-flex-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.wrapper-all-users .general-users-table-cell-wrapper {
+    background-color: white;
+}

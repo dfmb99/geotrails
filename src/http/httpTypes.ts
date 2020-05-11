@@ -1,5 +1,4 @@
 
-
 export interface User {
     username: string
     name: string
@@ -61,17 +60,6 @@ export interface PasswordChanger {
     pwd: string
 }
 
-export interface ProfileForm {
-    username: string
-    email: string
-    name: string
-    phone?: string
-    cellPhone?: string
-    city?: string
-    district?: string
-    address?: string
-    dateOfBirth?: string
-}
 export interface Log {
     key: number
     username: string
@@ -82,5 +70,10 @@ export interface Log {
     country: string
     type: string
     loginInstant: number
+}
 
+export interface AllUsersOrder{
+    by: string
+    value: string
+    order: string
 }

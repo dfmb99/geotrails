@@ -2,14 +2,24 @@ import React, {FC, useCallback, useEffect, useState} from 'react';
 import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
-import {Col, Form} from 'react-bootstrap';
-import {PasswordChanger, ProfileForm, User} from "../../http/httpTypes";
+import {Col, Form, InputGroup} from 'react-bootstrap';
+import {PasswordChanger, User} from "../../http/httpTypes";
 import {PasswordChecker} from "../utils/PasswordChecker";
-import {deleteUser, getUser, logoutUser, setPassword, setProfilePic, updateUser} from "../../http/http";
+import {
+    deleteProfilePic,
+    deleteUser,
+    getUser,
+    logoutUser,
+    setPassword,
+    setProfilePic,
+    updateUser
+} from "../../http/http";
 import {Button, Dialog, DialogActions, DialogContent, DialogTitle, List, ListItem} from "@material-ui/core";
 import {connect} from "react-redux";
 import {MdAccountBox} from "react-icons/md";
 import './Profile.css'
+import VisibilityOffIcon from "@material-ui/icons/VisibilityOff";
+import VisibilityOutlinedIcon from "@material-ui/icons/VisibilityOutlined";
 
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
@@ -30,6 +40,15 @@ interface IFormFocus {
     pwd: boolean;
     confirm: boolean;
 }
+interface IShowDate {
+    type: string
+}
+
+interface IShowPassword {
+    type: string
+    icon: any
+}
+
 
 
 const Profile: FC<IProps> = (props) => {
@@ -44,6 +63,7 @@ const Profile: FC<IProps> = (props) => {
     const PASSWORD = "password"
     const OLD_PASSWORD = "old_password"
     const PASS_CONFIRM = "confirmation"
+    const DATEOFBIRTH = "dateOfBirth"
     const checker = new PasswordChecker(6)
     const [user, setUser]= useState<User>({
         username: '',
@@ -61,18 +81,6 @@ const Profile: FC<IProps> = (props) => {
         role: 0
     })
 
-    const [profile, setProfile] = useState<ProfileForm>({
-        username: '',
-        name: '',
-        email: '',
-        phone: '',
-        cellPhone: '',
-        city: '',
-        district: '',
-        address: '',
-        dateOfBirth: ''
-    })
-
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
         open: false,
         timeout: 3000,
@@ -87,7 +95,9 @@ const Profile: FC<IProps> = (props) => {
     const [feedback, setFeedback] = useState<IFormError>({old: ' ', pwd: ' ', confirm: '  '})
     const [passValid, setPassValid] = useState<IFormValid>({old: false, pwd: false, confirm: false})
     const [passFocus, setPassFocus] = useState<IFormFocus>({old: false, pwd: false, confirm: false})
-    const [updated, setUpdated] = useState<boolean>(false)
+    const [date, setDate] = useState<IShowDate>({type:'date'})
+    const [showPassword, setShowPassword] = useState<IShowPassword>({ type: 'password', icon: <VisibilityOffIcon /> })
+
 
     const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
 
@@ -114,8 +124,12 @@ const Profile: FC<IProps> = (props) => {
             getUser(props.token, props.user, props.idiom.idiom).then(
                 response => {
                     setUser(response.data)
-                    setProfile(response.data)
-                    console.log(response.data)
+
+                    if(response.data.dateOfBirth === "" || response.data.dateOfBirth === undefined) {
+                        setDate({type: 'date'});
+                    }
+                    else if(response.data.dateOfBirth.toString().length > 0)
+                        setDate({type:'text'});
                 },
                 err => {
 
@@ -123,31 +137,7 @@ const Profile: FC<IProps> = (props) => {
             )
     }, [props.token, props.user])
 
-    const set = (event: any) => {
-        const input = event.currentTarget
-        const value = input.value
-        const id = input.id
-        switch (id) {
-            case NAME:
-                setProfile({...profile, name: value})
-                break
-            case CITY:
-                setProfile({...profile, city: value})
-                break
-            case DISTRICT:
-                setProfile({...profile, district: value})
-                break
-            case ADDRESS:
-                setProfile({...profile, address: value})
-                break
-            case PHONE:
-                setProfile({...profile, phone: value})
-                break
-            case CELLPHONE:
-                setProfile({...profile, cellPhone: value})
-                break
-        }
-    }
+
 
     const setUpdate = (event: any) => {
         const input = event.currentTarget
@@ -172,6 +162,8 @@ const Profile: FC<IProps> = (props) => {
             case CELLPHONE:
                 setUser({...user, cellPhone: value})
                 break
+            case DATEOFBIRTH:
+                setUser({...user, dateOfBirth: value.toString()})
         }
     }
 
@@ -216,7 +208,6 @@ const Profile: FC<IProps> = (props) => {
         if (props.token !== '')
             updateUser(props.token, user, props.idiom.idiom).then(
                 response => {
-                    setProfile(response.data)
                     setUser(response.data)
                     setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.profile.edited})
                 }
@@ -246,7 +237,7 @@ const Profile: FC<IProps> = (props) => {
         setFeedback({...feedback, pwd: props.idiom.passEval[res]})
         fieldValidationErrors.pwd = props.idiom.passEval[res];
         if (res >= 4) {
-            setNewPassword({...newPassword, pwd: pwd, username: profile.username})
+            setNewPassword({...newPassword, pwd: pwd, username: user.username})
             setPassFocus({...passFocus, pwd: false})
             setPassValid({...passValid, pwd: true})
         } else {
@@ -255,6 +246,15 @@ const Profile: FC<IProps> = (props) => {
             setPassValid({...passValid, pwd: false})
         }
     }
+
+    const showPasswordHandler = () => {
+        if (showPassword.type === 'password') {
+            setShowPassword({ type: 'text', icon: <VisibilityOutlinedIcon /> })
+        } else {
+            setShowPassword({ type: 'password', icon: <VisibilityOffIcon /> })
+        }
+    }
+
 
     const close = (feedback: boolean) => {
         if (feedback && props.token !== '') {
@@ -299,17 +299,31 @@ const Profile: FC<IProps> = (props) => {
             )
     }
 
+    const deletePic = (event: any) => {
+        if (props.token !== '')
+            deleteProfilePic(props.token, props.user, props.idiom.idiom).then(
+                response => {
+                    setUser({...user, photo: ''})
+                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                    setNewPic(false)
+                },
+                err => {
+                    setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.profile.error})
+                })
+    }
+
 
     return (
         <div className='my-profile-wrapper'>
             <div>
                 <div className="profile-menu-wrapper">
-                    <div className='welcome-text'>{profile.username} </div>
+                    <div className='welcome-text'>{user.username} </div>
 
-                    { user.photo !== '' ?
-                        <> <img className='profile-pic' src={user.photo}/> </>
-                        :
+                    { (user.photo === '' || user.photo === undefined) ?
                         <> <MdAccountBox className='profile-icon'/> </>
+                        :
+                        <> <img className='profile-pic' src={user.photo} alt="Profile picture"/> </>
+
                     }
 
                     <List className='profile-menu'>
@@ -318,12 +332,15 @@ const Profile: FC<IProps> = (props) => {
                                 <span className='buttons-text'>{props.idiom.profile.changePic}</span>
                             </ListItem>
 
-                            {newPic === true ?
+                            {newPic ?
                                 <div className="custom-file">
                                     <>
                                         <input type="file" className="custom-file-input" id="customFile"
                                                onChange={(event: any) => changePic(event)}/>
                                         <label className="custom-file-label">{props.idiom.profile.choosePic}</label>
+                                        <ListItem button onClick={(event: any) => deletePic(event)}>
+                                            <span className='buttons-text-deletePic'>{props.idiom.profile.deletePic}</span>
+                                        </ListItem>
                                     </>
                                 </div>
                                 : null}
@@ -340,7 +357,7 @@ const Profile: FC<IProps> = (props) => {
                             </ListItem>
 
 
-                            {deletedInfo === true ?
+                            {deletedInfo  ?
                                 <div className='confirm-delete-buttons'>
                                     <>{props.idiom.profile.sure}
                                         <button type='reset' className="delete-button"
@@ -394,12 +411,18 @@ const Profile: FC<IProps> = (props) => {
                         <Form.Control type="text" placeholder={user.address}
                                       onChange={(event: any) => setUpdate(event)}/>
                     </Form.Group>
+                    <Form.Group controlId={DATEOFBIRTH}>
+                        <Form.Text className="text-muted">{props.idiom.profile.dateOfBirth}</Form.Text>
+                        <Form.Control type={date.type} placeholder={user.dateOfBirth}
+                                      onChange={(event: any) => setUpdate(event)}/>
+                    </Form.Group>
+
                     <Dialog open={passChange} onClose={() => close(false)}>
                         <DialogTitle>Change Password</DialogTitle>
                         <DialogContent>
                             <Form.Group controlId={OLD_PASSWORD}>
                                 <Form.Text className="text-muted">{props.idiom.profile.oldPass}</Form.Text>
-                                <Form.Control type="password" placeholder=''
+                                <Form.Control type={showPassword.type} placeholder=''
                                               onChange={(event: any) =>  setNewPassword(
                                                   {...newPassword, old: event.target.value})}
                                               isValid={passValid.old}
@@ -409,7 +432,7 @@ const Profile: FC<IProps> = (props) => {
                             </Form.Group>
                             <Form.Group controlId={PASSWORD}>
                                 <Form.Text className="text-muted">{props.idiom.profile.password}</Form.Text>
-                                <Form.Control type="password" placeholder=''
+                                <Form.Control type={showPassword.type} placeholder=''
                                               onChange={(event: any) => setPwd(event)}
                                               isValid={passValid.pwd}
                                               isInvalid={passFocus.pwd && !passValid.pwd}/>
@@ -419,7 +442,7 @@ const Profile: FC<IProps> = (props) => {
                             </Form.Group>
                             <Form.Group controlId={PASS_CONFIRM}>
                                 <Form.Text className="text-muted">{props.idiom.profile.confirmation}</Form.Text>
-                                <Form.Control type="password" placeholder=''
+                                <Form.Control type={showPassword.type} placeholder=''
                                               onChange={(event: any) => setConfirm(event)}
                                               isValid={passValid.confirm}
                                               isInvalid={passFocus.confirm && !passValid.confirm}/>
@@ -429,6 +452,10 @@ const Profile: FC<IProps> = (props) => {
                             </Form.Group>
                         </DialogContent>
                         <DialogActions>
+
+                            <InputGroup.Text style={{'backgroundColor': 'transparent', 'cursor': 'pointer',  'border': 'none' }}
+                                             onClick={showPasswordHandler}> {showPassword.icon}</InputGroup.Text>
+
                             <Button variant="contained" color="primary"
                                     disabled={newPassword.old === '' || newPassword.pwd === '' || feedback.confirm !== ' '}
                                     onClick={() => close(true)}>{props.idiom.profile.save}</Button>
