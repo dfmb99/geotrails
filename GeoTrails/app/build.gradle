@@ -55,4 +55,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services:12.0.1'
     implementation 'com.google.android.gms:play-services-location:12.0.1'
     implementation 'com.squareup.picasso:picasso:2.5.2'
+    implementation 'org.apache.httpcomponents:httpmime:4.3'
+    implementation 'org.apache.httpcomponents:httpclient:4.5'
+    implementation 'commons-io:commons-io:2.5'
 }

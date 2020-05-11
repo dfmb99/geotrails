@@ -1,6 +1,7 @@
 package com.example.geotrails.Network;
 
 import android.os.AsyncTask;
+import android.util.Log;
 
 import com.example.geotrails.Utils.Constants;
 
@@ -8,6 +9,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.FormHttpMessageConverter;
 import org.springframework.http.converter.json.GsonHttpMessageConverter;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
@@ -27,6 +29,7 @@ public class RestTask<T> extends AsyncTask<MyTaskParams, Void, ResponseEntity<T>
         //Converter
         RestTemplate restTemplate = new RestTemplate();
         restTemplate.getMessageConverters().add(new GsonHttpMessageConverter());
+        restTemplate.getMessageConverters().add(new FormHttpMessageConverter());
 
         //Headers
         HttpEntity<Object> requestEntity = null;
