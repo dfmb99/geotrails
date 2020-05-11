@@ -1,19 +1,14 @@
-
-import {Button, Form, InputGroup,Dropdown } from 'react-bootstrap';
-import React, {FC, useCallback, useEffect, useState} from 'react';
-import GoogleMapReact, {ClickEventValue} from 'google-map-react';
-import { StateProps, stateToProps} from "../../../src/store/appStore";
-import {connect} from "react-redux";
+import {Button, Form} from 'react-bootstrap';
+import React, {FC, useCallback, useState} from 'react';
+import {StateProps, stateToProps} from "../../../src/store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
-import Marker from "../Marker/Marker";
-import {LatLng, Path,PathForm} from "../../http/httpTypes";
+import {Path, PathForm} from "../../http/httpTypes";
 import "./MapPage.css";
 import {postPath} from "../../http/http";
 import {RouteComponentProps} from "react-router";
-import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
-
-
-
+import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
+import {connect} from "react-redux";
+import Map from './../../utils/Map'
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
@@ -23,13 +18,14 @@ interface Changed {
     title: boolean
     desc: boolean
 }
-const MapPage : FC<IProps> = (props)=> {
+
+const MapPage: FC<IProps> = (props) => {
     const TITLE = "TITLE_GROUP"
     const DESCRIPTION = "DESCRIPTION_GROUP"
     const TOPICS = "TOPICS_GROUP"
     const DIFFICULTY = "DIFFICULTY_GROUP"
 
-    const[path,setPath] = useState<Path>({id : 0, owner: "", title: "", topics: [], points:[]})
+    const [path, setPath] = useState<Path>({id: 0, owner: "", title: "", topics: [], points: []})
     const [open, setOpen] = useState<boolean>(false)
     const [hasChanged, setHasChanged] = useState<Changed>({title: false, desc: false})
     const [validForm, setValidForm] = useState<PathForm>({title: '', desc: ''})
@@ -46,25 +42,25 @@ const MapPage : FC<IProps> = (props)=> {
         }, [snackbar]
     )
 
-    const handleClick = (event:ClickEventValue) =>{
-        if(path.points.length < 2)
-            setPath({...path,points:[...path.points,{lat : event.lat , lng:event.lng}]});
+    const handleClick = (event: any) => {
+        if (path.points.length < 2)
+            setPath({...path, points: [...path.points, {lat: event.latLng.lat(), lng: event.latLng.lng()}]});
         else
             setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.maxed})
     }
 
-    const handleMarker = (index: number)=>{
-        path.points.splice(index,1);
-        setPath({...path,points:path.points})
+    const handleMarker = (index: number) => {
+        path.points.splice(index, 1);
+        setPath({...path, points: path.points})
     }
 
     const onKeyPress = (event: any) => {
-        if (event.key === 'Enter' && validForm.title !== '' && validForm.desc !== ''){
+        if (event.key === 'Enter' && validForm.title !== '' && validForm.desc !== '') {
 
         }
 
     }
-    const checkValidity = (event : any) =>{
+    const checkValidity = (event: any) => {
         event.preventDefault()
         event.stopPropagation()
         const input = event.currentTarget
@@ -88,7 +84,7 @@ const MapPage : FC<IProps> = (props)=> {
         }
     }
     const submit = () => {
-        postPath(props.token,path).then(
+        postPath(props.token, path).then(
             response => {
                 props.history.push(GeneralServices.paths.pathpage);
             },
@@ -98,58 +94,41 @@ const MapPage : FC<IProps> = (props)=> {
         )
     }
 
-  return (
+    return (
+        <div className="mapPage-modal-wrapper">
+            <div className="mapPage-modal-inputs-wrapper">
+                <Form>
+                    <Form.Row>
+                        <Form.Group controlId={TITLE} style={{width: "50%"}}>
+                            <Form.Label>{props.idiom.path.title}</Form.Label>
+                            <Form.Control type="username" maxLength={12} placeholder={props.idiom.path.titleBar}
+                                          onChange={(event: any) => checkValidity(event)}/>
+                        </Form.Group>
+                        <Form.Group controlId={TOPICS} style={{width: "50%"}}>
+                            <Form.Label>{props.idiom.path.topics}</Form.Label>
+                            <Form.Control as="textarea" placeholder={props.idiom.path.topicsBar}/>
+                        </Form.Group>
+                    </Form.Row>
+                    <Form.Row>
+                        <Form.Group controlId={DESCRIPTION} style={{width: "50%"}}>
+                            <Form.Label>{props.idiom.path.desc}</Form.Label>
+                            <Form.Control as="textarea" rows={3} maxLength={500} placeholder={props.idiom.path.descBar}
+                                          onChange={(event: any) => checkValidity(event)}/>
+                        </Form.Group>
+                    </Form.Row>
 
-
-      <div className = "mapPage-modal-wrapper">
-              <div className = "mapPage-modal-inputs-wrapper" >
-                  <Form>
-                      <Form.Row >
-                      <Form.Group controlId={TITLE} style={{width : "50%"}}>
-                          <Form.Label>{props.idiom.path.title}</Form.Label>
-                          <Form.Control type="username" maxLength = {12} placeholder={props.idiom.path.titleBar}
-                                        onChange={(event: any) => checkValidity(event)}/>
-                      </Form.Group>
-                          <Form.Group controlId = {TOPICS} style={{width : "50%"}}>
-                                <Form.Label>{props.idiom.path.topics}</Form.Label>
-                              <Form.Control as = "textarea" placeholder = {props.idiom.path.topicsBar}/>
-                          </Form.Group>
-                      </Form.Row>
-                      <Form.Row>
-                      <Form.Group controlId={DESCRIPTION} style={{width : "50%"}}>
-                          <Form.Label>{props.idiom.path.desc}</Form.Label>
-                          <Form.Control as="textarea" rows = {3} maxLength = {500} placeholder={props.idiom.path.descBar}
-                                        onChange={(event: any) => checkValidity(event)} />
-                      </Form.Group>
-                      </Form.Row>
-
-                  </Form>
-              </div>
-
-              <div className = 'mapPage-buttons-wrapper'>
-                  <Button  type="submit" onClick = {submit}>
-                      {props.idiom.path.submit}
-                  </Button>
-              </div>
-
-
-        <div style={{ height: '100vh', width: '90%', marginLeft: '10vh',border:'4.5px solid #3e8e41'}}>
-            <GoogleMapReact
-                bootstrapURLKeys={{ key: GeneralServices.apiKeys.mapsJs}}
-                defaultCenter={{lat:38.767130, lng:-9.101929}}
-                defaultZoom={7.5}
-                onClick={(event:ClickEventValue) => handleClick(event)}
-            >
-
-                {path.points.map((p,index)=>(
-                    <Marker lat = {p.lat} lng = {p.lng}
-                    onClick={()=> handleMarker(index)}/>
-                ))}
-
-            </GoogleMapReact>
+                </Form>
+            </div>
+            <div className='mapPage-buttons-wrapper'>
+                <Button type="submit" onClick={submit}>
+                    {props.idiom.path.submit}
+                </Button>
+            </div>
+            <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
+                 containerElement={<div style={{height: `80vh`, width: '80%', margin: '0 auto'}}/>} markerHandler={handleMarker}
+                 mapElement={<div style={{height: `100%`}}/>}  loadingElement={<div style={{height: `100%`}}/>}/>
+            <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
         </div>
-        <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
-      </div>
     );
 }
 

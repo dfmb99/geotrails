@@ -2,12 +2,12 @@ import React, {FC, useCallback, useState} from 'react';
 import {RouteComponentProps} from "react-router";
 import {IdiomProps, idiomToProps} from "../../store/appStore";
 import {Form} from "react-bootstrap";
-import {PasswordChecker} from "../utils/PasswordChecker";
+import {PasswordChecker} from "../../utils/PasswordChecker";
 import {connect} from "react-redux";
 import {Button} from "@material-ui/core";
 import './ChangePassword.css'
 import {doResetPassword} from "../../http/http";
-import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
+import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 
 interface IProps extends RouteComponentProps<any>, IdiomProps {
 

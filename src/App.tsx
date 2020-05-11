@@ -37,14 +37,19 @@ export function changeIdiom(lang: string): Idiom {
 }
 
 export function validateAuthentication(path: string, logged: boolean, role: number, action1: Function, action2: Function) {
-    if(!logged && path !== GeneralServices.paths.home) {
+    if (!logged && path !== GeneralServices.paths.home) {
         action1()
-    } else if(logged && path.includes(GeneralServices.paths.admin) && role < 3) {
+    } else if (logged && path.includes(GeneralServices.paths.admin) && role < 3) {
         action2()
     }
 }
 
 const App: FC<IProps> = (props) => {
+
+    const mapUrl = GeneralServices.apiKeys.mapsJs
+    const loading = <div style={{height: `100%`}}/>
+    const container = <div style={{height: `60vh`, width: '80%', margin: '0 auto'}}/>
+    const mapElement = <div style={{height: `100%`}}/>
 
     useEffect(() => {
         initCheckSession()
@@ -78,7 +83,7 @@ const App: FC<IProps> = (props) => {
 
     return (
         <React.Fragment>
-            <Header />
+            <Header/>
             <main>
                 <Switch>
                     <Route exact path={GeneralServices.paths.home} render={(props) => <Homepage {...props}/>}/>
@@ -86,15 +91,15 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
                     <Route exact path={GeneralServices.paths.map} render={(props) => <MapPage {...props}/>}/>
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
-                    <Route exact path={GeneralServices.paths.confirm +'/:id'} render={(props) => <ConfirmEmail {...props}/>} />
+                    <Route exact path={GeneralServices.paths.confirm + '/:id'} render={(props) => <ConfirmEmail {...props}/>}/>
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route exact path={GeneralServices.paths.backoffice} render={(props) => <Backoffice {...props}/>}/>
-                    <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>} />
+                    <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>
                     <Route exact path={GeneralServices.paths.pathpage} render={(props) => <Paths {...props}/>}/>
-                    <Route component={NotFound} />
+                    <Route component={NotFound}/>
                 </Switch>
             </main>
-            <Footer />
+            <Footer/>
         </React.Fragment>
     );
 }

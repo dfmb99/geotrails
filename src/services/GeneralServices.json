@@ -7,7 +7,7 @@
 
   },
   "apiKeys": {
-    "mapsJs" : "AIzaSyBnzqBRgsVN1ttJyDaaCFV2HqEAndXUt9o"
+    "mapsJs" : "https://maps.googleapis.com/maps/api/js?key=AIzaSyBnzqBRgsVN1ttJyDaaCFV2HqEAndXUt9o"
   },
   "paths": {
     "home": "/",

@@ -2,7 +2,7 @@ import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
 import './Header.css'
 import {Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField} from "@material-ui/core";
 import {RouteComponentProps, withRouter} from "react-router";
-import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
+import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import jwt_decode from 'jwt-decode';
 import Login from "./Login/Login";
