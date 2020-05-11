@@ -185,6 +185,7 @@
         "role": "Role",
         "promoted": "Promovido com sucesso.",
         "deleted": "Removido com sucesso.",
-        "error": "Houve um erro inesperado."
+        "error": "Houve um erro inesperado.",
+        "usersPerPage": "Utilizadores por Página"
     }
 }

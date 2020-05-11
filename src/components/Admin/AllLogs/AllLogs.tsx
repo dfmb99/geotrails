@@ -25,11 +25,9 @@ const AllLogs: FC<IProps> = (props) => {
     }
 
     useEffect(() => {
-        console.log("token" + props.token)
         if (props.token !== '')
             getLogs(props.token, page, nElements, props.idiom.idiom).then(
                 response => {
-                    console.log(response)
                     setRows(response.data.content)
                     setTotal(response.data.total)
                 }

@@ -1,4 +1,4 @@
-import {LoginForm, PasswordChanger, ProfileForm, RegisterForm, User} from "./httpTypes";
+import {AllUsersOrder, LoginForm, PasswordChanger, RegisterForm, User} from "./httpTypes";
 import axios from 'axios';
 import base64url from "base64url";
 
@@ -107,11 +107,23 @@ export async function deleteProfilePic(auth: string, user: string, idioms: strin
     }
 }
 
-export async function getUsers(auth: string, page: number, elements: number, idioms: string) {
+export async function getUsers(auth: string, page: number, elements: number, value: AllUsersOrder, idioms: string) {
     try {
-        const value64= base64url.encode("Matilde Lucas")
-        const result = axios.get(server + 'user/all?value='+ value64+'&page=0&size=15&order=username', requestHeaders(auth, idioms))
-        console.log(result)
+        var path = 'page=' + page;
+
+        if(elements !== 0 &&  elements !== undefined)
+            path = path + '&size=' + elements;
+
+        if(value.by !== ''){
+            const value64= base64url.encode(value.value)
+            path = path + '&by=' + value.by + '&value=' + value64;
+        }
+        if(value.order !== '')
+            path = path + '&order=' + value.order;
+
+        console.log(path)
+
+        const result = axios.get(server + 'user/all?' + path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response

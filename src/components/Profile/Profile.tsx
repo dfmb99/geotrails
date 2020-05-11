@@ -3,7 +3,7 @@ import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import AutoSnackbar, {AutoSnackbarProps} from "../utils/AutoSnackbar";
 import {Col, Form, InputGroup} from 'react-bootstrap';
-import {PasswordChanger, ProfileForm, User} from "../../http/httpTypes";
+import {PasswordChanger, User} from "../../http/httpTypes";
 import {PasswordChecker} from "../utils/PasswordChecker";
 import {
     deleteProfilePic,
@@ -124,12 +124,12 @@ const Profile: FC<IProps> = (props) => {
             getUser(props.token, props.user, props.idiom.idiom).then(
                 response => {
                     setUser(response.data)
-                    console.log(response.data)
 
-                    if(user.dateOfBirth !== "" || user.dateOfBirth !== undefined)
-                        setDate({type:'text'})
-                    else
-                        setDate({type:'date'})
+                    if(response.data.dateOfBirth === "" || response.data.dateOfBirth === undefined) {
+                        setDate({type: 'date'});
+                    }
+                    else if(response.data.dateOfBirth.toString().length > 0)
+                        setDate({type:'text'});
                 },
                 err => {
 
@@ -319,10 +319,10 @@ const Profile: FC<IProps> = (props) => {
                 <div className="profile-menu-wrapper">
                     <div className='welcome-text'>{user.username} </div>
 
-                    { (user.photo == '' || user.photo == undefined) ?
+                    { (user.photo === '' || user.photo === undefined) ?
                         <> <MdAccountBox className='profile-icon'/> </>
                         :
-                        <> <img className='profile-pic' src={user.photo}/> </>
+                        <> <img className='profile-pic' src={user.photo} alt="Profile picture"/> </>
 
                     }
 
@@ -332,7 +332,7 @@ const Profile: FC<IProps> = (props) => {
                                 <span className='buttons-text'>{props.idiom.profile.changePic}</span>
                             </ListItem>
 
-                            {newPic === true ?
+                            {newPic ?
                                 <div className="custom-file">
                                     <>
                                         <input type="file" className="custom-file-input" id="customFile"
@@ -357,7 +357,7 @@ const Profile: FC<IProps> = (props) => {
                             </ListItem>
 
 
-                            {deletedInfo === true ?
+                            {deletedInfo  ?
                                 <div className='confirm-delete-buttons'>
                                     <>{props.idiom.profile.sure}
                                         <button type='reset' className="delete-button"
