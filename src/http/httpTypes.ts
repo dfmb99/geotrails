@@ -75,6 +75,6 @@ export interface Log {
 
 export interface AllUsersOrder{
     by: string
-    value: string
+    value: any
     order: string
 }

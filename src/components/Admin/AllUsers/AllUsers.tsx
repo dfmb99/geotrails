@@ -19,14 +19,22 @@ import {
     TableHead,
     TablePagination,
     TableRow
+
 } from "@material-ui/core";
+
+import { Dropdown } from 'react-bootstrap'
 import {AllUsersOrder, RegisterForm} from "../../../http/httpTypes";
 import {deleteUser, getUsers, promoteUser} from "../../../http/http";
 import {MdDelete, MdSecurity, } from 'react-icons/md'
 import './AllUsers.css'
 import AutoSnackbar, {AutoSnackbarProps} from "../../../utils/AutoSnackbar";
 import {RouteComponentProps, withRouter} from "react-router";
-import {GoTriangleDown} from "react-icons/go";
+import {GoTriangleDown, GoSearch} from "react-icons/go";
+import {GiArrowCursor} from "react-icons/gi";
+
+import TextField from "@material-ui/core/TextField";
+import Modal from "@material-ui/core/Modal";
+import Fade from "@material-ui/core/Fade";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -48,6 +56,7 @@ const AllUsers: FC<IProps> = (props) => {
     const [page, setPage] = useState<number>(0)
     const [total, setTotal] = useState<number>(0)
     const [deleteDialog, setDeleteDialog] = useState<DeleteDialog>({open: false, index: -1})
+    const [searchDialog, setSearchDialog] = useState<boolean>(false)
     const [promoteDialog, setPromoteDialog] = useState<PromoteDialog>({open: false, index: -1, newRole: -1})
     const [change, setChange] = useState<boolean>(false)
     const [order, setOrder] = useState<AllUsersOrder>({by:'', value:'', order:''})
@@ -110,6 +119,28 @@ const AllUsers: FC<IProps> = (props) => {
         setPromoteDialog({...promoteDialog, newRole: event.target.value as number})
     }
 
+    const closeSearchDialog = (feedback: boolean) => {
+        if (feedback && props.token !== '') {
+            setIsTimeout(true)
+            setTimeout(() => setIsTimeout(false), 3000)
+            setSearchDialog(false)
+
+            reorder()
+
+        }
+    }
+
+    const searchHandler = (event: any) => {
+        const input = event.currentTarget
+        const value = input.value
+        const id = input.id
+
+        if(event.currentTarget.value !== '') {
+            setOrder({order: 'username', by: 'name', value: event.currentTarget.value})
+            console.log(order)
+        }
+    }
+
 
     const getRole = (role: number) => {
         switch (role) {
@@ -146,28 +177,48 @@ const AllUsers: FC<IProps> = (props) => {
             )
     }
 
-    const orderHandler = (event: any, id:string) => {
-        setOrder({...order, order: id})
-        console.log(order.order)
+    const orderHandler = (event: any, neworder:string, newby:string, newvalue:string) => {
+        setOrder({by: newby, value: newvalue, order: neworder})
+        console.log(order)
         reorder()
     }
 
+
+
     return (
+        <div>
+            <div className = "search-wrapper">
+             <IconButton disabled={isTimeout}>
+                <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
+             </IconButton>
+                <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
+                    <DialogTitle>Procurar um Utilizador</ DialogTitle>
+                        <DialogContent>
+                            <TextField id='user' label="insira o utilizador" onChange={(event: any) => searchHandler(event)}></TextField>
+                    </DialogContent>
+                    <DialogActions>
+                           <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
+                            onClick={() => closeSearchDialog(true)}>Procurar</Button>
+                     </DialogActions>
+            </Dialog>
+        </div>
         <Paper className='wrapper-all-users'>
             <Table stickyHeader>
                 <TableHead>
                     <TableRow className='table-users-head-cells-wrapper'>
                         <TableCell style={{minWidth: '96px'}}>{props.idiom.allUsers.actions}</TableCell>
                         <TableCell >
-                            <Button  className='click-cell'
-                                     onClick={(event: any) => orderHandler(event, 'username')}>
-                                     {props.idiom.allUsers.username}<GoTriangleDown />
+                            <Button className='click-cell'
+                                    onClick={(event: any) => orderHandler(event, 'name', '', '')}>
+                                    {props.idiom.allUsers.username}<GoTriangleDown /><GiArrowCursor/>
                             </Button>
+
+
                         </TableCell>
                         <TableCell>
                             <Button className='click-cell'
-                                    onClick={(event: any) => orderHandler(event, 'role')}>
-                                    {props.idiom.allUsers.role}<GoTriangleDown />
+                                    onClick={(event: any) => orderHandler(event, 'role', '', '')}>
+                                {props.idiom.allUsers.role}<GoTriangleDown /><GiArrowCursor/>
                             </Button>
                         </TableCell>
                         <TableCell>{props.idiom.allUsers.email}</TableCell>
@@ -213,7 +264,9 @@ const AllUsers: FC<IProps> = (props) => {
                                          labelRowsPerPage={props.idiom.allUsers.usersPerPage}
                                          onChangeRowsPerPage={changePageSize}
                                          className='table-users-head-cells-wrapper'/>
+
                     </TableRow>
+
                 </TableFooter>
             </Table>
             <Dialog open={deleteDialog.open} keepMounted onClose={() => closeDeleteDialog(false)}>
@@ -248,6 +301,7 @@ const AllUsers: FC<IProps> = (props) => {
             </Dialog>
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar}/>
         </Paper>
+        </div>
     )
 }
 
