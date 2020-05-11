@@ -38,7 +38,7 @@ public class Trail {
         return this.title;
     }
 
-    public String getDescriptiom() {
+    public String getDescription() {
         return this.description;
     }
 

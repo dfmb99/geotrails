@@ -115,7 +115,7 @@ public class Fragment_Trail extends Fragment implements OnMapReadyCallback {
                 Trail trail = r.getBody();
 
                 title.setText(trail.getTitle());
-                description.setText(trail.getDescriptiom());
+                description.setText(trail.getDescription());
                 followers.setText(String.format("%d", trail.getFollowers()));
                 distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
 

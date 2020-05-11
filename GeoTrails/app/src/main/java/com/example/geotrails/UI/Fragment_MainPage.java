@@ -1,34 +1,93 @@
 package com.example.geotrails.UI;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.Utils.Trail;
+import com.example.geotrails.Utils.TrailList;
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.maps.model.PolylineOptions;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.lang.reflect.Array;
+import java.util.Collections;
 
 public class Fragment_MainPage extends Fragment {
     View mView;
     RecyclerView recyclerView;
-    String s1[], s2[];
+    Trail trails[];
+    int counter = 0;
     int[] img= new int[]{R.drawable.ic_transfer_within_a_station_black_24dp};
 
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mView = inflater.inflate(R.layout.main_page, container, false);
-
         recyclerView = mView.findViewById(R.id.recyclerView);
 
-        s1 = getResources().getStringArray(R.array.trails_title);
-        s2 = getResources().getStringArray(R.array.trails_desc);
-
-        RecyclerViewAdapter myAdapter = new RecyclerViewAdapter(getActivity(), s1, s2, img);
-        recyclerView.setAdapter(myAdapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+        getTrailsList();
         return mView;
+    }
+
+    public void getTrailsList() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+
+        SharedPreferences sharedPref = getActivity().getSharedPreferences(
+                "GeoTrails", Context.MODE_PRIVATE);
+        String retrievedToken = sharedPref.getString("TOKEN", "");//second parameter default value.
+
+        headers.add("Authorization", retrievedToken);
+        MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, "?page=0", headers, TrailList.class);
+        try {
+            ResponseEntity<TrailList> r = new RestTask<TrailList>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+
+                TrailList trails = r.getBody();
+
+                this.trails = new Trail[trails.getContents().length];
+                for(Trail trail: trails.getContents())
+                    this.trails[counter++] = trail;
+
+                Log.d("HELLO", "asdasds");
+                RecyclerViewAdapter myAdapter = new RecyclerViewAdapter(getActivity(), this.trails, img);
+                recyclerView.setAdapter(myAdapter);
+                recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                if(!obj.isJsonNull())
+                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+            System.exit(1);
+        }
+
     }
 }
