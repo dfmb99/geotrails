@@ -36,6 +36,7 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Constants;
+import com.example.geotrails.Utils.UserNewPassword;
 import com.example.geotrails.Utils.UserUtil;
 import com.example.geotrails.Utils.cenas;
 import com.google.android.gms.maps.MapView;
@@ -43,11 +44,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
 
-import org.apache.commons.io.FileUtils;
-import org.apache.http.entity.mime.MultipartEntity;
-import org.apache.http.entity.mime.MultipartEntityBuilder;
-import org.apache.http.entity.mime.content.ByteArrayBody;
-import org.apache.http.entity.mime.content.ContentBody;
+
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -185,11 +182,11 @@ public class Fragment_EditProfile extends Fragment {
 
                 //Picasso.with(avatar.getContext()).load(avatarUri).into(avatar);
                 username.setText(u.getUsername());
-                email.setHint(u.getEmail());
-                phone.setHint(u.getPhone());
-                city.setHint(u.getCity());
-                district.setHint(u.getDistrict());
-                address.setHint(u.getAddress());
+                email.setText(u.getEmail());
+                phone.setText(u.getCellPhone());
+                city.setText(u.getCity());
+                district.setText(u.getDistrict());
+                address.setText(u.getAddress());
 
                 long timestamp = u.getStart();
                 SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
@@ -232,6 +229,35 @@ public class Fragment_EditProfile extends Fragment {
             if (r.getStatusCode().value() == 200) {
                 Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
                 showUserDetails();
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
+    }
+
+    public void changePassword() {
+        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        UserNewPassword u = new UserNewPassword("old","new");
+
+        MyTaskParams params = new MyTaskParams("/rest/user/password/", HttpMethod.PUT, actualUser, u, headers, UserUtil.class);
+
+        try {
+            ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
+            if (r.getStatusCode().value() == 200) {
+                Toast.makeText(getActivity(), "Password mudada com sucesso!", Toast.LENGTH_SHORT).show();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
