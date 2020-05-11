@@ -60,7 +60,6 @@ public class Fragment_Trail extends Fragment implements OnMapReadyCallback {
     FusedLocationProviderClient mFusedLocationProviderClient;
     Location mLastKnownLocation;
     boolean mLocationPermissionGranted = false;
-    private DrawerLayout drawer;
 
     @Nullable
     @Override
