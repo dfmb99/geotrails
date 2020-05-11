@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
+import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.hardware.input.InputManager;
 import android.net.Uri;
@@ -72,9 +73,8 @@ import static androidx.core.content.ContextCompat.checkSelfPermission;
 public class Fragment_EditProfile extends Fragment {
     Menu action;
     View mView;
-    private static final int GALLERY_REQUEST_CODE = 100;
+    private static final int RESULT_LOAD_IMAGE = 1;
 
-    Uri avatarUri;
     ImageView avatar;
     TextView username;
     EditText email;
@@ -180,7 +180,7 @@ public class Fragment_EditProfile extends Fragment {
 
                 UserUtil u = r.getBody();
 
-                //Picasso.with(avatar.getContext()).load(avatarUri).into(avatar);
+                Picasso.with(avatar.getContext()).load(u.getPhoto()).into(avatar);
                 username.setText(u.getUsername());
                 email.setText(u.getEmail());
                 phone.setText(u.getCellPhone());
@@ -277,9 +277,10 @@ public class Fragment_EditProfile extends Fragment {
         uploadPicture.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(Intent.ACTION_PICK);
+                Intent intent = new Intent();
                 intent.setType("image/*");
-                startActivityForResult(intent, GALLERY_REQUEST_CODE);
+                intent.setAction(Intent.ACTION_GET_CONTENT);
+                startActivityForResult(Intent.createChooser(intent, "Pick a picture"), RESULT_LOAD_IMAGE);
             }
         });
 
@@ -328,59 +329,47 @@ public class Fragment_EditProfile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == GALLERY_REQUEST_CODE) {
-            if (resultCode == getActivity().RESULT_OK) {
 
-                Uri select = data.getData();
-                InputStream inputStream = null;
-                try {
-                    assert select != null;
-                    inputStream = getActivity().getContentResolver().openInputStream(select);
+        if (requestCode == RESULT_LOAD_IMAGE && resultCode == getActivity().RESULT_OK && data != null) {
+            Uri avatarUri = data.getData();
 
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-                BitmapFactory.decodeStream(inputStream);
-                avatar.setImageURI(select);
+            avatar.setImageURI(avatarUri);
 
-                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                String actualUser = sharedPref.getString("USER", "");
-                String retrievedToken = sharedPref.getString("TOKEN", "");
+            SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+            String actualUser = sharedPref.getString("USER", "");
+            String retrievedToken = sharedPref.getString("TOKEN", "");
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-                //headers.setAccept(Collections.singletonList(MediaType.MULTIPART_FORM_DATA));
-                headers.add("User-Agent", "android");
-                headers.add("Authorization", retrievedToken);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+            headers.add("User-Agent", "android");
+            headers.add("Authorization", retrievedToken);
 
-                String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+            File file = new File(avatarUri.getPath());
 
-                File file = new File(String.valueOf(avatarUri));
+            String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-                MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-                body.add("file", new FileSystemResource(file));
+            MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+            body.add("file", new FileSystemResource(file));
 
-                MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", body, headers, Void.class);
+            MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", body, headers, Void.class);
 
-                try {
-                    ResponseEntity<Void> r = new cenas<Void>().execute(params).get();
-                    Log.d("CENAS", String.valueOf(r.getStatusCode().value()));
+            try {
+                ResponseEntity<Void> r = new cenas<Void>().execute(params).get();
+                Log.d("CENAS", String.valueOf(r.getStatusCode().value()));
 
-                    if (r.getStatusCode().value() == 200) {
-                        Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
-                        showUserDetails();
-                    } else {
-                        JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                        Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-                    }
-                } catch (Exception e) {
-                    Log.e("ERROR", e.toString());
-                }
-
-
+                if (r.getStatusCode().value() == 200) {
+                    Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
+                    showUserDetails();
+                } /*else {
+                    JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                }*/
+            } catch (Exception e) {
+                Log.e("ERROR", e.toString());
             }
+
         }
     }
 }
