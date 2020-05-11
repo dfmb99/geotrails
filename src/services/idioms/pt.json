@@ -124,7 +124,14 @@
         "cancel": "Cancelar",
         "changePic": "Alterar foto de perfil",
         "choosePic": "Selecione foto",
-        "logout": "Terminar sessão"
+        "logout": "Terminar sessão",
+        "topicsBar": "Adicione alguns tópicos relacionados com o seu percurso.",
+        "topics": "Tópicos",
+        "difficulty": "Dificuldade",
+        "diffEmpty": "Selecione",
+        "diffEasy": "Fácil",
+        "diffMedium": "Médio",
+        "diffHard": "Difícil"
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [

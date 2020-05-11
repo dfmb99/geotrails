@@ -1,15 +1,18 @@
 import React, {FC, useEffect, useState} from 'react';
-import {Button, Form, InputGroup } from 'react-bootstrap';
+import {Button, Form, InputGroup,Dropdown } from 'react-bootstrap';
 import GoogleMapReact, {ClickEventValue} from 'google-map-react';
-import {IdiomProps, idiomToProps} from "../../../src/store/appStore";
+import { StateProps, stateToProps} from "../../../src/store/appStore";
 import {connect} from "react-redux";
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import Marker from "../Marker/Marker";
-import {LatLng, LoginForm, Path, PathForm} from "../../http/httpTypes";
+import {LatLng, Path,PathForm} from "../../http/httpTypes";
 import "./MapPage.css";
+import {postPath} from "../../http/http";
+import {RouteComponentProps} from "react-router";
 
 
-interface IProps extends IdiomProps {
+
+interface IProps extends StateProps, RouteComponentProps<any> {
 
 }
 
@@ -20,6 +23,8 @@ interface Changed {
 const MapPage : FC<IProps> = (props)=> {
     const TITLE = "TITLE_GROUP"
     const DESCRIPTION = "DESCRIPTION_GROUP"
+    const TOPICS = "TOPICS_GROUP"
+    const DIFFICULTY = "DIFFICULTY_GROUP"
 
     const[path,setPath] = useState<Path>({id : 0, owner: "", title: "", topics: [], points:[]})
     const [open, setOpen] = useState<boolean>(false)
@@ -31,21 +36,17 @@ const MapPage : FC<IProps> = (props)=> {
             setPath({...path,points:[...path.points,{lat : event.lat , lng:event.lng}]});
 
     }
-    /*
-    const close = (feedback: any) => {
-        setOpen(false)
 
-        setValidForm({title: '', desc: ''})
-        setHasChanged({title: false, desc: false})
-    }*/
     const handleMarker = (index: number)=>{
         path.points.splice(index,1);
         setPath({...path,points:path.points})
     }
 
     const onKeyPress = (event: any) => {
-        if (event.key === 'Enter' && validForm.title !== '' && validForm.desc !== '')
-            submit()
+        if (event.key === 'Enter' && validForm.title !== '' && validForm.desc !== ''){
+
+        }
+
     }
     const checkValidity = (event : any) =>{
         event.preventDefault()
@@ -71,7 +72,14 @@ const MapPage : FC<IProps> = (props)=> {
         }
     }
     const submit = () => {
-
+        postPath(props.token,path).then(
+            response => {
+                props.history.push(GeneralServices.paths.pathpage);
+            },
+            err => {
+                alert("Error creating path")
+            }
+        )
     }
 
   return (
@@ -80,16 +88,25 @@ const MapPage : FC<IProps> = (props)=> {
       <div className = "mapPage-modal-wrapper">
               <div className = "mapPage-modal-inputs-wrapper" >
                   <Form>
-                      <Form.Group controlId={TITLE}>
+                      <Form.Row >
+                      <Form.Group controlId={TITLE} style={{width : "50%"}}>
                           <Form.Label>{props.idiom.path.title}</Form.Label>
                           <Form.Control type="username" maxLength = {12} placeholder={props.idiom.path.titleBar}
                                         onChange={(event: any) => checkValidity(event)}/>
                       </Form.Group>
-                      <Form.Group controlId={DESCRIPTION}>
+                          <Form.Group controlId = {TOPICS} style={{width : "50%"}}>
+                                <Form.Label>{props.idiom.path.topics}</Form.Label>
+                              <Form.Control as = "textarea" placeholder = {props.idiom.path.topicsBar}/>
+                          </Form.Group>
+                      </Form.Row>
+                      <Form.Row>
+                      <Form.Group controlId={DESCRIPTION} style={{width : "50%"}}>
                           <Form.Label>{props.idiom.path.desc}</Form.Label>
                           <Form.Control as="textarea" rows = {3} maxLength = {500} placeholder={props.idiom.path.descBar}
                                         onChange={(event: any) => checkValidity(event)} />
                       </Form.Group>
+                      </Form.Row>
+
                   </Form>
               </div>
 
@@ -120,4 +137,4 @@ const MapPage : FC<IProps> = (props)=> {
     );
 }
 
-export default connect(idiomToProps)(MapPage);
+export default connect(stateToProps)(MapPage);

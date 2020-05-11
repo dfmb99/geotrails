@@ -1,4 +1,4 @@
-import {LoginForm, PasswordChanger, ProfileForm, RegisterForm, User} from "./httpTypes";
+import {LoginForm, PasswordChanger, Path, ProfileForm, RegisterForm, User} from "./httpTypes";
 import axios from 'axios';
 import base64url from "base64url";
 
@@ -147,6 +147,14 @@ export async function docs(type: string) {
 export async function doConfirm(name: string) {
     try {
         const result = axios.put(server + 'user/confirm/' + name, null, requestHeaders(null, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function postPath(auth: string, path: Path) {
+    try {
+        const result = axios.put(server + 'path/', path, requestHeaders(auth, 'pt'))
         return result
     } catch (err) {
         throw err.response;
