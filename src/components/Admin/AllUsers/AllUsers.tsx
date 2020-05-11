@@ -166,20 +166,10 @@ const AllUsers: FC<IProps> = (props) => {
     }, [page, props.token, change, nElements, order])
 
 
-    const reorder = () => {
-        if (props.token !== '')
-            getUsers(props.token, page, nElements,order, props.idiom.idiom).then(
-                response => {
-                    setRows(response.data.content)
-                    setTotal(response.data.total)
-                }
-            )
-    }
 
     const orderHandler = (event: any, neworder:string, newby:string, newvalue:string) => {
         setOrder({by: newby, value: newvalue, order: neworder})
         console.log(order)
-        reorder()
     }
 
 
@@ -211,8 +201,6 @@ const AllUsers: FC<IProps> = (props) => {
                                     onClick={(event: any) => orderHandler(event, 'name', '', '')}>
                                     {props.idiom.allUsers.username}<GoTriangleDown /><GiArrowCursor/>
                             </Button>
-
-
                         </TableCell>
                         <TableCell>
                             <Button className='click-cell'

@@ -17,8 +17,9 @@ import {
     TablePagination,
     TableRow
 } from "@material-ui/core";
-import {GoSearch} from "react-icons/go";
+import {GoSearch, GoTriangleDown} from "react-icons/go";
 import TextField from "@material-ui/core/TextField";
+import {GiArrowCursor} from "react-icons/gi";
 
 interface IProps extends StateProps {
 }
@@ -57,6 +58,12 @@ const AllLogs: FC<IProps> = (props) => {
         }
     }
 
+    const orderHandler = (event: any) => {
+        setOrder({by:'', value:'', order: 'username'})
+        console.log(order)
+
+    }
+
 
     useEffect(() => {
         if (props.token !== '')
@@ -89,7 +96,12 @@ const AllLogs: FC<IProps> = (props) => {
             <Table stickyHeader>
                 <TableHead>
                     <TableRow className='table-head-cells-wrapper'>
-                        <TableCell style={{width:'15%'}}>{props.idiom.allLogs.username}</TableCell>
+                        <TableCell style={{width:'15%'}}>
+                            <Button className='click-cell'
+                                    onClick={(event: any) => orderHandler(event)}>
+                                {props.idiom.allUsers.username}<GoTriangleDown /><GiArrowCursor/>
+                            </Button>
+                            </TableCell>
                         <TableCell >{props.idiom.allLogs.ip}</TableCell>
                         {/* <TableCell>{props.idiom.allLogs.host}</TableCell>*/}
                         <TableCell>{props.idiom.allLogs.latlong}</TableCell>
