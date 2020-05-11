@@ -37,7 +37,7 @@ public class UserUtil implements Serializable {
         this.cellPhone = cellPhone;
     }
 
-    public void setPhone(String phone){
+    public void setPhone(String phone) {
         this.phone = phone;
     }
 
@@ -51,6 +51,10 @@ public class UserUtil implements Serializable {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
     }
 
 
@@ -75,7 +79,9 @@ public class UserUtil implements Serializable {
         return this.name;
     }
 
-    public String getCellPhone() {return this.cellPhone; }
+    public String getCellPhone() {
+        return this.cellPhone;
+    }
 
     public String getCity() {
         return this.city;
@@ -89,7 +95,9 @@ public class UserUtil implements Serializable {
         return this.address;
     }
 
-    public String getPhone(){return this.phone;}
+    public String getPhone() {
+        return this.phone;
+    }
 
     public String getDateOfBirth() {
         return this.dateOfBirth;
