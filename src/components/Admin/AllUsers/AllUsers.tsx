@@ -247,7 +247,7 @@ const AllUsers: FC<IProps> = (props) => {
                 <TableFooter>
                     <TableRow>
                         <TablePagination onChangePage={changePage} count={total}
-                                         rowsPerPageOptions={[10, 20, 50]} rowsPerPage={nElements} page={page}
+                                         rowsPerPageOptions={[10, 20, 25]} rowsPerPage={nElements} page={page}
                                          labelRowsPerPage={props.idiom.allUsers.usersPerPage}
                                          onChangeRowsPerPage={changePageSize}
                                          className='table-users-head-cells-wrapper'/>

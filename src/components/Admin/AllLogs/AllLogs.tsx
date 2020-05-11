@@ -133,7 +133,7 @@ const AllLogs: FC<IProps> = (props) => {
                 <TableFooter>
                     <TableRow>
                         <TablePagination onChangePage={changePage} count={total}
-                                         rowsPerPageOptions={[10, 20, 50]} rowsPerPage={nElements} page={page}
+                                         rowsPerPageOptions={[10, 20, 25]} rowsPerPage={nElements} page={page}
                                          labelRowsPerPage={props.idiom.allLogs.rowsPerPage}
                                          onChangeRowsPerPage={changePageSize} className='table-head-cells-wrapper'/>
                     </TableRow>
@@ -141,6 +141,7 @@ const AllLogs: FC<IProps> = (props) => {
             </Table>
         </Paper>
         </div>
+        
     )
 }
 
