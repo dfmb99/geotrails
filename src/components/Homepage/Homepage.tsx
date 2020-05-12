@@ -24,14 +24,14 @@ const MyMapComponent = withScriptjs(withGoogleMap((props: WithGoogleMapProps & W
 
 const Homepage : FC<IProps> = (props) => {
   return (
-
+        <div className='map-wrapper'>
         <MyMapComponent
             googleMapURL={GeneralServices.apiKeys.mapsJs}
             loadingElement={<div style={{ height: `100%` }} />}
             containerElement={<div style={{ height: `60vh`, width: '80%', margin: '0 auto' }} />}
             mapElement={<div style={{ height: `100%` }} />}
         />
-    
+        </div>
   );
 }
 
