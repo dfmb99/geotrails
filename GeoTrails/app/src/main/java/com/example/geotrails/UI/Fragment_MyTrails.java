@@ -1,0 +1,94 @@
+package com.example.geotrails.UI;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
+import com.example.geotrails.R;
+import com.example.geotrails.Utils.Trail;
+import com.example.geotrails.Utils.TrailList;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.util.Base64;
+import java.util.Collections;
+
+public class Fragment_MyTrails extends Fragment {
+    View mView;
+    RecyclerView recyclerView;
+    Trail trails[];
+    int counter = 0;
+    int[] img= new int[]{R.drawable.ic_transfer_within_a_station_black_24dp};
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        mView = inflater.inflate(R.layout.main_page, container, false);
+        recyclerView = mView.findViewById(R.id.recyclerView);
+
+        getTrailsList();
+        return mView;
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public void getTrailsList() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+
+        SharedPreferences sharedPref = getActivity().getSharedPreferences(
+                "GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+        String retrievedToken = sharedPref.getString("TOKEN", "");//second parameter default value.
+
+        headers.add("Authorization", retrievedToken);
+
+        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, String.format("?by=owner&value=%s&page=0", userEncoded), headers, TrailList.class);
+        try {
+            ResponseEntity<TrailList> r = new RestTask<TrailList>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+
+                TrailList trails = r.getBody();
+
+                this.trails = new Trail[trails.getContents().length];
+                for(Trail trail: trails.getContents())
+                    this.trails[counter++] = trail;
+
+                RecyclerViewAdapter myAdapter = new RecyclerViewAdapter(getActivity(), this.trails, img);
+                recyclerView.setAdapter(myAdapter);
+                recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                if(!obj.isJsonNull())
+                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+            System.exit(1);
+        }
+
+    }
+}

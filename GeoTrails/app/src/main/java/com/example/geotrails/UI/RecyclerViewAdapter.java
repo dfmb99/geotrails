@@ -2,7 +2,6 @@ package com.example.geotrails.UI;
 
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -49,7 +48,7 @@ public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapte
        holder.mainlayout.setOnClickListener(new View.OnClickListener() {
            @Override
            public void onClick(View view) {
-               Intent intent = new Intent(context, Trail_Details_Activity.class);
+               Intent intent = new Intent(context, TrailDetails_Activity.class);
                intent.putExtra("trail", g.toJson(trails[position]));
                intent.putExtra("img", img[0]);
                context.startActivity(intent);

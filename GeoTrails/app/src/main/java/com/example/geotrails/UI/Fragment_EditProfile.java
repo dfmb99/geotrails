@@ -29,6 +29,7 @@ import androidx.fragment.app.Fragment;
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.Utils.ChangePwd;
 import com.example.geotrails.Utils.UserUtil;
 import com.example.geotrails.Network.cenas;
 import com.google.gson.JsonObject;
@@ -225,7 +226,7 @@ public class Fragment_EditProfile extends Fragment {
 
                         Toast.makeText(getContext(), String.format("Successfully deleted account"), Toast.LENGTH_SHORT).show();
 
-                        Intent myIntent = new Intent(v.getContext(), MainPage.class);
+                        Intent myIntent = new Intent(v.getContext(), MainPage_Activity.class);
                         startActivityForResult(myIntent, 0);
 
                     } else {
@@ -382,9 +383,9 @@ public class Fragment_EditProfile extends Fragment {
         headers.add("User-Agent", "android");
         headers.add("Authorization", retrievedToken);
 
-        String pwdEncoded = "?old=" + oldPwd + "&pwd=" + newPwd;
+        ChangePwd changePwd = new ChangePwd(actualUser, oldPwd, newPwd);
 
-        MyTaskParams params = new MyTaskParams("/rest/user/password/" + actualUser + pwdEncoded, HttpMethod.PUT, "", "", headers, Void.class);
+        MyTaskParams params = new MyTaskParams("/rest/user/password/update", HttpMethod.PUT, "", changePwd, headers, Void.class);
 
         try {
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
