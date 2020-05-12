@@ -80,9 +80,9 @@ const AddPath: FC<IProps> = (props) => {
 
     const handleClick = (event: any) => {
         if(id === undefined) {
-            if (path.points.length < 6)
+            if (path.points.length < 6) {
                 setPath({...path, points: [...path.points, new google.maps.LatLng(event.latLng.lat(),event.latLng.lng())]});
-            else
+            }else
                 setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.maxed})
         }
     }

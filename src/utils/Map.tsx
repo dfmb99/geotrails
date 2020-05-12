@@ -22,16 +22,13 @@ const Map : FC<IProps> = (props) => {
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     useEffect(()=>{
 
-        let intPoints : google.maps.DirectionsWaypoint[] = [];
-        for( let i=1; i< points.length-1;i++){
-            intPoints.push({location:points[i], stopover:true})
 
-        };
         directionsService.route(
             {
 
                 origin: points[0],
-                destination: points[points.length-1],
+
+                destination: points.length < 2 ? undefined : points[points.length-1],
                 travelMode: google.maps.TravelMode.WALKING,
                 waypoints: ways
             },
@@ -44,11 +41,16 @@ const Map : FC<IProps> = (props) => {
             }
         );
 
-    },[points])
+    },[points,ways])
 
 
     useEffect(() => {
         setPoints(props.markers)
+        let intPoints : google.maps.DirectionsWaypoint[] = [];
+        for( let i=1; i< points.length;i++){
+            intPoints.push({location:points[i], stopover:true})
+        };
+        setWays(intPoints);
     }, [props.markers])
 
     return (
