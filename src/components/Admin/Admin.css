@@ -3,7 +3,7 @@
     padding-top: 6vh;
     padding-bottom: 6vh;
     min-height: 68vh;
-    height: 75vh;
+    min-height: 75vh;
     display: flex;
     display: -webkit-flex;
     display: -moz-flex;

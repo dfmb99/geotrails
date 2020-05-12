@@ -223,5 +223,17 @@
         "welcome": "Bem vindo/a aos Trilhos!",
         "title": "Título do Trilho: ",
         "description": "Descrição: "
+    },
+    "homepage" : {
+        "slide1": "Serra da Arrábida",
+        "slide1Text": "Gosta de paisagens? Gosta de Natureza? Descubra a Arrábida e as suas características geológicas peculiares!",
+        "slide2" : "Cabo Sardão",
+        "slide2Text" : "Observe as consequências das forças do interior da Terra!",
+        "slide3" : "Cabo Espichel",
+        "slide3Text" : "Faça uma viagem ao passado! Descubra as pegadas dos dinossauros que habitavam o nosso planeta.",
+        "slide4": "Arouca Geopark",
+        "slide4Text": "Pedras Parideiras!?! Aprenda mais sobre este estranho fenómeno visitando este parque.",
+        "slide5": "Terras do Douro",
+        "slide5Text": "Fã de vinho? Delicie-se com um copo, contemple a vista e descubra como a geologia influencia a Enologia!"
     }
 }
