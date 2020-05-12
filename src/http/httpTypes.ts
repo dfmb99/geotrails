@@ -61,6 +61,11 @@ export interface PasswordChanger {
     pwd: string
 }
 
+export interface MailUpdate{
+    email: string
+    username: string
+}
+
 export interface Log {
     key: number
     username: string

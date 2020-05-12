@@ -4,6 +4,7 @@
         "login": "Entrar",
         "register": "Registar",
         "loggedIn": "Log in com sucesso!",
+        "regSuccess" : "Registo efetuado com sucesso! Deve ter recebido um mail para ativar a sua conta",
         "exists": "Esse utilizador já existe...",
         "notExists": "Esse utilizador não existe!",
         "notFilled": "Preencha tudo por favor.",
@@ -108,10 +109,17 @@
         "sure": "Quer mesmo apagar a sua conta?",
         "confDelete": "Apagar",
         "badConfirm": "As palavras-passe não coincidem!",
+        "changePass": "Alterar palavra-passe",
         "wrongPass": "Palavra-passe errada",
         "deletePic": "Apagar foto de perfil",
         "error": "Ocorreu um erro",
-        "changed": "Alterações efetuadas com sucesso"
+        "changed": "Alterações efetuadas com sucesso",
+        "changeMail": "Alterar email",
+        "yes": "Sim",
+        "no": "Não",
+        "invalidMail" : "Email inválido",
+        "areYouSure": "Tem a certeza que quer alterar o email?",
+        "areYouSureText": "Ao alterar o seu email a sua conta ficará temporariamente bloqueada. Irá ser enviado um email para o novo endereço eletrónico para confirmar o mesmo. Após confirmação a sua conta fica novamente disponível."
     },
     "path": {
         "title" : "Título",
@@ -128,7 +136,6 @@
         "changePic": "Alterar foto de perfil",
         "choosePic": "Selecione foto",
         "logout": "Terminar sessão",
-
         "topicsBar": "Adicione alguns tópicos relacionados com o seu percurso.",
         "topics": "Tópicos",
         "difficulty": "Dificuldade",
@@ -152,14 +159,18 @@
     ],
     "allLogs": {
         "title": "Todos os Logs",
-        "username": "Nome",
+        "username": "Nome de Utilizador",
         "ip": "IP",
         "host": "Servidor",
         "latlong": "Localização",
         "city": "Cidade",
         "country": "País",
         "instant": "Instante",
-        "rowsPerPage": "Logs por Página"
+        "rowsPerPage": "Logs por Página",
+        "searchUser": "Procurar um Utilizador",
+        "nameSearch": "Pesquisa por nome",
+        "search": "Procurar",
+        "type": "Tipo"
     },
     "changepwd": {
         "confirm": "Confirmar",
@@ -176,7 +187,7 @@
 
     },
     "allUsers": {
-        "username": "Nome",
+        "username": "Nome de Utilizador",
         "email": "Email",
         "dateOfBirth": "Data de Nascimento",
         "city": "Cidade",
@@ -197,6 +208,9 @@
         "promoted": "Promovido com sucesso.",
         "deleted": "Removido com sucesso.",
         "error": "Houve um erro inesperado.",
-        "usersPerPage": "Utilizadores por Página"
+        "usersPerPage": "Utilizadores por Página",
+        "searchUser": "Procurar um Utilizador",
+        "nameSearch": "Pesquisa por nome",
+        "search": "Procurar"
     }
 }

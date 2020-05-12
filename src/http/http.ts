@@ -1,5 +1,5 @@
 
-import {AllUsersOrder, LoginForm, PasswordChanger, RegisterForm, User,Path} from "./httpTypes";
+import {AllUsersOrder, LoginForm, PasswordChanger, RegisterForm, User, Path, MailUpdate} from "./httpTypes";
 
 import axios from 'axios';
 import base64url from "base64url";
@@ -79,6 +79,16 @@ export async function updateUser(auth: string, data: User, idioms: string) {
     }
 }
 
+
+export async function updateEmail(auth: string, data: MailUpdate, idioms: string) {
+    try {
+
+        const result = axios.put(server + 'user/email', data, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
 
 export async function setPassword(auth: string, pwdData: PasswordChanger, idioms: string) {
     try {
@@ -186,7 +196,8 @@ export async function doResetPassword(token: string, password: string) {
 
 export async function promoteUser(auth: string, user: string, newRole: number, idioms: string) {
     try {
-        const result = axios.put(server + 'users/promote/' + user + '?value=' + newRole, null, requestHeaders(auth, idioms))
+        const user64 = base64url.encode(user)
+        const result = axios.put(server + 'user/promote/' + user64 + '?value=' + newRole, null, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response

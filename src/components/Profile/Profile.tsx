@@ -3,7 +3,7 @@ import {RouteComponentProps, withRouter} from "react-router";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 import {Col, Form, InputGroup} from 'react-bootstrap';
-import {PasswordChanger, User} from "../../http/httpTypes";
+import {MailUpdate, PasswordChanger, User} from "../../http/httpTypes";
 import {PasswordChecker} from "../../utils/PasswordChecker";
 import {
     deleteProfilePic,
@@ -12,9 +12,19 @@ import {
     logoutUser,
     setPassword,
     setProfilePic,
-    updateUser
+    updateUser,
+    updateEmail
 } from "../../http/http";
-import {Button, Dialog, DialogActions, DialogContent, DialogTitle, List, ListItem} from "@material-ui/core";
+import {
+    Button,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogContentText,
+    DialogTitle,
+    List,
+    ListItem, Paper
+} from "@material-ui/core";
 import {connect} from "react-redux";
 import {MdAccountBox} from "react-icons/md";
 import './Profile.css'
@@ -29,6 +39,7 @@ interface IFormError {
     old: string;
     pwd: string;
     confirm: string;
+    mail: string
 }
 interface IFormValid {
     old:boolean
@@ -48,6 +59,11 @@ interface IShowPassword {
     type: string
     icon: any
 }
+ interface UpdateDialog {
+    validMail:string
+     mailValid: boolean
+     open: boolean
+ }
 
 
 
@@ -92,12 +108,14 @@ const Profile: FC<IProps> = (props) => {
     const [passChange, setPassChange] = useState<boolean>(false)
     const [newPassword, setNewPassword] = useState<PasswordChanger>({username: '', old: '', pwd: ''})
     const [newPic, setNewPic] = useState<boolean>(false)
-    const [feedback, setFeedback] = useState<IFormError>({old: ' ', pwd: ' ', confirm: '  '})
+    const [updateMail, setUpdateMail] = useState<UpdateDialog>({mailValid: false, validMail: '', open: false })
+    const [feedback, setFeedback] = useState<IFormError>({old: ' ', pwd: ' ', confirm: '  ', mail: ' '})
     const [passValid, setPassValid] = useState<IFormValid>({old: false, pwd: false, confirm: false})
     const [passFocus, setPassFocus] = useState<IFormFocus>({old: false, pwd: false, confirm: false})
     const [date, setDate] = useState<IShowDate>({type:'date'})
     const [showPassword, setShowPassword] = useState<IShowPassword>({ type: 'password', icon: <VisibilityOffIcon /> })
-
+    const [sureDialog, setSureDialog] = useState<boolean>(false)
+    const [mail, setMail] = useState<MailUpdate>({email:'', username:''})
 
     const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
 
@@ -111,8 +129,8 @@ const Profile: FC<IProps> = (props) => {
         setDeletedInfo(false)
         setIsTimeout(false)
         setPassChange(false)
-        //     setNewPassword({newPwd: '', old: ''})
-        setFeedback({old: '',pwd: ' ', confirm: ' '})
+        setNewPassword({username:'', pwd: '', old: ''})
+        setFeedback({old: '',pwd: ' ', confirm: ' ', mail: ' '})
         setPassFocus({old: false, pwd: false, confirm: false})
         setPassValid({old: false, pwd: false, confirm: false})
         props.history.push('/')
@@ -269,7 +287,7 @@ const Profile: FC<IProps> = (props) => {
             )
         }
         // reset
-        setFeedback({old: '',pwd: ' ', confirm: ' '})
+        setFeedback({old: '',pwd: ' ', confirm: ' ', mail: ' '})
         setPassFocus({old: false, pwd: false, confirm: false})
         setPassValid({old: false, pwd: false, confirm: false})
         setNewPassword({username: '', old: '', pwd: ''})
@@ -312,6 +330,48 @@ const Profile: FC<IProps> = (props) => {
                 })
     }
 
+    const updateMailCheck = (event: any) => {
+        let fieldValidationErrors = feedback;
+        let mail = event.target.value as string
+
+        const emailRegex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
+        if (mail.match(emailRegex) !== null) {
+            setUpdateMail({...updateMail, mailValid: true, validMail: mail})
+            setFeedback({...feedback, mail: ""})
+            fieldValidationErrors.mail = "";
+        }
+
+        else {
+            setUpdateMail({...updateMail, mailValid: false})
+            setFeedback({...feedback, mail: props.idiom.profile.invalidMail})
+            fieldValidationErrors.mail = props.idiom.profile.invalidMail;
+        }
+    }
+
+    const closeMailDialog = (feedback: boolean) => {
+        if(feedback && props.token !== '')
+            setMail({email:updateMail.validMail, username: props.user })
+            updateEmail(props.token, mail, props.idiom.idiom).then(
+                response => {
+                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                },
+                err => {
+                    setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.profile.error})
+                }
+            )
+    // reset
+        setUpdateMail({mailValid:false, validMail: '', open: false})
+        setSureDialog(false)
+
+    }
+
+    const sureDialogHandler = () =>{
+        setSureDialog(true)
+        setUpdateMail({...updateMail, open:false})
+    }
+
+
 
     return (
         <div className='my-profile-wrapper'>
@@ -345,9 +405,11 @@ const Profile: FC<IProps> = (props) => {
                                 </div>
                                 : null}
 
-
                             <ListItem button onClick={() => setPassChange(true)}>
                                 <span className='buttons-text'>{props.idiom.profile.changePass}</span>
+                            </ListItem>
+                            <ListItem button onClick={() => setUpdateMail({...updateMail, open: true})}>
+                                <span className='buttons-text'>{props.idiom.profile.changeMail}</span>
                             </ListItem>
                             <ListItem button onClick={logout}>
                                 <span className='buttons-text'>{props.idiom.profile.logout}</span>
@@ -416,9 +478,43 @@ const Profile: FC<IProps> = (props) => {
                         <Form.Control type={date.type} placeholder={user.dateOfBirth}
                                       onChange={(event: any) => setUpdate(event)}/>
                     </Form.Group>
+                    <Dialog open={sureDialog} keepMounted>
+                        <DialogTitle>{props.idiom.profile.areYouSure}</DialogTitle>
+                        <DialogContent>
+                            <DialogContentText>{props.idiom.profile.areYouSureText}</DialogContentText>
+                        </DialogContent>
+                        <DialogActions>
+                            <Button variant="contained" color="secondary"
+                                    onClick={() => closeMailDialog(true)}>{props.idiom.profile.yes}</Button>
+                            <Button variant="contained" color="primary"
+                                    onClick={() => closeMailDialog(false)}>{props.idiom.profile.cancel}</Button>
+                        </DialogActions>
+                    </Dialog>
+
+                    <Dialog open={updateMail.open}  keepMounted onClose={() => closeMailDialog(false)}>
+                        <DialogTitle>{props.idiom.profile.changeMail}</DialogTitle>
+                        <DialogContent>
+                            <Form.Group controlId={EMAIL}>
+                                <Form.Text className='text-muted'>{props.idiom.profile.email}</Form.Text>
+                                <Form.Control type='text' placeholder={props.idiom.profile.email}
+                                              onChange={(event:any) => updateMailCheck(event)}
+                                              isValid={updateMail.mailValid}
+                                              isInvalid={!updateMail.mailValid}/>
+                                <Form.Control.Feedback type="invalid">{feedback.mail}</Form.Control.Feedback>
+                                <Form.Control.Feedback type="valid">{feedback.mail}</Form.Control.Feedback>
+                            </Form.Group>
+                        </DialogContent>
+                        <DialogActions>
+                            <Button variant="contained" color="primary"
+                                    disabled={updateMail.validMail === '' || !updateMail.mailValid}
+                                    onClick={sureDialogHandler}>{props.idiom.profile.save}</Button>
+                            <Button variant="contained" color="primary"
+                                    onClick={() => closeMailDialog(false)}>{props.idiom.profile.cancel}</Button>
+                        </DialogActions>
+                    </Dialog>
 
                     <Dialog open={passChange} onClose={() => close(false)}>
-                        <DialogTitle>Change Password</DialogTitle>
+                        <DialogTitle>{props.idiom.profile.changePass}</DialogTitle>
                         <DialogContent>
                             <Form.Group controlId={OLD_PASSWORD}>
                                 <Form.Text className="text-muted">{props.idiom.profile.oldPass}</Form.Text>
@@ -436,7 +532,6 @@ const Profile: FC<IProps> = (props) => {
                                               onChange={(event: any) => setPwd(event)}
                                               isValid={passValid.pwd}
                                               isInvalid={passFocus.pwd && !passValid.pwd}/>
-
                                 <Form.Control.Feedback type="invalid">{feedback.pwd}</Form.Control.Feedback>
                                 <Form.Control.Feedback type="valid">{feedback.pwd}</Form.Control.Feedback>
                             </Form.Group>

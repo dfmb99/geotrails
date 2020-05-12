@@ -82,13 +82,15 @@ const AllLogs: FC<IProps> = (props) => {
                 <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
             </IconButton>
             <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
-                <DialogTitle>Procurar um Utilizador</ DialogTitle>
+                <DialogTitle>{props.idiom.allLogs.searchUser}</ DialogTitle>
                 <DialogContent>
-                    <TextField id='user' label="insira o utilizador" onChange={(event: any) => searchHandler(event)}></TextField>
+                    <TextField id='user' label="insira o utilizador" onChange={(event: any) => searchHandler(event)}>
+                        {props.idiom.allLogs.nameSearch}
+                    </TextField>
                 </DialogContent>
                 <DialogActions>
                     <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
-                            onClick={() => closeSearchDialog(true)}>Procurar</Button>
+                            onClick={() => closeSearchDialog(true)}>{props.idiom.allLogs.search}</Button>
                 </DialogActions>
             </Dialog>
         </div>
@@ -108,7 +110,7 @@ const AllLogs: FC<IProps> = (props) => {
                         <TableCell>{props.idiom.allLogs.city}</TableCell>
                         <TableCell>{props.idiom.allLogs.country}</TableCell>
                         <TableCell>{props.idiom.allLogs.instant}</TableCell>
-                        <TableCell>Tipo</TableCell>
+                        <TableCell>{props.idiom.allLogs.type}</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
@@ -141,7 +143,7 @@ const AllLogs: FC<IProps> = (props) => {
             </Table>
         </Paper>
         </div>
-        
+
     )
 }
 

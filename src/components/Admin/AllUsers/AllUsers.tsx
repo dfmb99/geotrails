@@ -31,10 +31,8 @@ import AutoSnackbar, {AutoSnackbarProps} from "../../../utils/AutoSnackbar";
 import {RouteComponentProps, withRouter} from "react-router";
 import {GoTriangleDown, GoSearch} from "react-icons/go";
 import {GiArrowCursor} from "react-icons/gi";
-
 import TextField from "@material-ui/core/TextField";
-import Modal from "@material-ui/core/Modal";
-import Fade from "@material-ui/core/Fade";
+import {Update} from "@material-ui/icons";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -85,6 +83,7 @@ const AllUsers: FC<IProps> = (props) => {
         if (feedback) {
             setIsTimeout(true)
             setTimeout(() => setIsTimeout(false), 3000)
+            console.log(rows[deleteDialog.index].username)
             deleteUser(props.token, rows[deleteDialog.index].username, props.idiom.idiom).then(
                 response => {
                     setChange(!change)
@@ -130,10 +129,6 @@ const AllUsers: FC<IProps> = (props) => {
     }
 
     const searchHandler = (event: any) => {
-        const input = event.currentTarget
-        const value = input.value
-        const id = input.id
-
         if(event.currentTarget.value !== '') {
             setOrder({order: 'username', by: 'name', value: event.currentTarget.value})
             console.log(order)
@@ -181,13 +176,14 @@ const AllUsers: FC<IProps> = (props) => {
                 <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
              </IconButton>
                 <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
-                    <DialogTitle>Procurar um Utilizador</ DialogTitle>
+                    <DialogTitle>{props.idiom.allUsers.searchUser}</ DialogTitle>
                         <DialogContent>
-                            <TextField id='user' label="insira o utilizador" onChange={(event: any) => searchHandler(event)}></TextField>
+                            <DialogContentText>{props.idiom.allUsers.nameSearch}</ DialogContentText>
+                            <TextField id='user' label="Insira o utilizador" onChange={(event: any) => searchHandler(event)}></TextField>
                     </DialogContent>
                     <DialogActions>
                            <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
-                            onClick={() => closeSearchDialog(true)}>Procurar</Button>
+                            onClick={() => closeSearchDialog(true)}>{props.idiom.allUsers.search}</Button>
                      </DialogActions>
             </Dialog>
         </div>
@@ -288,6 +284,8 @@ const AllUsers: FC<IProps> = (props) => {
             </Dialog>
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar}/>
         </Paper>
+
+
         </div>
     )
 }
