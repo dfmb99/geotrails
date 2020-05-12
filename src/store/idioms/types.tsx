@@ -15,6 +15,8 @@ export interface Idiom {
         welcome: string
         genStats: string
         documentation: string
+        users: string
+        logs: string
     }
     changepwd: {
         confirm: string
@@ -29,13 +31,13 @@ export interface Idiom {
         login: string,
         register: string
         loggedIn: string
+        regSuccess: string
         exists: string
         notExists: string
         notFilled: string
         wrongPassword: string
         mailSent: string
         user: string
-        regSuccess: string
         forgotEmail:string
         forgotContent:string
         forgotConfirm:string
@@ -160,7 +162,6 @@ export interface Idiom {
         retHome: string
         delete: string
         deleted: string
-        edited: string
         changePic: string
         choosePic: string
         cancel:  string
@@ -221,6 +222,17 @@ export interface Idiom {
         searchUser: string
         nameSearch: string
         search: string
+    },
+    homepage : {
+        slide1: string
+        slide1Text: string
+        slide2 : string
+        slide2Text : string
+        slide3 : string
+        slide3Text: string
+        slide4: string
+        slide4Text: string
+        slide5: string
+        slide5Text: string
     }
-
 }
