@@ -48,7 +48,7 @@ public class Activity_Regist extends Activity {
                 }
             }
 
-            private boolean isValid(String password) {
+            public boolean isValid(String password) {
                 if (password.length() < 6) return false;
                 int maisculas = 0;
                 int minusculas = 0;

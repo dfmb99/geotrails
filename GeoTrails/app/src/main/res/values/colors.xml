@@ -6,7 +6,10 @@
     <color name="geoTrailsColor">#1EB954</color>
 
     <color name="white">#FFFFFF</color>
+    <color name="red">#E74C3C</color>
     <color name="salmon">#FF6E6E</color>
+    <color name="yellow">#F1C40F</color>
+    <color name="yellow_fluorescent">#FBFF72</color>
     <color name="LightGrey">#666666</color>
     <color name="black">#000000</color>
 </resources>

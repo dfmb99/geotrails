@@ -1,4 +1,4 @@
-package com.example.geotrails.Utils;
+package com.example.geotrails.Network;
 
 import android.os.AsyncTask;
 import android.util.Log;

@@ -1,19 +1,13 @@
 package com.example.geotrails.UI;
 
-import android.Manifest;
-import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
-import android.database.Cursor;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.hardware.input.InputManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -21,7 +15,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.InputMethod;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -36,39 +29,25 @@ import androidx.fragment.app.Fragment;
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
-import com.example.geotrails.Utils.Constants;
-import com.example.geotrails.Utils.UserNewPassword;
 import com.example.geotrails.Utils.UserUtil;
-import com.example.geotrails.Utils.cenas;
-import com.google.android.gms.maps.MapView;
+import com.example.geotrails.Network.cenas;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
 
 
 import org.springframework.core.io.FileSystemResource;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
-import org.springframework.web.client.RestTemplate;
-import org.w3c.dom.Text;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Collections;
-
-import static androidx.core.content.ContextCompat.checkSelfPermission;
 
 public class Fragment_EditProfile extends Fragment {
     Menu action;
@@ -84,6 +63,9 @@ public class Fragment_EditProfile extends Fragment {
     EditText address;
     TextView memberSince;
 
+    String oldPwd;
+    String newPwd;
+    String conPwd;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -104,6 +86,8 @@ public class Fragment_EditProfile extends Fragment {
         showUserDetails();
         return mView;
     }
+
+    /**********************************************************************************************/
 
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
@@ -158,121 +142,10 @@ public class Fragment_EditProfile extends Fragment {
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    private void showUserDetails() {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-        headers.add("User-Agent", "android");
-        headers.add("Authorization", retrievedToken);
-
-        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
-
-        MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.GET, userEncoded, headers, UserUtil.class);
-
-        try {
-            ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
-
-            if (r.getStatusCode().value() == 200) {
-
-                UserUtil u = r.getBody();
-
-                Picasso.with(avatar.getContext()).load(u.getPhoto()).into(avatar);
-                username.setText(u.getUsername());
-                email.setText(u.getEmail());
-                phone.setText(u.getCellPhone());
-                city.setText(u.getCity());
-                district.setText(u.getDistrict());
-                address.setText(u.getAddress());
-
-                long timestamp = u.getStart();
-                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-                String dateStr = sdf.format(timestamp);
-
-                memberSince.setText(dateStr);
-            } else {
-                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-            }
-
-        } catch (Exception e) {
-            Log.e("ERROR", e.toString());
-        }
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    private void editProfile() {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-        headers.add("User-Agent", "android");
-        headers.add("Authorization", retrievedToken);
-
-        UserUtil u = new UserUtil(actualUser);
-        u.setEmail(email.getText().toString());
-        u.setCellPhone(phone.getText().toString());
-        u.setCity(city.getText().toString());
-        u.setDistrict(district.getText().toString());
-        u.setAddress(address.getText().toString());
-
-        MyTaskParams params = new MyTaskParams("/rest/user/update", HttpMethod.PUT, "", u, headers, UserUtil.class);
-
-        try {
-            ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
-            if (r.getStatusCode().value() == 200) {
-                Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
-                showUserDetails();
-            } else {
-                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-            }
-
-        } catch (Exception e) {
-            Log.e("ERROR", e.toString());
-        }
-    }
-
-    public void changePassword() {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-        headers.add("User-Agent", "android");
-        headers.add("Authorization", retrievedToken);
-
-        UserNewPassword u = new UserNewPassword("old","new");
-
-        MyTaskParams params = new MyTaskParams("/rest/user/password/", HttpMethod.PUT, actualUser, u, headers, UserUtil.class);
-
-        try {
-            ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
-            if (r.getStatusCode().value() == 200) {
-                Toast.makeText(getActivity(), "Password mudada com sucesso!", Toast.LENGTH_SHORT).show();
-            } else {
-                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-            }
-
-        } catch (Exception e) {
-            Log.e("ERROR", e.toString());
-        }
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
     private void eventListeners() {
-        final Button deleteButton = mView.findViewById(R.id.deleteAccountButton);
-        final ImageView uploadPicture = mView.findViewById(R.id.userAvatar);
-        final TextView changePassword = mView.findViewById(R.id.changePwdBox);
+        Button deleteButton = mView.findViewById(R.id.deleteAccountButton);
+        ImageView uploadPicture = mView.findViewById(R.id.userAvatar);
+        TextView changePassword = mView.findViewById(R.id.changePwdBox);
 
         uploadPicture.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -281,6 +154,46 @@ public class Fragment_EditProfile extends Fragment {
                 intent.setType("image/*");
                 intent.setAction(Intent.ACTION_GET_CONTENT);
                 startActivityForResult(Intent.createChooser(intent, "Pick a picture"), RESULT_LOAD_IMAGE);
+            }
+        });
+
+        changePassword.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder dialog = new AlertDialog.Builder(getActivity());
+                dialog.setTitle("Choose your new password");
+
+                View mView = getLayoutInflater().inflate(R.layout.dialog_change_password, null);
+
+                final EditText oldPwdBox = mView.findViewById(R.id.oldPwdBox);
+                final EditText newPwdBox = mView.findViewById(R.id.newPwdBox);
+                final EditText conPwdBox = mView.findViewById(R.id.conPwdBox);
+
+                dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        oldPwd = oldPwdBox.getText().toString();
+                        newPwd = newPwdBox.getText().toString();
+                        conPwd = conPwdBox.getText().toString();
+
+                        if (oldPwd.isEmpty() || newPwd.isEmpty() || conPwd.isEmpty()) {
+                            Toast.makeText(getActivity(), "Error: Some required fields are empty\n", Toast.LENGTH_SHORT).show();
+                        } else if (!newPwd.equals(conPwd)) {
+                            Toast.makeText(getActivity(), "Error: Passwords don't match\n", Toast.LENGTH_SHORT).show();
+                        } else if (!isValid(newPwd)) {
+                            Toast.makeText(getActivity(), "Error: password must have at least:\n.Six or more characters\n.One or more uppercase characters\n.One or more lowercase characters\n.One or more numbers", Toast.LENGTH_SHORT).show();
+                        }
+                        changePassword(oldPwd, newPwd);
+                    }
+                });
+                dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.cancel();
+                    }
+                });
+                dialog.setView(mView);
+                dialog.show();
             }
         });
 
@@ -371,5 +284,135 @@ public class Fragment_EditProfile extends Fragment {
             }
 
         }
+    }
+
+    /**********************************************************************************************/
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void showUserDetails() {
+        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.GET, userEncoded, headers, UserUtil.class);
+
+        try {
+            ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+
+                UserUtil u = r.getBody();
+
+                Picasso.with(avatar.getContext()).load(u.getPhoto()).into(avatar);
+                username.setText(u.getUsername());
+                email.setText(u.getEmail());
+                phone.setText(u.getCellPhone());
+                city.setText(u.getCity());
+                district.setText(u.getDistrict());
+                address.setText(u.getAddress());
+
+                long timestamp = u.getStart();
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                String dateStr = sdf.format(timestamp);
+
+                memberSince.setText(dateStr);
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void editProfile() {
+        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        UserUtil u = new UserUtil(actualUser);
+        u.setEmail(email.getText().toString());
+        u.setCellPhone(phone.getText().toString());
+        u.setCity(city.getText().toString());
+        u.setDistrict(district.getText().toString());
+        u.setAddress(address.getText().toString());
+
+        MyTaskParams params = new MyTaskParams("/rest/user/update", HttpMethod.PUT, "", u, headers, UserUtil.class);
+
+        try {
+            ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
+            if (r.getStatusCode().value() == 200) {
+                Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
+                showUserDetails();
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void changePassword(String oldPwd, String newPwd) {
+        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        String pwdEncoded = "?old=" + oldPwd + "&pwd=" + newPwd;
+
+        MyTaskParams params = new MyTaskParams("/rest/user/password/" + actualUser + pwdEncoded, HttpMethod.PUT, "", "", headers, Void.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+            if (r.getStatusCode().value() == 200) {
+                Toast.makeText(getActivity(), "Password alterada com sucesso!", Toast.LENGTH_SHORT).show();
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
+    }
+
+    /**********************************************************************************************/
+
+    private boolean isValid(String password) {
+        if (password.length() < 6) return false;
+        int maisculas = 0;
+        int minusculas = 0;
+        int numeros = 0;
+        for (int i = 0; i < password.length(); i++) {
+            char ch = password.charAt(i);
+            if (ch >= '0' && ch <= '9') numeros++;
+            else if (ch >= 'A' && ch <= 'Z') maisculas++;
+            else if (ch >= 'a' && ch <= 'z') minusculas++;
+        }
+        return (maisculas > 0 && minusculas > 0 && numeros > 0);
     }
 }
