@@ -1,14 +1,15 @@
 import {Button, Form} from 'react-bootstrap';
-import React, {FC, useCallback, useState} from 'react';
+import React, {CSSProperties, FC, useCallback, useState} from 'react';
 import {StateProps, stateToProps} from "../../../src/store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path, PathForm} from "../../http/httpTypes";
-import "./MapPage.css";
+import "./AddPath.css";
 import {postPath} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 import {connect} from "react-redux";
 import Map from './../../utils/Map'
+import {Chip} from "@material-ui/core";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
@@ -19,7 +20,15 @@ interface Changed {
     desc: boolean
 }
 
-const MapPage: FC<IProps> = (props) => {
+const ChipStyle : CSSProperties = {
+    margin: '1.2vh 0.5vh',
+    backgroundColor: 'white',
+    border: 'solid',
+    borderWidth: '1px',
+    color: '#3e8e41'
+}
+
+const AddPath: FC<IProps> = (props) => {
     const TITLE = "TITLE_GROUP"
     const DESCRIPTION = "DESCRIPTION_GROUP"
     const TOPICS = "TOPICS_GROUP"
@@ -86,7 +95,7 @@ const MapPage: FC<IProps> = (props) => {
     const submit = () => {
         postPath(props.token, path).then(
             response => {
-                props.history.push(GeneralServices.paths.pathpage);
+                cancel()
             },
             err => {
                 alert("Error creating path")
@@ -94,42 +103,67 @@ const MapPage: FC<IProps> = (props) => {
         )
     }
 
-    return (
-        <div className="mapPage-modal-wrapper">
-            <div className="mapPage-modal-inputs-wrapper">
-                <Form>
-                    <Form.Row>
-                        <Form.Group controlId={TITLE} style={{width: "50%"}}>
-                            <Form.Label>{props.idiom.path.title}</Form.Label>
-                            <Form.Control type="username" maxLength={12} placeholder={props.idiom.path.titleBar}
-                                          onChange={(event: any) => checkValidity(event)}/>
-                        </Form.Group>
-                        <Form.Group controlId={TOPICS} style={{width: "50%"}}>
-                            <Form.Label>{props.idiom.path.topics}</Form.Label>
-                            <Form.Control as="textarea" placeholder={props.idiom.path.topicsBar}/>
-                        </Form.Group>
-                    </Form.Row>
-                    <Form.Row>
-                        <Form.Group controlId={DESCRIPTION} style={{width: "50%"}}>
-                            <Form.Label>{props.idiom.path.desc}</Form.Label>
-                            <Form.Control as="textarea" rows={3} maxLength={500} placeholder={props.idiom.path.descBar}
-                                          onChange={(event: any) => checkValidity(event)}/>
-                        </Form.Group>
-                    </Form.Row>
+    const cancel = () => {
+        props.history.push(GeneralServices.paths.paths)
+    }
 
+    const handleTopic = (event: any) => {
+        if (event.key === 'Enter') {
+            const val = event.target.value
+            setPath({...path, topics: [...path.topics, val]})
+            event.target.value = ''
+        }
+    }
+
+    const deleteTopic = (index: number) => {
+        path.topics.splice(index, 1)
+        setPath({...path, topics: path.topics})
+    }
+
+    return (
+        <div className="add-path-wrapper">
+                <Form>
+                    <Form.Group controlId={TITLE}>
+                        <Form.Label>{props.idiom.path.title}</Form.Label>
+                        <Form.Control type="username" placeholder={props.idiom.path.titleBar}
+                                      onChange={(event: any) => checkValidity(event)}/>
+                    </Form.Group>
+                    <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
+                    <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
+                         containerElement={<div style={{height: `80vh`, width: '100%', margin: '0 auto'}}/>}
+                         markerHandler={handleMarker}
+                         mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}/>
+                    <Form.Group controlId={TOPICS}>
+                        <Form.Label>{props.idiom.path.topics}</Form.Label>
+                        <Form.Control style={{resize: 'none'}} placeholder={props.idiom.path.topicsBar}
+                                      onKeyPress={(event: any) => handleTopic(event)}/>
+                        <div>
+                            <Chip style={ChipStyle} label={props.idiom.path.example}/>
+                            {path.topics.map((t, index) => (
+                                <Chip onDelete={() => deleteTopic(index)} style={ChipStyle} label={t}/>
+                            ))}
+                        </div>
+                    </Form.Group>
+                    <Form.Group controlId={DESCRIPTION}>
+                        <Form.Label>{props.idiom.path.desc}</Form.Label>
+                        <Form.Control as="textarea" rows={3} maxLength={500} style={{resize: 'none'}}
+                                      placeholder={props.idiom.path.descBar}
+                                      onChange={(event: any) => checkValidity(event)}>
+
+                        </Form.Control>
+                    </Form.Group>
                 </Form>
-            </div>
-            <div className='mapPage-buttons-wrapper'>
-                <Button type="submit" onClick={submit}>
+            <div className='add-path-buttons-wrapper'>
+                <Button className='add-path-confirm-button' onClick={submit}>
                     {props.idiom.path.submit}
                 </Button>
+                <Button className='add-path-cancel-button' onClick={cancel}>
+                    {props.idiom.path.cancel}
+                </Button>
             </div>
-            <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
-                 containerElement={<div style={{height: `80vh`, width: '80%', margin: '0 auto'}}/>} markerHandler={handleMarker}
-                 mapElement={<div style={{height: `100%`}}/>}  loadingElement={<div style={{height: `100%`}}/>}/>
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
         </div>
     );
 }
 
-export default connect(stateToProps)(MapPage);
+export default connect(stateToProps)(AddPath);

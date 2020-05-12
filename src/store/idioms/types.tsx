@@ -97,6 +97,14 @@ export interface Idiom {
         insert : string
         forgot:string
     },
+    paths:{
+        search: string
+        doSearch: string
+        create: string
+        welcome: string
+        title: string
+        description: string
+    },
     path: {
         title: string
         desc: string
@@ -113,6 +121,8 @@ export interface Idiom {
         choosePic: string
         logout: string
         maxed: string
+        text: string
+        example: string
         topicsBar: string
         topics:  string
         difficulty: string

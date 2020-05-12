@@ -17,6 +17,6 @@
     "confirm": "/confirm",
     "reset": "/reset",
     "backoffice": "/backoffice",
-    "pathpage" : "/pathpage"
+    "paths" : "/paths"
   }
 }

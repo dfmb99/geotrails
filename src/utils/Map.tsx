@@ -19,8 +19,8 @@ const Map : FC<IProps> = (props) => {
     return (
         <GoogleMap onClick={props.onClick}
             defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}>
-            {points.map((p) => (
-                <Marker onRightClick={props.markerHandler} position={{lat: p.lat, lng: p.lng}}/>
+            {points.map((p, index) => (
+                <Marker onRightClick={() => props.markerHandler(index)} position={{lat: p.lat, lng: p.lng}}/>
             ))}
         </GoogleMap>
     )

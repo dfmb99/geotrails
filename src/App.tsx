@@ -10,7 +10,7 @@ import Types from "./components/Docs/Types/Types";
 import Homepage from "./components/Homepage/Homepage";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header"
-import MapPage from "./components/MapPage/MapPage";
+import MapPage from "./components/AddPath/AddPath";
 import NotFound from "./components/NotFound/NotFound";
 import Profile from "./components/Profile/Profile";
 import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
@@ -95,7 +95,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route exact path={GeneralServices.paths.backoffice} render={(props) => <Backoffice {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>
-                    <Route exact path={GeneralServices.paths.pathpage} render={(props) => <Paths {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.paths} render={(props) => <Paths {...props}/>}/>
                     <Route component={NotFound}/>
                 </Switch>
             </main>
