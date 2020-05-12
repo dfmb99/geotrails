@@ -62,9 +62,9 @@ const Admin: FC<IProps> = (props) => {
                       textColor='primary' className='tabs-wrapper'>
                     <Tab style={TabStyle} label={props.idiom.admin.genStats}
                          icon={<IoMdStats style={{transform: 'scale(1.6)'}}/>} {...tabProps(0)}/>
-                    <Tab style={TabStyle} label='Utilizadores'
+                    <Tab style={TabStyle} label={props.idiom.admin.users}
                          icon={<FaUsersCog style={{transform: 'scale(1.6)'}}/>} {...tabProps(1)}/>
-                    <Tab style={TabStyle} label='Histórico de Logins'
+                    <Tab style={TabStyle} label={props.idiom.admin.logs}
                          icon={<AiFillProfile style={{transform: 'scale(1.6)'}}/>} {...tabProps(2)}/>
                     <Tab style={TabStyle} label={props.idiom.admin.documentation}
                          icon={<TiDocument style={{transform: 'scale(1.6)'}}/>} {...tabProps(3)}/>

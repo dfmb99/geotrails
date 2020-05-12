@@ -36,8 +36,7 @@
         "invalidMail" : "Email inválido",
         "weakPass" : "Palavra passe deve conter: mínimo 6 caracteres, números e letras maiúsculas",
         "strongPass": "Palavra passe forte",
-        "wrongConfirmation": "As palavras-passe não coincidem!",
-        "invalidBirth" : "A data de nascimento não pode ser no futuro"
+        "wrongConfirmation": "As palavras-passe não coincidem!"
     },
     "docs": {
         "title": "Documentação",
@@ -187,7 +186,9 @@
     "admin": {
         "welcome": "Bem vindo à Administração",
         "genStats": "Estatísticas",
-        "documentation": "Documentação"
+        "documentation": "Documentação",
+        "users": "Utilizadores",
+        "logs": "Histórico de Logins"
     },
     "allUsers": {
         "username": "Nome de Utilizador",
