@@ -193,7 +193,7 @@ export async function doResetPassword(token: string, password: string) {
 export async function promoteUser(auth: string, user: string, newRole: number, idioms: string) {
     try {
         const user64 = base64url.encode(user)
-        const result = axios.put(server + 'user/promote/' + user64 + '?value=' + newRole, null, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/promote/' + user64 + '/' + newRole, null, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
