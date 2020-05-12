@@ -1,5 +1,5 @@
 
-import {AllUsersOrder, LoginForm, PasswordChanger, RegisterForm, User,Path} from "./httpTypes";
+import {AllUsersOrder, LoginForm, PasswordChanger, RegisterForm, User, Path, MailUpdate} from "./httpTypes";
 
 import axios from 'axios';
 import base64url from "base64url";
@@ -80,6 +80,16 @@ export async function updateUser(auth: string, data: User, idioms: string) {
 }
 
 
+export async function updateEmail(auth: string, data: MailUpdate, idioms: string) {
+    try {
+
+        const result = axios.put(server + 'user/email', data, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
 export async function setPassword(auth: string, pwdData: PasswordChanger, idioms: string) {
     try {
         const result = axios.put(server + 'user/password/update/',pwdData, requestHeaders(auth, idioms))
@@ -138,9 +148,27 @@ export async function getUsers(auth: string, page: number, elements: number, val
     }
 }
 
-export async function getLogs(auth: string, page: number, elements: number, idioms: string) {
+export async function getLogs(auth: string, page: number, elements: number, value: AllUsersOrder, idioms: string) {
     try {
-        const result = axios.get(server + 'system/logs?page='+ page +'&size='+elements, requestHeaders(auth, idioms))
+        var path = 'page=' + page;
+
+        if(elements !== 0 &&  elements !== undefined)
+            path = path + '&size=' + elements;
+
+        if(value.by !== ''){
+            var value64;
+
+            if(value.value > 0 && value.value < 5)
+                value64= value.value
+            else
+                value64= base64url.encode(value.value)
+
+            path = path + '&by=' + value.by + '&value=' + value64;
+        }
+        if(value.order !== '')
+            path = path + '&order=' + value.order;
+
+        const result = axios.get(server + 'system/logs?' + path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -168,7 +196,8 @@ export async function doResetPassword(token: string, password: string) {
 
 export async function promoteUser(auth: string, user: string, newRole: number, idioms: string) {
     try {
-        const result = axios.put(server + 'users/promote/' + user + '?value=' + newRole, null, requestHeaders(auth, idioms))
+        const user64 = base64url.encode(user)
+        const result = axios.put(server + 'user/promote/' + user64 + '?value=' + newRole, null, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response

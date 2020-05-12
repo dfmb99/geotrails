@@ -31,10 +31,8 @@ import AutoSnackbar, {AutoSnackbarProps} from "../../../utils/AutoSnackbar";
 import {RouteComponentProps, withRouter} from "react-router";
 import {GoTriangleDown, GoSearch} from "react-icons/go";
 import {GiArrowCursor} from "react-icons/gi";
-
 import TextField from "@material-ui/core/TextField";
-import Modal from "@material-ui/core/Modal";
-import Fade from "@material-ui/core/Fade";
+import {Update} from "@material-ui/icons";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -85,6 +83,7 @@ const AllUsers: FC<IProps> = (props) => {
         if (feedback) {
             setIsTimeout(true)
             setTimeout(() => setIsTimeout(false), 3000)
+            console.log(rows[deleteDialog.index].username)
             deleteUser(props.token, rows[deleteDialog.index].username, props.idiom.idiom).then(
                 response => {
                     setChange(!change)
@@ -125,16 +124,11 @@ const AllUsers: FC<IProps> = (props) => {
             setTimeout(() => setIsTimeout(false), 3000)
             setSearchDialog(false)
 
-            reorder()
 
         }
     }
 
     const searchHandler = (event: any) => {
-        const input = event.currentTarget
-        const value = input.value
-        const id = input.id
-
         if(event.currentTarget.value !== '') {
             setOrder({order: 'username', by: 'name', value: event.currentTarget.value})
             console.log(order)
@@ -167,20 +161,10 @@ const AllUsers: FC<IProps> = (props) => {
     }, [page, props.token, change, nElements, order])
 
 
-    const reorder = () => {
-        if (props.token !== '')
-            getUsers(props.token, page, nElements,order, props.idiom.idiom).then(
-                response => {
-                    setRows(response.data.content)
-                    setTotal(response.data.total)
-                }
-            )
-    }
 
     const orderHandler = (event: any, neworder:string, newby:string, newvalue:string) => {
         setOrder({by: newby, value: newvalue, order: neworder})
         console.log(order)
-        reorder()
     }
 
 
@@ -192,13 +176,14 @@ const AllUsers: FC<IProps> = (props) => {
                 <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
              </IconButton>
                 <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
-                    <DialogTitle>Procurar um Utilizador</ DialogTitle>
+                    <DialogTitle>{props.idiom.allUsers.searchUser}</ DialogTitle>
                         <DialogContent>
-                            <TextField id='user' label="insira o utilizador" onChange={(event: any) => searchHandler(event)}></TextField>
+                            <DialogContentText>{props.idiom.allUsers.nameSearch}</ DialogContentText>
+                            <TextField id='user' label="Insira o utilizador" onChange={(event: any) => searchHandler(event)}></TextField>
                     </DialogContent>
                     <DialogActions>
                            <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
-                            onClick={() => closeSearchDialog(true)}>Procurar</Button>
+                            onClick={() => closeSearchDialog(true)}>{props.idiom.allUsers.search}</Button>
                      </DialogActions>
             </Dialog>
         </div>
@@ -212,8 +197,6 @@ const AllUsers: FC<IProps> = (props) => {
                                     onClick={(event: any) => orderHandler(event, 'name', '', '')}>
                                     {props.idiom.allUsers.username}<GoTriangleDown /><GiArrowCursor/>
                             </Button>
-
-
                         </TableCell>
                         <TableCell>
                             <Button className='click-cell'
@@ -260,7 +243,7 @@ const AllUsers: FC<IProps> = (props) => {
                 <TableFooter>
                     <TableRow>
                         <TablePagination onChangePage={changePage} count={total}
-                                         rowsPerPageOptions={[10, 20, 50]} rowsPerPage={nElements} page={page}
+                                         rowsPerPageOptions={[10, 20, 25]} rowsPerPage={nElements} page={page}
                                          labelRowsPerPage={props.idiom.allUsers.usersPerPage}
                                          onChangeRowsPerPage={changePageSize}
                                          className='table-users-head-cells-wrapper'/>
@@ -301,6 +284,8 @@ const AllUsers: FC<IProps> = (props) => {
             </Dialog>
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar}/>
         </Paper>
+
+
         </div>
     )
 }

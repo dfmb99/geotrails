@@ -68,7 +68,7 @@ const Header: FC<IProps> = (props) => {
     const registerCallbackFunction = useCallback(
         (callbackInfo: any) => {
                 if(callbackInfo === "done")
-                    setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.loggedIn})
+                    setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.regSuccess})
                 else if (callbackInfo === "409")
                     setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.exists})
                 else if (callbackInfo === "400")

@@ -35,6 +35,12 @@ export interface Idiom {
         wrongPassword: string
         mailSent: string
         user: string
+        regSuccess: string
+        forgotEmail:string
+        forgotContent:string
+        forgotConfirm:string
+        forgotCancel: string
+        edited:string
     },
     register: {
         title: string
@@ -55,11 +61,6 @@ export interface Idiom {
         weakPass : string
         strongPass: string
         wrongConfirmation: string
-        invalidBirth : string
-        weak: string
-        ok: string
-        strong: string
-        veryStrong: string
     }
     docs: {
         title: string
@@ -94,6 +95,7 @@ export interface Idiom {
         password : string
         login : string
         insert : string
+        forgot:string
     },
     paths:{
         search: string
@@ -121,6 +123,13 @@ export interface Idiom {
         maxed: string
         text: string
         example: string
+        topicsBar: string
+        topics:  string
+        difficulty: string
+        diffEmpty: string
+        diffEasy: string
+        diffMedium: string
+        diffHard: string
     }
     forgot: string
     sidenav: {
@@ -144,13 +153,74 @@ export interface Idiom {
         address: string
         dateOfBirth: string
         login: string
+        logout: string
         changePass: string
         save: string
+        saveChange: string
         retHome: string
         delete: string
         deleted: string
         edited: string
+        changePic: string
+        choosePic: string
+        cancel:  string
+        sure: string
+        confDelete: string
+        badConfirm: string
+        wrongPass: string
+        deletePic:  string
+        error: string
+        changed:  string
+        changeMail: string
+        yes: string
+        no: string
+        invalidMail :  string
+        areYouSure:  string
+        areYouSureText: string
     },
-    passEval: string[]
+    passEval: string[],
+
+    allLogs: {
+        title:  string
+        username:  string
+        ip:  string
+        host:  string
+        latlong:  string
+        city:  string
+        country: string
+        instant: string
+        rowsPerPage: string
+        searchUser: string
+        nameSearch:  string
+        search: string
+        type: string
+    },
+    allUsers: {
+        username:  string
+        email:  string
+        dateOfBirth:  string
+        city:  string
+        district:  string
+        cellPhone: string
+        phone:  string
+        address:  string
+        actions:  string
+        areYouSure: string,
+        areYouSureText:  string
+        yes:  string
+        no:  string
+        promote:   string
+        promoteText: string
+        confirm:  string
+        cancel: string
+        role: string
+        promoted:  string
+        deleted:  string
+        error:  string
+        usersPerPage:  string
+        searchUser: string
+        nameSearch: string
+        search: string
+    }
 
 }

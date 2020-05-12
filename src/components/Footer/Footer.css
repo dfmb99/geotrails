@@ -2,6 +2,13 @@
     width: 100%;
     height: 10vh;
     background-image: linear-gradient(white,lightgrey);
+    display: inherit;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
 }
 
 .wrapper-footer .footer-text {
@@ -9,5 +16,7 @@
     text-align: center;
     padding-top: 4vh;
     font-family: Courier;
+
 }
+
 

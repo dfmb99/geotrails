@@ -2,6 +2,7 @@
     background-color: black;
     color: white;
     width: 20vw;
+
 }
 
 .button-wrapper .icon-button-wrapper {
@@ -13,10 +14,17 @@
 
 .menu-wrapper {
     padding-top: 1vh;
-    height: 91vh;
+    height: 92vh;
     width: 100%;
     background-color: black;
     overflow-y: hidden;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
 }
 
 .menu-wrapper .menu-navlink {
