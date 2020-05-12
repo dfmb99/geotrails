@@ -151,7 +151,7 @@ public class CloudStorage {
 	private static void validate(String file, CloudStorageType type) {
 		String[] values = type.value.split(",");
 		for (String s : values) {
-			if (file.endsWith(s))
+			if (file.endsWith(s) || file.endsWith(s.toUpperCase()))
 				return;
 		}
 		throw new NotAcceptableException("Wrong media type. Must be one of " + type.value + ".");

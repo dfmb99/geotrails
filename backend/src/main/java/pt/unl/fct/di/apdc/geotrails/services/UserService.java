@@ -222,6 +222,17 @@ public class UserService {
 		return empty();
 	}
 
+	@Transactional
+	public Optional<Void> promote(String promotee, String username, Integer role) {
+		UserDAO promoter = doGet(promotee).get();
+		UserDAO promoted = getUser(username);
+		if(promoter.getRole() <= role)
+			throw new UnauthorizedException(String.format("The user %s doesn't have credentials enough to do that.", username));
+		promoted.setRole(role);
+		repository.save(promoted);
+		return empty();
+	}
+
 	public Optional<Void> deletePic(String username) {
 		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS);
 		return empty();

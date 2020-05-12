@@ -114,7 +114,7 @@ public class Utils {
 			response.addHeader(AUTH, token);
 	}
 
-	public static void validate(HttpServletRequest request, HttpServletResponse response, int role) {
+	public static String validate(HttpServletRequest request, HttpServletResponse response, int role) {
 		String auth = request.getHeader(AUTH);
 		if (auth == null)
 			throw new NotAcceptableException(noHeader(AUTH));
@@ -133,6 +133,7 @@ public class Utils {
 		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip)
 				.compact();
 		handleHeaders(auth, response);
+		return (String) claims.get(NAME);
 	}
 
 	public static byte[] mix(String ip) {

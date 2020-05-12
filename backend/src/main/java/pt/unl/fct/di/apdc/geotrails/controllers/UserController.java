@@ -3,7 +3,7 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.util.concurrent.ExecutionException;
@@ -92,8 +92,8 @@ public class UserController {
 	}
 
 	@PutMapping("/email/{username}")
-	public ResponseEntity<UserDTO> updateEmail(@RequestBody EmailChangeDTO change,
-			HttpServletRequest request, HttpServletResponse response) {
+	public ResponseEntity<UserDTO> updateEmail(@RequestBody EmailChangeDTO change, HttpServletRequest request,
+			HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(new UserDTO(service.updateEmail(change, request).get()));
 	}
@@ -101,13 +101,19 @@ public class UserController {
 	@DeleteMapping("/{username}")
 	public ResponseEntity<Void> delete(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, END_USER);
+		validate(request, response, BACK_OFFICE);
 		return asResponse(service.deleteUser(decode(username)));
 	}
 
 	@PutMapping("/confirm/{username}")
 	public ResponseEntity<Void> confirmEmail(@PathVariable String username) {
 		return asResponse(service.confirmEmail(decode(username)));
+	}
+
+	@PutMapping("/promote/{username}/{role}")
+	public ResponseEntity<Void> promote(@PathVariable String username, @PathVariable Integer role,
+			HttpServletRequest request, HttpServletResponse response) {
+		return asResponse(service.promote(validate(request, response, BACK_OFFICE), decode(username), role));
 	}
 
 	@DeleteMapping("/pic/{username}")
