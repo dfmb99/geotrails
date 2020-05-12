@@ -94,7 +94,7 @@ public class Activity_Login extends AppCompatActivity {
                             preferences.edit().putString("USER", loginData.getUsername()).commit();
                             Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
 
-                            Intent myIntent = new Intent(view.getContext(), MainPage.class);
+                            Intent myIntent = new Intent(view.getContext(), MainPage_Activity.class);
                             startActivityForResult(myIntent, 0);
                         } else {
                             if (r.getBody() != null) {
