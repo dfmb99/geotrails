@@ -54,7 +54,7 @@
 
 
 .wallpaper-wrapper .slide-text{
-    color:rgba(255, 255, 255, 0.685);
+    color:rgba(255, 255, 255, 0.785);
     text-align: left;
     height: 100%;
 }
@@ -74,7 +74,7 @@
     padding-left:1em;
     font-size: 2vmax;
      color: white;
-    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.15));
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.25));
 
 
 }

@@ -43,7 +43,7 @@ const Homepage: FC<IProps> = (props) => {
                        controls={slides.controls} fade={slides.fade} wrap={slides.loop} className="debugme">
                 <Carousel.Item>
                     <div className='container-slides'>
-                        <img src={arrabida} className='background-slide'alt='kximage'/>
+                        <img src={arrabida} className='background-slide' alt='kximage'/>
                     </div>
                     <Carousel.Caption className='slide-text'>
                         <div>
@@ -76,7 +76,7 @@ const Homepage: FC<IProps> = (props) => {
                 </Carousel.Item>
                 <Carousel.Item>
                     <div className='container-slides'>
-                        <img src={pedraParideira} className='background-slide'alt='kximage'/>
+                        <img src={pedraParideira} className='background-slide' alt='kximage'/>
                     </div>
                     <Carousel.Caption className='slide-text'>
                         <div>
@@ -87,7 +87,7 @@ const Homepage: FC<IProps> = (props) => {
                 </Carousel.Item>
                 <Carousel.Item>
                     <div className='container-slides'>
-                        <img src={douro} className='background-slide'alt='kximage'/>
+                        <img src={douro} className='background-slide' alt='kximage'/>
                     </div>
                     <Carousel.Caption className='slide-text'>
                         <div>
