@@ -391,6 +391,8 @@ public class Fragment_EditProfile extends Fragment {
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
             if (r.getStatusCode().value() == 200) {
                 Toast.makeText(getActivity(), "Password alterada com sucesso!", Toast.LENGTH_SHORT).show();
+            } else if (r.getStatusCode().value() == 403) {
+                Toast.makeText(getActivity(), "Password antiga incorreta!", Toast.LENGTH_SHORT).show();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
