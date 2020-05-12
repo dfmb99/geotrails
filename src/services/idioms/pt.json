@@ -128,7 +128,6 @@
         "changePic": "Alterar foto de perfil",
         "choosePic": "Selecione foto",
         "logout": "Terminar sessão",
-
         "topicsBar": "Adicione alguns tópicos relacionados com o seu percurso.",
         "topics": "Tópicos",
         "difficulty": "Dificuldade",
@@ -136,8 +135,9 @@
         "diffEasy": "Fácil",
         "diffMedium": "Médio",
         "diffHard": "Difícil",
-        "maxed": "O máximo de pontos já foi atingido."
-
+        "maxed": "O máximo de pontos já foi atingido.",
+        "text": "Selecione agora os dois pontos do trilho.",
+        "example": "Escreva um tópico e carrege \"Enter\""
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
@@ -173,7 +173,6 @@
         "welcome": "Bem vindo à Administração",
         "genStats": "Estatísticas",
         "documentation": "Documentação"
-
     },
     "allUsers": {
         "username": "Nome",
@@ -198,5 +197,13 @@
         "deleted": "Removido com sucesso.",
         "error": "Houve um erro inesperado.",
         "usersPerPage": "Utilizadores por Página"
+    },
+    "paths": {
+        "search": "Insira um título para pesquisar",
+        "doSearch": "Pesquisar",
+        "create": "Criar Trilho",
+        "welcome": "Bem vindo/a aos Trilhos!",
+        "title": "Título do Trilho: ",
+        "description": "Descrição: "
     }
 }

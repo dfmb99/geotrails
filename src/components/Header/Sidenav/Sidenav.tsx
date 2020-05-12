@@ -60,7 +60,7 @@ const Sidenav: FC<IProps> = (props) => {
                             </ListItem>
                         </div><p/>
                         <div className='menu-navlink'>
-                            <ListItem button onClick={() => goto(GeneralServices.paths.map)}>
+                            <ListItem button onClick={() => goto(GeneralServices.paths.paths)}>
                                 <ListItemIcon className='menu-link-icon'><MdExplore/></ListItemIcon>
                                 <span className='menu-link-text'>{props.idiom.sidenav.paths}</span>
                             </ListItem>

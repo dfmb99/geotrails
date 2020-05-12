@@ -203,3 +203,19 @@ export async function postPath(auth: string, path: Path) {
     }
 }
 
+export async function getPaths(auth: string, by: string | null, value: string | null, order: string | null) {
+    try {
+        let query = '?'
+        if(by !== null)
+            query += 'by=' + by + '&value=' + value + '&page=0&size=25'
+        else
+            query += 'page=0&size=25'
+        if(order !== null)
+            query += '&order=' + order
+        const result = axios.get(server + 'path/all?page=0&size=25&order=owner', requestHeaders(auth, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+

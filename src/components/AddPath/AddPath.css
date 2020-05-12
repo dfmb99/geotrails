@@ -1,0 +1,72 @@
+.add-path-wrapper {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.add-path-wrapper .intro-text-wrapper {
+    color: #3e8e41;
+    margin: 2vh auto;
+    text-align: center;
+    font-weight: bold;
+}
+
+.add-path-wrapper .row-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.add-path-wrapper .row-wrapper > * {
+    width: 48%;
+}
+
+.add-path-wrapper .row-wrapper .topics-wrapper {
+    width: 100%;
+}
+
+.add-path-wrapper .row-wrapper .topics-wrapper > * {
+    margin: 5vh;
+}
+
+.add-path-wrapper .add-path-buttons-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.add-path-wrapper .add-path-buttons-wrapper .add-path-confirm-button {
+    color: white;
+    background-color: #3e8e41;
+    user-select: none;
+    width: 25%;
+    font-size: large;
+    outline: none;
+    user-select: none;
+}
+
+.add-path-wrapper .add-path-buttons-wrapper .add-path-confirm-button:hover {
+    background-color: #58c85b;
+}
+
+.add-path-wrapper .add-path-buttons-wrapper .add-path-cancel-button {
+    color: white;
+    background-color: #cc0000;
+    user-select: none;
+    width: 25%;
+    font-size: large;
+    outline: none;
+    user-select: none;
+}
+
+.add-path-wrapper .add-path-buttons-wrapper .add-path-cancel-button:hover {
+    background-color: red;
+}
