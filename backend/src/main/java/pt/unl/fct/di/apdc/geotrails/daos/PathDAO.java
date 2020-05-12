@@ -6,8 +6,6 @@ import org.eclipse.collections.impl.list.mutable.FastList;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
-import com.google.cloud.datastore.LatLng;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -44,6 +42,9 @@ public class PathDAO implements DAO {
 
 	@Unindexed
 	private List<String> followers;
+	
+	@Unindexed
+	private List<String> photos;
 
 	protected PathDAO(PathDTO path) {
 		this.owner = path.getOwner();
@@ -64,8 +65,8 @@ public class PathDAO implements DAO {
 
 	@Override
 	public void validOrThrow() {
-		if (owner == null || title == null || topics == null || topics.size() != 0 || points == null
-				|| points.size() != 0)
+		if (owner == null || title == null || topics == null || topics.size() == 0 || points == null
+				|| points.size() < 2)
 			throw new BadRequestException(BAD_REQUEST);
 	}
 }

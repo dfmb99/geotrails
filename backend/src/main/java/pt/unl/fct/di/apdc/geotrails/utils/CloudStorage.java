@@ -20,7 +20,6 @@ import com.google.cloud.storage.Storage.PredefinedAcl;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.configuration.BeanUtils;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 
 @Slf4j
@@ -34,6 +33,7 @@ public class CloudStorage {
 	public enum CloudStorageFolder {
 
 		PROFILE_PICS("profpics/"), 
+		PATH_PICS("pathpics/"),
 		SYSTEM("system/"),
 		SYSTEM_EMAIL("system/email/"),
 		SYSTEM_DOCS("system/docs/");
@@ -78,18 +78,15 @@ public class CloudStorage {
 
 	public static void uploadPrivate(String name, CloudStorageFolder folder, CloudStorageType type,
 			MultipartFile file) {
-		validate(file.getOriginalFilename(), type);
 		doUpload(name, folder, type, bytes(file), PredefinedAcl.PROJECT_PRIVATE);
 	}
 
 	public static void uploadPrivate(String name, CloudStorageFolder folder, CloudStorageType type, byte[] bytes) {
-		validate(name, type);
 		doUpload(name, folder, type, bytes, PredefinedAcl.PROJECT_PRIVATE);
 	}
-
+	
 	public static String uploadPublic(String name, CloudStorageFolder folder, CloudStorageType type,
 			MultipartFile file) {
-		validate(file.getOriginalFilename(), type);
 		String base64 = encode(name);
 		return doUpload(base64, folder, type, bytes(file), PredefinedAcl.PUBLIC_READ);
 	}
@@ -146,14 +143,5 @@ public class CloudStorage {
 
 	private static BlobId id(String id) {
 		return BlobId.of(BUCKET, id);
-	}
-
-	private static void validate(String file, CloudStorageType type) {
-		String[] values = type.value.split(",");
-		for (String s : values) {
-			if (file.endsWith(s) || file.endsWith(s.toUpperCase()))
-				return;
-		}
-		throw new NotAcceptableException("Wrong media type. Must be one of " + type.value + ".");
 	}
 }

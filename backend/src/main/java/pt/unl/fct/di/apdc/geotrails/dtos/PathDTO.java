@@ -1,12 +1,10 @@
 package pt.unl.fct.di.apdc.geotrails.dtos;
 
 import java.util.List;
-
-import com.google.cloud.datastore.LatLng;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import pt.unl.fct.di.apdc.geotrails.daos.LatLng;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 
 @Getter

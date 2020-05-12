@@ -16,6 +16,7 @@ import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.SignatureException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
@@ -43,6 +44,11 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 			this.status = status.value();
 			this.now = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(LocalDateTime.now());
 		}
+	}
+	
+	@ExceptionHandler(ExpiredJwtException.class)
+	public ResponseEntity<Object> handleExpiredJwtException(ExpiredJwtException ex, WebRequest request) {
+		return handleException(ex, new HttpHeaders(), HttpStatus.UNAUTHORIZED, request);
 	}
 	
 	@ExceptionHandler(UpdateRequiredException.class)

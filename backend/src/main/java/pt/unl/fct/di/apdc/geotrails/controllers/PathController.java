@@ -1,8 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
@@ -14,10 +14,12 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.services.PathService;
@@ -32,10 +34,17 @@ public class PathController {
 	private PathService service;
 
 	@PostMapping
-	public ResponseEntity<Void> addPath(@RequestBody PathDTO path, HttpServletRequest request,
+	public ResponseEntity<PathDTO> addPath(@RequestBody PathDTO path, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(service.addPath(PathDAO.newInstance(path)).get());
+		return asResponse(new PathDTO(service.addPath(PathDAO.newInstance(path)).get()));
+	}
+
+	@PutMapping("/pic/{id}")
+	public ResponseEntity<Void> setPathPics(@PathVariable Long id, @RequestParam("files") MultipartFile[] files,
+			HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.setPathPics(id, files));
 	}
 
 	@GetMapping("/{id}")
