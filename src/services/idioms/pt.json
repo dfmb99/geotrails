@@ -143,7 +143,11 @@
         "diffHard": "Difícil",
         "maxed": "O máximo de pontos já foi atingido.",
         "text": "Selecione agora os dois pontos do trilho.",
-        "example": "Escreva um tópico e carrege \"Enter\""
+        "example": "Escreva um tópico e carregue \"Enter\"",
+        "titleEmpty" : "Por favor, insira um título.",
+        "pointsEmpty" : "Mínimo de 2 pontos no mapa",
+        "topicsEmpty" : "Mínimo de 1 tópico",
+        "success" : "Percurso criado com sucesso!"
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
