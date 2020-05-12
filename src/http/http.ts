@@ -225,10 +225,26 @@ export async function doConfirm(name: string) {
 
 export async function postPath(auth: string, path: Path) {
     try {
-        const result = axios.put(server + 'path/', path, requestHeaders(auth, 'pt'))
+        const result = axios.post(server + 'path/', path, requestHeaders(auth, 'pt'))
         return result
     } catch (err) {
         throw err.response;
+    }
+}
+export async function getPath(auth : string , id:number){
+    try {
+        const result = axios.get(server + 'path/'+ id, requestHeaders(auth, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function addPathPic(auth: string, id:number, pic: FormData) {
+    try {
+        const result = axios.put(server + 'path/pic/' + id, pic, requestHeaders(auth, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response
     }
 }
 

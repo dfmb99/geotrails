@@ -43,6 +43,9 @@ const Paths: FC<IProps> = (props) => {
             }
         )
     }
+    const handleButton = (id:number)=>{
+        props.history.push(GeneralServices.paths.map+"/"+id)
+    }
 
     const createNew = () => {
         props.history.push(GeneralServices.paths.map)
@@ -63,7 +66,7 @@ const Paths: FC<IProps> = (props) => {
                             <span className='path-details-p'>{props.idiom.paths.title}</span>
                             <span className='path-details-p-text'>{p.title}</span>
                         </div>
-                        <Button className='go-button-wrapper'>GOTO</Button>
+                        <Button className='go-button-wrapper' onClick = {()=> handleButton(p.id)}>GOTO</Button>
                     </div>
                     <div className='details-wrapper'>
                         <span className='details-wrapper-title'>{props.idiom.paths.description}</span>

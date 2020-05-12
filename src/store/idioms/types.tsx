@@ -104,6 +104,7 @@ export interface Idiom {
         welcome: string
         title: string
         description: string
+
     },
     path: {
         title: string
@@ -130,6 +131,10 @@ export interface Idiom {
         diffEasy: string
         diffMedium: string
         diffHard: string
+        titleEmpty : string
+        pointsEmpty:string
+        topicsEmpty:string
+        success : string
     }
     forgot: string
     sidenav: {

@@ -10,7 +10,7 @@ import Types from "./components/Docs/Types/Types";
 import Homepage from "./components/Homepage/Homepage";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header"
-import MapPage from "./components/AddPath/AddPath";
+import AddPath from "./components/AddPath/AddPath";
 import NotFound from "./components/NotFound/NotFound";
 import Profile from "./components/Profile/Profile";
 import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
@@ -89,7 +89,8 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.home} render={(props) => <Homepage {...props}/>}/>
                     <Route exact path={'/endpoints'} render={(props) => <Endpoints {...props}/>}/>
                     <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
-                    <Route exact path={GeneralServices.paths.map} render={(props) => <MapPage {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.map} render={(props) => <AddPath {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.map +'/:id'} render={(props) => <AddPath {...props}/>}/>
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
                     <Route exact path={GeneralServices.paths.confirm + '/:id'} render={(props) => <ConfirmEmail {...props}/>}/>
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>

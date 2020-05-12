@@ -41,19 +41,17 @@ export interface LatLng {
 }
 
 export interface Path{
-    id?:number
+    id:number
     owner: string
     description?: string
     euclidean?: number
-    diff?: number
+    diff: number
     title:string
     topics:string[]
     points:LatLng[]
+    photos?: string[]
 }
-export interface PathForm {
-    title: string
-    desc: string
-}
+
 
 export interface PasswordChanger {
     username: string
@@ -83,3 +81,4 @@ export interface AllUsersOrder{
     value: any
     order: string
 }
+
