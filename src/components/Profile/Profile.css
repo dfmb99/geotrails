@@ -1,6 +1,7 @@
 .my-profile-wrapper {
     background-color: white;
     height:90vh;
+    min-height: 75vh;
 }
 
 

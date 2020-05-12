@@ -128,7 +128,6 @@ export async function getUsers(auth: string, page: number, elements: number, val
 
         if(value.by !== ''){
             var value64;
-
             if(value.value > 0 && value.value < 5)
                 value64= value.value
            else
@@ -138,8 +137,6 @@ export async function getUsers(auth: string, page: number, elements: number, val
         }
         if(value.order !== '')
             path = path + '&order=' + value.order;
-
-        console.log(path)
 
         const result = axios.get(server + 'user/all?' + path, requestHeaders(auth, idioms))
         return result
@@ -157,7 +154,6 @@ export async function getLogs(auth: string, page: number, elements: number, valu
 
         if(value.by !== ''){
             var value64;
-
             if(value.value > 0 && value.value < 5)
                 value64= value.value
             else
