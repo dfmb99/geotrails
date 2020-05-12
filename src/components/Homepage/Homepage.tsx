@@ -29,7 +29,7 @@ const Homepage: FC<IProps> = (props) => {
 
        const [slides, setSlides] = useState<ISlides>({
             indicator: true,
-            interval: 10000,
+            interval: 8000,
             controls: false,
             fade: true,
             loop: true
