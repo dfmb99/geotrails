@@ -27,7 +27,6 @@ const Map : FC<IProps> = (props) => {
             {
 
                 origin: points[0],
-
                 destination: points.length < 2 ? undefined : points[points.length-1],
                 travelMode: google.maps.TravelMode.WALKING,
                 waypoints: ways
