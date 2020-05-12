@@ -395,7 +395,7 @@ const Profile: FC<IProps> = (props) => {
                             {newPic ?
                                 <div className="custom-file">
                                     <>
-                                        <input type="file" className="custom-file-input" id="customFile"
+                                        <input type="file" accept = "image/*" className="custom-file-input" id="customFile"
                                                onChange={(event: any) => changePic(event)}/>
                                         <label className="custom-file-label">{props.idiom.profile.choosePic}</label>
                                         <ListItem button onClick={(event: any) => deletePic(event)}>

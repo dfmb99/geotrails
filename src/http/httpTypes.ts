@@ -1,4 +1,5 @@
 
+
 export interface User {
     username: string
     name: string
@@ -35,10 +36,6 @@ export interface RegisterForm {
     role: number
 }
 
-export interface LatLng {
-    lat: number
-    lng: number
-}
 
 export interface Path{
     id:number
@@ -48,7 +45,7 @@ export interface Path{
     diff: number
     title:string
     topics:string[]
-    points:LatLng[]
+    points: google.maps.LatLng[]
     photos?: string[]
 }
 

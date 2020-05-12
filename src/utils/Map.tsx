@@ -1,11 +1,12 @@
 import {GoogleMap, Marker, withGoogleMap, WithGoogleMapProps, withScriptjs, WithScriptjsProps,DirectionsRenderer} from "react-google-maps";
 import React, {FC, useEffect, useState} from "react";
-import {LatLng} from './../http/httpTypes'
+
+
 
 
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
-    markers: LatLng[]
+    markers: google.maps.LatLng[]
     onClick: any
     markerHandler: any
 
@@ -15,17 +16,24 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
 const Map : FC<IProps> = (props) => {
 
     const [directions,setDirections] = useState<any>()
-    const [points, setPoints] = useState<LatLng[]>([])
+    const [points, setPoints] = useState<google.maps.LatLng[]>([])
     const [hidden,setHidden] = useState<boolean>(true)
     const directionsService = new google.maps.DirectionsService();
+    const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     useEffect(()=>{
 
+        let intPoints : google.maps.DirectionsWaypoint[] = [];
+        for( let i=1; i< points.length-1;i++){
+            intPoints.push({location:points[i], stopover:true})
+
+        };
         directionsService.route(
             {
 
                 origin: points[0],
-                destination: points[1],
-                travelMode: google.maps.TravelMode.DRIVING
+                destination: points[points.length-1],
+                travelMode: google.maps.TravelMode.WALKING,
+                waypoints: ways
             },
             (result, status) => {
                 if (status === google.maps.DirectionsStatus.OK) {
@@ -38,7 +46,7 @@ const Map : FC<IProps> = (props) => {
 
     },[points])
 
-   
+
     useEffect(() => {
         setPoints(props.markers)
     }, [props.markers])
@@ -47,11 +55,10 @@ const Map : FC<IProps> = (props) => {
         <GoogleMap onClick={props.onClick}
             defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}>
             {points.map((p, index) => (
-                <Marker onRightClick={() => props.markerHandler(index)} position={{lat: p.lat, lng: p.lng}}/>
+                <Marker onRightClick={() => props.markerHandler(index)} position={new google.maps.LatLng(p.lat(),p.lng())}/>
             ))}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true}}
-
                 directions={directions}
             />
         </GoogleMap>
