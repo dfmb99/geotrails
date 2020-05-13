@@ -16,7 +16,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
-public class cenas<T> extends AsyncTask<MyTaskParams, Void, ResponseEntity<T>> {
+public class PhotoRequest<T> extends AsyncTask<MyTaskParams, Void, ResponseEntity<T>> {
 
     @Override
     protected ResponseEntity<T> doInBackground(MyTaskParams... args) {

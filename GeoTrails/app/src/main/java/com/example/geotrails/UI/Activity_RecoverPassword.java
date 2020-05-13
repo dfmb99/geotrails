@@ -9,7 +9,7 @@ public class Activity_RecoverPassword extends Activity{
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.login_pwd_forgot);
+        setContentView(R.layout.dialog_pwd_forgot);
     }
 
 }

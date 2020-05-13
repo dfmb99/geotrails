@@ -1,8 +1,11 @@
 package com.example.geotrails.UI;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -12,6 +15,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.geotrails.Network.MyTaskParams;
@@ -19,18 +23,24 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.TimerTask;
+import com.example.geotrails.Utils.UserUtil;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.text.SimpleDateFormat;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.concurrent.ExecutionException;
 
 public class Activity_Login extends AppCompatActivity {
+
+    String emailValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,10 +63,36 @@ public class Activity_Login extends AppCompatActivity {
         recoverPwd.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent myIntent = new Intent(v.getContext(), Activity_RecoverPassword.class);
-                startActivity(myIntent);
+                AlertDialog.Builder dialog = new AlertDialog.Builder(Activity_Login.this);
+                dialog.setTitle("Enter your email to reset your password.");
+
+                View mView = getLayoutInflater().inflate(R.layout.dialog_pwd_forgot, null);
+
+                final EditText emailBoxValue = mView.findViewById(R.id.emailBox);
+
+                dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                    @RequiresApi(api = Build.VERSION_CODES.O)
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        emailValue = emailBoxValue.getText().toString();
+
+                        if (emailValue.isEmpty()) {
+                            Toast.makeText(Activity_Login.this, "Error: Some required fields are empty\n", Toast.LENGTH_SHORT).show();
+                        }
+                        sendEmail(emailValue);
+                    }
+                });
+                dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.cancel();
+                    }
+                });
+                dialog.setView(mView);
+                dialog.show();
             }
         });
+
 
         final Button loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -113,5 +149,38 @@ public class Activity_Login extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void sendEmail(String emailValue) {
+
+        SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+        headers.add("Accept-Language", "pt");
+
+        String emailEncoded = Base64.getUrlEncoder().encodeToString(emailValue.getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/user/password/reset/" + emailEncoded, HttpMethod.PUT, "", headers, Void.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+                Toast.makeText(this, "Email sent to you email address", Toast.LENGTH_SHORT).show();
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
     }
 }

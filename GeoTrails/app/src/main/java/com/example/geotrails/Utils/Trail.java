@@ -11,14 +11,14 @@ public class Trail {
     private Double euclidean;
     private Integer diff;
     private List<String> topics;
-    private List<LatLng> points;
+    private List<LatitudeLongitude> points;
 
     private List<String> followers;
 
     public Trail() {
     }
 
-    public Trail(Long id, String owner, String title, String description, Double euclidean, int diff, List<String> topics, List<LatLng> points, List<String> followers) {
+    public Trail(Long id, String owner, String title, String description, Double euclidean, int diff, List<String> topics, List<LatitudeLongitude> points, List<String> followers) {
         this.id = id;
         this.owner = owner;
         this.title = title;
@@ -42,7 +42,7 @@ public class Trail {
         return this.description;
     }
 
-    public List<LatLng> getPoints() {
+    public List<LatitudeLongitude> getPoints() {
         return this.points;
     }
 
@@ -53,9 +53,9 @@ public class Trail {
     public double getDistance() {
         double dist = 0;
         for (int i = 0; i < points.size() - 1; i++) {
-            LatLng p1 = points.get(i);
-            LatLng p2 = points.get(i + 1);
-            dist += distance(p1.latitude, p1.longitude, p2.latitude, p2.longitude);
+            LatitudeLongitude p1 = points.get(i);
+            LatitudeLongitude p2 = points.get(i + 1);
+            dist += distance(p1.getLat(), p1.getLng(), p2.getLat(), p2.getLng());
         }
         return dist;
     }

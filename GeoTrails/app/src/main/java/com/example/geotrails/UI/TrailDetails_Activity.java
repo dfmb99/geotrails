@@ -21,6 +21,7 @@ import androidx.core.content.res.ResourcesCompat;
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.Utils.LatitudeLongitude;
 import com.example.geotrails.Utils.Trail;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -97,15 +98,19 @@ public class TrailDetails_Activity extends AppCompatActivity implements OnMapRea
         Double avgY = 0.0;
         int ciclo = 0;
 
-        for (LatLng i : trail.getPoints()) {
-            mMap.addMarker(new MarkerOptions().position(new LatLng(i.latitude, i.longitude)).title("Ponto " + ciclo + 1));
-            avgX += i.latitude;
-            avgY += i.longitude;
+        for (LatitudeLongitude i : trail.getPoints()) {
+            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getLat(), i.getLng())).title("Ponto " + ciclo + 1));
+            avgX += i.getLat();
+            avgY += i.getLng();
             ciclo++;
         }
 
-        PolylineOptions polylineOptions = new PolylineOptions().addAll(trail.getPoints())
-                .color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
+        PolylineOptions polylineOptions = new PolylineOptions();
+
+        for (LatitudeLongitude i : trail.getPoints()) {
+            polylineOptions.add(new LatLng(i.getLat(), i.getLng()));
+        }
+        polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
                 .clickable(true);
         mMap.addPolyline(polylineOptions);

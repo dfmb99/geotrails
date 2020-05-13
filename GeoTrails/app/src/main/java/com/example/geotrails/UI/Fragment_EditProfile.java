@@ -31,12 +31,17 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.ChangePwd;
 import com.example.geotrails.Utils.UserUtil;
-import com.example.geotrails.Network.cenas;
+import com.example.geotrails.Network.PhotoRequest;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
 
 
+import org.apache.http.HttpEntity;
+import org.apache.http.entity.mime.HttpMultipartMode;
+import org.apache.http.entity.mime.MultipartEntity;
+import org.apache.http.entity.mime.MultipartEntityBuilder;
+import org.apache.http.entity.mime.content.FileBody;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -241,52 +246,6 @@ public class Fragment_EditProfile extends Fragment {
         });
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        if (requestCode == RESULT_LOAD_IMAGE && resultCode == getActivity().RESULT_OK && data != null) {
-            Uri avatarUri = data.getData();
-
-            avatar.setImageURI(avatarUri);
-
-            SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-            String actualUser = sharedPref.getString("USER", "");
-            String retrievedToken = sharedPref.getString("TOKEN", "");
-
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-            headers.add("User-Agent", "android");
-            headers.add("Authorization", retrievedToken);
-
-            File file = new File(avatarUri.getPath());
-
-            String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
-
-            MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-            body.add("file", new FileSystemResource(file));
-
-            MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", body, headers, Void.class);
-
-            try {
-                ResponseEntity<Void> r = new cenas<Void>().execute(params).get();
-                Log.d("CENAS", String.valueOf(r.getStatusCode().value()));
-
-                if (r.getStatusCode().value() == 200) {
-                    Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
-                    showUserDetails();
-                } /*else {
-                    JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-                }*/
-            } catch (Exception e) {
-                Log.e("ERROR", e.toString());
-            }
-
-        }
-    }
-
     /**********************************************************************************************/
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -404,6 +363,56 @@ public class Fragment_EditProfile extends Fragment {
     }
 
     /**********************************************************************************************/
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == RESULT_LOAD_IMAGE && resultCode == getActivity().RESULT_OK && data != null) {
+            Uri avatarUri = data.getData();
+
+            if (avatarUri != null) {
+
+                MultipartEntityBuilder builder = MultipartEntityBuilder.create();
+                builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
+
+                FileBody fileBody = new FileBody(new File(avatarUri.getPath())); //image should be a String
+                builder.addPart("my_file", fileBody);
+                HttpEntity entity = builder.build();
+
+                avatar.setImageURI(avatarUri);
+
+                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                String actualUser = sharedPref.getString("USER", "");
+                String retrievedToken = sharedPref.getString("TOKEN", "");
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("User-Agent", "android");
+                headers.add("Authorization", retrievedToken);
+
+                String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+
+                MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", fileBody, headers, Void.class);
+
+                try {
+                    ResponseEntity<Void> r = new PhotoRequest<Void>().execute(params).get();
+                    Log.d("CENAS", String.valueOf(r.getStatusCode().value()));
+
+                    if (r.getStatusCode().value() == 200) {
+                        Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
+                        showUserDetails();
+                    } /*else {
+                    JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                }*/
+                } catch (Exception e) {
+                    Log.e("ERROR", e.toString());
+                }
+            }
+        }
+    }
 
     private boolean isValid(String password) {
         if (password.length() < 6) return false;
