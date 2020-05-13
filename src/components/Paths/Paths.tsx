@@ -25,7 +25,7 @@ const Paths: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (props.token !== '')
-            getPaths(props.token, null, null, 'owner').then(
+            getPaths(props.token, null, '', 'owner').then(
                 response => {
                     setPaths(response.data.content)
                 }
@@ -79,4 +79,3 @@ const Paths: FC<IProps> = (props) => {
 }
 
 export default connect(stateToProps)(Paths);
-  

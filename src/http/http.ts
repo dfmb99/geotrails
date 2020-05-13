@@ -121,13 +121,13 @@ export async function deleteProfilePic(auth: string, user: string, idioms: strin
 
 export async function getUsers(auth: string, page: number, elements: number, value: AllUsersOrder, idioms: string) {
     try {
-        var path = 'page=' + page;
+        let path = 'page=' + page;
 
         if(elements !== 0 &&  elements !== undefined)
             path = path + '&size=' + elements;
 
         if(value.by !== ''){
-            var value64;
+            let value64;
             if(value.value > 0 && value.value < 5)
                 value64= value.value
            else
@@ -147,13 +147,13 @@ export async function getUsers(auth: string, page: number, elements: number, val
 
 export async function getLogs(auth: string, page: number, elements: number, value: AllUsersOrder, idioms: string) {
     try {
-        var path = 'page=' + page;
+        let path = 'page=' + page;
 
         if(elements !== 0 &&  elements !== undefined)
             path = path + '&size=' + elements;
 
         if(value.by !== ''){
-            var value64;
+            let value64;
             if(value.value > 0 && value.value < 5)
                 value64= value.value
             else
@@ -244,16 +244,15 @@ export async function addPathPic(auth: string, id:number, pic: FormData) {
     }
 }
 
-export async function getPaths(auth: string, by: string | null, value: string | null, order: string | null) {
+export async function getPaths(auth: string, by: string | null, value: string, order: string | null) {
     try {
-        let query = '?'
+        let query = '?page=0&size=25'
         if(by !== null)
-            query += 'by=' + by + '&value=' + value + '&page=0&size=25'
-        else
-            query += 'page=0&size=25'
-        if(order !== null)
+            query = query + '&by=' + by + '&value=' + base64url.encode(value)
+       else if(order !== null)
             query += '&order=' + order
-        const result = axios.get(server + 'path/all?page=0&size=25&order=owner', requestHeaders(auth, 'pt'))
+
+        const result = axios.get(server + 'path/all' + query, requestHeaders(auth, 'pt'))
         return result
     } catch (err) {
         throw err.response;
