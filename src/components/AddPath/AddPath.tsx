@@ -1,4 +1,4 @@
-import {Button, Form} from 'react-bootstrap';
+import {Button, Carousel, Form} from 'react-bootstrap';
 import React, {CSSProperties, FC, useCallback, useEffect, useState} from 'react';
 import {StateProps, stateToProps} from "../../../src/store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
@@ -11,6 +11,8 @@ import {connect} from "react-redux";
 import Map from './../../utils/Map'
 import {Chip} from "@material-ui/core";
 import {MdAccountBox} from "react-icons/md";
+import {ISlides} from "../Homepage/Homepage";
+
 
 
 
@@ -42,7 +44,16 @@ const AddPath: FC<IProps> = (props) => {
     const id = props.match.params.id;
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff:0})
     const [newPic, addNewPic] = useState<boolean>(false)
+    const [pics,setPics] = useState<FileList|null>(null);
     const [open, setOpen] = useState<boolean>(false)
+    const [slides, setSlides] = useState<ISlides>({
+            indicator: true,
+            interval: 5000,
+            controls: false,
+            fade: true,
+            loop: true
+        }
+    )
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
         open: false,
         timeout: 3000,
@@ -69,9 +80,9 @@ const AddPath: FC<IProps> = (props) => {
 
     const handleClick = (event: any) => {
         if(id === undefined) {
-            if (path.points.length < 2)
-                setPath({...path, points: [...path.points, {lat: event.latLng.lat(), lng: event.latLng.lng()}]});
-            else
+            if (path.points.length < 6) {
+                setPath({...path, points: [...path.points, new google.maps.LatLng(event.latLng.lat(),event.latLng.lng())]});
+            }else
                 setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.maxed})
         }
     }
@@ -115,7 +126,21 @@ const AddPath: FC<IProps> = (props) => {
         }else {
             postPath(props.token, path).then(
                 response => {
-                    setSnackbar({...snackbar, open : true, type : "success", message:props.idiom.path.sucess})
+                    if(pics !== null) {
+                        const data = new FormData();
+
+                        for(let i = 0; i < pics.length; i++){
+                            data.append(`files`,pics[i]);
+                        }
+                        addPathPic(props.token, response.data.id, data).then(
+                            response => {
+                                console.log("ENTROU")
+                            },
+                            err => {
+
+                            }
+                        )
+                    }
                     cancel()
                 },
                 err => {
@@ -145,10 +170,11 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
     const addPic = (event: any) => {
+        /*
         const data = new FormData()
         data.append('files', event.target.files)
         if (props.token !== '')
-            addPathPic(props.token, id, data).then(
+            addPathPic(props.token, path.id, data).then(
                 response => {
                     setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
                     addNewPic(false)
@@ -156,7 +182,9 @@ const AddPath: FC<IProps> = (props) => {
                 },
                 err => {
                 }
-            )
+            )*/
+        setPics(event.target.files);
+
     }
 
     return (
@@ -208,7 +236,7 @@ const AddPath: FC<IProps> = (props) => {
                             <option value = {3}>{props.idiom.path.diffHard}</option>
                         </Form.Control>
                     </Form.Group>
-                        <Form.File id="customFile" style={{marginTop:"5vh", marginLeft:"4vh"}}
+                        <Form.File id="customFile" accept = "image/*" multiple style={{marginTop:"5vh", marginLeft:"4vh"}}
                                hidden = {id !==undefined} onChange={(event: any) => addPic(event)}/>
                     </Form.Row>
                 </Form>
@@ -221,14 +249,20 @@ const AddPath: FC<IProps> = (props) => {
                 </Button>
             </div>
 
+
             { (path.photos !== undefined) ?
-                <>
+                <Carousel indicators={slides.indicator} interval={slides.interval}
+                           controls={slides.controls} fade={slides.fade} wrap={slides.loop} className="debugme">
                 {path.photos.map((p:string)=>(
-                        <img src={p} alt="Path picture"/>
+                    <Carousel.Item>
+                        <img src={p} style={{display:"block",marginLeft:"auto", marginRight:"auto"}} alt="Path picture"/>
+                    </Carousel.Item>
                     ))}
-                    </>
+                </Carousel>
                 :null
             }
+
+
 
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
 
