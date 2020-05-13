@@ -64,7 +64,7 @@ public class Activity_Login extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder dialog = new AlertDialog.Builder(Activity_Login.this);
-                dialog.setTitle("Enter your email to reset your password.");
+                dialog.setTitle("Enter your username to reset your password.");
 
                 View mView = getLayoutInflater().inflate(R.layout.dialog_pwd_forgot, null);
 
@@ -152,10 +152,9 @@ public class Activity_Login extends AppCompatActivity {
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    private void sendEmail(String emailValue) {
+    private void sendEmail(String usernameValue) {
 
         SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
         String retrievedToken = sharedPref.getString("TOKEN", "");
 
         HttpHeaders headers = new HttpHeaders();
@@ -165,9 +164,9 @@ public class Activity_Login extends AppCompatActivity {
         headers.add("Authorization", retrievedToken);
         headers.add("Accept-Language", "pt");
 
-        String emailEncoded = Base64.getUrlEncoder().encodeToString(emailValue.getBytes());
+        String actualUser = Base64.getUrlEncoder().encodeToString(usernameValue.getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/user/password/reset/" + emailEncoded, HttpMethod.PUT, "", headers, Void.class);
+        MyTaskParams params = new MyTaskParams("/rest/user/password/reset/" + actualUser, HttpMethod.PUT, "", headers, Void.class);
 
         try {
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();

@@ -28,7 +28,6 @@
         </activity>
         <activity android:name=".UI.Activity_Regist"></activity>
         <activity android:name=".UI.Activity_CompleteRegist"></activity>
-        <activity android:name=".UI.Activity_RecoverPassword"></activity>
         <activity android:name=".UI.Fragment_EditProfile"></activity>
         <activity android:name=".UI.MainPage_Activity"></activity>
         <activity android:name=".UI.TrailDetails_Activity"
