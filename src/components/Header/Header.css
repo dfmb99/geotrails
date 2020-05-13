@@ -63,6 +63,8 @@
     font-size: 3vh;
 }
 
+
+
 @media(max-width: 800px){
     .header-wrapper .header-text {
         visibility: hidden;

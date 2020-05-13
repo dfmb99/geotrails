@@ -1,6 +1,13 @@
 import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
 import './Header.css'
-import {Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField} from "@material-ui/core";
+import {
+    Button, ClickAwayListener,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle, Grow, Menu, MenuItem, Paper, Popper, Select,
+    TextField, Tooltip
+} from "@material-ui/core";
 import {RouteComponentProps, withRouter} from "react-router";
 import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
@@ -9,13 +16,18 @@ import Login from "./Login/Login";
 import Register from "./Register/Register";
 import {MdMenu} from 'react-icons/md'
 import Sidenav from "./Sidenav/Sidenav";
-import {validateAuthentication} from "../../App";
+import {changeIdiom, validateAuthentication} from "../../App";
 import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
 import {resetPassword} from "../../http/http";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
+}
+
+export interface IIdiom {
+    id: string
+    open: boolean
 }
 
 function usePrevious(value: any) {
@@ -27,6 +39,9 @@ function usePrevious(value: any) {
 }
 
 const Header: FC<IProps> = (props) => {
+    let langMenuRef = React.useRef<any | null>(null);
+
+    const [idiom, setIdiom] = useState<IIdiom>({id:'pt', open:false});
     const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
@@ -39,6 +54,8 @@ const Header: FC<IProps> = (props) => {
         message: ''
     })
     const prev = usePrevious(props.isLogged)
+
+
 
     useEffect(() => {
         if (props.location.pathname !== GeneralServices.paths.home) {
@@ -150,6 +167,11 @@ const Header: FC<IProps> = (props) => {
         setForgot(false)
     }
 
+    const idiomHandler = (event: any) => {
+       props.setIdiom(changeIdiom(event.target.value));
+
+    }
+
     return (
         <React.Fragment>
             <header className='header-wrapper'>
@@ -157,9 +179,16 @@ const Header: FC<IProps> = (props) => {
                     <MdMenu onClick={showSideNav} style={{'cursor': 'pointer'}}></MdMenu>
                 </div>
                 <img  className='logo' src={Logotipo}/>
+
                 <div className='header-text'
                      onClick={() => home(GeneralServices.paths.home)}>{props.idiom.header.title}
                 </div>
+
+                <Select onChange={(event: any) => idiomHandler(event)} value={props.idiom.idiom}>
+                    <MenuItem value='pt'>PT</MenuItem>
+                    <MenuItem value='en'>EN</MenuItem>
+                </Select>
+
                 {props.isLogged ?
                     <div className='buttons-wrapper'>
                       <span onClick={() => home(GeneralServices.paths.profile)}>
@@ -172,6 +201,7 @@ const Header: FC<IProps> = (props) => {
                         <Button onClick={registerHandler}>{props.idiom.header.register}</Button>
                     </div>
                 }
+
             </header>
             <Login opened={openLogin} callback={loginCallbackFunction}/>
             <Register opened={openRegister} callback={registerCallbackFunction}/>

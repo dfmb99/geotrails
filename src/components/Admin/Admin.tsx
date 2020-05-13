@@ -79,4 +79,3 @@ const Admin: FC<IProps> = (props) => {
 }
 
 export default connect(idiomToProps)(Admin);
-
