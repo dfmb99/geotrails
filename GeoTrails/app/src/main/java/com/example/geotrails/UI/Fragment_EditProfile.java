@@ -51,6 +51,7 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
 import java.io.File;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Collections;
@@ -377,9 +378,8 @@ public class Fragment_EditProfile extends Fragment {
                 MultipartEntityBuilder builder = MultipartEntityBuilder.create();
                 builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
 
-                FileBody fileBody = new FileBody(new File(avatarUri.getPath())); //image should be a String
+                FileBody fileBody = new FileBody(new File(avatarUri.toString())); //image should be a String
                 builder.addPart("my_file", fileBody);
-                HttpEntity entity = builder.build();
 
                 avatar.setImageURI(avatarUri);
 
@@ -388,16 +388,19 @@ public class Fragment_EditProfile extends Fragment {
                 String retrievedToken = sharedPref.getString("TOKEN", "");
 
                 HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.setContentType(MediaType.MULTIPART_FORM_DATA);
                 headers.add("User-Agent", "android");
                 headers.add("Authorization", retrievedToken);
 
                 String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-                MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", fileBody, headers, Void.class);
+                MultiValueMap<String, Object> map = new LinkedMultiValueMap<String, Object>();
+                    map.add("file", new FileSystemResource(fileBody.getFile()));
+
+                MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", map, headers, String.class);
 
                 try {
-                    ResponseEntity<Void> r = new PhotoRequest<Void>().execute(params).get();
+                    ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
                     Log.d("CENAS", String.valueOf(r.getStatusCode().value()));
 
                     if (r.getStatusCode().value() == 200) {

@@ -39,7 +39,7 @@ import com.google.gson.Gson;
 public class TrailDetails_Activity extends AppCompatActivity implements OnMapReadyCallback {
 
     private static final String LOG_TAG = "MAP";
-    private static final int DEFAULT_ZOOM = 5;
+    private static final int DEFAULT_ZOOM = 14;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;

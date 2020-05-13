@@ -28,8 +28,8 @@ public class PhotoRequest<T> extends AsyncTask<MyTaskParams, Void, ResponseEntit
         Object payload = params.getPayload();
 
         //Converter
-        RestTemplate restTemplate = new RestTemplate();
-        restTemplate.getMessageConverters().add(new FormHttpMessageConverter());
+        RestTemplate restTemplate = new RestTemplate(true);
+        //restTemplate.getMessageConverters().add(new FormHttpMessageConverter());
 
         //Headers
         HttpEntity<Object> requestEntity = null;
