@@ -2,32 +2,21 @@ import {Button, Carousel, Form} from 'react-bootstrap';
 import React, {CSSProperties, FC, useCallback, useEffect, useState} from 'react';
 import {StateProps, stateToProps} from "../../../src/store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
-import { Path} from "../../http/httpTypes";
+import {Path} from "../../http/httpTypes";
 import "./AddPath.css";
-import {postPath, getPath, setProfilePic, addPathPic} from "../../http/http";
+import {addPathPic, getPath, postPath} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 import {connect} from "react-redux";
 import Map from './../../utils/Map'
 import {Chip} from "@material-ui/core";
-import {MdAccountBox} from "react-icons/md";
 import {ISlides} from "../Homepage/Homepage";
-
-
-
+import Reorder, { reorder } from 'react-reorder'
 
 interface IProps extends StateProps, RouteComponentProps<any> {
-
 }
 
-interface Changed {
-    title: boolean
-    desc: boolean
-    diff: boolean
-    topics: boolean
-}
-
-const ChipStyle : CSSProperties = {
+const ChipStyle: CSSProperties = {
     margin: '1.2vh 0.5vh',
     backgroundColor: 'white',
     border: 'solid',
@@ -42,9 +31,9 @@ const AddPath: FC<IProps> = (props) => {
     const DIFFICULTY = "DIFFICULTY_GROUP"
 
     const id = props.match.params.id;
-    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff:0})
+    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0})
     const [newPic, addNewPic] = useState<boolean>(false)
-    const [pics,setPics] = useState<FileList|null>(null);
+    const [pics, setPics] = useState<FileList | null>(null);
     const [open, setOpen] = useState<boolean>(false)
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
@@ -61,16 +50,15 @@ const AddPath: FC<IProps> = (props) => {
         message: ''
     })
 
-
-    useEffect(()=>{
-        if(id !== undefined && props.token !== ''){
-           getPath(props.token,id).then(
-               response=>{
-                   setPath(response.data);
-               }
-           );
+    useEffect(() => {
+        if (id !== undefined && props.token !== '') {
+            getPath(props.token, id).then(
+                response => {
+                    setPath(response.data);
+                }
+            );
         }
-    },[props.token])
+    }, [props.token])
 
     const snackbarCallbackFunction = useCallback(
         () => {
@@ -79,21 +67,23 @@ const AddPath: FC<IProps> = (props) => {
     )
 
     const handleClick = (event: any) => {
-        if(id === undefined) {
+        if (id === undefined) {
             if (path.points.length < 6) {
-                setPath({...path, points: [...path.points, new google.maps.LatLng(event.latLng.lat(),event.latLng.lng())]});
-            }else
+                setPath({
+                    ...path,
+                    points: [...path.points, new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())]
+                });
+            } else
                 setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.maxed})
         }
     }
 
     const handleMarker = (index: number) => {
-        if(id === undefined) {
+        if (id === undefined) {
             path.points.splice(index, 1);
             setPath({...path, points: path.points})
         }
     }
-
 
     const checkValidity = (event: any) => {
         event.preventDefault()
@@ -101,40 +91,38 @@ const AddPath: FC<IProps> = (props) => {
         const input = event.currentTarget
         const value = input.value
         const id = input.id
-        setPath({...path,owner:props.user})
+        setPath({...path, owner: props.user})
         switch (id) {
             case TITLE:
-                setPath({...path,title:value as string})
+                setPath({...path, title: value as string})
                 break;
             case DESCRIPTION:
-                setPath({...path,description:value as string})
+                setPath({...path, description: value as string})
                 break;
             case DIFFICULTY:
                 setPath({...path, diff: value as number})
                 break;
-
-
         }
     }
+
     const submit = () => {
-        if(path.title === ''){
-            setSnackbar({...snackbar, open : true, type : "warning", message:props.idiom.path.titleEmpty})
-        }else if(path.points.length < 2){
-            setSnackbar({...snackbar, open : true, type : "warning", message:props.idiom.path.pointsEmpty})
-        }else if(path.topics.length === 0){
-            setSnackbar({...snackbar, open : true, type : "warning", message:props.idiom.path.topicsEmpty})
-        }else {
+        if (path.title === '') {
+            setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.titleEmpty})
+        } else if (path.points.length < 2) {
+            setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.pointsEmpty})
+        } else if (path.topics.length === 0) {
+            setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.topicsEmpty})
+        } else {
             postPath(props.token, path).then(
                 response => {
-                    if(pics !== null) {
+                    if (pics !== null) {
                         const data = new FormData();
-
-                        for(let i = 0; i < pics.length; i++){
-                            data.append(`files`,pics[i]);
+                        for (let i = 0; i < pics.length; i++) {
+                            data.append(`files`, pics[i]);
                         }
                         addPathPic(props.token, response.data.id, data).then(
                             response => {
-                                console.log("ENTROU")
+
                             },
                             err => {
 
@@ -164,98 +152,111 @@ const AddPath: FC<IProps> = (props) => {
     }
 
     const deleteTopic = (index: number) => {
-        if(id === undefined) {
+        if (id === undefined) {
             path.topics.splice(index, 1)
             setPath({...path, topics: path.topics})
         }
     }
+
     const addPic = (event: any) => {
-
         setPics(event.target.files);
+    }
 
+    const reorderHandler = (event: any, previousIndex: number, nextIndex: number, fromId: number, toId: number) => {
+        setPath({...path, points: reorder(path.points, previousIndex, nextIndex)})
     }
 
     return (
         <div className="add-path-wrapper">
-                <Form>
-                    <Form.Group controlId={TITLE}>
-                        <Form.Label>{props.idiom.path.title}</Form.Label>
-                        <Form.Control type="title" value={id !== undefined ? path.title : undefined}  placeholder={props.idiom.path.titleBar}
-                                      onChange={(event: any) => checkValidity(event)}
-                                        disabled = {id !== undefined}/>
-                    </Form.Group>
-                    <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
-                    <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
-                         containerElement={<div style={{height: `80vh`, width: '100%', margin: '0 auto', border : '1.5vh solid #3e8e41'}}/>}
-                         markerHandler={handleMarker}
-                         mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
-                    />
-                    <Form.Group controlId={TOPICS}>
-                        <Form.Label>{props.idiom.path.topics}</Form.Label>
-                        <Form.Control style={{resize: 'none'}} placeholder={props.idiom.path.topicsBar} disabled = {id !== undefined}
-                                      onKeyPress={(event: any) => handleTopic(event)} onChange={(event: any) => checkValidity(event)}/>
-                        <div>
-                            <Chip style={{margin: '1.2vh 0.5vh',
-                                backgroundColor: 'white',
-                                border: 'solid',
-                                borderWidth: '1px', color: '#FFA500'}} label={props.idiom.path.example}/>
-                            {path.topics.map((t, index) => (
-                                <Chip onDelete={() => deleteTopic(index)} style={ChipStyle} label={t}/>
+            <Form>
+                <Form.Group controlId={TITLE}>
+                    <Form.Label>{props.idiom.path.title}</Form.Label>
+                    <Form.Control type="title" value={id !== undefined ? path.title : undefined}
+                                  placeholder={props.idiom.path.titleBar}
+                                  onChange={(event: any) => checkValidity(event)}
+                                  disabled={id !== undefined}/>
+                </Form.Group>
+                <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
+                <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
+                     containerElement={<div
+                         style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
+                     markerHandler={handleMarker}
+                     mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
+                />
+                {id === undefined && path.points.length > 0 ?
+                    <div className='point-reorder'>
+                        <p>{props.idiom.path.reorder}</p>
+                        <Reorder reorderId="my-list" onReorder={reorderHandler}>
+                            {path.points.map((p, index) => (
+                                <p className='point-reorder-wrapper'>{props.idiom.path.marker + index}</p>
                             ))}
-                        </div>
-                    </Form.Group>
-                    <Form.Group controlId={DESCRIPTION}>
-                        <Form.Label>{props.idiom.path.desc}</Form.Label>
-                        <Form.Control as="textarea" rows={3} maxLength={500} style={{resize: 'none'}}
-                                      placeholder={props.idiom.path.descBar}
-                                      onChange={(event: any) => checkValidity(event)}
-                                      disabled = {id!==undefined}
-                                      value={id !== undefined ? path.description : undefined}>
-
-                        </Form.Control>
-                    </Form.Group>
-                    <Form.Row>
-                    <Form.Group controlId = {DIFFICULTY} style = {{width : "15%"}}>
+                        </Reorder>
+                    </div>
+                    : null}
+                <Form.Group controlId={TOPICS}>
+                    <Form.Label>{props.idiom.path.topics}</Form.Label>
+                    <Form.Control style={{resize: 'none'}} placeholder={props.idiom.path.topicsBar}
+                                  disabled={id !== undefined}
+                                  onKeyPress={(event: any) => handleTopic(event)}
+                                  onChange={(event: any) => checkValidity(event)}/>
+                    <div>
+                        <Chip style={{
+                            margin: '1.2vh 0.5vh',
+                            backgroundColor: 'white',
+                            border: 'solid',
+                            borderWidth: '1px', color: '#FFA500'
+                        }} label={props.idiom.path.example}/>
+                        {path.topics.map((t, index) => (
+                            <Chip onDelete={() => deleteTopic(index)} style={ChipStyle} label={t}/>
+                        ))}
+                    </div>
+                </Form.Group>
+                <Form.Group controlId={DESCRIPTION}>
+                    <Form.Label>{props.idiom.path.desc}</Form.Label>
+                    <Form.Control as="textarea" rows={3} maxLength={500} style={{resize: 'none'}}
+                                  placeholder={props.idiom.path.descBar}
+                                  onChange={(event: any) => checkValidity(event)}
+                                  disabled={id !== undefined}
+                                  value={id !== undefined ? path.description : undefined}>
+                    </Form.Control>
+                </Form.Group>
+                <Form.Row>
+                    <Form.Group controlId={DIFFICULTY} style={{width: "15%"}}>
                         <Form.Label>{props.idiom.path.difficulty}</Form.Label>
-                        <Form.Control as ="select" value={id !== undefined ? path.diff : undefined} disabled = {id !== undefined} onChange={(event: any) => checkValidity(event)}>
-                            <option disabled selected hidden value = {0}>{props.idiom.path.diffEmpty}</option>
-                            <option value = {1}>{props.idiom.path.diffEasy}</option>
-                            <option value = {2}>{props.idiom.path.diffMedium}</option>
-                            <option value = {3}>{props.idiom.path.diffHard}</option>
+                        <Form.Control as="select" value={id !== undefined ? path.diff : undefined}
+                                      disabled={id !== undefined} onChange={(event: any) => checkValidity(event)}>
+                            <option disabled selected hidden value={0}>{props.idiom.path.diffEmpty}</option>
+                            <option value={1}>{props.idiom.path.diffEasy}</option>
+                            <option value={2}>{props.idiom.path.diffMedium}</option>
+                            <option value={3}>{props.idiom.path.diffHard}</option>
                         </Form.Control>
                     </Form.Group>
-                        <Form.File id="customFile" accept = "image/*" multiple style={{marginTop:"5vh", marginLeft:"4vh"}}
-                               hidden = {id !==undefined} onChange={(event: any) => addPic(event)}/>
-                    </Form.Row>
-                </Form>
+                    <Form.File id="customFile" accept="image/*" multiple style={{marginTop: "5vh", marginLeft: "4vh"}}
+                               hidden={id !== undefined} onChange={(event: any) => addPic(event)}/>
+                </Form.Row>
+            </Form>
             <div className='add-path-buttons-wrapper'>
-                <Button className='add-path-confirm-button' onClick={submit} hidden ={id !== undefined}>
+                <Button className='add-path-confirm-button' onClick={submit} hidden={id !== undefined}>
                     {props.idiom.path.submit}
                 </Button>
-                <Button className='add-path-cancel-button' onClick={cancel} hidden = { id !== undefined}>
+                <Button className='add-path-cancel-button' onClick={cancel} hidden={id !== undefined}>
                     {props.idiom.path.cancel}
                 </Button>
             </div>
-
-
-            { (path.photos !== undefined) ?
+            {(path.photos !== undefined) ?
                 <Carousel indicators={slides.indicator} interval={slides.interval}
-                           controls={slides.controls} fade={slides.fade} wrap={slides.loop} className="debugme">
-                {path.photos.map((p:string)=>(
-                    <Carousel.Item>
-                        <img src={p} style={{display:"block",marginLeft:"auto", marginRight:"auto"}} alt="Path picture"/>
-                    </Carousel.Item>
+                          controls={slides.controls} fade={slides.fade} wrap={slides.loop} className="debugme">
+                    {path.photos.map((p: string) => (
+                        <Carousel.Item>
+                            <img src={p} style={{display: "block", marginLeft: "auto", marginRight: "auto"}}
+                                 alt="Path picture"/>
+                        </Carousel.Item>
                     ))}
                 </Carousel>
-                :null
+                : null
             }
-
-
-
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
-
         </div>
-
     );
 }
 

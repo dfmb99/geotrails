@@ -56,7 +56,7 @@ const Map : FC<IProps> = (props) => {
         <GoogleMap onClick={props.onClick}
             defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}>
             {points.map((p:google.maps.LatLng, index) => (
-                <Marker onRightClick={() => props.markerHandler(index)} position={p}/>
+                <Marker label={{text: `${index}`, color: 'white'}} onRightClick={() => props.markerHandler(index)} position={p}/>
             ))}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true}}

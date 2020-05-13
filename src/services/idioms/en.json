@@ -142,7 +142,9 @@
     "diffHard": "Difficult",
     "maxed": "Maximum points reached.",
     "text": "Select the two points of the trails.",
-    "example": "Write topics and press \"Enter\""
+    "example": "Write topics and press \"Enter\"",
+    "marker": "Marker number ",
+    "reorder": "Drag the values in order to reorder the markers in the trail!"
   },
   "confirm": "Thank you for confirming your email! Now you can Log In ",
   "passEval": [

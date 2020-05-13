@@ -137,6 +137,8 @@ export interface Idiom {
         pointsEmpty:string
         topicsEmpty:string
         success : string
+        marker: string
+        reorder: string
     }
     forgot: string
     sidenav: {

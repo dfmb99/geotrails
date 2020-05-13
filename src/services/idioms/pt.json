@@ -147,7 +147,9 @@
         "titleEmpty" : "Por favor, insira um título.",
         "pointsEmpty" : "Mínimo de 2 pontos no mapa",
         "topicsEmpty" : "Mínimo de 1 tópico",
-        "success" : "Percurso criado com sucesso!"
+        "success" : "Percurso criado com sucesso!",
+        "marker": "Marcador número ",
+        "reorder": "Arraste os valores para reordenar os marcadores do caminho!"
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [

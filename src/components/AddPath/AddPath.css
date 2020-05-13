@@ -3,6 +3,18 @@
     margin: 0 auto;
 }
 
+.add-path-wrapper .point-reorder {
+    margin: 3vh 0;
+    text-align: center;
+}
+
+.add-path-wrapper .point-reorder .point-reorder-wrapper {
+    text-align: center;
+    font-weight: bold;
+    color: #3e8e41;
+    cursor: pointer;
+}
+
 .add-path-wrapper .intro-text-wrapper {
     color: #3e8e41;
     margin: 2vh auto;
