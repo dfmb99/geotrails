@@ -32,9 +32,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const id = props.match.params.id;
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0})
-    const [newPic, addNewPic] = useState<boolean>(false)
     const [pics, setPics] = useState<FileList | null>(null);
-    const [open, setOpen] = useState<boolean>(false)
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
             interval: 3000,
@@ -251,7 +249,7 @@ const AddPath: FC<IProps> = (props) => {
                 {path.photos.map((p:string)=>(
                     <Carousel.Item>
                         <div className='image-wrapper'>
-                        <img src={p}  className='image' style={{display:"block",marginLeft:"auto", marginRight:"auto"}} alt="Path picture"/>
+                        <img src={p}  className='image' style={{display:"block",marginLeft:"auto", marginRight:"auto"}} alt="alternate"/>
                         </div>
                     </Carousel.Item>
                     ))}

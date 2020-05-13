@@ -125,18 +125,6 @@ const Profile: FC<IProps> = (props) => {
         }, [snackbar]
     )
 
-    const retToHome = () => {
-        setDeletedInfo(false)
-        setIsTimeout(false)
-        setPassChange(false)
-        setNewPassword({username:'', pwd: '', old: ''})
-        setFeedback({old: '',pwd: ' ', confirm: ' ', mail: ' '})
-        setPassFocus({old: false, pwd: false, confirm: false})
-        setPassValid({old: false, pwd: false, confirm: false})
-        props.history.push('/')
-    }
-
-
     useEffect(() => {
         if (props.token !== '')
             getUser(props.token, props.user, props.idiom.idiom).then(
@@ -302,11 +290,9 @@ const Profile: FC<IProps> = (props) => {
     const changePic = (event: any) => {
         const data = new FormData()
         data.append('file', event.target.files[0])
-        console.log(data)
         if (props.token !== '')
             setProfilePic(props.token, props.user, data, props.idiom.idiom).then(
                 response => {
-                    console.log(response.data)
                     setUser({...user, photo: response.data})
                     setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
                     setNewPic(false)

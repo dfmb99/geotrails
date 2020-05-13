@@ -1,12 +1,14 @@
 import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
 import './Header.css'
 import {
-    Button, ClickAwayListener,
+    Button,
     Dialog,
     DialogActions,
     DialogContent,
-    DialogTitle, Grow, Menu, MenuItem, Paper, Popper, Select,
-    TextField, Tooltip
+    DialogTitle,
+    MenuItem,
+    Select,
+    TextField
 } from "@material-ui/core";
 import {RouteComponentProps, withRouter} from "react-router";
 import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
@@ -39,9 +41,7 @@ function usePrevious(value: any) {
 }
 
 const Header: FC<IProps> = (props) => {
-    let langMenuRef = React.useRef<any | null>(null);
 
-    const [idiom, setIdiom] = useState<IIdiom>({id:'pt', open:false});
     const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
@@ -54,7 +54,6 @@ const Header: FC<IProps> = (props) => {
         message: ''
     })
     const prev = usePrevious(props.isLogged)
-
 
 
     useEffect(() => {
@@ -84,12 +83,12 @@ const Header: FC<IProps> = (props) => {
 
     const registerCallbackFunction = useCallback(
         (callbackInfo: any) => {
-                if(callbackInfo === "done")
-                    setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.regSuccess})
-                else if (callbackInfo === "409")
-                    setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.exists})
-                else if (callbackInfo === "400")
-                    setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notFilled})
+            if (callbackInfo === "done")
+                setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.regSuccess})
+            else if (callbackInfo === "409")
+                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.exists})
+            else if (callbackInfo === "400")
+                setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notFilled})
             setOpenRegister(false)
         }, []
     )
@@ -168,7 +167,7 @@ const Header: FC<IProps> = (props) => {
     }
 
     const idiomHandler = (event: any) => {
-       props.setIdiom(changeIdiom(event.target.value));
+        props.setIdiom(changeIdiom(event.target.value));
 
     }
 
@@ -178,7 +177,7 @@ const Header: FC<IProps> = (props) => {
                 <div className='sidenav'>
                     <MdMenu onClick={showSideNav} style={{'cursor': 'pointer'}}></MdMenu>
                 </div>
-                <img  className='logo' src={Logotipo}/>
+                <img className='logo' src={Logotipo}/>
 
                 <div className='header-text'
                      onClick={() => home(GeneralServices.paths.home)}>{props.idiom.header.title}

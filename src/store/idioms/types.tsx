@@ -106,7 +106,7 @@ export interface Idiom {
         welcome: string
         title: string
         description: string
-
+        seeAll: string
     },
     path: {
         title: string
@@ -242,4 +242,5 @@ export interface Idiom {
         slide5: string
         slide5Text: string
     }
+    notFound: string
 }

@@ -66,16 +66,18 @@ const Sidenav: FC<IProps> = (props) => {
                             </ListItem>
                         </div><p/>
 
-                        {props.role == 3 ?
+                        {props.role >= 3 ?
+                            <>
                             <div className='menu-navlink'>
                                 <ListItem button onClick={() => goto('/backoffice')}>
                                     <ListItemIcon className='menu-link-icon'><FaTools/></ListItemIcon>
                                     <span className='menu-link-text'>{props.idiom.sidenav.backoffice}</span>
                                 </ListItem>
-                            </div>
-                             : null }                                                      
+                            </div><p/>
+                            </>
+                             : null }
 
-                        {props.role == 4 ?
+                        {props.role >= 4 ?
                         <div className='menu-navlink' >
                             <ListItem button onClick={() => goto('/Admin')}>
                                 <ListItemIcon className='menu-link-icon'><MdSecurity/></ListItemIcon>

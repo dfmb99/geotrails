@@ -21,8 +21,6 @@ import {
     TableRow
 
 } from "@material-ui/core";
-
-import { Dropdown } from 'react-bootstrap'
 import {AllUsersOrder, RegisterForm} from "../../../http/httpTypes";
 import {deleteUser, getUsers, promoteUser} from "../../../http/http";
 import {MdDelete, MdSecurity, } from 'react-icons/md'
@@ -32,7 +30,6 @@ import {RouteComponentProps, withRouter} from "react-router";
 import {GoTriangleDown, GoSearch} from "react-icons/go";
 import {GiArrowCursor} from "react-icons/gi";
 import TextField from "@material-ui/core/TextField";
-import {Update} from "@material-ui/icons";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -83,7 +80,6 @@ const AllUsers: FC<IProps> = (props) => {
         if (feedback) {
             setIsTimeout(true)
             setTimeout(() => setIsTimeout(false), 3000)
-            console.log(rows[deleteDialog.index].username)
             deleteUser(props.token, rows[deleteDialog.index].username, props.idiom.idiom).then(
                 response => {
                     setChange(!change)
@@ -131,7 +127,6 @@ const AllUsers: FC<IProps> = (props) => {
     const searchHandler = (event: any) => {
         if(event.currentTarget.value !== '') {
             setOrder({order: 'username', by: 'name', value: event.currentTarget.value})
-            console.log(order)
         }
     }
 
@@ -164,7 +159,6 @@ const AllUsers: FC<IProps> = (props) => {
 
     const orderHandler = (event: any, neworder:string, newby:string, newvalue:string) => {
         setOrder({by: newby, value: newvalue, order: neworder})
-        console.log(order)
     }
 
 

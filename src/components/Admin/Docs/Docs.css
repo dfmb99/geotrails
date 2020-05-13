@@ -1,0 +1,57 @@
+.docs-wrapper {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.docs-wrapper .docs-flex-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.docs-wrapper .docs-flex-wrapper .docs-form-wrapper {
+    width: 75%;
+}
+.docs-wrapper .docs-flex-wrapper .button-form-wrapper {
+    width: 20%;
+    max-height: 6vh;
+    border: none;
+    outline:none;
+    user-select: none;
+    background-color: #3e8e41;
+}
+
+.docs-wrapper .docs-flex-wrapper .button-form-wrapper:hover {
+    background-color: #58c85b;
+}
+
+.docs-wrapper > *{
+    text-align: left;
+}
+
+.docs-wrapper .method-title {
+    color: #3e8e41;
+    font-weight: bold;
+    font-size: large;
+    text-align: center;
+}
+
+.docs-wrapper .method-geo-green {
+    color: #3e8e41;
+    font-weight: bold;
+}
+
+.docs-wrapper .forward-wrapper {
+    margin-left: 8%;
+}
+
+.docs-wrapper .divider-wrapper {
+    height: 4px;
+    margin: 2vh 0;
+    background-color: #3e8e41;
+}

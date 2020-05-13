@@ -1,6 +1,6 @@
 import React, {FC, useEffect, useState} from 'react';
 import {connect} from "react-redux";
-import {dispatchToProps, IdiomProps, idiomToProps, stateToProps, StoreProps} from "../../store/appStore";
+import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import {RouteComponentProps, withRouter} from "react-router";
 import "./Backoffice.css"
 import {getUser} from "../../http/http";

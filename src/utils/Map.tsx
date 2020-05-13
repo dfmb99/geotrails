@@ -17,7 +17,6 @@ const Map : FC<IProps> = (props) => {
 
     const [directions,setDirections] = useState<any>()
     const [points, setPoints] = useState<google.maps.LatLng[]>([])
-    const [hidden,setHidden] = useState<boolean>(true)
     const directionsService = new google.maps.DirectionsService();
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     useEffect(()=>{

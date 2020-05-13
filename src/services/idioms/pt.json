@@ -225,7 +225,8 @@
         "create": "Criar Trilho",
         "welcome": "Bem vindo/a aos Trilhos!",
         "title": "Título do Trilho: ",
-        "description": "Descrição: "
+        "description": "Descrição: ",
+        "seeAll": "Ver Todos"
     },
     "homepage" : {
         "slide1": "Serra da Arrábida",
@@ -238,5 +239,6 @@
         "slide4Text": "Pedras Parideiras!?! Aprenda mais sobre este estranho fenómeno visitando este parque.",
         "slide5": "Terras do Douro",
         "slide5Text": "Fã de vinho? Delicie-se com um copo, contemple a vista e descubra como a geologia influencia a Enologia!"
-    }
+    },
+    "notFound": "Está à procura de alguma coisa? Tente a nossa página inicial!"
 }

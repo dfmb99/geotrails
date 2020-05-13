@@ -1,6 +1,7 @@
 .paths-wrapper {
     width: 80%;
     margin: 2vh auto;
+    min-height: 68vh;
 }
 
 .paths-wrapper .welcome-wrapper {
@@ -31,7 +32,7 @@
 }
 
 .paths-wrapper .paths-input-wrapper .button-input-wrapper {
-    width: 22%;
+    width: 15%;
     color: white;
     background-color: #3e8e41;
     user-select: none;
@@ -56,46 +57,40 @@
     -ms-flex-direction: row;
     -webkit-flex-direction: row;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
 
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .first-line-wrapper {
-    width: 84%;
-    margin: 2vh;
+.paths-wrapper .path-details-wrapper .path-flex-wrapper .path-text-wrapper {
+    width: 85%;
+    margin: 2vh 0 2vh 2vh;
 }
 
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .first-line-wrapper .path-details-p {
-    font-size: large;
-    font-weight: bold;
+.paths-wrapper .path-details-wrapper .path-flex-wrapper .path-text-wrapper .path-text-lines-wrapper {
     color: #3e8e41;
-}
-
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .first-line-wrapper .path-details-p-text {
+    font-weight: bold;
     font-size: large;
 }
 
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .go-button-wrapper {
-    width: 12%;
-    margin: 1vh;
+.paths-wrapper .path-details-wrapper .path-flex-wrapper .path-text-wrapper .path-text-data-wrapper {
+    font-size: large;
+}
+
+.paths-wrapper .path-details-wrapper .path-flex-wrapper .paths-buttons-wrapper {
+    width: 15%;
+}
+
+.paths-wrapper .path-details-wrapper .path-flex-wrapper .paths-buttons-wrapper .go-button-wrapper {
+    margin: 1.5vh;
     background-color: #3e8e41;
     user-select: none;
+    min-width: 12vh;
     outline: none;
     color: white;
 }
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .go-button-wrapper:hover {
+.paths-wrapper .path-details-wrapper .path-flex-wrapper .paths-buttons-wrapper .go-button-wrapper:hover {
     background-color: #58c85b;
 }
 
-.paths-wrapper .path-details-wrapper .details-wrapper {
-    margin: -2vh 2vh 2vh 2vh;
-}
-
-.paths-wrapper .path-details-wrapper .details-wrapper .details-wrapper-title {
-    font-size: large;
-    font-weight: bold;
-    color: #3e8e41;
-}
-
-.paths-wrapper .path-details-wrapper .details-wrapper .details-wrapper-text {
-    font-size: large;
+.paths-wrapper .path-details-wrapper .path-flex-wrapper .paths-buttons-wrapper .go-button-wrapper:disabled {
+    background-color: #84c882;
 }

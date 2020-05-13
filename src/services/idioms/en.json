@@ -220,7 +220,8 @@
     "create": "Create new Trail",
     "welcome": "Welcome to Trails!",
     "title": "Trail Title: ",
-    "description": "Description: "
+    "description": "Description: ",
+    "seeAll": "See All"
   },
   "homepage" : {
     "slide1": "Serra da Arrábida",
@@ -232,6 +233,7 @@
     "slide4": "Arouca Geopark",
     "slide4Text": "Pedras Parideiras!?! Learn more about this weird phenomenon by visiting the park.",
     "slide5": "Terras do Douro",
-    "slide5Text": "Fan de wine? Delight yourself with a glass of wine, contemplate the view and discover how geology influences Oenology!"
-  }
+    "slide5Text": "Fan of wine? Delight yourself with a glass of wine, contemplate the view and discover how geology influences Oenology!"
+  },
+  "notFound": "Looking for something? Try our homepage!"
 }

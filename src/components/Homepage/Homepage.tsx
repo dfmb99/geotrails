@@ -1,4 +1,4 @@
-import React, {FC, Component, useState} from 'react';
+import React, {FC, useState} from 'react';
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import {RouteComponentProps, withRouter} from "react-router";
 import {connect} from "react-redux";

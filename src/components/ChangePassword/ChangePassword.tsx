@@ -59,7 +59,6 @@ const ChangePassword: FC<IProps> = (props) => {
     }
 
     const submit = () => {
-        alert(token)
         doResetPassword(token, newPassword).then(
             response => {
                 setSnackbar({...snackbar, open: true, message: props.idiom.changepwd.success, type: "success"})
@@ -74,7 +73,7 @@ const ChangePassword: FC<IProps> = (props) => {
 
     return (
         <div className='change-pass-wrapper'>
-            <img className='img-wrapper' src={require('./../../assets/Logotipo.svg')}/>
+            <img alt='alternate' className='img-wrapper' src={require('./../../assets/Logotipo.svg')}/>
             <p className='text-wrapper'>{props.idiom.changepwd.text}</p>
             <Form>
                 <Form.Group controlId={PASSWORD}>

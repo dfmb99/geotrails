@@ -1,5 +1,5 @@
 import React, {FC, useEffect, useState} from 'react';
-import { Modal, Button, Form, Col, FormText, InputGroup } from 'react-bootstrap';
+import { Modal, Button, Form, Col, InputGroup } from 'react-bootstrap';
 import './Register.css'
 import VisibilityOutlinedIcon from '@material-ui/icons/VisibilityOutlined';
 import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
@@ -94,7 +94,6 @@ const Register: FC<IProps> = (props) => {
 
 
     const [open, setOpen] = useState<boolean>(false)
-    const [validPass, setValidPass] = useState<boolean>(true)
     const [submitActive, setSubmitActive] = useState<boolean>(true)
     const [showPassword, setShowPassword] = useState<IShowPassword>({ type: 'password', icon: <VisibilityOffIcon /> })
     const [formError, setFormError] = useState<IFormError>({  username: '', name: '', email: '', password: '', confirmation: '', address: '', city: '', district:'' ,phone: '', cellphone: '', dateOfBirth: '' });
@@ -188,10 +187,6 @@ const Register: FC<IProps> = (props) => {
         }//switch end
     }
 
-    const updateDob = (date: any) => {
-        setValidForm({...validForm, dateOfBirth: date})
-    }
-
     const validateFocusFields = (e: any) => {
         const input = e.currentTarget;
         const value = input.value;
@@ -260,13 +255,6 @@ const Register: FC<IProps> = (props) => {
         let upd_nameValid = formValid.nameValid;
         let upd_passwordValid = formValid.passwordValid;
         let upd_confirmationValid = formValid.confirmationValid;
-        let upd_cellphoneValid = formValid.cellphoneValid;
-        let upd_phoneValid = formValid.phoneValid;
-        let upd_cityValid = formValid.cityValid;
-        let upd_districtValid = formValid.districtValid;
-        let upd_addressValid = formValid.addressValid;
-        let upd_dateOfBirthValid = formValid.dateOfBirthValid;
-
 
         /*USERNAME VALIDATION*/
         if (validForm.username === '') {
