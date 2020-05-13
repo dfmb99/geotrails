@@ -4,9 +4,10 @@ import {StateProps, stateToProps} from "../../../src/store/appStore";
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import {Path} from "../../http/httpTypes";
-import {getPaths} from "../../http/http";
+import {delPath, getPaths} from "../../http/http";
 import {Button, TextField, withStyles} from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
+import {MdDelete} from "react-icons/md";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
 
@@ -25,7 +26,7 @@ const Paths: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (props.token !== '')
-            getPaths(props.token, null, '', 'owner').then(
+            getPaths(props.token, null, '', 'owner', props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
                 }
@@ -37,7 +38,7 @@ const Paths: FC<IProps> = (props) => {
     }
 
     const handleSearch = () => {
-        getPaths(props.token, 'title', search, 'owner').then(
+        getPaths(props.token, 'title', search, 'owner', props.idiom.idiom).then(
             response => {
                 setPaths(response.data.content)
             }
@@ -49,6 +50,25 @@ const Paths: FC<IProps> = (props) => {
 
     const createNew = () => {
         props.history.push(GeneralServices.paths.map)
+    }
+
+
+    const deletePath = (id:number) => {
+        if(props.token !== '')
+            delPath(props.token, id, props.idiom.idiom).then(
+                response => {
+                    getPaths(props.token, null, '', 'owner', props.idiom.idiom).then(
+                        response => {
+                            setPaths(response.data.content)
+                        }
+                    )
+
+                },
+                 err => {
+                     console.log('erro')
+                 }
+            )
+
     }
 
     return (
@@ -67,6 +87,7 @@ const Paths: FC<IProps> = (props) => {
                             <span className='path-details-p-text'>{p.title}</span>
                         </div>
                         <Button className='go-button-wrapper' onClick = {()=> handleButton(p.id)}>GOTO</Button>
+                        <MdDelete className='del-button-wrapper' onClick = {()=> deletePath(p.id)}/>
                     </div>
                     <div className='details-wrapper'>
                         <span className='details-wrapper-title'>{props.idiom.paths.description}</span>

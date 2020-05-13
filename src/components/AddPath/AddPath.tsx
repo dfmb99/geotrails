@@ -52,7 +52,7 @@ const AddPath: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
-            getPath(props.token, id).then(
+            getPath(props.token, id, props.idiom.idiom).then(
                 response => {
                     setPath(response.data);
                 }
@@ -113,14 +113,14 @@ const AddPath: FC<IProps> = (props) => {
         } else if (path.topics.length === 0) {
             setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
-            postPath(props.token, path).then(
+            postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
                         const data = new FormData();
                         for (let i = 0; i < pics.length; i++) {
                             data.append(`files`, pics[i]);
                         }
-                        addPathPic(props.token, response.data.id, data).then(
+                        addPathPic(props.token, response.data.id, data, props.idiom.idiom).then(
                             response => {
 
                             },

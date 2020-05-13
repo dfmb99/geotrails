@@ -219,32 +219,32 @@ export async function doConfirm(name: string) {
     }
 }
 
-export async function postPath(auth: string, path: Path) {
+export async function postPath(auth: string, path: Path, idioms: string) {
     try {
-        const result = axios.post(server + 'path/', path, requestHeaders(auth, 'pt'))
+        const result = axios.post(server + 'path/', path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
-export async function getPath(auth : string , id:number){
+export async function getPath(auth : string , id:number, idioms: string){
     try {
-        const result = axios.get(server + 'path/'+ id, requestHeaders(auth, 'pt'))
+        const result = axios.get(server + 'path/'+ id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
-export async function addPathPic(auth: string, id:number, pic: FormData) {
+export async function addPathPic(auth: string, id:number, pic: FormData, idioms: string) {
     try {
-        const result = axios.put(server + 'path/pic/' + id, pic, requestHeaders(auth, 'pt'))
+        const result = axios.put(server + 'path/pic/' + id, pic, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
     }
 }
 
-export async function getPaths(auth: string, by: string | null, value: string, order: string | null) {
+export async function getPaths(auth: string, by: string | null, value: string, order: string | null, idioms: string) {
     try {
         let query = '?page=0&size=25'
         if(by !== null)
@@ -252,10 +252,22 @@ export async function getPaths(auth: string, by: string | null, value: string, o
        else if(order !== null)
             query += '&order=' + order
 
-        const result = axios.get(server + 'path/all' + query, requestHeaders(auth, 'pt'))
+        const result = axios.get(server + 'path/all' + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
+
+
+export async function delPath(auth : string , id:number, idioms: string){
+        try {
+            const result = axios.delete(server + 'path/'+ id, requestHeaders(auth, idioms))
+            return result
+        } catch (err) {
+            throw err.response;
+        }
+    }
+
+
 
