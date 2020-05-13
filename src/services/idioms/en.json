@@ -75,7 +75,7 @@
   },
   "sidenav": {
     "home": "Homepage",
-    "profile" : "My profile",
+    "profile" : "My Profile",
     "backoffice" : "System Management",
     "paths" : "My Trails",
     "admin": "Administration"

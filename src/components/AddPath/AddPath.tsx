@@ -48,7 +48,7 @@ const AddPath: FC<IProps> = (props) => {
     const [open, setOpen] = useState<boolean>(false)
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
-            interval: 5000,
+            interval: 3000,
             controls: false,
             fade: true,
             loop: true
@@ -56,7 +56,7 @@ const AddPath: FC<IProps> = (props) => {
     )
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
         open: false,
-        timeout: 3000,
+        timeout: 5000,
         type: "success",
         message: ''
     })
@@ -237,21 +237,21 @@ const AddPath: FC<IProps> = (props) => {
                 </Button>
             </div>
 
-
+        <div className="debugme">
             { (path.photos !== undefined) ?
                 <Carousel indicators={slides.indicator} interval={slides.interval}
-                           controls={slides.controls} fade={slides.fade} wrap={slides.loop} className="debugme">
+                           controls={slides.controls} fade={slides.fade} wrap={slides.loop} >
                 {path.photos.map((p:string)=>(
                     <Carousel.Item>
-                        <img src={p} style={{display:"block",marginLeft:"auto", marginRight:"auto"}} alt="Path picture"/>
+                        <div className='image-wrapper'>
+                        <img src={p}  className='image' style={{display:"block",marginLeft:"auto", marginRight:"auto"}} alt="Path picture"/>
+                        </div>
                     </Carousel.Item>
                     ))}
                 </Carousel>
                 :null
             }
-
-
-
+        </div>
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
 
         </div>
