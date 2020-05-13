@@ -170,19 +170,7 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
     const addPic = (event: any) => {
-        /*
-        const data = new FormData()
-        data.append('files', event.target.files)
-        if (props.token !== '')
-            addPathPic(props.token, path.id, data).then(
-                response => {
-                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
-                    addNewPic(false)
-                    window.location.reload()
-                },
-                err => {
-                }
-            )*/
+
         setPics(event.target.files);
 
     }

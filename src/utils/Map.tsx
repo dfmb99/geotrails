@@ -22,7 +22,6 @@ const Map : FC<IProps> = (props) => {
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     useEffect(()=>{
 
-
         directionsService.route(
             {
 
@@ -40,23 +39,24 @@ const Map : FC<IProps> = (props) => {
             }
         );
 
-    },[points,ways])
+    },[ways])
 
-
-    useEffect(() => {
-        setPoints(props.markers)
+    useEffect(()=>{
         let intPoints : google.maps.DirectionsWaypoint[] = [];
         for( let i=1; i< points.length;i++){
             intPoints.push({location:points[i], stopover:true})
         };
         setWays(intPoints);
+    },[points])
+    useEffect(() => {
+        setPoints(props.markers)
     }, [props.markers])
 
     return (
         <GoogleMap onClick={props.onClick}
             defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}>
-            {points.map((p, index) => (
-                <Marker onRightClick={() => props.markerHandler(index)} position={new google.maps.LatLng(p.lat(),p.lng())}/>
+            {points.map((p:google.maps.LatLng, index) => (
+                <Marker onRightClick={() => props.markerHandler(index)} position={p}/>
             ))}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true}}
