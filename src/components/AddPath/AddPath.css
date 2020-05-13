@@ -82,3 +82,9 @@
 .add-path-wrapper .add-path-buttons-wrapper .add-path-cancel-button:hover {
     background-color: red;
 }
+
+.add-path-wrapper .debugme .image-wrapper >* {
+        max-height: 60vh;
+        max-width: 60vw;
+}
+
