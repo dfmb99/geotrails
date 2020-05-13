@@ -1,4 +1,5 @@
 {
+  "idiom": "en",
   "header": {
     "title": "GeoTrails",
     "login": "Login",
@@ -72,12 +73,11 @@
     "login" : "Login",
     "forgot": "Forgot my password..."
   },
-  "idiom": "en",
   "sidenav": {
-    "home": "Home page",
+    "home": "Homepage",
     "profile" : "My profile",
     "backoffice" : "System Management",
-    "paths" : "My paths",
+    "paths" : "My Trails",
     "admin": "Administration"
   },
   "profile": {
@@ -222,7 +222,7 @@
   },
   "homepage" : {
     "slide1": "Serra da Arrábida",
-    "slide1Text": "Do you like landscapes? Nature? Discover Arrábida and its peculiar geological characteristics!",
+    "slide1Text": "Do you like landscapes? What about Nature? Discover Arrábida and its peculiar geological characteristics!",
     "slide2" : "Cabo Sardão",
     "slide2Text" : "Observe the consequences of Earth's forces!",
     "slide3" : "Cabo Espichel",
