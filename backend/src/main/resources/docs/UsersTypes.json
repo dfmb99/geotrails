@@ -1,0 +1,146 @@
+[
+    {
+        "name": "User",
+        "comment": "Tipo usado para fazer register e update.",
+        "params": [
+            {
+                "name": "username",
+                "type": "String",
+                "required": true,
+                "comment": "Username do utilizador."
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "required": true,
+                "comment": "Email do utilizador."
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "required": true,
+                "comment": "Nome do utilizador."
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "required": true,
+                "comment": "Password do utilizador."
+            },
+            {
+                "name": "phone",
+                "type": "String",
+                "required": false,
+                "comment": "Telefone do utilizador."
+            },
+            {
+                "name": "cellPhone",
+                "type": "String",
+                "required": false,
+                "comment": "Telemóvel do utilizador."
+            },
+            {
+                "name": "city",
+                "type": "String",
+                "required": false,
+                "comment": "Cidade do utilizador."
+            },
+            {
+                "name": "district",
+                "type": "String",
+                "required": false,
+                "comment": "Distrito do utilizador."
+            },
+            {
+                "name": "address",
+                "type": "String",
+                "required": false,
+                "comment": "Morada do utilizador."
+            },
+            {
+                "name": "dateOfBirth",
+                "type": "String",
+                "required": false,
+                "comment": "Data de nascimento do utilizador."
+            },
+            {
+                "name": "start",
+                "type": "String",
+                "required": false,
+                "comment": "Data de inscrição do utilizador - preenchido pelo servidor."
+            },
+            {
+                "name": "role",
+                "type": "int",
+                "required": false,
+                "comment": "Role do utilizador - preenchido pelo servidor."
+            },
+            {
+                "name": "photo",
+                "comment": "URL da foto de perfil, se houver.",
+                "required": false,
+                "type": "String"
+            }
+        ]
+    },
+    {
+        "name": "Credentials",
+        "comment": "Tipo usado para fazer login.",
+        "params": [
+            {
+                "name": "username",
+                "type": "String",
+                "required": true,
+                "comment": "Username do utilizador."
+            },
+            {
+                "name": "password",
+                "type": "String",
+                "required": true,
+                "comment": "Password do utilizador."
+            }
+        ]
+    },
+    {
+        "name": "EmailChange",
+        "comment": "Usado para trocar o email.",
+        "params": [
+            {
+                "name": "username",
+                "type": "String",
+                "required": true,
+                "comment": "Username do utilizador."
+            },
+            {
+                "name": "email",
+                "type": "String",
+                "required": true,
+                "comment": "Email do utilizador."
+            }
+        ]
+    },
+    {
+        "name": "PasswordChange",
+        "comment": "Usado para mudar a password.",
+        "params": [
+            {
+                "name": "username",
+                "type": "String",
+                "required": true,
+                "comment": "Username do utilizador."
+            },
+            {
+                "name": "old",
+                "type": "String",
+                "required": true,
+                "comment": "Password antiga do utilizador."
+            },
+            {
+                "name": "pwd",
+                "type": "String",
+                "required": true,
+                "comment": "Password nova do utilizador."
+            }
+        ]
+    }
+]

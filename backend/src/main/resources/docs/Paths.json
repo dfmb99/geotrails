@@ -5,7 +5,7 @@
         "async": false,
         "method": "POST",
         "path": "/rest/path",
-        "description": "Usado para adicional um path.",
+        "description": "Usado para adicionar um path.",
         "params": [
             {
                 "name": "path",
@@ -49,6 +49,62 @@
             {
                 "code": 424,
                 "message": "O owner associado não existe."
+            }
+        ]
+    },
+    {
+        "name": "Set Path Pics",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "method": "PUT",
+        "path": "/rest/path/pic/{id}",
+        "description": "Usado para adicionar fotos a um path.",
+        "params": [
+            {
+                "name": "id",
+                "type": "Long",
+                "context": "Id do path.",
+                "stereotype": "PathVariable",
+                "required": true
+            },
+            {
+                "name": "files",
+                "type": "MultipartFile",
+                "context": "Array de fotografias",
+                "required": true,
+                "stereotype": "RequestParam"
+            },
+            {
+                "name": "request",
+                "type": "HttpServletRequest",
+                "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+            },
+            {
+                "name": "response",
+                "type": "HttpServletResponse",
+                "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+            }
+        ],
+        "errors": [
+            {
+                "code": 401,
+                "message": "O user não tem permissões para fazer a operação."
+            },
+            {
+                "code": 403,
+                "message": "User-Agent não deu match."
+            },
+            {
+                "code": 404,
+                "message": "O path não existe."
+            },
+            {
+                "code": 406,
+                "message": "Faltou o header de Auth."
+            },
+            {
+                "code": 412,
+                "message": "A assinatura JWT não deu match."
             }
         ]
     },
@@ -169,7 +225,7 @@
             {
                 "name": "value",
                 "type": "String",
-                "context": "Se o by for diferente de id, value é o valor a usar para a comparação.",
+                "context": "Se o by for diferente de id, value é o valor a usar para a comparação (em base64Url).",
                 "stereotype": "RequestParam",
                 "value": "\"\"",
                 "required": false
@@ -231,11 +287,11 @@
             }
         ],
         "examples": [
-            "Listar todos os paths: ?page=0&size=15&order=\"id\"",
-            "Listar os paths dum dono: ?by=owner&value=Joao&page=0&size=15&order=\"owner\"",
-            "Listar os paths com titulo: ?by=title&value=Geres&page=0&size=15&order=\"owner\"",
-            "Listar os paths por diff: ?by=diff&value=2&page=0&size=15&order=\"owner\"",
-            "Listar os paths por euclidean: ?by=euclidean&value=2&page=0&size=15&order=\"owner\""
+            "Listar todos os paths: ?page=0&size=15&order=id",
+            "Listar os paths dum dono: ?by=owner&value=Joao&page=0&size=15&order=owner",
+            "Listar os paths com titulo: ?by=title&value=Geres&page=0&size=15&order=owner",
+            "Listar os paths por diff: ?by=diff&value=2&page=0&size=15&order=owner",
+            "Listar os paths por euclidean: ?by=euclidean&value=2&page=0&size=15&order=owner"
         ]
     }
 ]

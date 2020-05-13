@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Comment",
+        "comment": "Tipo usado para Comentários.",
+        "params": [
+            {
+                "name": "id",
+                "type": "long",
+                "required": true,
+                "comment": "Id do Comentários"
+            },
+            {
+                "name": "path",
+                "type": "long",
+                "required": true,
+                "comment": "Path do Comentários"
+            },
+            {
+                "name": "owner",
+                "type": "String",
+                "required": true,
+                "comment": "Dono da Comentários"
+            },
+            {
+                "name": "text",
+                "type": "String",
+                "required": true,
+                "comment": "Texto do Comentários"
+            },
+            {
+                "name": "instant",
+                "type": "String",
+                "required": true,
+                "comment": "Instante do Comentários"
+            }
+        ]
+    }
+]

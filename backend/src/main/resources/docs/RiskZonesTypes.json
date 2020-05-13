@@ -1,0 +1,44 @@
+[
+    {
+        "name": "RiskZone",
+        "comment": "Tipo usado para Risk Zones",
+        "params": [
+            {
+                "name": "id",
+                "type": "long",
+                "required": true,
+                "comment": "Id da RiskZone"
+            },
+            {
+                "name": "location",
+                "type": "LatLng",
+                "required": true,
+                "comment": "Localização da RiskZone"
+            },
+            {
+                "name": "description",
+                "type": "String",
+                "required": true,
+                "comment": "Descrição da RiskZone"
+            }
+        ]
+    },
+    {
+        "name": "LatLng",
+        "comment": "Par latitude-longitude",
+        "params": [
+            {
+                "name": "lat",
+                "type": "Double",
+                "required": true,
+                "comment": "Representa a latitude"
+            },
+            {
+                "name": "lng",
+                "type": "Double",
+                "required": true,
+                "comment": "Representa a longitude"
+            }
+        ]
+    }
+]

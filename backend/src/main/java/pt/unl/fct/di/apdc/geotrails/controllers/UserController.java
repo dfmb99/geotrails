@@ -91,7 +91,7 @@ public class UserController {
 		return asResponse(service.doResetPassword(token, decode(pwd)));
 	}
 
-	@PutMapping("/email/{username}")
+	@PutMapping("/email")
 	public ResponseEntity<UserDTO> updateEmail(@RequestBody EmailChangeDTO change, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -101,7 +101,7 @@ public class UserController {
 	@DeleteMapping("/{username}")
 	public ResponseEntity<Void> delete(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, BACK_OFFICE);
+		validate(request, response, END_USER);
 		return asResponse(service.deleteUser(decode(username)));
 	}
 
