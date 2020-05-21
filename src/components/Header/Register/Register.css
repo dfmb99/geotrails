@@ -49,3 +49,10 @@ input[type="date"] {
     width: 35vh;
 }
 
+.external-buttons-wrapper {
+    text-align: center;
+}
+
+.external-buttons-wrapper > * {
+    margin: 0 4vh;
+}
