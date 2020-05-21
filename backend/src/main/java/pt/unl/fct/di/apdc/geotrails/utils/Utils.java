@@ -49,6 +49,7 @@ import pt.unl.fct.di.apdc.geotrails.dtos.RiskZoneDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapotException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
@@ -72,15 +73,15 @@ public class Utils {
 	public static String decode(String str) {
 		return new String(Base64.getUrlDecoder().decode(str), StandardCharsets.UTF_8);
 	}
-	
+
 	public static String encode(String str) {
 		return new String(Base64.getUrlEncoder().encode(str.getBytes()), StandardCharsets.UTF_8);
 	}
-	
+
 	/**
 	 * ResponseEntity builders
 	 */
-	
+
 	public static <T> ResponseEntity<T> asResponse(Optional<T> param) {
 		if (!param.isPresent())
 			return ResponseEntity.status(HttpStatus.OK).build();
@@ -98,7 +99,7 @@ public class Utils {
 	/**
 	 * JWT stuff
 	 */
-	
+
 	public static String buildToken(UserDAO user, String uuid, HttpServletRequest request) {
 		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername())
 				.claim(TYPE, request.getHeader(OS)).claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis()))
@@ -130,8 +131,7 @@ public class Utils {
 		if (!type.equals(request.getHeader(OS)))
 			throw new ForbiddenException(JWT_TYPE);
 		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
-		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip)
-				.compact();
+		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip).compact();
 		handleHeaders(auth, response);
 		return (String) claims.get(NAME);
 	}
@@ -144,7 +144,7 @@ public class Utils {
 		buffer.put(JUNK, 6, 6);
 		return buffer.array();
 	}
-	
+
 	/**
 	 * Type transposition
 	 */
@@ -155,34 +155,36 @@ public class Utils {
 		page.get().forEach((obj) -> dtos.add(new UserDTO(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static Page<CommentDTO> toCommentDTO(Page<CommentDAO> page) {
 		List<CommentDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(new CommentDTO(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static Page<PathDTO> toPathDTO(Page<PathDAO> page) {
 		List<PathDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(new PathDTO(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static Page<RiskZoneDTO> toRiskDTO(Page<RiskZoneDAO> page) {
 		List<RiskZoneDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(new RiskZoneDTO(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
-	
 	/**
 	 * Google Cloud Language
 	 */
 
-	public static Sentiment evaluate(String text) {
+	public static void evaluate(String text) {
 		try (LanguageServiceClient client = LanguageServiceClient.create()) {
 			Document document = Document.newBuilder().setContent(text).setType(Type.PLAIN_TEXT).build();
-			return client.analyzeSentiment(document).getDocumentSentiment();
+			Sentiment sentiment = client.analyzeSentiment(document).getDocumentSentiment();
+			if(sentiment.getScore() < -0.5f) {
+				throw new ImATeapotException("That is offensive!!");
+			}
 		} catch (IOException e) {
 			throw new InternalServerException(UNKNOWN);
 		}
@@ -221,4 +223,10 @@ public class Utils {
 			throw new BadRequestException("The size should be beetween 5 and 25.");
 		return PageRequest.of(page, size, Sort.by(order));
 	}
+
+	/**
+	 * Payments
+	 */
+	
+	
 }

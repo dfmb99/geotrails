@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
 import static java.lang.String.format;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 
 public class Constants {
 
@@ -130,5 +131,36 @@ public class Constants {
 		public static final int PREMIUM = 2;
 		public static final int BACK_OFFICE = 3;
 		public static final int ROOT = 4;
+	}
+	
+	public enum Stats {
+		
+		GCS_OBJ_COUNT("metric.type=\"storage.googleapis.com/storage/object_count\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),
+		GCS_TOT_BYTES("metric.type=\"storage.googleapis.com/storage/total_bytes\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),
+		GCS_REQ_COUNT("metric.type=\"storage.googleapis.com/api/request_count\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),
+		GAE_MEM("metric.type=\"appengine.googleapis.com/system/memory/usage\" AND resource.label.version_id=\"1\""),
+		GAE_CPU("metric.type=\"appengine.googleapis.com/system/cpu/usage\" AND resource.label.version_id=\"1\""),
+		GAE_BILL("metric.type=\"appengine.googleapis.com/system/billed_instance_estimate_count\" AND resource.label.version_id=\"1\""),
+		GAE_INST("metric.type=\"appengine.googleapis.com/system/instance_count\" AND resource.label.version_id=\"1\""),
+		GAE_IN("metric.type=\"appengine.googleapis.com/system/network/received_bytes_count\" AND resource.label.version_id=\"1\""),
+		GAE_OUT("metric.type=\"appengine.googleapis.com/system/network/sent_bytes_count\" AND resource.label.version_id=\"1\"");
+		
+		final String filter;
+		
+		Stats(String filter) {
+			this.filter = filter;
+		}
+		
+		public static Stats parse(String name) {
+			try {
+				return valueOf(name.toUpperCase());
+			} catch (IllegalArgumentException e) {
+				throw new BadRequestException("");
+			}
+		}
+		
+		public String filter() {
+			return filter;
+		}
 	}
 }

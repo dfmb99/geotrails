@@ -8,6 +8,8 @@ import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
+
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,8 +20,8 @@ import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity(name = Constants.Sterotype.USER)
 public class UserDAO implements DAO {
 
@@ -31,7 +33,7 @@ public class UserDAO implements DAO {
 	private String email, name;
 
 	@Unindexed
-	private String hashedPassword, phone, cellPhone, city, district, address, dob, start;
+	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, external;
 	
 	@Transient
 	private String photo;
@@ -43,7 +45,7 @@ public class UserDAO implements DAO {
 	@Unindexed
 	private Boolean confirmed, blocked;
 	
-	protected UserDAO(UserDTO dto) {
+	protected UserDAO(UserDTO dto, String external) {
 		this.username = dto.getUsername();
 		this.name = dto.getName();
 		this.email = dto.getEmail();
@@ -60,17 +62,34 @@ public class UserDAO implements DAO {
 		this.photo = null;
 		this.confirmed = false;
 		this.blocked = false;
+		this.external = external;
 	}
 	
 	public static UserDAO newInstance(UserDTO dto) {
-		UserDAO dao = new UserDAO(dto);
+		UserDAO dao = new UserDAO(dto, null);
 		dao.validOrThrow();
 		return dao;
 	}
 
+	public static UserDAO newInstance(String username, String name, String email, String photo, String from) {
+		UserDAO dao = new UserDAO();
+		dao.setUsername(username);
+		dao.setName(name);
+		dao.setEmail(email);
+		dao.setPhoto(photo);
+		dao.setExternal(from);
+		dao.setBlocked(false);
+		dao.setConfirmed(true);
+		dao.setStart(Long.toString(System.currentTimeMillis()));
+		dao.setUuids(new HashSet<>());
+		dao.setRole(1);
+		dao.validOrThrow();
+		return dao;
+	}
+	
 	@Override
 	public void validOrThrow() {
-		if (username == null || email == null || hashedPassword == null)
+		if (username == null || email == null || (external == null && hashedPassword == null))
 			throw new BadRequestException(BAD_REQUEST);
 	}
 

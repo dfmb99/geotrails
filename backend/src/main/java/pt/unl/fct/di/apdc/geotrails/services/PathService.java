@@ -31,7 +31,6 @@ import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
-import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageType;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
@@ -60,8 +59,8 @@ public class PathService {
 		List<String> urls = new ArrayList<>(files.length);
 		log.info(files.length + "");
 		for (MultipartFile file : files)
-			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS,
-					CloudStorageType.IMAGES, file));
+			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS, Long.toString(id),
+					file));
 		path.setPhotos(urls);
 		repository.save(path);
 		return empty();

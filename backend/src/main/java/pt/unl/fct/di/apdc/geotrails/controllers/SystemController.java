@@ -45,7 +45,7 @@ public class SystemController {
 	}
 
 	@GetMapping("/docs")
-	public void trystuff() {
-		
+	public Object trystuff() {
+		return service.metrics(System.currentTimeMillis() - 604800000, "");
 	}
 }
