@@ -40,9 +40,8 @@ public class UserController {
 	private UserService service;
 
 	@PostMapping
-	public ResponseEntity<Void> register(@RequestBody UserDTO user, HttpServletRequest request,
-			HttpServletResponse response) {
-		return asResponse(service.register(UserDAO.newInstance(user), request, response));
+	public ResponseEntity<Void> register(@RequestBody UserDTO user, HttpServletRequest request) {
+		return asResponse(service.register(UserDAO.newInstance(user), request));
 	}
 
 	@PutMapping

@@ -116,12 +116,6 @@ public class UserService {
 		case "facebook":
 			user = fromFacebook(data);
 			break;
-		case "instagram":
-			user = fromInstagram(data);
-			break;
-		case "twitter":
-			user = fromTwitter(data);
-			break;
 		}
 		
 		return empty();
@@ -315,21 +309,5 @@ public class UserService {
 		String email = data.get("email").toString();
 		String photo = data.get("photo").toString();
 		return UserDAO.newInstance(username, name, email, photo, "facebook");
-	}
-
-	private static UserDAO fromInstagram(Map<String, Object> data) {
-		String username = data.get("username").toString();
-		String name = data.get("name").toString();
-		String email = data.get("email").toString();
-		String photo = data.get("photo").toString();
-		return UserDAO.newInstance(username, name, email, photo, "instagram");
-	}
-
-	private static UserDAO fromTwitter(Map<String, Object> data) {
-		String username = data.get("username").toString();
-		String name = data.get("name").toString();
-		String email = data.get("email").toString();
-		String photo = data.get("photo").toString();
-		return UserDAO.newInstance(username, name, email, photo, "twitter");
 	}
 }
