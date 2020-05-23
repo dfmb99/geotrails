@@ -1,15 +1,14 @@
-import React, {FC, useCallback, useState} from 'react';
+import React, {FC, useState} from 'react';
 import {RouteComponentProps} from "react-router";
-import {IdiomProps, idiomToProps} from "../../store/appStore";
+import {feedbackToProps, IdiomFeedbackProps, idiomToProps} from "../../store/appStore";
 import {Form} from "react-bootstrap";
 import {PasswordChecker} from "../../utils/PasswordChecker";
 import {connect} from "react-redux";
 import {Button} from "@material-ui/core";
 import './ChangePassword.css'
 import {doResetPassword} from "../../http/http";
-import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 
-interface IProps extends RouteComponentProps<any>, IdiomProps {
+interface IProps extends RouteComponentProps<any>, IdiomFeedbackProps {
 
 }
 
@@ -22,18 +21,6 @@ const ChangePassword: FC<IProps> = (props) => {
 
     const [feedback, setFeedback] = useState({pwd: ' ', confirm: '  '})
     const [newPassword, setNewPassword] = useState<string>('')
-    const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
-        open: false,
-        timeout: 3000,
-        type: "success",
-        message: ''
-    })
-
-    const snackbarCallbackFunction = useCallback(
-        () => {
-            setSnackbar({...snackbar, open: false})
-        }, [snackbar]
-    )
 
     const setConfirm = (event: any) => {
         let fieldValidationErrors = feedback;
@@ -61,11 +48,11 @@ const ChangePassword: FC<IProps> = (props) => {
     const submit = () => {
         doResetPassword(token, newPassword).then(
             response => {
-                setSnackbar({...snackbar, open: true, message: props.idiom.changepwd.success, type: "success"})
+                props.setFeedback({isOpen: true, message: props.idiom.changepwd.success, type: "success"})
             },
             err => {
                 if(err.status === 426) {
-                    setSnackbar({...snackbar, open: true, message: props.idiom.changepwd.already, type: "error"})
+                    props.setFeedback({isOpen: true, message: props.idiom.changepwd.already, type: "error"})
                 }
             }
         )
@@ -90,9 +77,8 @@ const ChangePassword: FC<IProps> = (props) => {
                 <Button onClick={submit} className='button-wrapper'
                         disabled={feedback.confirm !== ' ' || newPassword === ''}>{props.idiom.changepwd.confirm}</Button>
             </Form>
-            <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar}/>
         </div>
     );
 }
 
-export default connect(idiomToProps)(ChangePassword);
+export default connect(idiomToProps, feedbackToProps)(ChangePassword);

@@ -1,6 +1,6 @@
 import React, {FC, useEffect, useState} from 'react';
 import "./Paths.css";
-import {StateProps, stateToProps} from "../../../src/store/appStore";
+import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appStore";
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import {Path} from "../../http/httpTypes";
@@ -51,6 +51,7 @@ const Paths: FC<IProps> = (props) => {
             delPath(props.token, id, props.idiom.idiom).then(
                 response => {
                     setDeleted(index)
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.paths.deleted})
                 },
                 err => {
                 }
@@ -105,4 +106,4 @@ const Paths: FC<IProps> = (props) => {
     );
 }
 
-export default connect(stateToProps)(Paths);
+export default connect(stateToProps, feedbackToProps)(Paths)

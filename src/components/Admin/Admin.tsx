@@ -1,6 +1,6 @@
 import React, {CSSProperties, FC, useState} from 'react';
 import {RouteComponentProps} from "react-router";
-import {IdiomProps, idiomToProps} from "../../store/appStore";
+import {feedbackToProps, IdiomFeedbackProps, idiomToProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import {Tab, Tabs, Typography} from "@material-ui/core";
 import GeneralStats from "./GeneralStats/GeneralStats";
@@ -10,7 +10,7 @@ import AllLogs from "./AllLogs/AllLogs";
 import AllUsers from "./AllUsers/AllUsers";
 import Docs from "./Docs/Docs";
 
-interface IProps extends RouteComponentProps<any>, IdiomProps {
+interface IProps extends RouteComponentProps<any>, IdiomFeedbackProps {
 
 }
 
@@ -78,4 +78,4 @@ const Admin: FC<IProps> = (props) => {
     );
 }
 
-export default connect(idiomToProps)(Admin);
+export default connect(idiomToProps, feedbackToProps)(Admin);

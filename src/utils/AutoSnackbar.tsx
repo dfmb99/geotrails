@@ -6,8 +6,7 @@ import {MdErrorOutline, MdWarning} from "react-icons/all";
 export interface AutoSnackbarProps {
     type: 'warning' | 'success' | 'error' | 'info'
     message: string
-    open: boolean
-    timeout: number
+    isOpen: boolean
 }
 
 interface FullProps extends AutoSnackbarProps {
@@ -40,7 +39,6 @@ const AutoSnackbar: FC<FullProps> = (props) => {
     const [sprops, setSprops] = useState<SProps>({icon: <FaCheck/>, css: SUCCESS})
     const [message, setMessage] = useState<string>('')
     const [open, setOpen] = useState<boolean>(false)
-    const [timeout, setTimeout] = useState<number>(2000)
 
     useEffect(() => {
         switch (props.type) {
@@ -64,12 +62,8 @@ const AutoSnackbar: FC<FullProps> = (props) => {
     }, [props.message])
 
     useEffect(() => {
-        setOpen(props.open)
-    }, [props.open])
-
-    useEffect(() => {
-        setTimeout(props.timeout)
-    }, [props.timeout])
+        setOpen(props.isOpen)
+    }, [props.isOpen])
 
     const close = () => {
         setOpen(false)
@@ -78,7 +72,7 @@ const AutoSnackbar: FC<FullProps> = (props) => {
 
     return (
         <div>
-            <Snackbar open={open} anchorOrigin={{vertical: 'bottom', horizontal: 'left'}} autoHideDuration={timeout}
+            <Snackbar open={open} anchorOrigin={{vertical: 'bottom', horizontal: 'left'}} autoHideDuration={2500}
                       onClose={close} onClick={close}>
                 <SnackbarContent style={sprops.css} message={
                     <>

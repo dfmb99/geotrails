@@ -1,17 +1,16 @@
 import {Button, Carousel, Form} from 'react-bootstrap';
-import React, {CSSProperties, FC, useCallback, useEffect, useState} from 'react';
-import {StateProps, stateToProps} from "../../../src/store/appStore";
+import React, {CSSProperties, FC, useEffect, useState} from 'react';
+import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path} from "../../http/httpTypes";
 import "./AddPath.css";
 import {addPathPic, getPath, postPath} from "../../http/http";
 import {RouteComponentProps} from "react-router";
-import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 import {connect} from "react-redux";
 import Map from './../../utils/Map'
 import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
-import Reorder, { reorder } from 'react-reorder'
+import Reorder, {reorder} from 'react-reorder'
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -41,12 +40,6 @@ const AddPath: FC<IProps> = (props) => {
             loop: true
         }
     )
-    const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
-        open: false,
-        timeout: 5000,
-        type: "success",
-        message: ''
-    })
 
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
@@ -58,12 +51,6 @@ const AddPath: FC<IProps> = (props) => {
         }
     }, [props.token])
 
-    const snackbarCallbackFunction = useCallback(
-        () => {
-            setSnackbar({...snackbar, open: false})
-        }, [snackbar]
-    )
-
     const handleClick = (event: any) => {
         if (id === undefined) {
             if (path.points.length < 6) {
@@ -72,7 +59,7 @@ const AddPath: FC<IProps> = (props) => {
                     points: [...path.points, new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())]
                 });
             } else
-                setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.maxed})
+                props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
         }
     }
 
@@ -105,11 +92,11 @@ const AddPath: FC<IProps> = (props) => {
 
     const submit = () => {
         if (path.title === '') {
-            setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.titleEmpty})
+            props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.titleEmpty})
         } else if (path.points.length < 2) {
-            setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.pointsEmpty})
+            props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.pointsEmpty})
         } else if (path.topics.length === 0) {
-            setSnackbar({...snackbar, open: true, type: "warning", message: props.idiom.path.topicsEmpty})
+            props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
             postPath(props.token, path, props.idiom.idiom).then(
                 response => {
@@ -120,13 +107,12 @@ const AddPath: FC<IProps> = (props) => {
                         }
                         addPathPic(props.token, response.data.id, data, props.idiom.idiom).then(
                             response => {
-
                             },
                             err => {
-
                             }
                         )
                     }
+                    props.setFeedback({isOpen: true, type: "success", message: props.idiom.path.pathCreated})
                     cancel()
                 },
                 err => {
@@ -242,24 +228,25 @@ const AddPath: FC<IProps> = (props) => {
                 </Button>
             </div>
 
-        <div className="debugme">
-            { (path.photos !== undefined) ?
-                <Carousel indicators={slides.indicator} interval={slides.interval}
-                           controls={slides.controls} fade={slides.fade} wrap={slides.loop} >
-                {path.photos.map((p:string)=>(
-                    <Carousel.Item>
-                        <div className='image-wrapper'>
-                        <img src={p}  className='image' style={{display:"block",marginLeft:"auto", marginRight:"auto"}} alt="alternate"/>
-                        </div>
-                    </Carousel.Item>
-                    ))}
-                </Carousel>
-                : null
-            }
-        </div>
-            <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
+            <div className="debugme">
+                {(path.photos !== undefined) ?
+                    <Carousel indicators={slides.indicator} interval={slides.interval}
+                              controls={slides.controls} fade={slides.fade} wrap={slides.loop}>
+                        {path.photos.map((p: string) => (
+                            <Carousel.Item>
+                                <div className='image-wrapper'>
+                                    <img src={p} className='image'
+                                         style={{display: "block", marginLeft: "auto", marginRight: "auto"}}
+                                         alt="alternate"/>
+                                </div>
+                            </Carousel.Item>
+                        ))}
+                    </Carousel>
+                    : null
+                }
+            </div>
         </div>
     );
 }
 
-export default connect(stateToProps)(AddPath);
+export default connect(stateToProps, feedbackToProps)(AddPath);

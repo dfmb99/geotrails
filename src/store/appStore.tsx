@@ -3,10 +3,14 @@ import sessionReducer from "./session/reducers";
 import idiomReducer from "./idioms/reducers";
 import {LOGIN, LOGOUT, SessionCookies} from "./session/types";
 import {Idiom, SET_IDIOM} from "./idioms/types";
+import feedbackReducer from "./feedback/reducers";
+import {AutoSnackbarProps} from "../utils/AutoSnackbar";
+import {RESET_FEEDBACK, SET_FEEDBACK} from "./feedback/types";
 
 const reducers = combineReducers({
     session: sessionReducer,
-    idiom: idiomReducer
+    idiom: idiomReducer,
+    feedback: feedbackReducer
 })
 
 const store = createStore(reducers)
@@ -19,7 +23,8 @@ export const stateToProps = (state: any) => {
         token: state.session.token,
         user: state.session.user,
         role: state.session.role,
-        idiom: state.idiom
+        idiom: state.idiom,
+        feedback: state.feedback
     }
 }
 
@@ -27,7 +32,16 @@ export const dispatchToProps = (dispatch: any) => {
     return {
         logout: () => dispatch({type: LOGOUT}),
         login: (newSession: SessionCookies) => dispatch({type: LOGIN, data: newSession}),
-        setIdiom: (newIdiom: Idiom) => dispatch({type: SET_IDIOM, data: newIdiom})
+        setIdiom: (newIdiom: Idiom) => dispatch({type: SET_IDIOM, data: newIdiom}),
+        setFeedback: (newFeedback: AutoSnackbarProps) => dispatch({type: SET_FEEDBACK, data: newFeedback}),
+        resetFeedback: () => dispatch({type: RESET_FEEDBACK})
+    }
+}
+
+export const feedbackToProps = (dispatch: any) => {
+    return {
+        setFeedback: (newFeedback: AutoSnackbarProps) => dispatch({type: SET_FEEDBACK, data: newFeedback}),
+        resetFeedback: () => dispatch({type: RESET_FEEDBACK})
     }
 }
 
@@ -41,4 +55,6 @@ export type StoreProps = ReturnType<typeof stateToProps> & ReturnType<typeof dis
 
 export type IdiomProps = ReturnType<typeof idiomToProps>
 
-export type StateProps = ReturnType<typeof stateToProps>
+export type IdiomFeedbackProps = ReturnType<typeof idiomToProps> & ReturnType<typeof feedbackToProps>
+
+export type StateProps = ReturnType<typeof stateToProps> & ReturnType<typeof feedbackToProps>

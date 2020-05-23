@@ -1,6 +1,6 @@
 import React, {FC, useEffect} from 'react';
 import {RouteComponentProps} from "react-router";
-import {IdiomProps, idiomToProps} from "../../store/appStore";
+import {feedbackToProps, IdiomProps, idiomToProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import './ConfirmEmail.css'
 import {doConfirm} from "../../http/http";

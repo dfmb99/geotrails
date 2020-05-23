@@ -149,7 +149,8 @@
         "topicsEmpty" : "Mínimo de 1 tópico",
         "success" : "Percurso criado com sucesso!",
         "marker": "Marcador número ",
-        "reorder": "Arraste os valores para reordenar os marcadores do caminho!"
+        "reorder": "Arraste os valores para reordenar os marcadores do caminho!",
+        "pathCreated": "O Trilho foi criado!"
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
@@ -226,7 +227,8 @@
         "welcome": "Bem vindo/a aos Trilhos!",
         "title": "Título do Trilho: ",
         "description": "Descrição: ",
-        "seeAll": "Ver Todos"
+        "seeAll": "Ver Todos",
+        "deleted": "Trilho apagado!"
     },
     "homepage" : {
         "slide1": "Serra da Arrábida",
@@ -240,5 +242,10 @@
         "slide5": "Terras do Douro",
         "slide5Text": "Fã de vinho? Delicie-se com um copo, contemple a vista e descubra como a geologia influencia a Enologia!"
     },
-    "notFound": "Está à procura de alguma coisa? Tente a nossa página inicial!"
+    "notFound": "Está à procura de alguma coisa? Tente a nossa página inicial!",
+    "expired": {
+        "expire": "O seu email expirou ",
+        "text": "Links dos emails tem 12 horas de validade. Por favor, solicite um novo!",
+        "send": "Reenviar email"
+    }
 }

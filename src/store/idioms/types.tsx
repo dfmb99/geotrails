@@ -107,6 +107,7 @@ export interface Idiom {
         title: string
         description: string
         seeAll: string
+        deleted: string
     },
     path: {
         title: string
@@ -139,6 +140,7 @@ export interface Idiom {
         success : string
         marker: string
         reorder: string
+        pathCreated: string
     }
     forgot: string
     sidenav: {
@@ -243,4 +245,9 @@ export interface Idiom {
         slide5Text: string
     }
     notFound: string
+    expired: {
+        expire: string
+        text: string
+        send: string
+    }
 }

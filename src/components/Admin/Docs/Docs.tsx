@@ -81,7 +81,7 @@ const Docs: FC<IProps> = () => {
                     <Form.Control as='select' custom onChange={change}>
                         <option disabled selected hidden value={undefined}>None</option>
                         <option value={"Users"}>Users</option>
-                        <option value={"Path"}>Path</option>
+                        <option value={"Paths"}>Paths</option>
                         <option value={"RiskZones"}>RiskZones</option>
                         <option value={"Comments"}>Comments</option>
                         <option value={"System"}>System</option>
