@@ -7,10 +7,7 @@ import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.Transient;
-
 import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -21,7 +18,6 @@ import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-@AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity(name = Constants.Sterotype.USER)
 public class UserDAO implements DAO {
 
@@ -30,13 +26,10 @@ public class UserDAO implements DAO {
 	@Id
 	private String username;
 
-	private String email, name;
+	private String email, name, facebook, google;
 
 	@Unindexed
-	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, external;
-	
-	@Transient
-	private String photo;
+	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, photo;
 
 	private int role;
 
@@ -62,7 +55,6 @@ public class UserDAO implements DAO {
 		this.photo = null;
 		this.confirmed = false;
 		this.blocked = false;
-		this.external = external;
 	}
 	
 	public static UserDAO newInstance(UserDTO dto) {
@@ -71,13 +63,16 @@ public class UserDAO implements DAO {
 		return dao;
 	}
 
-	public static UserDAO newInstance(String username, String name, String email, String photo, String from) {
+	public static UserDAO newInstance(String username, String name, String email, String photo, String from, String id) {
 		UserDAO dao = new UserDAO();
 		dao.setUsername(username);
 		dao.setName(name);
 		dao.setEmail(email);
 		dao.setPhoto(photo);
-		dao.setExternal(from);
+		if(from.equals("google"))
+			dao.setGoogle(id);
+		else
+			dao.setFacebook(id);
 		dao.setBlocked(false);
 		dao.setConfirmed(true);
 		dao.setStart(Long.toString(System.currentTimeMillis()));
@@ -89,7 +84,7 @@ public class UserDAO implements DAO {
 	
 	@Override
 	public void validOrThrow() {
-		if (username == null || email == null || (external == null && hashedPassword == null))
+		if (username == null || email == null || (google == null && facebook == null && hashedPassword == null))
 			throw new BadRequestException(BAD_REQUEST);
 	}
 

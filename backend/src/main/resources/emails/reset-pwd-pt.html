@@ -1,8 +1,8 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
-	<head>
-		<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
-		<style type="text/css">
+    <head>
+        <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
+        <style type="text/css">
 			.nav-wrapper {
 				background-image: linear-gradient(lightgrey, white);
 				height: 12vh;
@@ -36,7 +36,7 @@
 				margin-bottom: 4vh;
 			}
 
-			.intro-text {
+			.body-wrapper .body-wrapper-style .intro-text {
 				font-size: large;
 				font-family: "Times New Roman", Times, serif;
 				width: 90%;
@@ -44,9 +44,24 @@
 				text-align: center;
 			}
 
-			.button-div-wrapper {
+			.body-wrapper .body-wrapper-style .button-div-wrapper {
 				text-align: center;
 				margin: 0 auto;
+			}
+			
+			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper {
+				background-color: #3e8e41;
+				color: white;
+				font-size: 5vh;
+				border: none;
+				height: 8vh;
+				width: 15vmax;
+				margin: 2vh 0;
+				border-radius: 20px;
+			}
+			
+			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper :hover {
+				background-color: #58c85b;
 			}
 
 			.end-warning {
@@ -64,35 +79,41 @@
     			font-family: Courier;
 			}
 		</style>
-	</head>
-	<header>
+		<script type="text/javascript">
+			function doClick() {
+				var time = $time
+				if(time < new Date().getTime())
+					window.open("https://geotrails.oa.r.appspot.com/confirm/expired", "_blank")
+				else
+					window.open("https://geotrails.oa.r.appspot.com/confirm/$path", "_blank")
+			}
+		</script>
+    </head>
+	<body>
 		<div class="nav-wrapper">
 			<span class="nav-title">GeoTrails</span>
 		</div>
-	</header>
-	<body>
 		<div class="body-wrapper">
 			<div class="body-wrapper-style">
 				<img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg"/>
 				<br/>
-				<p class="intro-text">
-					Olá $name! A sua conta acabou de trocar o email associado, para confirmar carregue no link abaixo!
-				</p>
+				<div class="intro-text">
+                    Para redifinir a sua password carregue no link abaixo! 
+                    <br/>
+                    <span style="font-weight: bold; color: red;">Atenção! </span> Se não sabe porque recebeu este email, aconselhamos a redifinir a sua password o mais depressa possível!
+				</div>
 				<br/>
 				<div class="button-div-wrapper">
-					<a href="https://geotrails.oa.r.appspot.com/rest/user/confirm/$name">https://geotrails.oa.r.appspot.com/rest/user/confirm/$name</a>
+					<button class="button-wrapper" onclick="doClick()">Confirmar</button>
 				</div>
 			</div>
 			<p class="end-warning">
-				Recebeu este email porque o seu endereço de email foi utilizado para redefinir o seu email no site GeoTrails.<br/>
-				Se recebeu este email e não sabe porquê, por favor ignore.<br/>
+				Recebeu este email porque o seu endereço de email foi utilizado para redefinir a sua password no site GeoTrails.<br>
 				Copyright © 2020 "GeoTrails". Todos os direitos reservados e protegidos por lei.
 			</p>
 		</div>
-	</body>
-	<footer>
 		<div class="footer-wrapper">
 			Powered by Geogrammers.
 		</div>
-	</footer>
+	</body>
 </html>

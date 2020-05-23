@@ -57,7 +57,8 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 @Slf4j
 public class Utils {
 
-	public static int DURATION = 1000 * 60 * 60 * 60 * 24;
+	public static long DURATION = 43200000L;
+	public static long MAIL_EXPIRATION_TIME = 43200000L;
 	private static final String SUBJECT = "Json Web Token for APDC Project";
 	private static final byte[] JUNK = "Izz+r97En5uTOWtT".getBytes();
 	private static final List<String> users = Arrays.asList("username", "name", "role");

@@ -86,7 +86,7 @@ public class Constants {
 		public static final String UNAUTHORIZED = "You do not have access to do that.";
 		public static final String EXPIRED = "Your token has expired.";
 		public static final String JWT_TYPE = "That token was not formed for this session.";
-		public static final String ALREADY_EXISTS = "The %s %s already exists.";
+		public static final String ALREADY_EXISTS = "The %s with %s %s already exists.";
 		public static final String WRONG_PWD = "The password is wrong.";
 		public static final String UNKNOWN = "An unknown error has occurred.";
 		public static final String MISSING = "The dependency %s %s does not exist.";
@@ -101,8 +101,8 @@ public class Constants {
 			return format(NO_HEADER, header);
 		}
 
-		public static final String alreadyExists(String type, Object id) {
-			return format(ALREADY_EXISTS, type, id);
+		public static final String alreadyExists(String type, String var, Object id) {
+			return format(ALREADY_EXISTS, type, var, id);
 		}
 		
 		public static final String missing(String type, Object id) {

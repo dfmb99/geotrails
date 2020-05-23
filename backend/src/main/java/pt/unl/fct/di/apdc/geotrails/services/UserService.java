@@ -25,10 +25,8 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.logged;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
-import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Map;
-import java.util.HashMap;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.Future;
@@ -43,7 +41,6 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-import com.google.gson.Gson;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
@@ -72,55 +69,41 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 @Service
 public class UserService {
 
+	private static final String USERNAME = "username", MAIL = "email", FACE = "facebook id", GOOGLE = "google id";
+
 	@Autowired
 	private UserRepository repository;
 
 	@Autowired
 	private LogRepository logs;
 
-	@Autowired
-	private Gson g;
-
 	@Transactional
 	public Optional<Void> register(UserDAO user, HttpServletRequest request) {
-		if (request.getHeader(OS) == null)
-			throw new NotAcceptableException(noHeader(OS));
-		if (request.getHeader(LANG) == null)
-			throw new NotAcceptableException(noHeader(LANG));
-		if (repository.existsById(user.getUsername()))
-			throw new ConflictException(alreadyExists(USER, user.getUsername()));
-		if (repository.existsByEmail(user.getEmail()))
-			throw new ConflictException(alreadyExists(USER, user.getEmail()));
-		logs.save(new LogDAO(user.getUsername(), request));
+		doRegisterCheck(request, user.getUsername(), user.getEmail());
 		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), request.getHeader(LANG));
 		repository.save(user);
 		log.info(created(USER, user.getUsername()));
 		return empty();
 	}
 
-	@SuppressWarnings("unchecked")
-	public Optional<Void> registerWith(String type, HttpServletRequest request) {
-		if (request.getHeader(OS) == null)
-			throw new NotAcceptableException(noHeader(OS));
-		if (request.getHeader(LANG) == null)
-			throw new NotAcceptableException(noHeader(LANG));
-		if (request.getHeader(AUTH) == null)
-			throw new NotAcceptableException(noHeader(AUTH));
-		String token = new String(Base64.getDecoder().decode(request.getHeader(AUTH)), StandardCharsets.UTF_8);
-		Map<String, Object> data = g.fromJson(token, HashMap.class);
-		UserDAO user = null;
-		switch (type) {
-		case "google":
-			user = fromGoogle(data);
-			break;
-		case "facebook":
-			user = fromFacebook(data);
-			break;
-		}
-		
+	@Transactional
+	public Optional<Void> registerWith(Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
+		String name = data.get("username");
+		String email = data.get("email");
+		String id = data.get("id");
+		doRegisterCheck(request, name, email);
+		if (repository.findByFacebook(id).isPresent())
+			throw new ConflictException(alreadyExists(USER, FACE, email));
+		if (repository.findByGoogle(id).isPresent())
+			throw new ConflictException(alreadyExists(USER, GOOGLE, email));
+		UserDAO user = UserDAO.newInstance(name, data.get("name"), email, data.get("photo"), data.get("type"), id);
+		String uuid = UUID.randomUUID().toString();
+		String token = buildToken(user, uuid, request);
+		handleHeaders("Bearer: " + token, response);
+		repository.save(user);
 		return empty();
 	}
-
+	
 	@Transactional
 	public Optional<Void> login(CredentialsDTO credentials, HttpServletRequest request, HttpServletResponse response) {
 		if (credentials == null || credentials.getPassword() == null || credentials.getUsername() == null)
@@ -140,6 +123,32 @@ public class UserService {
 		return empty();
 	}
 
+	@Transactional
+	public Optional<Void> loginWith(Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
+		if (request.getHeader(OS) == null)
+			throw new NotAcceptableException(noHeader(OS));
+		String type = data.get("type");
+		String id = data.get("id");
+		Optional<UserDAO> user;
+		if(type.equals("google"))
+			user = repository.findByGoogle(id);
+		else
+			user = repository.findByFacebook(id);
+		if(!user.isPresent())
+			throw new NotFoundException(notFound(USER, id));
+		UserDAO me = user.get();
+		me.setName(data.get("name"));
+		me.setEmail(data.get("email"));
+		String uuid = UUID.randomUUID().toString();
+		String token = buildToken(me, uuid, request);
+		me.addUUID(uuid);
+		repository.save(me);
+		logs.save(new LogDAO(me.getUsername(), request));
+		log.info(logged(me.getUsername(), "in"));
+		handleHeaders("Bearer: " + token, response);
+		return empty();
+	}
+	
 	@Transactional
 	public Optional<Void> logout(HttpServletRequest request, HttpServletResponse response) {
 		String auth = request.getHeader(AUTH);
@@ -222,7 +231,7 @@ public class UserService {
 		repository.save(user);
 		return empty();
 	}
-
+	
 	@Transactional
 	public Optional<UserDAO> updateEmail(EmailChangeDTO change, HttpServletRequest request) {
 		UserDAO user = doGet(change.getUsername()).get();
@@ -264,6 +273,7 @@ public class UserService {
 	}
 
 	public Optional<Void> deletePic(String username) {
+		getUser(username);
 		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS, null);
 		return empty();
 	}
@@ -288,26 +298,18 @@ public class UserService {
 		return null;
 	}
 
-	private Optional<UserDAO> doGet(String username) {
-		return repository.findById(username);
-	}
-	
-	private static UserDAO fromGoogle(Map<String, Object> data) {
-		String username = data.get("username").toString();
-		String name = data.get("name").toString();
-		String email = data.get("email").toString();
-		String photo = data.get("photo").toString();
-		return UserDAO.newInstance(username, name, email, photo, "google");
+	private void doRegisterCheck(HttpServletRequest request, String name, String email) {
+		if (request.getHeader(OS) == null)
+			throw new NotAcceptableException(noHeader(OS));
+		if (request.getHeader(LANG) == null)
+			throw new NotAcceptableException(noHeader(LANG));
+		if (repository.existsById(name))
+			throw new ConflictException(alreadyExists(USER, USERNAME, name));
+		if (repository.existsByEmail(email))
+			throw new ConflictException(alreadyExists(USER, MAIL, email));
 	}
 
-	/**
-	 * https://www.youtube.com/watch?v=_9HWMwr8VlM
-	 */
-	private static UserDAO fromFacebook(Map<String, Object> data) {
-		String username = data.get("username").toString();
-		String name = data.get("name").toString();
-		String email = data.get("email").toString();
-		String photo = data.get("photo").toString();
-		return UserDAO.newInstance(username, name, email, photo, "facebook");
+	private Optional<UserDAO> doGet(String username) {
+		return repository.findById(username);
 	}
 }

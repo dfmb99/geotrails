@@ -46,7 +46,7 @@ public class PathService {
 	@Transactional
 	public Optional<PathDAO> addPath(PathDAO path) {
 		if (repository.existsByTitleAndOwner(path.getTitle(), path.getOwner()))
-			throw new ConflictException(alreadyExists(PATH, path.getTitle()));
+			throw new ConflictException(alreadyExists(PATH, "title and owner", path.getTitle() + " " + path.getOwner()));
 		existsOrThrow(path.getOwner());
 		repository.save(path);
 		log.info(created(PATH, path.getTitle()));

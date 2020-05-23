@@ -33,7 +33,7 @@ public class RiskZoneService {
 	@Transactional
 	public Optional<Void> addRiskZone(RiskZoneDAO risk) {
 		if (repository.existsByLocation(risk.getLocation()))
-			throw new ConflictException(alreadyExists(RISK, risk.getId()));
+			throw new ConflictException(alreadyExists(RISK, "id", risk.getId()));
 		repository.save(risk);
 		log.info(created(RISK, risk.getId()));
 		return empty();

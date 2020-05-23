@@ -36,7 +36,7 @@
 				margin-bottom: 4vh;
 			}
 
-			.intro-text {
+			.body-wrapper .body-wrapper-style .intro-text {
 				font-size: large;
 				font-family: "Times New Roman", Times, serif;
 				width: 90%;
@@ -44,9 +44,24 @@
 				text-align: center;
 			}
 
-			.button-div-wrapper {
+			.body-wrapper .body-wrapper-style .button-div-wrapper {
 				text-align: center;
 				margin: 0 auto;
+			}
+			
+			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper {
+				background-color: #3e8e41;
+				color: white;
+				font-size: 5vh;
+				border: none;
+				height: 8vh;
+				width: 15vmax;
+				margin: 2vh 0;
+				border-radius: 20px;
+			}
+			
+			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper :hover {
+				background-color: #58c85b;
 			}
 
 			.end-warning {
@@ -64,35 +79,41 @@
     			font-family: Courier;
 			}
 		</style>
+		<script type="text/javascript">
+			function doClick() {
+				var time = $time
+				if(time < new Date().getTime())
+					window.open("https://geotrails.oa.r.appspot.com/confirm/expired", "_blank")
+				else
+					window.open("https://geotrails.oa.r.appspot.com/confirm/$path", "_blank")
+			}
+		</script>
 	</head>
-	<header>
+	<body>
 		<div class="nav-wrapper">
 			<span class="nav-title">GeoTrails</span>
 		</div>
-	</header>
-	<body>
 		<div class="body-wrapper">
 			<div class="body-wrapper-style">
 				<img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg"/>
 				<br/>
-				<span class="intro-text">
-					Hello $name! Your account just tried to reset your email. Please click the link below to confirm!
-				</span>
+				<div class="intro-text">
+					Está a um passo de confirmar o seu email, $name! Daqui em diante poderá aceder ao nosso site sem ter de passar por aqui. Disfrute!
+					Para confirmar, carregue no link!
+				</div>
 				<br/>
 				<div class="button-div-wrapper">
-					<a href="https://geotrails.oa.r.appspot.com/rest/user/confirm/$name">https://geotrails.oa.r.appspot.com/rest/user/confirm/$name</a>
+					<button class="button-wrapper" onclick="doClick()">Confirmar</button>
 				</div>
 			</div>
 			<p class="end-warning">
-				You received this email because your email address was used to reset your email in the GeoTrails website.<br>
-				If you received this email and don't know why, please just ignore it.<br>
-				Copyright © 2020 "GeoTrails". All rights reserved and protected by law.
+				Recebeu este email porque o seu endereço de email foi utilizado para registo no site GeoTrails.<br/>
+				Se recebeu este email e não sabe porquê, por favor ignore.<br/>
+				Copyright © 2020 "GeoTrails". Todos os direitos reservados e protegidos por lei.
 			</p>
 		</div>
-	</body>
-	<footer>
 		<div class="footer-wrapper">
 			Powered by Geogrammers.
 		</div>
-	</footer>
+	</body>
 </html>

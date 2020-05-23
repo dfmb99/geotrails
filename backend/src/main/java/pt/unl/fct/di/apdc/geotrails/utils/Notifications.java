@@ -50,9 +50,9 @@ public class Notifications {
 			msg.setSubject(subject);
 			String data = new String(CloudStorage.getPrivate(String.format(file), CloudStorageFolder.SYSTEM_EMAIL),
 					StandardCharsets.UTF_8);
-			log.info("ola");
 			data = data.replaceAll(Pattern.quote("$name"), name);
 			data = data.replaceAll(Pattern.quote("$path"), path);
+			data = data.replaceAll(Pattern.quote("$time"), Long.toString(Utils.MAIL_EXPIRATION_TIME));
 			Multipart multi = new MimeMultipart();
 			MimeBodyPart html = new MimeBodyPart();
 			html.setContent(data, "text/html");
