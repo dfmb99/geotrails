@@ -96,6 +96,13 @@ public class UserController {
 		validate(request, response, END_USER);
 		return asResponse(new UserDTO(service.updateEmail(change, request).get()));
 	}
+	
+	@PutMapping("/email/{username}")
+	public ResponseEntity<Void> resetEmail(@PathVariable String username, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.resendEmail(decode(username), request));
+	}
 
 	@DeleteMapping("/{username}")
 	public ResponseEntity<Void> delete(@PathVariable String username, HttpServletRequest request,

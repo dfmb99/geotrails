@@ -67,6 +67,16 @@ public class Utils {
 	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean");
 	private static final List<String> risk = Arrays.asList("id", "location");
 
+	/**
+	 * Geo hash
+	 */
+	
+	
+	
+	/**
+	 * Base64 stuff
+	 */
+	
 	public static String toString(LocalDateTime date) {
 		return DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(date);
 	}

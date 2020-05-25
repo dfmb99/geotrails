@@ -1,0 +1,57 @@
+package pt.unl.fct.di.apdc.geotrails.daos;
+
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+
+import java.util.List;
+import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
+import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
+import org.springframework.data.annotation.Id;
+
+import com.google.appengine.tools.cloudstorage.BadRangeException;
+
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+
+@Entity(name = Constants.Sterotype.QUESTION)
+@Getter
+@Setter
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
+public class QuestionDAO implements DAO {
+	
+	private static final long serialVersionUID = -4843879860526294086L;
+
+	@Id
+	private Long id;
+	
+	private int diff, random;
+	
+	@Unindexed
+	private String question;
+	
+	@Unindexed
+	private List<String> answers;
+	
+	protected QuestionDAO(QuestionDTO dto, int random) {
+		this.id = dto.getId();
+		this.random = random;
+		this.diff = dto.getDiff();
+		this.question = dto.getQuestion();
+		this.answers = dto.getAnswers();
+	}
+	
+	public static QuestionDAO newInstance(QuestionDTO dto, int random) {
+		QuestionDAO dao = new QuestionDAO(dto, random);
+		dao.validOrThrow();
+		return dao;
+	}
+
+	@Override
+	public void validOrThrow() {
+		if(question == null || answers == null || answers.size() < 4)
+			throw new BadRangeException(BAD_REQUEST);
+	}
+}

@@ -45,7 +45,7 @@ public class PathDAO implements DAO {
 	
 	@Unindexed
 	private List<String> photos;
-
+	
 	protected PathDAO(PathDTO path) {
 		this.owner = path.getOwner();
 		this.title = path.getTitle();

@@ -38,4 +38,27 @@ public class Backend {
 			return "index.html";
 		}
 	}
+	
+	/*@Component
+	class CMD implements CommandLineRunner {
+		
+		@Autowired
+		QuestionRepository repo;
+
+		@Override
+		public void run(String... args) throws Exception {
+			repo.saveAll(Arrays.asList(new QuestionDAO(null, 1, "p1", Arrays.asList("r1", "r2")),
+					new QuestionDAO(null, 1, "p2", Arrays.asList("r1", "r2")),
+					new QuestionDAO(null, 2, "p3", Arrays.asList("r1", "r2")),
+					new QuestionDAO(null, 2, "p4", Arrays.asList("r1", "r2")),
+					new QuestionDAO(null, 2, "p5", Arrays.asList("r1", "r2")),
+					new QuestionDAO(null, 3, "p6", Arrays.asList("r1", "r2")),
+					new QuestionDAO(null, 2, "p7", Arrays.asList("r1", "r2"))));
+			System.out.println(repo.countByDiff(1));
+			System.out.println(repo.countByDiff(2));
+			System.out.println(repo.countByDiff(3));
+			System.out.println(repo.countByDiff(4));
+		}	
+		
+	}*/
 }

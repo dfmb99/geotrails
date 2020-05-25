@@ -179,7 +179,6 @@ public class UserService {
 				throw new LockedException(CONFIRM);
 			if (u.getBlocked())
 				throw new UpdateRequiredException(RESETPWD);
-			u.setPhoto(CloudStorage.getPublic(username, CloudStorageFolder.PROFILE_PICS, null));
 			return u;
 		} else
 			throw new NotFoundException(notFound(USER, username));
@@ -243,6 +242,12 @@ public class UserService {
 		return of(user);
 	}
 
+	public Optional<Void> resendEmail(String username, HttpServletRequest request) {
+		UserDAO user = doGet(username).get();
+		Notifications.resetEmail(username, user.getEmail(), request.getHeader(LANG));
+		return empty();
+	}
+
 	@Transactional
 	public Optional<Void> deleteUser(String username) {
 		UserDAO me = getUser(username);
@@ -278,10 +283,13 @@ public class UserService {
 		return empty();
 	}
 
-	@Async
-	public Future<String> profilePic(String username, MultipartFile file) {
-		getUser(username);
-		return new AsyncResult<>(CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, null, file));
+	@Transactional
+	public Optional<String> profilePic(String username, MultipartFile file) {
+		UserDAO user = getUser(username);
+		String url = CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, null, file);
+		user.setPhoto(url);
+		repository.save(user);
+		return of(url);
 	}
 
 	@Async
