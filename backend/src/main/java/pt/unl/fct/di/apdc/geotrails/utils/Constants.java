@@ -17,6 +17,7 @@ public class Constants {
 		public static final String COMMENT = "comment";
 		public static final String RISK = "riskzone";
 		public static final String QUESTION = "question";
+		public static final String GAME = "game";
 	}
 	
 	public static class Languages {

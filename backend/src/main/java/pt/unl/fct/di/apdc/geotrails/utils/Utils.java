@@ -66,6 +66,8 @@ public class Utils {
 	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
 	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean");
 	private static final List<String> risk = Arrays.asList("id", "location");
+	private static final List<String> questions = Arrays.asList("id", "diff", "random");
+	private static final List<String> games = Arrays.asList("id", "owner", "name");
 
 	/**
 	 * Geo hash
@@ -223,6 +225,14 @@ public class Utils {
 
 	public static Pageable riskPage(Integer page, String by, Integer size, String order) {
 		return verifyPage(risk, by, page, size, order);
+	}
+	
+	public static Pageable questionPage(Integer page, String by, Integer size, String order) {
+		return verifyPage(questions, by, page, size, order);
+	}
+	
+	public static Pageable gamesPage(Integer page, String by, Integer size, String order) {
+		return verifyPage(games, by, page, size, order);
 	}
 
 	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order) {
