@@ -1,6 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
 import static java.lang.String.format;
+import java.util.Arrays;
+import java.util.List;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 
 public class Constants {
@@ -15,9 +17,12 @@ public class Constants {
 		public static final String PREFERENCES = "preferences";
 		public static final String PATH = "path";
 		public static final String COMMENT = "comment";
+		public static final String RATING = "rating";
 		public static final String RISK = "riskzone";
 		public static final String QUESTION = "question";
 		public static final String GAME = "game";
+		public static final String RESULT = "result";
+		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, GAME, RESULT);
 	}
 	
 	public static class Languages {
@@ -137,6 +142,7 @@ public class Constants {
 	
 	public enum Stats {
 		
+		DATASTORE("datastore"),
 		GCS_OBJ_COUNT("metric.type=\"storage.googleapis.com/storage/object_count\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),
 		GCS_TOT_BYTES("metric.type=\"storage.googleapis.com/storage/total_bytes\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),
 		GCS_REQ_COUNT("metric.type=\"storage.googleapis.com/api/request_count\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),

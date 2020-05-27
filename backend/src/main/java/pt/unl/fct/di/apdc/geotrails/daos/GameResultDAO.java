@@ -26,6 +26,6 @@ public class GameResultDAO {
 	private Long game;
 	
 	@Unindexed
-	private List<ResultDAO> results;
+	private List<Long> results;
 	
 }

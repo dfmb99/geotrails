@@ -1,9 +1,12 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
+import static java.util.Optional.of;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUESTION;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RESULT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.GAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
@@ -22,11 +25,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.GameDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.GameResultDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.repositories.GameRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.GameResultRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
@@ -39,6 +45,9 @@ public class GameService {
 
 	@Autowired
 	private GameRepository games;
+	
+	@Autowired
+	private GameResultRepository results;
 
 	@Transactional
 	public Optional<Void> addQuestion(QuestionDTO question) {
@@ -75,10 +84,13 @@ public class GameService {
 
 	public Optional<GameDAO> getGame(Long id) {
 		Optional<GameDAO> game = games.findById(id);
+		GameDAO g = game.get();
+		if(g.getGen().equals("diff"))
+			g = withQuestions(g);
 		if (!game.isPresent())
 			throw new NotFoundException(notFound(GAME, id));
 		log.info(got(GAME, id));
-		return game;
+		return of(g);
 	}
 
 	@Transactional
@@ -89,6 +101,20 @@ public class GameService {
 		return empty();
 	}
 
+	
+	@Transactional
+	public Optional<Void> addResult(GameResultDAO result) {
+		if(results.existsByOwnerAndGame(result.getOwner(), result.getGame())) 
+			throw new ConflictException(alreadyExists(RESULT, "game + owner", result.getGame()));
+		results.save(result);
+		log.info(created(RESULT, result.getId()));
+		return empty();
+	}
+	
+	
+	
+	
+	
 	@Async
 	public Future<Page<QuestionDAO>> findQuestions(String by, String value, Integer page, Integer size, String order) {
 		Pageable pageable = Utils.questionPage(page, by, size, order);

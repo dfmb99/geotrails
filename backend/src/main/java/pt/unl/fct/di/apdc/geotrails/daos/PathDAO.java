@@ -12,12 +12,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity(name = "path")
+@Entity(name = Constants.Sterotype.PATH)
 public class PathDAO implements DAO {
 
 	private static final long serialVersionUID = -5130568959390110367L;
@@ -30,7 +31,7 @@ public class PathDAO implements DAO {
 	@Unindexed
 	private String description;
 
-	private Double euclidean;
+	private Double euclidean, rating;
 
 	private Integer diff;
 
@@ -49,6 +50,7 @@ public class PathDAO implements DAO {
 	protected PathDAO(PathDTO path) {
 		this.owner = path.getOwner();
 		this.title = path.getTitle();
+		this.rating = path.getRating();
 		this.description = path.getDescription();
 		this.euclidean = path.getEuclidean();
 		this.diff = path.getDiff();

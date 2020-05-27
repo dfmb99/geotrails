@@ -1,7 +1,10 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.Future;
 import org.eclipse.collections.impl.map.mutable.UnifiedMap;
@@ -27,6 +30,11 @@ import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+import com.google.appengine.api.datastore.DatastoreService;
+import com.google.appengine.api.datastore.DatastoreServiceFactory;
+import com.google.appengine.api.datastore.Query;
+import com.google.appengine.api.datastore.Query.FilterOperator;
+import com.google.appengine.api.datastore.Entity;
 
 @Service
 @Slf4j
@@ -34,6 +42,8 @@ public class SystemService {
 
 	@Autowired
 	private LogRepository logs;
+
+	private DatastoreService datastore = DatastoreServiceFactory.getDatastoreService();
 
 	@Async
 	public Future<Page<LogDAO>> findLogs(String by, String value, Integer page, Integer size, String order) {
@@ -47,29 +57,29 @@ public class SystemService {
 		return null;
 	}
 
-	/**
-	 * Geo queries https://github.com/kungfoo/geohash-java/issues/29
-	 * 
-	 * 
-	 * https://github.com/GoogleCloudPlatform/java-docs-samples/tree/master/monitoring
-	 * https://cloud.google.com/monitoring/custom-metrics/creating-metrics
-	 * https://cloud.google.com/monitoring/custom-metrics/reading-metrics
-	 * https://cloud.google.com/monitoring/custom-metrics/browsing-metrics
-	 * https://cloud.google.com/monitoring/api/metrics_gcp#gcp-appengine
-	 */
-
-	public Object metrics(long start, String filter) {
+	public Object metrics(Long start, String filter) {
+		log.info(start.toString());
+		Stats stats = Stats.parse(filter);
+		if (stats.filter().equalsIgnoreCase("datastore")) {
+			Map<String, Object> result = new LinkedHashMap<>(12, 1f);
+			result.put("global", clean(datastore.prepare(new Query("__Stat_Total__")).asSingleEntity()));
+			ENTITIES.forEach(e -> {
+				Query q = new Query("__Stat_Kind__")
+						.setFilter(new Query.FilterPredicate("kind_name", FilterOperator.EQUAL, e));
+				try {
+					result.put(e, clean(datastore.prepare(q).asSingleEntity()));
+				} catch(NullPointerException ex) {
+					log.info(e + " is empty."); 
+				}
+			});
+			return result;
+		}
 		try (MetricServiceClient client = MetricServiceClient.create()) {
 			ProjectName name = ProjectName.of("geotrails");
-			TimeInterval interval = TimeInterval.newBuilder()
-					.setStartTime(Timestamps.fromMillis(start))
-					.setEndTime(Timestamps.fromMillis(System.currentTimeMillis()))
-					.build();
-			ListTimeSeriesRequest request = ListTimeSeriesRequest.newBuilder()
-					.setName(name.toString())
-					.setFilter(Stats.parse(filter).filter())
-					.setInterval(interval)
-					.build();
+			TimeInterval interval = TimeInterval.newBuilder().setStartTime(Timestamps.fromMillis(start))
+					.setEndTime(Timestamps.fromMillis(System.currentTimeMillis())).build();
+			ListTimeSeriesRequest request = ListTimeSeriesRequest.newBuilder().setName(name.toString())
+					.setFilter(stats.filter()).setInterval(interval).build();
 			ListTimeSeriesPagedResponse response = client.listTimeSeries(request);
 			return response.iterateAll();
 		} catch (IOException e) {
@@ -88,5 +98,19 @@ public class SystemService {
 		if ((boolean) props.get("update")) {
 			Utils.DURATION = (int) props.get("expiration");
 		}
+	}
+	
+	private static Map<String, Object> clean(Entity entity) {
+		Map<String, Object> result = entity.getProperties();
+		Map<String, Object> prop = new HashMap<>();
+		prop.put("indexes", result.get("builtin_index_bytes"));
+		prop.put("indexBytes", result.get("builtin_index_count"));
+		prop.put("compositeIndexes", result.get("composite_index_count"));
+		prop.put("compositeBytes", result.get("composite_index_bytes"));
+		prop.put("bytes", result.get("bytes"));
+		prop.put("entityBytes", result.get("entity_byters"));
+		prop.put("count", result.get("count"));
+		return prop;
+		
 	}
 }

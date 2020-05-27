@@ -20,8 +20,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+
+import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
 import pt.unl.fct.di.apdc.geotrails.services.PathService;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
@@ -48,10 +53,10 @@ public class PathController {
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<PathDAO> getPath(@PathVariable Long id, HttpServletRequest request,
+	public ResponseEntity<PathDTO> getPath(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(service.getPath(id));
+		return asResponse(new PathDTO(service.getPath(id)));
 	}
 
 	@DeleteMapping("/{id}")
@@ -60,13 +65,66 @@ public class PathController {
 		validate(request, response, END_USER);
 		return asResponse(service.deletePath(id));
 	}
+	
+	@PostMapping("/comment")
+	public ResponseEntity<Void> addComment(@RequestBody CommentDTO comment, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.addComment(CommentDAO.newInstance(comment)).get());
+	}
+	
+	@GetMapping("/comment/{id}")
+	public ResponseEntity<CommentDTO> getComment(@PathVariable Long id, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(new CommentDTO(service.getComment(id)));
+	}
+	
+	@DeleteMapping("/comment/{id}")
+	public ResponseEntity<Void> deleteComment(@PathVariable Long id, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.deleteComment(id));
+	}
+	
+	@PostMapping("/rating")
+	public ResponseEntity<Void> addRating(@RequestBody RatingDTO rating, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.addRating(RatingDAO.newInstance(rating)));
+	}
+	
+	@DeleteMapping("/rating/{id}")
+	public ResponseEntity<Void> deleteRating(@PathVariable Long id, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.deleteRating(id));
+	}
 
 	@GetMapping("/all")
-	public ResponseEntity<Page<PathDTO>> find(@RequestParam(defaultValue = "id") String by,
+	public ResponseEntity<Page<PathDTO>> findPaths(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(Utils.toPathDTO(service.find(by, decode(value), page, size, order).get()));
+		return asResponse(Utils.toPathDTO(service.findPaths(by, decode(value), page, size, order).get()));
+	}
+	
+	@GetMapping("/comment/all")
+	public ResponseEntity<Page<CommentDTO>> findComments(@RequestParam(defaultValue = "id") String by,
+			@RequestParam(defaultValue = "") String value, Integer page,
+			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
+			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(Utils.toCommentDTO(service.findComments(by, decode(value), page, size, order).get()));
+	}
+	
+	@GetMapping("/ratings/all")
+	public ResponseEntity<Page<RatingDTO>> findRatings(@RequestParam(defaultValue = "id") String by,
+			@RequestParam(defaultValue = "") String value, Integer page,
+			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
+			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(Utils.toRatingDTO(service.findRatings(by, decode(value), page, size, order).get()));
 	}
 }

@@ -11,6 +11,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
+
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -22,8 +23,10 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -31,20 +34,24 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RiskZoneDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.RiskZoneDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
@@ -64,10 +71,11 @@ public class Utils {
 	private static final List<String> users = Arrays.asList("username", "name", "role");
 	private static final List<String> logs = Arrays.asList("key", "username");
 	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
-	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean");
+	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean", "rating");
 	private static final List<String> risk = Arrays.asList("id", "location");
 	private static final List<String> questions = Arrays.asList("id", "diff", "random");
 	private static final List<String> games = Arrays.asList("id", "owner", "name");
+	private static final List<String> ratings = Arrays.asList("id", "owner", "path");
 
 	/**
 	 * Geo hash
@@ -186,6 +194,12 @@ public class Utils {
 		page.get().forEach((obj) -> dtos.add(new RiskZoneDTO(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
+	
+	public static Page<RatingDTO> toRatingDTO(Page<RatingDAO> page) {
+		List<RatingDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(new RatingDTO(obj)));
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+	}
 
 	/**
 	 * Google Cloud Language
@@ -233,6 +247,10 @@ public class Utils {
 	
 	public static Pageable gamesPage(Integer page, String by, Integer size, String order) {
 		return verifyPage(games, by, page, size, order);
+	}
+	
+	public static Pageable ratingsPage(Integer page, String by, Integer size, String order) {
+		return verifyPage(ratings, by, page, size, order);
 	}
 
 	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order) {

@@ -14,9 +14,9 @@ public class PathDTO {
 	
 	private Long id;
 	private String owner, title, description;
-	private Double euclidean;
+	private Double euclidean, rating;
 	private Integer diff;
-	private List<String> topics;
+	private List<String> topics, photos;
 	private List<LatLng> points;
 	
 	public PathDTO(PathDAO path) {
@@ -24,6 +24,8 @@ public class PathDTO {
 		this.owner = path.getOwner();
 		this.description = path.getDescription();
 		this.title = path.getTitle();
+		this.rating = path.getRating();
+		this.photos = path.getPhotos();
 		this.diff = path.getDiff();
 		this.topics = path.getTopics();
 		this.points = path.getPoints();
