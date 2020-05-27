@@ -44,6 +44,15 @@ public class Activity_Login extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+
+        if(actualUser != ""){
+            Intent myIntent = new Intent(this, MainPage_Activity.class);
+            startActivity(myIntent);
+        }
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
         eventListeners();
@@ -93,7 +102,6 @@ public class Activity_Login extends AppCompatActivity {
             }
         });
 
-
         final Button loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
@@ -106,7 +114,7 @@ public class Activity_Login extends AppCompatActivity {
 
                 EditText user = findViewById(R.id.userBox);
                 EditText pwd = findViewById(R.id.pwdBox);
-                String username = user.getText().toString();
+                String username = user.getText().toString().trim();
                 String password = pwd.getText().toString();
                 LoginUtil loginData = new LoginUtil(username, password);
 
