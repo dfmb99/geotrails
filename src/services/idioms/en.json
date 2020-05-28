@@ -247,7 +247,7 @@
     },
     "genStats": {
         "entity": "Entity",
-        "bytes": "Size",
+        "bytes": "Total Size",
         "compIndexes": "Composite Indexes",
         "compBytes": "Composite index size",
         "indexes": "Indexes",

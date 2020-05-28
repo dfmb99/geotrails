@@ -77,12 +77,8 @@ export interface AllUsersOrder {
     order: string
 }
 
-export interface Datastore {
-    key: string
-    details: DatastoreEntity
-}
-
-export interface DatastoreEntity {
+export interface DatastoreDetails {
+    kind: string
     bytes: number
     compositeBytes: number
     compositeIndexes: number

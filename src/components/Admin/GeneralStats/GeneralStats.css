@@ -21,6 +21,11 @@
     font-size: large;
 }
 
+.gen-stats-wrapper .panel-wrapper .panel-type-wrapper .stats-text-wrapper {
+    color: #3e8e41;
+    font-weight: bold;
+}
+
 .gen-stats-wrapper .panel-wrapper > * > * {
     margin: 2vh auto;
 }
@@ -29,24 +34,20 @@
     width: 15vh;
     height: 15vh;
     background-color: white;
+    cursor: pointer;
+}
+
+.gen-stats-wrapper .panel-wrapper .panel-avatar-wrapper > * {
+    background-color: white;
+    color: #3e8e41;
+    height: 80%;
+    width: 80%
+}
+
+.gen-stats-wrapper .panel-wrapper .panel-avatar-wrapper > *:hover {
+    color: #58c85b;
 }
 
 .gen-stats-wrapper .display-wrapper {
     width: 80%;
-}
-
-.gen-stats-wrapper .display-wrapper .stats-content-wrapper {
-    width: 95%;
-    margin: 2vh auto;
-    overflow-x: auto;
-}
-
-.gen-stats-wrapper .display-wrapper .stats-content-wrapper .stats-firstRow-wrapper {
-    background-color: #3e8e41;
-}
-
-.gen-stats-wrapper .display-wrapper .stats-content-wrapper .stats-firstRow-wrapper > * {
-    color: white;
-    font-weight: bold;
-    outline: none;
 }

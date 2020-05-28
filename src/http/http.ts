@@ -278,9 +278,12 @@ export async function delPath(auth: string, id: number, idioms: string) {
     }
 }
 
-export async function stats(auth: string, kind: string, idioms: string) {
+export async function stats(auth: string, kind: string, idioms: string, from?: number) {
     try {
-        const result = axios.get(server + 'system/metrics/' + kind, requestHeaders(auth, idioms))
+        let path = server + 'system/metrics/' + kind
+        if(from !== undefined)
+            path += '?start=' + from
+        const result = axios.get(path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
