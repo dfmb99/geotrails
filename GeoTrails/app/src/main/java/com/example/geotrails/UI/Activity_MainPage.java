@@ -37,7 +37,7 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.Collections;
 
-public class MainPage_Activity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
+public class Activity_MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     FusedLocationProviderClient mFusedLocationProviderClient;
     private DrawerLayout drawer;
     private Menu action;
@@ -56,7 +56,7 @@ public class MainPage_Activity extends AppCompatActivity implements NavigationVi
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
 
-        SharedPreferences sharedPref = MainPage_Activity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
         View headerView = navigationView.getHeaderView(0);
         TextView navUsername = headerView.findViewById(R.id.header_username);
@@ -85,8 +85,17 @@ public class MainPage_Activity extends AppCompatActivity implements NavigationVi
             case R.id.nav_account:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_EditProfile()).commit();
                 break;
+            case R.id.daily_trail:
+                break;
+            case R.id.metereologia:
+                break;
             case R.id.nav_directions:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MyTrails()).commit();
+                break;
+            case R.id.game_button:
+                break;
+            case R.id.emergency_numbers:
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Emergency()).commit();
                 break;
             case R.id.nav_logout:
                 doLogOut();
@@ -108,7 +117,7 @@ public class MainPage_Activity extends AppCompatActivity implements NavigationVi
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void doLogOut() {
-        SharedPreferences sharedPref = MainPage_Activity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
         String retrievedToken = sharedPref.getString("TOKEN", "");
 
@@ -125,17 +134,17 @@ public class MainPage_Activity extends AppCompatActivity implements NavigationVi
 
             if (r.getStatusCode().value() == 200) {
 
-                SharedPreferences preferences = MainPage_Activity.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                SharedPreferences preferences = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 preferences.edit().clear().commit();
 
-                Toast.makeText(MainPage_Activity.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
+                Toast.makeText(Activity_MainPage.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
 
                 Intent myIntent = new Intent(this, Activity_Login.class);
                 startActivity(myIntent);
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(MainPage_Activity.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(Activity_MainPage.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
 
         } catch (Exception e) {

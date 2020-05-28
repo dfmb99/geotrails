@@ -37,9 +37,7 @@ import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
 
 
-import org.apache.http.HttpEntity;
 import org.apache.http.entity.mime.HttpMultipartMode;
-import org.apache.http.entity.mime.MultipartEntity;
 import org.apache.http.entity.mime.MultipartEntityBuilder;
 import org.apache.http.entity.mime.content.FileBody;
 import org.springframework.core.io.FileSystemResource;
@@ -51,7 +49,6 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
 import java.io.File;
-import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Collections;
@@ -232,7 +229,7 @@ public class Fragment_EditProfile extends Fragment {
 
                         Toast.makeText(getContext(), String.format("Successfully deleted account"), Toast.LENGTH_SHORT).show();
 
-                        Intent myIntent = new Intent(v.getContext(), MainPage_Activity.class);
+                        Intent myIntent = new Intent(v.getContext(), Activity_MainPage.class);
                         startActivityForResult(myIntent, 0);
 
                     } else {

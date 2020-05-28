@@ -36,7 +36,7 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.gson.Gson;
 
-public class TrailDetails_Activity extends AppCompatActivity implements OnMapReadyCallback {
+public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback {
 
     private static final String LOG_TAG = "MAP";
     private static final int DEFAULT_ZOOM = 14;
