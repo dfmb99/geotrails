@@ -23,7 +23,7 @@ import {
     DialogContentText,
     DialogTitle,
     List,
-    ListItem, Paper
+    ListItem
 } from "@material-ui/core";
 import {connect} from "react-redux";
 import {MdAccountBox} from "react-icons/md";
@@ -175,7 +175,7 @@ const Profile: FC<IProps> = (props) => {
     const logout = () => {
         logoutUser(props.token, props.idiom.idiom).then(
             response => {
-                props.setFeedback({isOpen: true, type: "success", message: props.idiom.profile.deleted})
+                props.setFeedback({isOpen: true, type: "success", message: props.idiom.profile.retHome})
                 //setSnackbar({...snackbar, isOpen: true, type: "success", message: "success"})
                 localStorage.clear()
                 props.logout()
