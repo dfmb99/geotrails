@@ -57,11 +57,13 @@ const Paths: FC<IProps> = (props) => {
     }
 
     const handleSearch = () => {
+        if(search !== '' && search !== undefined)
         getPaths(props.token, 'title', search, 'owner', props.idiom.idiom).then(
             response => {
                 setPaths(response.data.content)
             }
         )
+        else seeAll()
     }
     const handleButton = (id: number) => {
         props.history.push(GeneralServices.paths.map + "/" + id)
@@ -127,8 +129,9 @@ const Paths: FC<IProps> = (props) => {
 
             {paths.map((p: Path, index: number) => (
                 <div className='card-wrapper'>
-                <Card className='root'>
+                <Card className='root' >
                 <CardHeader
+
                       avatar={
                              <Avatar aria-label="recipe" className='avatar' style={{'backgroundColor':"#3e8e41"}}>
                                  {p.owner.charAt(0)}
@@ -156,14 +159,22 @@ const Paths: FC<IProps> = (props) => {
                           />
                     }
                 <CardContent className='content-wrapper'>
-                <Typography variant="body2" color="textPrimary" component="p" style = {{"width":"90%"}}>
+                <Typography variant="body2" color="textPrimary" component="p">
                     <b>{props.idiom.path.distance}: </b> ?<p></p>
                     <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p></p>
                     <b>{props.idiom.path.topics}: </b>
                     {p.topics.map((t: string) => (
                     <span>{t}, </span>
                     ))}<p></p>
-                    <IconButton
+
+                    <Collapse   in={expanded.expand && expanded.title === p.title} timeout="auto" unmountOnExit>
+                        <CardContent>
+                            <Typography variant="body2" color="textSecondary" paragraph
+                                        style={{"textAlign": "justify"}}>{p.description}</Typography>
+                        </CardContent>
+                    </Collapse>
+
+                    <IconButton style={{"marginTop":"-20px"}}
                         onClick={() => handleExpandClick(p.title)}
                         aria-expanded={expanded.expand}
                         aria-label="show more">
@@ -176,12 +187,9 @@ const Paths: FC<IProps> = (props) => {
                 </Typography>
 
                 </CardContent>
-                    <Collapse in={expanded.expand && expanded.title === p.title} timeout="auto" unmountOnExit>
-                        <CardContent>
-                            <Typography paragraph>{p.description}</Typography>
-                        </CardContent>
-                    </Collapse>
-                <CardActions disableSpacing>
+
+
+                <CardActions disableSpacing className='action-wrapper'>
                     <div className='paths-buttons-wrapper'>
                         <Button className='go-button-wrapper'
                                 onClick={() => handleButton(p.id)}><MdExplore className='icon-button'/>
