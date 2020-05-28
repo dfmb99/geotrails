@@ -4,13 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lightGreen">
+    android:background="@color/white">
 
     <ImageView
         android:id="@+id/imageView3"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:layout_marginTop="100dp"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="80dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -23,6 +23,7 @@
         android:layout_marginTop="40dp"
         android:text="Número de Emergência Nacional"
         android:textSize="20dp"
+        android:textColor="@color/geoTrailsColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imageView3" />
@@ -33,6 +34,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
+        android:textStyle="bold"
+        android:textColor="@color/geoTrailsColor"
         android:text="112"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -45,6 +48,7 @@
         android:layout_marginTop="80dp"
         android:text="Saúde 24 "
         android:textSize="20dp"
+        android:textColor="@color/geoTrailsColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/emergenciaNacional" />
@@ -54,8 +58,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:text="808242424"
+        android:text="808 24 24 24"
         android:textSize="20dp"
+        android:textStyle="bold"
+        android:textColor="@color/geoTrailsColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView6" />
@@ -67,6 +73,7 @@
         android:layout_marginTop="80dp"
         android:text="SOS Incêndios"
         android:textSize="20dp"
+        android:textColor="@color/geoTrailsColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/saudeVQ" />
@@ -79,6 +86,8 @@
         android:layout_marginBottom="148dp"
         android:text="117"
         android:textSize="20dp"
+        android:textStyle="bold"
+        android:textColor="@color/geoTrailsColor"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
