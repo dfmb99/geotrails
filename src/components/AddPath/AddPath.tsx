@@ -68,7 +68,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const handleClick = (event: any) => {
         if (id === undefined) {
-            if (path.points.length < 6) {
+            if (path.points.length < 51) {
                 setPath({
                     ...path,
                     points: [...path.points, new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())]
@@ -259,6 +259,9 @@ const AddPath: FC<IProps> = (props) => {
                 : null
             }
         </div>
+            <div>
+
+            </div>
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar} />
         </div>
     );
