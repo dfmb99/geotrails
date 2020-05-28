@@ -249,5 +249,14 @@
         "expire": "O seu email expirou ",
         "text": "Links dos emails tem 12 horas de validade. Por favor, solicite um novo!",
         "send": "Reenviar email"
+    },
+    "genStats": {
+        "entity": "Entidade",
+        "bytes": "Tamanho",
+        "compIndexes": "Índices compostos",
+        "compBytes": "Tamanho de índices compostos",
+        "indexes": "Índices",
+        "indexBytes": "Tamanho de índices",
+        "count": "Número de entidades"
     }
 }

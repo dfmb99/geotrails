@@ -9,11 +9,13 @@ import Logotipo from "../../assets/Logotipo.svg"
 import {
     Avatar,
     Button,
-    Card, CardActions,
+    Card,
+    CardActions,
     CardContent,
     CardHeader,
-    CardMedia, Collapse,
-    IconButton, TablePagination, TableRow,
+    CardMedia,
+    Collapse,
+    IconButton,
     TextField,
     Typography
 } from "@material-ui/core";
@@ -24,12 +26,12 @@ interface IProps extends RouteComponentProps<any>, StateProps {
 
 export interface ICard {
     expand: boolean
-    title:string
+    title: string
 }
 
 export interface IDiff {
     dif: string
-    title:string
+    title: string
 }
 
 const Paths: FC<IProps> = (props) => {
@@ -51,7 +53,6 @@ const Paths: FC<IProps> = (props) => {
                 }
             )
     }, [props.token])
-
 
 
     const handleTextfield = (event: any) => {
@@ -105,9 +106,9 @@ const Paths: FC<IProps> = (props) => {
         )
     }
 
-        const handleExpandClick = (t:string) => {
-            setExpanded({expand:!expanded.expand, title:t});
-        };
+    const handleExpandClick = (t: string) => {
+        setExpanded({expand: !expanded.expand, title: t});
+    };
 
 
     const getDiff = (diff: number) => {
@@ -187,7 +188,11 @@ const Paths: FC<IProps> = (props) => {
                         {expanded.expand && expanded.title === p.title ?
                             <MdExpandLess />
                             :
-                            <MdExpandMore />
+                            <CardMedia
+                                className='media'
+                                image={Logotipo}
+                                title={p.title}
+                            />
                         }
                     </IconButton>
                 </div>
