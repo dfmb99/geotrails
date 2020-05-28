@@ -5,7 +5,7 @@ import {CSSProperties} from '@material-ui/styles';
 import {Drawer, IconButton, List, ListItem, ListItemIcon} from '@material-ui/core';
 import './Sidenav.css'
 import {MdMenu, MdAccountCircle, MdExplore, MdSecurity} from "react-icons/md";
-import {FaHome, FaTools} from 'react-icons/fa'
+import {FaHome, FaTools,FaGamepad} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
 import GeneralServices from './../../../services/GeneralServices.json'
 import {RiAdminLine} from "react-icons/all";
@@ -66,16 +66,29 @@ const Sidenav: FC<IProps> = (props) => {
                             </ListItem>
                         </div><p/>
 
-                        {props.role == 3 ?
+                        {props.role <=2 ?
+                            <>
+                                <div className='menu-navlink'>
+                                    <ListItem button onClick={() => goto('/')}>
+                                        <ListItemIcon className='menu-link-icon'><FaGamepad/></ListItemIcon>
+                                        <span className='menu-link-text'>Quem Quer Ser Geólogo</span>
+                                    </ListItem>
+                                </div><p/>
+                            </>
+                            : null }
+
+                        {props.role >= 3 ?
+                            <>
                             <div className='menu-navlink'>
                                 <ListItem button onClick={() => goto('/backoffice')}>
                                     <ListItemIcon className='menu-link-icon'><FaTools/></ListItemIcon>
                                     <span className='menu-link-text'>{props.idiom.sidenav.backoffice}</span>
                                 </ListItem>
-                            </div>
-                             : null }                                                      
+                            </div><p/>
+                            </>
+                             : null }
 
-                        {props.role == 4 ?
+                        {props.role >= 4 ?
                         <div className='menu-navlink' >
                             <ListItem button onClick={() => goto('/Admin')}>
                                 <ListItemIcon className='menu-link-icon'><MdSecurity/></ListItemIcon>

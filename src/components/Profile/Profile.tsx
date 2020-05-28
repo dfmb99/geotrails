@@ -98,8 +98,7 @@ const Profile: FC<IProps> = (props) => {
     })
 
     const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
-        open: false,
-        timeout: 3000,
+        isOpen: false,
         type: "success",
         message: ''
     })
@@ -121,21 +120,9 @@ const Profile: FC<IProps> = (props) => {
 
     const snackbarCallbackFunction = useCallback(
         () => {
-            setSnackbar({...snackbar, open: false})
+            setSnackbar({...snackbar, isOpen: false})
         }, [snackbar]
     )
-
-    const retToHome = () => {
-        setDeletedInfo(false)
-        setIsTimeout(false)
-        setPassChange(false)
-        setNewPassword({username:'', pwd: '', old: ''})
-        setFeedback({old: '',pwd: ' ', confirm: ' ', mail: ' '})
-        setPassFocus({old: false, pwd: false, confirm: false})
-        setPassValid({old: false, pwd: false, confirm: false})
-        props.history.push('/')
-    }
-
 
     useEffect(() => {
         if (props.token !== '')
@@ -188,7 +175,8 @@ const Profile: FC<IProps> = (props) => {
     const logout = () => {
         logoutUser(props.token, props.idiom.idiom).then(
             response => {
-                setSnackbar({...snackbar, open: true, type: "success", message: "success"})
+                props.setFeedback({isOpen: true, type: "success", message: props.idiom.profile.deleted})
+                //setSnackbar({...snackbar, isOpen: true, type: "success", message: "success"})
                 localStorage.clear()
                 props.logout()
                 props.history.push('/')
@@ -197,7 +185,7 @@ const Profile: FC<IProps> = (props) => {
                 localStorage.clear()
                 props.logout()
                 props.history.push('/')
-                setSnackbar({...snackbar, open: true, type: "warning", message: "Sessão expirada"})
+                setSnackbar({...snackbar, isOpen: true, type: "warning", message: "Sessão expirada"})
             }
         )
     }
@@ -211,7 +199,7 @@ const Profile: FC<IProps> = (props) => {
         if (props.token !== '')
             deleteUser(props.token, props.user, props.idiom.idiom).then(
                 response => {
-                    setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.profile.deleted})
+                    setSnackbar({...snackbar, isOpen: true, type: "success", message: props.idiom.profile.deleted})
                     setDeletedInfo(true)
                     localStorage.clear()
                     props.logout()
@@ -227,7 +215,7 @@ const Profile: FC<IProps> = (props) => {
             updateUser(props.token, user, props.idiom.idiom).then(
                 response => {
                     setUser(response.data)
-                    setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.profile.edited})
+                    setSnackbar({...snackbar, isOpen: true, type: "success", message: props.idiom.profile.edited})
                 }
             )
     }
@@ -278,11 +266,11 @@ const Profile: FC<IProps> = (props) => {
         if (feedback && props.token !== '') {
             setPassword(props.token, newPassword, props.idiom.idiom).then(
                 response => {
-                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                    setSnackbar({...snackbar, type: "success", isOpen: true, message: props.idiom.profile.changed})
                 },
                 err => {
                     if (err.status === 403)
-                        setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.profile.wrongpwd})
+                        setSnackbar({...snackbar, type: "error", isOpen: true, message: props.idiom.profile.wrongpwd})
                 }
             )
         }
@@ -302,13 +290,11 @@ const Profile: FC<IProps> = (props) => {
     const changePic = (event: any) => {
         const data = new FormData()
         data.append('file', event.target.files[0])
-        console.log(data)
         if (props.token !== '')
             setProfilePic(props.token, props.user, data, props.idiom.idiom).then(
                 response => {
-                    console.log(response.data)
                     setUser({...user, photo: response.data})
-                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                    setSnackbar({...snackbar, type: "success", isOpen: true, message: props.idiom.profile.changed})
                     setNewPic(false)
                     window.location.reload()
                 },
@@ -322,11 +308,11 @@ const Profile: FC<IProps> = (props) => {
             deleteProfilePic(props.token, props.user, props.idiom.idiom).then(
                 response => {
                     setUser({...user, photo: ''})
-                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                    setSnackbar({...snackbar, type: "success", isOpen: true, message: props.idiom.profile.changed})
                     setNewPic(false)
                 },
                 err => {
-                    setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.profile.error})
+                    setSnackbar({...snackbar, type: "error", isOpen: true, message: props.idiom.profile.error})
                 })
     }
 
@@ -354,10 +340,10 @@ const Profile: FC<IProps> = (props) => {
             setMail({email:updateMail.validMail, username: props.user })
             updateEmail(props.token, mail, props.idiom.idiom).then(
                 response => {
-                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.profile.changed})
+                    setSnackbar({...snackbar, type: "success", isOpen: true, message: props.idiom.profile.changed})
                 },
                 err => {
-                    setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.profile.error})
+                    setSnackbar({...snackbar, type: "error", isOpen: true, message: props.idiom.profile.error})
                 }
             )
     // reset
@@ -370,8 +356,6 @@ const Profile: FC<IProps> = (props) => {
         setSureDialog(true)
         setUpdateMail({...updateMail, open:false})
     }
-
-
 
     return (
         <div className='my-profile-wrapper'>

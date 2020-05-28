@@ -1,7 +1,11 @@
 .paths-wrapper {
     width: 80%;
     margin: 2vh auto;
+    align-items: center;
+    align-content: center;
+    place-content: center;
 }
+
 
 .paths-wrapper .welcome-wrapper {
     margin: 5vh 0;
@@ -31,7 +35,7 @@
 }
 
 .paths-wrapper .paths-input-wrapper .button-input-wrapper {
-    width: 22%;
+    width: 15%;
     color: white;
     background-color: #3e8e41;
     user-select: none;
@@ -42,60 +46,84 @@
     background-color: #58c85b;
 }
 
-.paths-wrapper .path-details-wrapper {
-    border: 1px solid #3e8e41;
-    border-radius: 8px;
-    margin: 4vh 0;
+.root {
+    margin-top: 4vh;
+    width: 300px;
+}
+@media(min-width:768px) {
+    .root > * {
+        font-family: "Times New Roman", Times, serif;
+        display: inline-flex;
+        display: -webkit-inline-flex;
+        display: -moz-inline-block;
+        display: -ms-inline-flexbox;
+        -ms-flex-direction: row;
+        -webkit-flex-direction: row;
+        flex-direction: row;
+        justify-content: space-evenly;
+    }
 }
 
-.paths-wrapper .path-details-wrapper .path-flex-wrapper {
-    display: flex;
-    display: -webkit-flex;
-    display: -moz-flex;
-    display: -ms-flexbox;
+.media {
+    height: 0;
+    padding-top: 56.25%;
+}
+
+.content-wrapper{
+    text-align: center;
+    width: 100%;
+    background-color: transparent;
+
+}
+.action-wrapper{
+    margin-top: -20px;
+    background-color: transparent;
+}
+
+.paths-wrapper.card-wrapper.root.avatar{
+    background-color: #3e8e41;
+}
+
+.paths-buttons-wrapper {
+    width: 100%;
+}
+
+.paths-buttons-wrapper>* {
+    width: 50%;
+    text-align: center;
+}
+
+.icon-button{
+    transform: scale(1.7);
+    margin-right: 1vw;
+
+}
+
+@media(min-width:768px) {
+    .paths-wrapper.card-wrapper{
+    width:30%;
+    float:left;
+    margin:10px;
+    display: inline-block;
+    display:inline-flex;
+    display: -webkit-inline-flex;
+    display: -moz-inline-block;
+    display: -ms-inline-flexbox;
     -ms-flex-direction: row;
     -webkit-flex-direction: row;
-    flex-direction: row;
-    justify-content: space-between;
+
+
+
+    }
+ }
+.card-wrapper{
+    margin:10px;
+    display: inline-block;
+    display: -webkit-inline-flex;
+    display: -moz-inline-block;
+    display: -ms-inline-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
 }
 
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .first-line-wrapper {
-    width: 84%;
-    margin: 2vh;
-}
 
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .first-line-wrapper .path-details-p {
-    font-size: large;
-    font-weight: bold;
-    color: #3e8e41;
-}
-
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .first-line-wrapper .path-details-p-text {
-    font-size: large;
-}
-
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .go-button-wrapper {
-    width: 12%;
-    margin: 1vh;
-    background-color: #3e8e41;
-    user-select: none;
-    outline: none;
-    color: white;
-}
-.paths-wrapper .path-details-wrapper .path-flex-wrapper .go-button-wrapper:hover {
-    background-color: #58c85b;
-}
-
-.paths-wrapper .path-details-wrapper .details-wrapper {
-    margin: -2vh 2vh 2vh 2vh;
-}
-
-.paths-wrapper .path-details-wrapper .details-wrapper .details-wrapper-title {
-    font-size: large;
-    font-weight: bold;
-    color: #3e8e41;
-}
-
-.paths-wrapper .path-details-wrapper .details-wrapper .details-wrapper-text {
-    font-size: large;
-}

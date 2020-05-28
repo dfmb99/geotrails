@@ -1,15 +1,17 @@
 import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
 import './Header.css'
 import {
-    Button, ClickAwayListener,
+    Button,
     Dialog,
     DialogActions,
     DialogContent,
-    DialogTitle, Grow, Menu, MenuItem, Paper, Popper, Select,
-    TextField, Tooltip
+    DialogTitle,
+    MenuItem,
+    Select,
+    TextField
 } from "@material-ui/core";
 import {RouteComponentProps, withRouter} from "react-router";
-import AutoSnackbar, {AutoSnackbarProps} from "../../utils/AutoSnackbar";
+import AutoSnackbar from "../../utils/AutoSnackbar";
 import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import jwt_decode from 'jwt-decode';
 import Login from "./Login/Login";
@@ -25,11 +27,6 @@ import {resetPassword} from "../../http/http";
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
 
-export interface IIdiom {
-    id: string
-    open: boolean
-}
-
 function usePrevious(value: any) {
     const ref = useRef()
     useEffect(() => {
@@ -39,23 +36,13 @@ function usePrevious(value: any) {
 }
 
 const Header: FC<IProps> = (props) => {
-    let langMenuRef = React.useRef<any | null>(null);
 
-    const [idiom, setIdiom] = useState<IIdiom>({id:'pt', open:false});
     const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
     const [forgot, setForgot] = useState<boolean>(false)
     const [username, setUsername] = useState<string>('')
-    const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
-        open: false,
-        timeout: 3000,
-        type: "success",
-        message: ''
-    })
     const prev = usePrevious(props.isLogged)
-
-
 
     useEffect(() => {
         if (props.location.pathname !== GeneralServices.paths.home) {
@@ -84,12 +71,12 @@ const Header: FC<IProps> = (props) => {
 
     const registerCallbackFunction = useCallback(
         (callbackInfo: any) => {
-                if(callbackInfo === "done")
-                    setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.regSuccess})
-                else if (callbackInfo === "409")
-                    setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.exists})
-                else if (callbackInfo === "400")
-                    setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notFilled})
+            if (callbackInfo === "done")
+                props.setFeedback({isOpen: true, type: "success", message: props.idiom.header.regSuccess})
+            else if (callbackInfo === "409")
+                props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.exists})
+             else if (callbackInfo === "400")
+                 props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})
             setOpenRegister(false)
         }, []
     )
@@ -100,8 +87,8 @@ const Header: FC<IProps> = (props) => {
 
     const snackbarCallbackFunction = useCallback(
         () => {
-            setSnackbar({...snackbar, open: false})
-        }, [snackbar]
+            props.resetFeedback()
+        }, [props.resetFeedback]
     )
 
     const showSideNav = () => {
@@ -133,13 +120,13 @@ const Header: FC<IProps> = (props) => {
                         localStorage.setItem("token", callbackInfo)
                         localStorage.setItem("user", parsedToken.username)
                         localStorage.setItem("role", parsedToken.role)
-                        setSnackbar({...snackbar, open: true, type: "success", message: props.idiom.header.loggedIn})
+                        props.setFeedback({isOpen: true, type: "success", message: props.idiom.header.loggedIn})
                     } else if (callbackInfo === "400") {
-                        setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notFilled})
+                        props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})
                     } else if (callbackInfo === "403") {
-                        setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.wrongPassword})
+                        props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.wrongPassword})
                     } else if (callbackInfo === "404") {
-                        setSnackbar({...snackbar, open: true, type: "error", message: props.idiom.header.notExists})
+                        props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notExists})
                     }
                 } else {
                     setOpenLogin(false)
@@ -156,7 +143,7 @@ const Header: FC<IProps> = (props) => {
         if (!didntForget) {
             resetPassword(username).then(
                 response => {
-                    setSnackbar({...snackbar, open: true, type: "info", message: props.idiom.header.mailSent})
+                    props.setFeedback({isOpen: true, type: "info", message: props.idiom.header.mailSent})
                 },
                 err => {
                     alert(err.code)
@@ -168,7 +155,7 @@ const Header: FC<IProps> = (props) => {
     }
 
     const idiomHandler = (event: any) => {
-       props.setIdiom(changeIdiom(event.target.value));
+        props.setIdiom(changeIdiom(event.target.value));
 
     }
 
@@ -178,7 +165,7 @@ const Header: FC<IProps> = (props) => {
                 <div className='sidenav'>
                     <MdMenu onClick={showSideNav} style={{'cursor': 'pointer'}}></MdMenu>
                 </div>
-                <img  className='logo' src={Logotipo}/>
+                <img className='logo' src={Logotipo}/>
 
                 <div className='header-text'
                      onClick={() => home(GeneralServices.paths.home)}>{props.idiom.header.title}
@@ -201,13 +188,11 @@ const Header: FC<IProps> = (props) => {
                         <Button onClick={registerHandler}>{props.idiom.header.register}</Button>
                     </div>
                 }
-
             </header>
             <Login opened={openLogin} callback={loginCallbackFunction}/>
             <Register opened={openRegister} callback={registerCallbackFunction}/>
-            <AutoSnackbar {...snackbar} callback={snackbarCallbackFunction}/>
-            <Sidenav history={props.history} location={props.location} match={props.match}
-                     callback={sidenavCallbackFunction} open={openSide}/>
+            <AutoSnackbar {...props.feedback} callback={snackbarCallbackFunction}/>
+            <Sidenav callback={sidenavCallbackFunction} open={openSide} {...props}/>
             <Dialog open={forgot} onClose={() => didntForget(true)}>
                 <DialogTitle>{props.idiom.header.forgotEmail}</DialogTitle>
                 <DialogContent>

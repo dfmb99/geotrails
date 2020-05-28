@@ -5,6 +5,9 @@ import {LoginForm} from "../../../http/httpTypes";
 import {loginUser} from "../../../http/http";
 import "./Login.css";
 import {Button, Form, Modal} from 'react-bootstrap';
+import {GoogleLogin} from 'react-google-login'
+import FacebookLogin from 'react-facebook-login'
+import {FaFacebook, FcGoogle} from "react-icons/all";
 
 interface IProps extends IdiomProps {
     opened: boolean
@@ -79,6 +82,15 @@ const Login: FC<IProps> = (props) => {
         if (event.key === 'Enter' && validForm.username !== '' && validForm.password !== '')
             submit()
     }
+
+    const responseGoogle = (response: any) => {
+        console.log(response)
+    }
+
+    const responseFacebook = (response: any) => {
+        console.log(response)
+    }
+
     return (
         <Modal show={open} onHide={() => close(false)}
                onKeyPress={(event: any) => onKeyPress(event)}>
@@ -105,6 +117,23 @@ const Login: FC<IProps> = (props) => {
                 </div>
             </Modal.Body>
             <Modal.Footer>
+                <GoogleLogin
+                    clientId="280810228711-f441idkt4e9up19ghtkp2lii6l4k7525.apps.googleusercontent.com"
+                    render={renderProps => (
+                        <FcGoogle onClick={renderProps.onClick} style={{backgroundColor: 'white', cursor: 'pointer', width: '8vh', height: '8vh'}}/>
+                    )}
+                    onSuccess={responseGoogle}
+                    onFailure={responseGoogle}
+                    cookiePolicy={'single_host_origin'}
+                />
+                <FacebookLogin
+                    textButton={''}
+                    appId="273837627136329"
+                    fields="name,email,picture"
+                    callback={responseFacebook}
+                    buttonStyle={{backgroundColor: 'white', border: 'none'}}
+                    icon={<FaFacebook style={{color: '#3B5998', cursor: 'pointer', width: '7vh', height: '7vh'}}/>}
+                />
                 <div className='login-buttons-wrapper'>
                     <Button type="submit" onClick={submit}>
                         {props.idiom.login.login}

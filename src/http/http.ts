@@ -41,8 +41,6 @@ export async function loginUser(data: LoginForm, idioms: string) {
 export async function getUser(auth: string, user: string, idioms: string) {
     try {
         const user64 = base64url.encode(user)
-        console.log(user64)
-        console.log(auth)
         const result = await axios.get(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result
     } catch (err) {
@@ -165,6 +163,16 @@ export async function getLogs(auth: string, page: number, elements: number, valu
             path = path + '&order=' + value.order;
 
         const result = axios.get(server + 'system/logs?' + path, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function resetEmail(name: string) {
+    try {
+        const base64 = base64url.encode(name)
+        const result = axios.put(server + 'user/email/' + name, null, requestHeaders(null, 'pt'))
         return result
     } catch (err) {
         throw err.response

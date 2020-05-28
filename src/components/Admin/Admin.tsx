@@ -1,16 +1,16 @@
 import React, {CSSProperties, FC, useState} from 'react';
 import {RouteComponentProps} from "react-router";
-import {IdiomProps, idiomToProps} from "../../store/appStore";
+import {feedbackToProps, IdiomFeedbackProps, idiomToProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import {Tab, Tabs, Typography} from "@material-ui/core";
 import GeneralStats from "./GeneralStats/GeneralStats";
 import {IoMdStats, TiDocument, FaUsersCog, AiFillProfile} from "react-icons/all";
 import './Admin.css'
-import Endpoints from "./Endpoints/Endpoints";
 import AllLogs from "./AllLogs/AllLogs";
 import AllUsers from "./AllUsers/AllUsers";
+import Docs from "./Docs/Docs";
 
-interface IProps extends RouteComponentProps<any>, IdiomProps {
+interface IProps extends RouteComponentProps<any>, IdiomFeedbackProps {
 
 }
 
@@ -45,10 +45,10 @@ const Admin: FC<IProps> = (props) => {
         return (
             <Typography component='div' role='tabpanel' aria-labelledby={`scrollable-prevent-tab-${index}`}
                         id={`scrollable-prevent-tabpanel-${index}`} hidden={value !== index} {...other}>
-                {index === 0 ? <GeneralStats/> : null}
+                {index === 0 ? <GeneralStats /> : null}
                 {index === 1 ? <AllUsers {...props}/> : null}
                 {index === 2 ? <AllLogs {...props}/> : null}
-                {index === 3 ? <Endpoints {...props}/> : null}
+                {index === 3 ? <Docs {...props}/> : null}
             </Typography>
         )
     }
@@ -78,4 +78,4 @@ const Admin: FC<IProps> = (props) => {
     );
 }
 
-export default connect(idiomToProps)(Admin);
+export default connect(idiomToProps, feedbackToProps)(Admin);

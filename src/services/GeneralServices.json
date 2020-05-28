@@ -17,6 +17,7 @@
     "confirm": "/confirm",
     "reset": "/reset",
     "backoffice": "/backoffice",
-    "paths" : "/paths"
+    "paths" : "/paths",
+    "expired": "/expired"
   }
 }

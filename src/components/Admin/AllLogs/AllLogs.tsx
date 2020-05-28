@@ -48,20 +48,13 @@ const AllLogs: FC<IProps> = (props) => {
     }
 
     const searchHandler = (event: any) => {
-        const input = event.currentTarget
-        const value = input.value
-        const id = input.id
-
         if(event.currentTarget.value !== '') {
             setOrder({order: '', by: 'username', value: event.currentTarget.value})
-            console.log(order)
         }
     }
 
     const orderHandler = (event: any) => {
         setOrder({by:'', value:'', order: 'username'})
-        console.log(order)
-
     }
 
 

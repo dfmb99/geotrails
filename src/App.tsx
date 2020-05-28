@@ -5,8 +5,6 @@ import {dispatchToProps, stateToProps, StoreProps} from "./store/appStore";
 import {connect} from "react-redux";
 import {Idiom} from "./store/idioms/types";
 import jwt_decode from 'jwt-decode';
-import Endpoints from "./components/Admin/Endpoints/Endpoints";
-import Types from "./components/Docs/Types/Types";
 import Homepage from "./components/Homepage/Homepage";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header"
@@ -19,6 +17,7 @@ import ChangePassword from "./components/ChangePassword/ChangePassword";
 import Backoffice from "./components/Backoffice/Backoffice";
 import Admin from "./components/Admin/Admin";
 import Paths from "./components/Paths/Paths";
+import Expired from "./components/Expired/Expired";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -45,11 +44,6 @@ export function validateAuthentication(path: string, logged: boolean, role: numb
 }
 
 const App: FC<IProps> = (props) => {
-
-    const mapUrl = GeneralServices.apiKeys.mapsJs
-    const loading = <div style={{height: `100%`}}/>
-    const container = <div style={{height: `60vh`, width: '80%', margin: '0 auto'}}/>
-    const mapElement = <div style={{height: `100%`}}/>
 
     useEffect(() => {
         initCheckSession()
@@ -87,8 +81,6 @@ const App: FC<IProps> = (props) => {
             <main>
                 <Switch>
                     <Route exact path={GeneralServices.paths.home} render={(props) => <Homepage {...props}/>}/>
-                    <Route exact path={'/endpoints'} render={(props) => <Endpoints {...props}/>}/>
-                    <Route exact path={'/types'} render={(props) => <Types {...props}/>}/>
                     <Route exact path={GeneralServices.paths.map} render={(props) => <AddPath {...props}/>}/>
                     <Route exact path={GeneralServices.paths.map +'/:id'} render={(props) => <AddPath {...props}/>}/>
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
@@ -97,7 +89,8 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.backoffice} render={(props) => <Backoffice {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>
                     <Route exact path={GeneralServices.paths.paths} render={(props) => <Paths {...props}/>}/>
-                    <Route component={NotFound}/>
+                    <Route exact path={GeneralServices.paths.expired + '/:type/:id'} render={(props) => <Expired {...props}/>}/>
+                    <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>
             </main>
             <Footer/>

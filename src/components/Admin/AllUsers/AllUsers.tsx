@@ -21,8 +21,6 @@ import {
     TableRow
 
 } from "@material-ui/core";
-
-import { Dropdown } from 'react-bootstrap'
 import {AllUsersOrder, RegisterForm} from "../../../http/httpTypes";
 import {deleteUser, getUsers, promoteUser} from "../../../http/http";
 import {MdDelete, MdSecurity, } from 'react-icons/md'
@@ -32,7 +30,6 @@ import {RouteComponentProps, withRouter} from "react-router";
 import {GoTriangleDown, GoSearch} from "react-icons/go";
 import {GiArrowCursor} from "react-icons/gi";
 import TextField from "@material-ui/core/TextField";
-import {Update} from "@material-ui/icons";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -58,18 +55,6 @@ const AllUsers: FC<IProps> = (props) => {
     const [promoteDialog, setPromoteDialog] = useState<PromoteDialog>({open: false, index: -1, newRole: -1})
     const [change, setChange] = useState<boolean>(false)
     const [order, setOrder] = useState<AllUsersOrder>({by:'', value:'', order:''})
-    const [snackbar, setSnackbar] = useState<AutoSnackbarProps>({
-        open: false,
-        timeout: 3000,
-        type: "success",
-        message: ''
-    })
-
-    const snackbarCallbackFunction = useCallback(
-        () => {
-            setSnackbar({...snackbar, open: false})
-        }, [snackbar]
-    )
 
     const changePageSize = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setNElements(parseInt(event.target.value, 10))
@@ -83,14 +68,13 @@ const AllUsers: FC<IProps> = (props) => {
         if (feedback) {
             setIsTimeout(true)
             setTimeout(() => setIsTimeout(false), 3000)
-            console.log(rows[deleteDialog.index].username)
             deleteUser(props.token, rows[deleteDialog.index].username, props.idiom.idiom).then(
                 response => {
                     setChange(!change)
-                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.allUsers.deleted})
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.allUsers.deleted})
                 },
                 err => {
-                    setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.allUsers.error})
+                    props.setFeedback({type: "error", isOpen: true, message: props.idiom.allUsers.error})
                 }
             )
         }
@@ -104,10 +88,10 @@ const AllUsers: FC<IProps> = (props) => {
             promoteUser(props.token, rows[promoteDialog.index].username, promoteDialog.newRole, props.idiom.idiom).then(
                 response => {
                     setChange(!change)
-                    setSnackbar({...snackbar, type: "success", open: true, message: props.idiom.allUsers.promoted})
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.allUsers.promoted})
                 },
                 err => {
-                    setSnackbar({...snackbar, type: "error", open: true, message: props.idiom.allUsers.error})
+                    props.setFeedback({type: "error", isOpen: true, message: props.idiom.allUsers.error})
                 }
             )
         }
@@ -131,7 +115,6 @@ const AllUsers: FC<IProps> = (props) => {
     const searchHandler = (event: any) => {
         if(event.currentTarget.value !== '') {
             setOrder({order: 'username', by: 'name', value: event.currentTarget.value})
-            console.log(order)
         }
     }
 
@@ -164,7 +147,6 @@ const AllUsers: FC<IProps> = (props) => {
 
     const orderHandler = (event: any, neworder:string, newby:string, newvalue:string) => {
         setOrder({by: newby, value: newvalue, order: neworder})
-        console.log(order)
     }
 
 
@@ -282,7 +264,6 @@ const AllUsers: FC<IProps> = (props) => {
                             onClick={() => closePromoteDialog(false)}>{props.idiom.allUsers.cancel}</Button>
                 </DialogActions>
             </Dialog>
-            <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar}/>
         </Paper>
 
 
