@@ -23,17 +23,14 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.TimerTask;
-import com.example.geotrails.Utils.UserUtil;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
-import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.concurrent.ExecutionException;
@@ -44,6 +41,17 @@ public class Activity_Login extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+        SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String actualUser = sharedPref.getString("USER", "");
+
+        Toast.makeText(Activity_Login.this, "Current user is " + actualUser, Toast.LENGTH_SHORT).show();
+
+        /*if(actualUser != ""){
+            Intent myIntent = new Intent(this, Activity_MainPage.class);
+            startActivity(myIntent);
+        }*/
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
         eventListeners();
@@ -93,7 +101,6 @@ public class Activity_Login extends AppCompatActivity {
             }
         });
 
-
         final Button loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
@@ -106,7 +113,7 @@ public class Activity_Login extends AppCompatActivity {
 
                 EditText user = findViewById(R.id.userBox);
                 EditText pwd = findViewById(R.id.pwdBox);
-                String username = user.getText().toString();
+                String username = user.getText().toString().trim();
                 String password = pwd.getText().toString();
                 LoginUtil loginData = new LoginUtil(username, password);
 
@@ -130,7 +137,7 @@ public class Activity_Login extends AppCompatActivity {
                             preferences.edit().putString("USER", loginData.getUsername()).commit();
                             Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
 
-                            Intent myIntent = new Intent(view.getContext(), MainPage_Activity.class);
+                            Intent myIntent = new Intent(view.getContext(), Activity_MainPage.class);
                             startActivityForResult(myIntent, 0);
                         } else {
                             if (r.getBody() != null) {
