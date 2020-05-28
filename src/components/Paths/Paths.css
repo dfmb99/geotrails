@@ -73,7 +73,6 @@
     width: 100%;
     background-color: transparent;
     font-size: 14px;
-    height: 180px;
     overflow-x:-moz-scrollbars-vertical;
     overflow-y: auto;
 }

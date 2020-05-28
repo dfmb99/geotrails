@@ -188,12 +188,9 @@ const Paths: FC<IProps> = (props) => {
                         {expanded.expand && expanded.title === p.title ?
                             <MdExpandLess />
                             :
-                            <CardMedia
-                                className='media'
-                                image={Logotipo}
-                                title={p.title}
-                            />
+                            <MdExpandMore />
                         }
+
                     </IconButton>
                 </div>
 
