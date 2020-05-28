@@ -252,14 +252,14 @@ export async function addPathPic(auth: string, id:number, pic: FormData, idioms:
     }
 }
 
-export async function getPaths(auth: string, by: string | null, value: string, order: string | null, idioms: string) {
+export async function getPaths(auth: string, by: string | null, value: string, order: string | null, page:number, idioms: string) {
     try {
-        let query = '?page=0&size=25'
+        let query = '?page=' + page + '&size=9';
         if(by !== null)
             query = query + '&by=' + by + '&value=' + base64url.encode(value)
        else if(order !== null)
             query += '&order=' + order
-
+        console.log(query)
         const result = axios.get(server + 'path/all' + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {
