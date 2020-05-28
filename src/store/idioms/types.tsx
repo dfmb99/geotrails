@@ -141,6 +141,9 @@ export interface Idiom {
         marker: string
         reorder: string
         pathCreated: string
+        distance:string
+        open:string
+
     }
     forgot: string
     sidenav: {

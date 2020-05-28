@@ -128,7 +128,7 @@
         "newPath" : "Criar percurso",
         "listUserPaths" : "Os seus percursos",
         "listPaths": "Percursos mais populares",
-        "delete": "Apagar conta",
+        "delete": "Apagar",
         "deleted":"Conta Eliminada",
         "cancel": "Cancelar",
         "changePic": "Alterar foto de perfil",
@@ -150,7 +150,9 @@
         "success" : "Percurso criado com sucesso!",
         "marker": "Marcador número ",
         "reorder": "Arraste os valores para reordenar os marcadores do caminho!",
-        "pathCreated": "O Trilho foi criado!"
+        "pathCreated": "O Trilho foi criado!",
+        "distance": "Distância",
+        "open":"Ver Trilho"
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
