@@ -46,7 +46,6 @@ const Login: FC<IProps> = (props) => {
         setTimeout(() => setSubmitActive(true), 3000)
         loginUser(validForm, props.idiom.idiom).then(
             response => {
-                console.log(response)
                 close(response.headers.authorization)
             },
             err => {

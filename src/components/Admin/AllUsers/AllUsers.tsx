@@ -107,8 +107,6 @@ const AllUsers: FC<IProps> = (props) => {
             setIsTimeout(true)
             setTimeout(() => setIsTimeout(false), 3000)
             setSearchDialog(false)
-
-
         }
     }
 

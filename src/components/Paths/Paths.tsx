@@ -9,27 +9,30 @@ import Logotipo from "../../assets/Logotipo.svg"
 import {
     Avatar,
     Button,
-    Card, CardActions,
+    Card,
+    CardActions,
     CardContent,
     CardHeader,
-    CardMedia, Collapse,
+    CardMedia,
+    Collapse,
     IconButton,
     TextField,
     Typography
 } from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
-import {MdExpandMore,MdExpandLess,MdDelete,MdExplore,MdFavorite,MdFavoriteBorder} from "react-icons/md";
+import {MdDelete, MdExpandLess, MdExpandMore, MdExplore, MdFavorite} from "react-icons/md";
+
 interface IProps extends RouteComponentProps<any>, StateProps {
 }
 
 export interface ICard {
     expand: boolean
-    title:string
+    title: string
 }
 
 export interface IDiff {
     dif: string
-    title:string
+    title: string
 }
 
 const Paths: FC<IProps> = (props) => {
@@ -37,7 +40,7 @@ const Paths: FC<IProps> = (props) => {
     const [paths, setPaths] = useState<Path[]>([])
     const [search, setSearch] = useState<string>('')
     const [deleted, setDeleted] = useState<number>(-1)
-    const [expanded, setExpanded] = useState<ICard>({expand:false, title:''});
+    const [expanded, setExpanded] = useState<ICard>({expand: false, title: ''});
 
 
     useEffect(() => {
@@ -49,7 +52,6 @@ const Paths: FC<IProps> = (props) => {
                 }
             )
     }, [props.token])
-
 
 
     const handleTextfield = (event: any) => {
@@ -97,9 +99,9 @@ const Paths: FC<IProps> = (props) => {
         )
     }
 
-        const handleExpandClick = (t:string) => {
-            setExpanded({expand:!expanded.expand, title:t});
-        };
+    const handleExpandClick = (t: string) => {
+        setExpanded({expand: !expanded.expand, title: t});
+    };
 
     const getDiff = (diff: number) => {
         switch (diff) {
@@ -127,75 +129,75 @@ const Paths: FC<IProps> = (props) => {
 
             {paths.map((p: Path, index: number) => (
                 <div className='card-wrapper'>
-                <Card className='root'>
-                <CardHeader
-                      avatar={
-                             <Avatar aria-label="recipe" className='avatar' style={{'backgroundColor':"#3e8e41"}}>
-                                 {p.owner.charAt(0)}
-                             </Avatar>
-                      }
-                      title= {
-                              <Typography gutterBottom variant="h6" style={{'fontWeight':"bold"}}>
-                                 {p.title}
-                              </Typography>
-                      }
-                      subheader={p.owner}
-                >
-                    </CardHeader>
-                       {p.photos !== undefined ?
-                         <CardMedia
-                             className='media'
-                             image={p.photos[0]}
-                             title={p.title}
-                         />
-                      :
-                          <CardMedia
-                            className='media'
-                             image={Logotipo}
-                             title={p.title}
-                          />
-                    }
-                <CardContent className='content-wrapper'>
-                <Typography variant="body2" color="textPrimary" component="p" style = {{"width":"90%"}}>
-                    <b>{props.idiom.path.distance}: </b> ?<p></p>
-                    <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p></p>
-                    <b>{props.idiom.path.topics}: </b>
-                    {p.topics.map((t: string) => (
-                    <span>{t}, </span>
-                    ))}<p></p>
-                    <IconButton
-                        onClick={() => handleExpandClick(p.title)}
-                        aria-expanded={expanded.expand}
-                        aria-label="show more">
-                        {expanded.expand && expanded.title === p.title ?
-                            <MdExpandLess />
+                    <Card className='root'>
+                        <CardHeader
+                            avatar={
+                                <Avatar className='avatar' style={{'backgroundColor': "#3e8e41"}}>
+                                    {p.owner.charAt(0)}
+                                </Avatar>
+                            }
+                            title={
+                                <h5 style={{'fontWeight': "bold"}}>
+                                    {p.title}
+                                </h5>
+                            }
+                            subheader={p.owner}
+                        >
+                        </CardHeader>
+                        {p.photos !== undefined ?
+                            <CardMedia
+                                className='media'
+                                image={p.photos[0]}
+                                title={p.title}
+                            />
                             :
-                            <MdExpandMore />
+                            <CardMedia
+                                className='media'
+                                image={Logotipo}
+                                title={p.title}
+                            />
                         }
-                    </IconButton>
-                </Typography>
+                        <CardContent className='content-wrapper'>
+                            <Typography variant="body2" color="textPrimary" component="p" style={{"width": "90%"}}>
+                                <b>{props.idiom.path.distance}: </b> ?<p></p>
+                                <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p></p>
+                                <b>{props.idiom.path.topics}: </b>
+                                {p.topics.map((t: string) => (
+                                    <span>{t}, </span>
+                                ))}<p></p>
+                                <IconButton
+                                    onClick={() => handleExpandClick(p.title)}
+                                    aria-expanded={expanded.expand}
+                                    aria-label="show more">
+                                    {expanded.expand && expanded.title === p.title ?
+                                        <MdExpandLess/>
+                                        :
+                                        <MdExpandMore/>
+                                    }
+                                </IconButton>
+                            </Typography>
 
-                </CardContent>
-                    <Collapse in={expanded.expand && expanded.title === p.title} timeout="auto" unmountOnExit>
-                        <CardContent>
-                            <Typography paragraph>{p.description}</Typography>
                         </CardContent>
-                    </Collapse>
-                <CardActions disableSpacing>
-                    <div className='paths-buttons-wrapper'>
-                        <Button className='go-button-wrapper'
-                                onClick={() => handleButton(p.id)}><MdExplore className='icon-button'/>
-                                {props.idiom.path.open}</Button>
-                        {props.user === p.owner ?
-                        <Button className='go-button-wrapper'
-                                onClick={() => deletePath(p.id, index)}><MdDelete className='icon-button'/>
-                                {props.idiom.path.delete}</Button>
-                            :
-                        <Button><MdFavorite className='icon-button'/></Button>}
-                    </div>
-                </CardActions>
+                        <Collapse in={expanded.expand && expanded.title === p.title} timeout="auto" unmountOnExit>
+                            <CardContent>
+                                <Typography paragraph>{p.description}</Typography>
+                            </CardContent>
+                        </Collapse>
+                        <CardActions disableSpacing>
+                            <div className='paths-buttons-wrapper'>
+                                <Button className='go-button-wrapper'
+                                        onClick={() => handleButton(p.id)}><MdExplore className='icon-button'/>
+                                    {props.idiom.path.open}</Button>
+                                {props.user === p.owner ?
+                                    <Button className='go-button-wrapper'
+                                            onClick={() => deletePath(p.id, index)}><MdDelete className='icon-button'/>
+                                        {props.idiom.path.delete}</Button>
+                                    :
+                                    <Button><MdFavorite className='icon-button'/></Button>}
+                            </div>
+                        </CardActions>
 
-                </Card>
+                    </Card>
                 </div>
             ))}
 
