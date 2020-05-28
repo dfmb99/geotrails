@@ -16,8 +16,7 @@ import {
     CardMedia,
     Collapse,
     IconButton,
-    TextField,
-    Typography
+    TextField
 } from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
 import {MdExpandMore,MdExpandLess,MdDelete,MdExplore,MdFavorite,MdFavoriteBorder,MdArrowForward,MdArrowBack} from "react-icons/md";
@@ -46,7 +45,7 @@ const Paths: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (props.token !== '')
-            getPaths(props.token, 'owner', props.user, 'title',page , props.idiom.idiom).then(
+            getPaths(props.token, 'owner', props.user, 'title', page, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
 
@@ -61,7 +60,7 @@ const Paths: FC<IProps> = (props) => {
 
     const handleSearch = () => {
         if(search !== '' && search !== undefined)
-        getPaths(props.token, 'title', search, 'owner', page, props.idiom.idiom).then(
+        getPaths(props.token, 'title', search, 'owner', page, elements, props.idiom.idiom).then(
             response => {
                 setPaths(response.data.content)
             }
@@ -97,7 +96,7 @@ const Paths: FC<IProps> = (props) => {
 
     const seeAll = (p:number) => {
         if (p>=0)
-        getPaths(props.token, null, '', 'owner', p, props.idiom.idiom).then(
+        getPaths(props.token, null, '', 'owner', p, elements, props.idiom.idiom).then(
             response => {
                 setPaths(response.data.content)
                 setTotal(response.data.total)
