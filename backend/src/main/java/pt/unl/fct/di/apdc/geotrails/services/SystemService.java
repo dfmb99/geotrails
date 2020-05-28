@@ -1,10 +1,12 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Future;
 import org.eclipse.collections.impl.map.mutable.UnifiedMap;
@@ -14,6 +16,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
+import com.google.appengine.api.datastore.DatastoreService;
+import com.google.appengine.api.datastore.DatastoreServiceFactory;
+import com.google.appengine.api.datastore.Entity;
+import com.google.appengine.api.datastore.Query;
+import com.google.appengine.api.datastore.Query.FilterOperator;
 import com.google.cloud.monitoring.v3.MetricServiceClient;
 import com.google.cloud.monitoring.v3.MetricServiceClient.ListTimeSeriesPagedResponse;
 import com.google.gson.Gson;
@@ -30,11 +37,6 @@ import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
-import com.google.appengine.api.datastore.DatastoreService;
-import com.google.appengine.api.datastore.DatastoreServiceFactory;
-import com.google.appengine.api.datastore.Query;
-import com.google.appengine.api.datastore.Query.FilterOperator;
-import com.google.appengine.api.datastore.Entity;
 
 @Service
 @Slf4j
@@ -61,17 +63,15 @@ public class SystemService {
 		log.info(start.toString());
 		Stats stats = Stats.parse(filter);
 		if (stats.filter().equalsIgnoreCase("datastore")) {
-			Map<String, Object> result = new LinkedHashMap<>(12, 1f);
-			result.put("global", clean(datastore.prepare(new Query("__Stat_Total__")).asSingleEntity()));
+			List<Object> result = new LinkedList<>();
 			ENTITIES.forEach(e -> {
 				Query q = new Query("__Stat_Kind__")
 						.setFilter(new Query.FilterPredicate("kind_name", FilterOperator.EQUAL, e));
-				try {
-					result.put(e, clean(datastore.prepare(q).asSingleEntity()));
-				} catch(NullPointerException ex) {
-					log.info(e + " is empty."); 
-				}
+				Entity ent = datastore.prepare(q).asSingleEntity();
+				if(ent != null)	
+					result.add(clean(ent));
 			});
+			result.add(clean(datastore.prepare(new Query("__Stat_Total__")).asSingleEntity()));
 			return result;
 		}
 		try (MetricServiceClient client = MetricServiceClient.create()) {
@@ -103,6 +103,8 @@ public class SystemService {
 	private static Map<String, Object> clean(Entity entity) {
 		Map<String, Object> result = entity.getProperties();
 		Map<String, Object> prop = new HashMap<>();
+		String name = (String) result.get("kind_name");
+		prop.put("kind", name == null ? "global" : name);
 		prop.put("indexes", result.get("builtin_index_bytes"));
 		prop.put("indexBytes", result.get("builtin_index_count"));
 		prop.put("compositeIndexes", result.get("composite_index_count"));
