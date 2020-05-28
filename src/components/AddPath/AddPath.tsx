@@ -53,7 +53,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const handleClick = (event: any) => {
         if (id === undefined) {
-            if (path.points.length < 6) {
+            if (path.points.length < 51) {
                 setPath({
                     ...path,
                     points: [...path.points, new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())]
@@ -228,6 +228,7 @@ const AddPath: FC<IProps> = (props) => {
                 </Button>
             </div>
 
+
             <div className="debugme">
                 {(path.photos !== undefined) ?
                     <Carousel indicators={slides.indicator} interval={slides.interval}
@@ -245,6 +246,7 @@ const AddPath: FC<IProps> = (props) => {
                     : null
                 }
             </div>
+
         </div>
     );
 }
