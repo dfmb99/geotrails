@@ -15,16 +15,20 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
+import com.google.monitoring.v3.TimeSeries;
 
 @Configuration
 @ConditionalOnClass(Gson.class)
 public class GsonConfig {
+	
+	
 
 	@Bean
 	public GsonHttpMessageConverter getGson() {
 		return new GsonHttpMessageConverter(new GsonBuilder().setPrettyPrinting()
 				.registerTypeAdapter(Page.class, new PageAdapter<>())
 				.registerTypeAdapter(Key.class, new KeyAdapter())
+				.registerTypeAdapter(TimeSeries.class, new TimeSeriesAdapter())
 				.create());
 	}
 	
@@ -50,6 +54,25 @@ public class GsonConfig {
 			JsonArray array = new JsonArray();
 			src.getContent().forEach((item) -> array.add(context.serialize(item)));
 			object.add("content", array);
+			return object;
+		}
+	}
+	
+	static class TimeSeriesAdapter implements JsonSerializer<TimeSeries> {
+
+		@Override
+		public JsonElement serialize(TimeSeries src, Type typeOfSrc, JsonSerializationContext context) {
+			JsonObject object = new JsonObject();
+			object.addProperty("tag", src.getMetric().getLabelsMap().get("state"));
+			JsonArray points = new JsonArray();
+			src.getPointsList().forEach((p) -> {
+				JsonObject point = new JsonObject();
+				point.addProperty("start", p.getInterval().getStartTime().getSeconds());
+				point.addProperty("end", p.getInterval().getEndTime().getSeconds());
+				point.addProperty("value", p.getValue().getDoubleValue());
+				points.add(point);
+			});
+			object.add("points", points);
 			return object;
 		}
 	}
