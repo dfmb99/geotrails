@@ -11,11 +11,13 @@ import Map from './../../utils/Map'
 import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
-import ReactWeather from "react-open-weather";
-import 'react-open-weather/lib/css/ReactWeather.css';
 
-
-
+import {
+    TiWeatherCloudy, TiWeatherShower,
+    TiWeatherSnow,
+    TiWeatherStormy,
+    TiWeatherSunny
+} from "react-icons/all";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -37,6 +39,8 @@ const AddPath: FC<IProps> = (props) => {
     const id = props.match.params.id;
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
     const [pics, setPics] = useState<FileList | null>(null);
+    const [temp, setTemp] = useState<number>(0);
+    const [icon, setIcon] = useState<any>(null)
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
             interval: 3000,
@@ -45,8 +49,6 @@ const AddPath: FC<IProps> = (props) => {
             loop: true
         }
     )
-    /* const service = new window.google.maps.DistanceMatrixService(); */
-
 
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
@@ -55,7 +57,6 @@ const AddPath: FC<IProps> = (props) => {
                     setPath(response.data);
                 }
             );
-            getWeather()
         }
     }, [props.token])
 
@@ -75,11 +76,6 @@ const AddPath: FC<IProps> = (props) => {
                     ...path,
                     points: [...path.points, newPoint], euclidean: (path.euclidean + distance)*0.001
                 });
-
-                console.log(path.euclidean)
-                console.log(path.points.length)
-
-
             } else
                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
         }
@@ -176,6 +172,7 @@ const AddPath: FC<IProps> = (props) => {
     }
 
 
+
     const getDistance = () => {
         let distance = 0;
         let i;
@@ -197,27 +194,26 @@ const AddPath: FC<IProps> = (props) => {
             weather(path.points).then(
                 response => {
                     console.log(response.data);
-
+                    setTemp(response.data.main.temp)
+                    let weather = response.data.weather[0].id
+                    if(weather == 800)
+                        setIcon( <TiWeatherSunny className='weather-icon'/> )
+                  else if(weather > 800 || (weather > 700 && weather < 782))
+                        setIcon( <TiWeatherCloudy className='weather-icon'/> )
+                    else if(weather>=600 && weather <623)
+                        setIcon( <TiWeatherSnow className='weather-icon'/> )
+                    else if(weather>=300 && weather <532)
+                        setIcon( <TiWeatherShower className='weather-icon'/> )
+                    else
+                    setIcon( <TiWeatherStormy className='weather-icon'/> )
                 }
             );
         }
     }
 
-
     return (
         <div className="add-path-wrapper">
 
-            {  /*
-
-            <ReactWeather
-                forecast="today"
-                apikey="db6598650db1ba9ff1f688fcf7213911"
-                type="geo"
-                unit='metric'
-                lat= {path.points.length>0 ? path.points[1].lat : 38.736946}
-                lon={path.points.length>0  ? path.points[1].lng : -9.142685}
-            />
-            */}
             <Form>
                 <Form.Group controlId={TITLE}>
                     <Form.Label>{props.idiom.path.title}</Form.Label>
@@ -226,8 +222,11 @@ const AddPath: FC<IProps> = (props) => {
                                   onChange={(event: any) => checkValidity(event)}
                                   disabled={id !== undefined}/>
                 </Form.Group>
-                <Button onClick={getWeather}>meteorologia here!</Button>
 
+                <Button onClick={getWeather}>Atualizar temperatura</Button><p/>
+                <p>{icon}</p>
+                <p/>
+                <p>Temperatura: {temp}º </p>
 
                 <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
                 <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}

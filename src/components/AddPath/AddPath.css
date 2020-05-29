@@ -88,3 +88,6 @@
         max-width: 60vw;
 }
 
+.weather-icon{
+    transform: scale(3.5);
+}
