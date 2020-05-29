@@ -4,7 +4,7 @@ import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appS
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path} from "../../http/httpTypes";
 import "./AddPath.css";
-import {addPathPic, getPath, postPath} from "../../http/http";
+import {addPathPic, getPath, postPath, weather} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from './../../utils/Map'
@@ -53,22 +53,32 @@ const AddPath: FC<IProps> = (props) => {
             getPath(props.token, id, props.idiom.idiom).then(
                 response => {
                     setPath(response.data);
-                    console.log("resposta: " + response.data)
                 }
             );
+            getWeather()
         }
     }, [props.token])
 
 
 
     const handleClick = (event: any) => {
+        let distance = 0;
+        let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
         if (id === undefined) {
             if (path.points.length < 51) {
+                if(path.points.length>0){
+                    distance = window.google.maps.geometry.spherical.computeDistanceBetween(
+                        path.points[path.points.length-1],
+                        newPoint
+                    )}
                 setPath({
                     ...path,
-                    points: [...path.points, new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())],
-                    euclidean: getDistance()
+                    points: [...path.points, newPoint], euclidean: (path.euclidean + distance)*0.001
                 });
+
+                console.log(path.euclidean)
+                console.log(path.points.length)
+
 
             } else
                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
@@ -112,10 +122,8 @@ const AddPath: FC<IProps> = (props) => {
         } else if (path.topics.length === 0) {
             props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
-
-            setPath({...path, euclidean: 10});
-
-            postPath(props.token, path, props.idiom.idiom).then(
+            getDistance()
+                postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
                         const data = new FormData();
@@ -178,44 +186,39 @@ const AddPath: FC<IProps> = (props) => {
             )
         }
         console.log((distance*0.001))
-        return distance*0.001
+        setPath({...path, euclidean: distance*0.001})
 
 
     }
 
-/*
-    const getDistanceMatrix =() =>{
-        service.getDistanceMatrix(
-            {
-                destinations: path.points.length < 2 ? undefined : path.points,
-                origins: path.points,
-                travelMode: google.maps.TravelMode.WALKING,
-                unitSystem: google.maps.UnitSystem.METRIC
-            },
-            (result, status) => {
-                if (status === google.maps.DistanceMatrixStatus.OK) {
-                    console.log(result.rows[0].elements[0].distance)
-                } else {
-                    console.error(`error fetching directions ${result}`);
+    const getWeather =() => {
+        console.log("weather?")
+        if (id !== undefined && props.token !== '') {
+            weather(path.points).then(
+                response => {
+                    console.log(response.data);
+
                 }
-            }
-        );
+            );
+        }
     }
 
-*/
+
     return (
         <div className="add-path-wrapper">
 
-            <Form>
+            {  /*
 
-                    <ReactWeather
-                        forecast="today"
-                        apikey="db6598650db1ba9ff1f688fcf7213911"
-                        type="geo"
-                        unit='metric'
-                        lat= {path.points.length>0 ? path.points[1].lat : 38.736946}
-                        lon={path.points.length>0  ? path.points[1].lng : -9.142685}
-                    />
+            <ReactWeather
+                forecast="today"
+                apikey="db6598650db1ba9ff1f688fcf7213911"
+                type="geo"
+                unit='metric'
+                lat= {path.points.length>0 ? path.points[1].lat : 38.736946}
+                lon={path.points.length>0  ? path.points[1].lng : -9.142685}
+            />
+            */}
+            <Form>
                 <Form.Group controlId={TITLE}>
                     <Form.Label>{props.idiom.path.title}</Form.Label>
                     <Form.Control type="title" value={id !== undefined ? path.title : undefined}
@@ -223,6 +226,9 @@ const AddPath: FC<IProps> = (props) => {
                                   onChange={(event: any) => checkValidity(event)}
                                   disabled={id !== undefined}/>
                 </Form.Group>
+                <Button onClick={getWeather}>meteorologia here!</Button>
+
+
                 <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
                 <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
                      containerElement={<div
