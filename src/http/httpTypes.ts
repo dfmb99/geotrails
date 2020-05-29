@@ -39,7 +39,7 @@ export interface Path {
     id: number
     owner: string
     description?: string
-    euclidean?: number
+    euclidean: number
     diff: number
     title: string
     topics: string[]

@@ -20,6 +20,7 @@ import {
 } from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
 import {MdExpandMore,MdExpandLess,MdDelete,MdExplore,MdFavorite,MdFavoriteBorder,MdArrowForward,MdArrowBack} from "react-icons/md";
+import {Form} from "react-bootstrap";
 interface IProps extends RouteComponentProps<any>, StateProps {
 }
 
@@ -48,6 +49,7 @@ const Paths: FC<IProps> = (props) => {
             getPaths(props.token, 'owner', props.user, 'title', page, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
+                    console.log(response.data.content)
 
                 }
             )
@@ -122,8 +124,7 @@ const Paths: FC<IProps> = (props) => {
         }
     }
 
-
-    return (
+        return (
         <div className="paths-wrapper">
             <p className='welcome-wrapper'>{props.idiom.paths.welcome}</p>
             <div className='paths-input-wrapper'>
@@ -135,6 +136,7 @@ const Paths: FC<IProps> = (props) => {
             </div>
 
             {paths.map((p: Path, index: number) => (
+
                 <div className='card-wrapper'>
                 <Card className='root' >
                 <CardHeader
@@ -167,7 +169,13 @@ const Paths: FC<IProps> = (props) => {
                     }
                 <CardContent className='content-wrapper'>
                 <div>
-                    <b>{props.idiom.path.distance}: </b> km<p/>
+                    <b>{props.idiom.path.distance}: </b>
+
+                    {p.euclidean !== undefined ?
+                        <>
+                            {p.euclidean.toFixed(2)} km
+                        </>
+                        :null}<p/>
                     <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/>
                     <b>{props.idiom.path.topics}: </b>
                          {p.topics.map((t: string) => (
@@ -179,7 +187,7 @@ const Paths: FC<IProps> = (props) => {
                             <div style={{"textAlign": "justify", "color":"grey"}}>{p.description}</div>
                         </CardContent>
                     </Collapse>
-
+                    {console.log(p)}
                     <IconButton style={{"marginTop":"-18px"}}
                         onClick={() => handleExpandClick(p.title)}
                         aria-expanded={expanded.expand}

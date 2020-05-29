@@ -89,4 +89,3 @@ const GeneralStats: FC<IProps> = (props: IProps) => {
 }
 
 export default connect(idiomToProps, dispatchToProps)(GeneralStats);
-  

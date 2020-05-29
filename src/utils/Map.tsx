@@ -2,16 +2,12 @@ import {GoogleMap, Marker, withGoogleMap, WithGoogleMapProps, withScriptjs, With
 import React, {FC, useEffect, useState} from "react";
 
 
-
-
-
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: google.maps.LatLng[]
     onClick: any
     markerHandler: any
 
 }
-
 
 const Map : FC<IProps> = (props) => {
 
@@ -23,11 +19,11 @@ const Map : FC<IProps> = (props) => {
 
         directionsService.route(
             {
-
                 origin: points[0],
                 destination: points.length < 2 ? undefined : points[points.length-1],
                 travelMode: google.maps.TravelMode.WALKING,
                 waypoints: ways
+
             },
             (result, status) => {
                 if (status === google.maps.DirectionsStatus.OK) {
@@ -47,15 +43,18 @@ const Map : FC<IProps> = (props) => {
         };
         setWays(intPoints);
     },[points])
+
     useEffect(() => {
         setPoints(props.markers)
     }, [props.markers])
 
     return (
         <GoogleMap onClick={props.onClick}
-            defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}>
+            defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
+            defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
             {points.map((p:google.maps.LatLng, index) => (
-                <Marker label={{text: `${index}`, color: 'white'}} onRightClick={() => props.markerHandler(index)} position={p}/>
+                <Marker label={{text: `${index}`, color: 'white'}}
+                        onRightClick={() => props.markerHandler(index)} position={p}/>
             ))}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true}}

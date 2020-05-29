@@ -12,6 +12,8 @@ import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 
+
+
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
 
@@ -30,7 +32,7 @@ const AddPath: FC<IProps> = (props) => {
     const DIFFICULTY = "DIFFICULTY_GROUP"
 
     const id = props.match.params.id;
-    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0})
+    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
     const [pics, setPics] = useState<FileList | null>(null);
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
@@ -40,6 +42,8 @@ const AddPath: FC<IProps> = (props) => {
             loop: true
         }
     )
+    /* const service = new window.google.maps.DistanceMatrixService(); */
+
 
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
@@ -56,17 +60,21 @@ const AddPath: FC<IProps> = (props) => {
             if (path.points.length < 51) {
                 setPath({
                     ...path,
-                    points: [...path.points, new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())]
+                    points: [...path.points, new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())],
+                    euclidean: getDistance()
                 });
+
             } else
                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
         }
+
     }
 
     const handleMarker = (index: number) => {
         if (id === undefined) {
             path.points.splice(index, 1);
             setPath({...path, points: path.points})
+            getDistance()
         }
     }
 
@@ -98,6 +106,9 @@ const AddPath: FC<IProps> = (props) => {
         } else if (path.topics.length === 0) {
             props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
+
+            setPath({...path, euclidean: 10});
+
             postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
@@ -116,7 +127,6 @@ const AddPath: FC<IProps> = (props) => {
                     cancel()
                 },
                 err => {
-
                 }
             )
         }
@@ -148,8 +158,45 @@ const AddPath: FC<IProps> = (props) => {
 
     const reorderHandler = (event: any, previousIndex: number, nextIndex: number, fromId: number, toId: number) => {
         setPath({...path, points: reorder(path.points, previousIndex, nextIndex)})
+        getDistance()
     }
 
+
+    const getDistance = () => {
+        let distance = 0;
+        let i;
+        for(i = 0; i<path.points.length-1; i++) {
+            distance = distance + window.google.maps.geometry.spherical.computeDistanceBetween(
+                path.points[i],
+                path.points[i + 1]
+            )
+        }
+        console.log((distance*0.001))
+        return distance*0.001
+
+
+    }
+
+/*
+    const getDistanceMatrix =() =>{
+        service.getDistanceMatrix(
+            {
+                destinations: path.points.length < 2 ? undefined : path.points,
+                origins: path.points,
+                travelMode: google.maps.TravelMode.WALKING,
+                unitSystem: google.maps.UnitSystem.METRIC
+            },
+            (result, status) => {
+                if (status === google.maps.DistanceMatrixStatus.OK) {
+                    console.log(result.rows[0].elements[0].distance)
+                } else {
+                    console.error(`error fetching directions ${result}`);
+                }
+            }
+        );
+    }
+
+*/
     return (
         <div className="add-path-wrapper">
             <Form>
@@ -167,6 +214,13 @@ const AddPath: FC<IProps> = (props) => {
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                 />
+
+                <b>Distancia: </b>
+                {path.euclidean !== undefined ?
+                    <>
+                    <b>{path.euclidean.toFixed(2)} km</b>
+                    </>
+                    :null}
                 {id === undefined && path.points.length > 0 ?
                     <div className='point-reorder'>
                         <p>{props.idiom.path.reorder}</p>
