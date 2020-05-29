@@ -49,7 +49,7 @@ const App: FC<IProps> = (props) => {
     useEffect(() => {
         let token = localStorage.getItem("token")
         if(token !== null) {
-           getUser(token+'i', localStorage.getItem("user") as string, 'pt').then(
+           getUser(token, localStorage.getItem("user") as string, 'pt').then(
                res => {
                },
                err => {
