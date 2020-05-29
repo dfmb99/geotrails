@@ -11,6 +11,9 @@ import Map from './../../utils/Map'
 import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
+import ReactWeather from "react-open-weather";
+import 'react-open-weather/lib/css/ReactWeather.css';
+
 
 
 
@@ -50,10 +53,13 @@ const AddPath: FC<IProps> = (props) => {
             getPath(props.token, id, props.idiom.idiom).then(
                 response => {
                     setPath(response.data);
+                    console.log("resposta: " + response.data)
                 }
             );
         }
     }, [props.token])
+
+
 
     const handleClick = (event: any) => {
         if (id === undefined) {
@@ -199,7 +205,17 @@ const AddPath: FC<IProps> = (props) => {
 */
     return (
         <div className="add-path-wrapper">
+
             <Form>
+
+                    <ReactWeather
+                        forecast="today"
+                        apikey="db6598650db1ba9ff1f688fcf7213911"
+                        type="geo"
+                        unit='metric'
+                        lat= {path.points.length>0 ? path.points[1].lat : 38.736946}
+                        lon={path.points.length>0  ? path.points[1].lng : -9.142685}
+                    />
                 <Form.Group controlId={TITLE}>
                     <Form.Label>{props.idiom.path.title}</Form.Label>
                     <Form.Control type="title" value={id !== undefined ? path.title : undefined}

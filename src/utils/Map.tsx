@@ -1,7 +1,6 @@
 import {GoogleMap, Marker, withGoogleMap, WithGoogleMapProps, withScriptjs, WithScriptjsProps,DirectionsRenderer} from "react-google-maps";
 import React, {FC, useEffect, useState} from "react";
 
-
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: google.maps.LatLng[]
     onClick: any
