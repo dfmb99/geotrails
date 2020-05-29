@@ -80,13 +80,11 @@ public class Utils {
 	/**
 	 * Geo hash
 	 */
-	
-	
-	
+
 	/**
 	 * Base64 stuff
 	 */
-	
+
 	public static String toString(LocalDateTime date) {
 		return DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(date);
 	}
@@ -122,9 +120,15 @@ public class Utils {
 	 */
 
 	public static String buildToken(UserDAO user, String uuid, HttpServletRequest request) {
-		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername())
-				.claim(TYPE, request.getHeader(OS)).claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis()))
-				.setExpiration(new Date(System.currentTimeMillis() + DURATION)).setSubject(SUBJECT)
+		String os = request.getHeader(OS);
+		long end = 0;
+		if (os.contains("android"))
+			end = Long.MAX_VALUE;
+		else
+			end = System.currentTimeMillis() + DURATION;
+		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername()).claim(TYPE, os)
+				.claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis())).setExpiration(new Date(end))
+				.setSubject(SUBJECT)
 				.signWith(SignatureAlgorithm.HS512, Base64.getEncoder().encodeToString(mix(request.getRemoteAddr())))
 				.compact();
 	}
@@ -194,7 +198,7 @@ public class Utils {
 		page.get().forEach((obj) -> dtos.add(new RiskZoneDTO(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static Page<RatingDTO> toRatingDTO(Page<RatingDAO> page) {
 		List<RatingDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(new RatingDTO(obj)));
@@ -209,7 +213,7 @@ public class Utils {
 		try (LanguageServiceClient client = LanguageServiceClient.create()) {
 			Document document = Document.newBuilder().setContent(text).setType(Type.PLAIN_TEXT).build();
 			Sentiment sentiment = client.analyzeSentiment(document).getDocumentSentiment();
-			if(sentiment.getScore() < -0.5f) {
+			if (sentiment.getScore() < -0.5f) {
 				throw new ImATeapotException("That is offensive!!");
 			}
 		} catch (IOException e) {
@@ -240,15 +244,15 @@ public class Utils {
 	public static Pageable riskPage(Integer page, String by, Integer size, String order) {
 		return verifyPage(risk, by, page, size, order);
 	}
-	
+
 	public static Pageable questionPage(Integer page, String by, Integer size, String order) {
 		return verifyPage(questions, by, page, size, order);
 	}
-	
+
 	public static Pageable gamesPage(Integer page, String by, Integer size, String order) {
 		return verifyPage(games, by, page, size, order);
 	}
-	
+
 	public static Pageable ratingsPage(Integer page, String by, Integer size, String order) {
 		return verifyPage(ratings, by, page, size, order);
 	}
@@ -266,6 +270,5 @@ public class Utils {
 	/**
 	 * Payments
 	 */
-	
-	
+
 }

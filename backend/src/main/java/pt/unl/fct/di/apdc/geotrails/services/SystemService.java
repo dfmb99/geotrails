@@ -1,7 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -21,12 +20,15 @@ import com.google.appengine.api.datastore.DatastoreServiceFactory;
 import com.google.appengine.api.datastore.Entity;
 import com.google.appengine.api.datastore.Query;
 import com.google.appengine.api.datastore.Query.FilterOperator;
+import com.google.appengine.repackaged.com.google.api.client.util.Lists;
 import com.google.cloud.monitoring.v3.MetricServiceClient;
 import com.google.cloud.monitoring.v3.MetricServiceClient.ListTimeSeriesPagedResponse;
 import com.google.gson.Gson;
+import com.google.monitoring.v3.Aggregation;
 import com.google.monitoring.v3.ListTimeSeriesRequest;
 import com.google.monitoring.v3.ProjectName;
 import com.google.monitoring.v3.TimeInterval;
+import com.google.protobuf.Duration;
 import com.google.protobuf.util.Timestamps;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.configuration.BeanUtils;
@@ -68,7 +70,7 @@ public class SystemService {
 				Query q = new Query("__Stat_Kind__")
 						.setFilter(new Query.FilterPredicate("kind_name", FilterOperator.EQUAL, e));
 				Entity ent = datastore.prepare(q).asSingleEntity();
-				if(ent != null)	
+				if (ent != null)
 					result.add(clean(ent));
 			});
 			result.add(clean(datastore.prepare(new Query("__Stat_Total__")).asSingleEntity()));
@@ -78,10 +80,13 @@ public class SystemService {
 			ProjectName name = ProjectName.of("geotrails");
 			TimeInterval interval = TimeInterval.newBuilder().setStartTime(Timestamps.fromMillis(start))
 					.setEndTime(Timestamps.fromMillis(System.currentTimeMillis())).build();
-			ListTimeSeriesRequest request = ListTimeSeriesRequest.newBuilder().setName(name.toString())
-					.setFilter(stats.filter()).setInterval(interval).build();
+			Aggregation aggregation = Aggregation.newBuilder() 
+					.setAlignmentPeriod(Duration.newBuilder().setSeconds(600).build())
+					.setPerSeriesAligner(Aggregation.Aligner.ALIGN_MEAN).build();
+			ListTimeSeriesRequest request = ListTimeSeriesRequest.newBuilder().setAggregation(aggregation)
+					.setName(name.toString()).setFilter(stats.filter()).setInterval(interval).build();
 			ListTimeSeriesPagedResponse response = client.listTimeSeries(request);
-			return response.iterateAll();
+			return Lists.newArrayList(response.iterateAll());
 		} catch (IOException e) {
 			throw new InternalServerException("");
 		}
@@ -99,7 +104,7 @@ public class SystemService {
 			Utils.DURATION = (int) props.get("expiration");
 		}
 	}
-	
+
 	private static Map<String, Object> clean(Entity entity) {
 		Map<String, Object> result = entity.getProperties();
 		Map<String, Object> prop = new HashMap<>();
@@ -113,6 +118,5 @@ public class SystemService {
 		prop.put("entityBytes", result.get("entity_byters"));
 		prop.put("count", result.get("count"));
 		return prop;
-		
 	}
 }
