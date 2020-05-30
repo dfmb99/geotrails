@@ -1,6 +1,6 @@
 import {Button, Carousel, Form} from 'react-bootstrap';
 import React, {CSSProperties, FC, useEffect, useState} from 'react';
-import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appStore";
+import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path} from "../../http/httpTypes";
 import "./AddPath.css";
@@ -11,13 +11,14 @@ import Map from './../../utils/Map'
 import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
+import Moment from 'react-moment';
 
 import {
-    TiWeatherCloudy, TiWeatherShower,
+    TiWeatherCloudy, TiWeatherNight, TiWeatherShower,
     TiWeatherSnow,
     TiWeatherStormy,
     TiWeatherSunny
-} from "react-icons/all";
+} from "react-icons/ti";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -40,7 +41,7 @@ const AddPath: FC<IProps> = (props) => {
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<number>(0);
-    const [icon, setIcon] = useState<any>(null)
+
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
             interval: 3000,
@@ -49,6 +50,10 @@ const AddPath: FC<IProps> = (props) => {
             loop: true
         }
     )
+    const [forecast, setForecast] = useState<any>([])
+    const [forecastIcon, setForecastIcon] = useState<any>([])
+    const [openWeather, setOpenWeather] = useState<boolean>(false)
+    const today = new Date()
 
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
@@ -171,8 +176,6 @@ const AddPath: FC<IProps> = (props) => {
         getDistance()
     }
 
-
-
     const getDistance = () => {
         let distance = 0;
         let i;
@@ -184,30 +187,60 @@ const AddPath: FC<IProps> = (props) => {
         }
         console.log((distance*0.001))
         setPath({...path, euclidean: distance*0.001})
+    }
 
+    const weatherHandler = () => {
+        if(!openWeather)
+            getWeather()
+
+        setOpenWeather(!openWeather)
 
     }
 
     const getWeather =() => {
-        console.log("weather?")
         if (id !== undefined && props.token !== '') {
             weather(path.points).then(
                 response => {
                     console.log(response.data);
-                    setTemp(response.data.main.temp)
-                    let weather = response.data.weather[0].id
-                    if(weather == 800)
-                        setIcon( <TiWeatherSunny className='weather-icon'/> )
-                  else if(weather > 800 || (weather > 700 && weather < 782))
-                        setIcon( <TiWeatherCloudy className='weather-icon'/> )
-                    else if(weather>=600 && weather <623)
-                        setIcon( <TiWeatherSnow className='weather-icon'/> )
-                    else if(weather>=300 && weather <532)
-                        setIcon( <TiWeatherShower className='weather-icon'/> )
-                    else
-                    setIcon( <TiWeatherStormy className='weather-icon'/> )
+                    setTemp(response.data.current.temp.toFixed(1))
+                    let w = []
+                    let ic = []
+                    for(let i = 0; i<7; i++) {
+                        w[i] = response.data.daily[i].temp.min.toFixed(0)
+                            + "º " + response.data.daily[i].temp.max.toFixed(0) + 'º'
+
+                        ic[i] =  getWeatherIcon( response.data.daily[i].weather[0].id)
+                    }
+                    setForecast(w)
+                    setForecastIcon(ic)
                 }
             );
+        }
+    }
+
+    const getWeatherIcon = (weather: number) =>{
+
+        let date = new Date()
+
+        if(weather === 800) {
+            if (date.getHours() > 7 && date.getHours() < 20 ) {
+                return <TiWeatherSunny className='weather-icon'/>
+            }
+            else {
+                return <TiWeatherNight className='weather-icon'/>
+            }
+        }
+        else if(weather > 800 || (weather > 700 && weather < 782)) {
+            return <TiWeatherCloudy className='weather-icon'/>
+        }
+        else if(weather>=600 && weather <623) {
+            return <TiWeatherSnow className='weather-icon'/>
+        }
+        else if(weather>=300 && weather <532) {
+            return <TiWeatherShower className='weather-icon'/>
+        }
+        else {
+            return <TiWeatherStormy className='weather-icon'/>
         }
     }
 
@@ -223,10 +256,32 @@ const AddPath: FC<IProps> = (props) => {
                                   disabled={id !== undefined}/>
                 </Form.Group>
 
-                <Button onClick={getWeather}>Atualizar temperatura</Button><p/>
-                <p>{icon}</p>
-                <p/>
-                <p>Temperatura: {temp}º </p>
+                <div className='weather-wrapper' >
+                    {(forecast !== undefined  && openWeather) ?
+                    <>
+                        <p/>
+                        <b>Agora</b><p/>
+                        <span> {forecastIcon[0]} </span><p/>
+                        <p> {temp}º </p>
+                        <b>Esta semana: </b><p/>
+                        <div className='week-weather-wrapper'>
+                            {forecast.map((i: string, index: number) => (
+                                <div className='week-weather'>
+                                    <span> {forecastIcon[index]} </span><p/>
+                                    <span className='min-temp' style={{"color": "dodgerblue"}}> {i.split(' ')[0]+' '} </span>
+                                    <span style={{"color": "white"}}>-</span>
+                                    <b className='max-temp' style={{"color": "firebrick"}}> {' '+i.split(' ')[1]} </b>
+                                    <p/>
+                                    <Moment add={ {days:index} } format="DD-MM-YYYY">{today}</Moment>
+                                </div>
+                            ))}
+                        </div>
+                    </>
+                    : null}
+                   <Button className='weather-button' onClick={weatherHandler}>Meteorologia Local</Button><p/>
+
+
+                </div>
 
                 <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
                 <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
