@@ -62,7 +62,7 @@ const Graphs: FC<IProps> = (props: IProps) => {
                     type="monotone"
                     dataKey="lameduck"
                     stroke="#0020b3"
-                />f5e900
+                />
                 <Line
                     type="monotone"
                     dataKey="loading"
