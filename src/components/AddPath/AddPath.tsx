@@ -23,6 +23,13 @@ import {
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
 
+export interface IWeather{
+    temp: number
+    humidity: number
+    uvi: number
+    wind: number
+}
+
 const ChipStyle: CSSProperties = {
     margin: '1.2vh 0.5vh',
     backgroundColor: 'white',
@@ -40,7 +47,7 @@ const AddPath: FC<IProps> = (props) => {
     const id = props.match.params.id;
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
     const [pics, setPics] = useState<FileList | null>(null);
-    const [temp, setTemp] = useState<number>(0);
+    const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
 
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
@@ -202,7 +209,10 @@ const AddPath: FC<IProps> = (props) => {
             weather(path.points).then(
                 response => {
                     console.log(response.data);
-                    setTemp(response.data.current.temp.toFixed(1))
+                    setTemp({temp: response.data.current.temp.toFixed(1),
+                                    humidity: response.data.current.humidity,
+                                    uvi:response.data.current.uvi,
+                                    wind:response.data.current.wind_speed})
                     let w = []
                     let ic = []
                     for(let i = 0; i<7; i++) {
@@ -259,20 +269,34 @@ const AddPath: FC<IProps> = (props) => {
                 <div className='weather-wrapper' >
                     {(forecast !== undefined  && openWeather) ?
                     <>
-                        <p/>
-                        <b>Agora</b><p/>
-                        <span> {forecastIcon[0]} </span><p/>
-                        <p> {temp}º </p>
-                        <b>Esta semana: </b><p/>
+                       <p/>
+                       <h5>Agora</h5>
+                        <p className='row'>
+                        <div className='weather-extra-one'>
+                            <p/><br/>
+                            <span> {forecastIcon[0]} </span><p/>
+                            <p> {temp.temp}º </p>
+
+                        </div>
+
+                        <div className='weather-extra-two' >
+                            <br/>
+                            <b>Humidade: </b>{temp.humidity}%<br/>
+                            <b>Índice UV: </b>{temp.uvi}<br/>
+                            <b>Vento: </b>{temp.wind} Km/h<p/>
+
+                        </div>
+                        </p><br/>
+                        <b>Próximos Dias: </b><p/>
                         <div className='week-weather-wrapper'>
                             {forecast.map((i: string, index: number) => (
                                 <div className='week-weather'>
-                                    <span> {forecastIcon[index]} </span><p/>
+                                    <Moment  add={ {days:index} } format="DD-MM-YYYY">{today}</Moment><p/>
+                                    <span > {forecastIcon[index]} </span><p/>
                                     <span className='min-temp' style={{"color": "dodgerblue"}}> {i.split(' ')[0]+' '} </span>
                                     <span style={{"color": "white"}}>-</span>
                                     <b className='max-temp' style={{"color": "firebrick"}}> {' '+i.split(' ')[1]} </b>
-                                    <p/>
-                                    <Moment add={ {days:index} } format="DD-MM-YYYY">{today}</Moment>
+
                                 </div>
                             ))}
                         </div>
@@ -291,7 +315,7 @@ const AddPath: FC<IProps> = (props) => {
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                 />
 
-                <b>Distancia: </b>
+                <b>Distância: </b>
                 {path.euclidean !== undefined ?
                     <>
                     <b>{path.euclidean.toFixed(2)} km</b>
