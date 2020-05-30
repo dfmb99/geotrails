@@ -17,9 +17,12 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
+<<<<<<< HEAD
 import com.google.monitoring.v3.Point;
 import com.google.monitoring.v3.TimeSeries;
 import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetrics;
+=======
+>>>>>>> parent of 40bb188... 1.4.3
 
 @Configuration
 @ConditionalOnClass(Gson.class)
@@ -28,8 +31,14 @@ public class GsonConfig {
 	@Bean
 	public GsonHttpMessageConverter getGson() {
 		return new GsonHttpMessageConverter(new GsonBuilder().setPrettyPrinting()
+<<<<<<< HEAD
 				.registerTypeAdapter(Page.class, new PageAdapter<>()).registerTypeAdapter(Key.class, new KeyAdapter())
 				.registerTypeAdapter(GCPMetrics.class, new TimeSeriesAdapter()).create());
+=======
+				.registerTypeAdapter(Page.class, new PageAdapter<>())
+				.registerTypeAdapter(Key.class, new KeyAdapter())
+				.create());
+>>>>>>> parent of 40bb188... 1.4.3
 	}
 
 	static class KeyAdapter implements JsonSerializer<Key> {
@@ -57,6 +66,7 @@ public class GsonConfig {
 			return object;
 		}
 	}
+<<<<<<< HEAD
 
 	static class TimeSeriesAdapter implements JsonSerializer<GCPMetrics> {
 
@@ -80,4 +90,6 @@ public class GsonConfig {
 			return array;
 		}
 	}
+=======
+>>>>>>> parent of 40bb188... 1.4.3
 }
