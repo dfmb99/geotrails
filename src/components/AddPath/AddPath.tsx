@@ -224,28 +224,22 @@ const AddPath: FC<IProps> = (props) => {
 
         if(weather === 800) {
             if (date.getHours() > 7 && date.getHours() < 20 ) {
-              //  setIcons({...icon, current: <TiWeatherSunny className='weather-icon'/>} )
                 return <TiWeatherSunny className='weather-icon'/>
             }
             else {
-              //  setIcons({...icon, current: <TiWeatherNight className='weather-icon'/>})
                 return <TiWeatherNight className='weather-icon'/>
             }
         }
         else if(weather > 800 || (weather > 700 && weather < 782)) {
-        //    setIcons({...icon, current: <TiWeatherCloudy className='weather-icon'/>})
             return <TiWeatherCloudy className='weather-icon'/>
         }
         else if(weather>=600 && weather <623) {
-        //    setIcons({...icon, current: <TiWeatherSnow className='weather-icon'/>})
             return <TiWeatherSnow className='weather-icon'/>
         }
         else if(weather>=300 && weather <532) {
-         //   setIcons({...icon, current: <TiWeatherShower className='weather-icon'/>})
             return <TiWeatherShower className='weather-icon'/>
         }
         else {
-        //    setIcons({...icon, current: <TiWeatherStormy className='weather-icon'/>})
             return <TiWeatherStormy className='weather-icon'/>
         }
     }
