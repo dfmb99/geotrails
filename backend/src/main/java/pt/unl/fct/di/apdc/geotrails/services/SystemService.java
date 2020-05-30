@@ -65,7 +65,6 @@ public class SystemService {
 	}
 
 	public Object metrics(Long start, String filter, Long merge) {
-		log.info(start.toString());
 		Stats stats = Stats.parse(filter);
 		if (stats.filter().equalsIgnoreCase("datastore")) {
 			List<Object> result = new LinkedList<>();
