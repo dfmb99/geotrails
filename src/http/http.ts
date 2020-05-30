@@ -292,7 +292,7 @@ export async function stats(auth: string, kind: string, idioms: string, from?: n
 
 export async function weather(points: google.maps.LatLng[]) {
    try{
-    const result = axios.get('http://api.openweathermap.org/data/2.5/weather?lat='+points[0].lat.toString()+'&lon='+points[0].lng.toString()+'&units=metric&appid=db6598650db1ba9ff1f688fcf7213911')
+    const result = axios.get('http://api.openweathermap.org/data/2.5/onecall?lat='+points[0].lat.toString()+'&lon='+points[0].lng.toString()+'&units=metric&exclude=hourly,minutely&appid=db6598650db1ba9ff1f688fcf7213911')
        return result
     } catch (err) {
     throw err.response;

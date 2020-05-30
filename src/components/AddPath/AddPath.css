@@ -1,6 +1,7 @@
 .add-path-wrapper {
     width: 90%;
     margin: 0 auto;
+
 }
 
 .add-path-wrapper .point-reorder {
@@ -17,9 +18,10 @@
 
 .add-path-wrapper .intro-text-wrapper {
     color: #3e8e41;
-    margin: 2vh auto;
+    margin: 3vh auto;
     text-align: center;
     font-weight: bold;
+
 }
 
 .add-path-wrapper .row-wrapper {
@@ -90,4 +92,53 @@
 
 .weather-icon{
     transform: scale(3.5);
+
 }
+
+.weather-wrapper {
+    text-align: center ;
+}
+
+.add-path-wrapper.weather-wrapper {
+
+    text-align: center;
+    float: left;
+    display: inline-block;
+    display: inline-flex;
+    display: -webkit-inline-flex;
+    display: -moz-inline-block;
+    display: -ms-inline-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+
+}
+
+.week-weather-wrapper {
+    text-align: center;
+    float: left;
+    display: inline-flex;
+    display: -webkit-inline-flex;
+    display: -moz-inline-block;
+    display: -ms-inline-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    width: 100%;
+
+}
+
+.week-weather-wrapper>*{
+margin-bottom: 5vh;
+
+text-align: center;
+    float: left;
+    display: inline-block;
+    display: -moz-inline-block;
+    display: -ms-inline-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    width: 100%;
+
+}
+
+
+
