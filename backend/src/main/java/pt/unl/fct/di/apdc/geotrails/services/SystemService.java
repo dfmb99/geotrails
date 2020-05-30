@@ -31,8 +31,8 @@ import com.google.monitoring.v3.TimeInterval;
 import com.google.protobuf.Duration;
 import com.google.protobuf.util.Timestamps;
 import lombok.extern.slf4j.Slf4j;
-import pt.unl.fct.di.apdc.geotrails.configuration.BeanUtils;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetrics;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
@@ -46,6 +46,9 @@ public class SystemService {
 
 	@Autowired
 	private LogRepository logs;
+	
+	@Autowired
+	private Gson g;
 
 	private DatastoreService datastore = DatastoreServiceFactory.getDatastoreService();
 
@@ -86,7 +89,7 @@ public class SystemService {
 			ListTimeSeriesRequest request = ListTimeSeriesRequest.newBuilder().setAggregation(aggregation)
 					.setName(name.toString()).setFilter(stats.filter()).setInterval(interval).build();
 			ListTimeSeriesPagedResponse response = client.listTimeSeries(request);
-			return Lists.newArrayList(response.iterateAll());
+			return new GCPMetrics(Lists.newArrayList(response.iterateAll()));
 		} catch (IOException e) {
 			throw new InternalServerException("");
 		}
@@ -98,7 +101,7 @@ public class SystemService {
 		log.info("Starting daily system overhaul.");
 		String properties = new String(CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM),
 				StandardCharsets.UTF_8);
-		Gson g = BeanUtils.getBean(Gson.class);
+		
 		Map<String, Object> props = g.fromJson(properties, UnifiedMap.class);
 		if ((boolean) props.get("update")) {
 			Utils.DURATION = (int) props.get("expiration");
