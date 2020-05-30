@@ -46,7 +46,7 @@ public class SystemService {
 
 	@Autowired
 	private LogRepository logs;
-	
+
 	@Autowired
 	private Gson g;
 
@@ -81,13 +81,20 @@ public class SystemService {
 		}
 		try (MetricServiceClient client = MetricServiceClient.create()) {
 			ProjectName name = ProjectName.of("geotrails");
-			TimeInterval interval = TimeInterval.newBuilder().setStartTime(Timestamps.fromMillis(start))
+			TimeInterval interval = TimeInterval.newBuilder()
+					.setStartTime(Timestamps.fromMillis(start == 0 ? System.currentTimeMillis() - 1800000 : start))
 					.setEndTime(Timestamps.fromMillis(System.currentTimeMillis())).build();
-			Aggregation aggregation = Aggregation.newBuilder() 
-					.setAlignmentPeriod(Duration.newBuilder().setSeconds(merge).build())
-					.setPerSeriesAligner(Aggregation.Aligner.ALIGN_MEAN).build();
-			ListTimeSeriesRequest request = ListTimeSeriesRequest.newBuilder().setAggregation(aggregation)
-					.setName(name.toString()).setFilter(stats.filter()).setInterval(interval).build();
+			ListTimeSeriesRequest request;
+			if (merge < 10)
+				request = ListTimeSeriesRequest.newBuilder().setName(name.toString()).setFilter(stats.filter())
+						.setInterval(interval).build();
+			else {
+				Aggregation aggregation = Aggregation.newBuilder()
+						.setAlignmentPeriod(Duration.newBuilder().setSeconds(merge).build())
+						.setPerSeriesAligner(Aggregation.Aligner.ALIGN_MEAN).build();
+				request = ListTimeSeriesRequest.newBuilder().setAggregation(aggregation).setName(name.toString())
+						.setFilter(stats.filter()).setInterval(interval).build();
+			}
 			ListTimeSeriesPagedResponse response = client.listTimeSeries(request);
 			return new GCPMetrics(Lists.newArrayList(response.iterateAll()));
 		} catch (IOException e) {
@@ -101,7 +108,7 @@ public class SystemService {
 		log.info("Starting daily system overhaul.");
 		String properties = new String(CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM),
 				StandardCharsets.UTF_8);
-		
+
 		Map<String, Object> props = g.fromJson(properties, UnifiedMap.class);
 		if ((boolean) props.get("update")) {
 			Utils.DURATION = (int) props.get("expiration");
