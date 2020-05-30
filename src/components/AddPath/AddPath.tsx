@@ -207,7 +207,7 @@ const AddPath: FC<IProps> = (props) => {
                     let ic = []
                     for(let i = 0; i<7; i++) {
                         w[i] = response.data.daily[i].temp.min.toFixed(0)
-                            + "º   " + response.data.daily[i].temp.max.toFixed(0) + 'º   '
+                            + "º " + response.data.daily[i].temp.max.toFixed(0) + 'º'
 
                         ic[i] =  getWeatherIcon( response.data.daily[i].weather[0].id)
                     }
@@ -261,14 +261,17 @@ const AddPath: FC<IProps> = (props) => {
                     <>
                         <p/>
                         <b>Agora</b><p/>
-                        <span > {forecastIcon[0]} </span><p/>
+                        <span> {forecastIcon[0]} </span><p/>
                         <p> {temp}º </p>
                         <b>Esta semana: </b><p/>
                         <div className='week-weather-wrapper'>
                             {forecast.map((i: string, index: number) => (
                                 <div className='week-weather'>
                                     <span> {forecastIcon[index]} </span><p/>
-                                    <span> {i} </span><p/>
+                                    <span className='min-temp' style={{"color": "dodgerblue"}}> {i.split(' ')[0]+' '} </span>
+                                    <span style={{"color": "white"}}>-</span>
+                                    <b className='max-temp' style={{"color": "firebrick"}}> {' '+i.split(' ')[1]} </b>
+                                    <p/>
                                     <Moment add={ {days:index} } format="DD-MM-YYYY">{today}</Moment>
                                 </div>
                             ))}
