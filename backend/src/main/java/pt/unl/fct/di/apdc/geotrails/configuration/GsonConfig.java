@@ -82,8 +82,8 @@ public class GsonConfig {
 					String tag = ts.getMetric().getLabelsMap().get("state");
 					if (tag.equals(""))
 						continue;
-					object.addProperty("timestamp", pts.get(j).getInterval().getStartTime().getSeconds());
-					object.addProperty(tag, pts.get(j).getValue().getDoubleValue());
+					object.addProperty("timestamp", pts.get(i).getInterval().getStartTime().getSeconds());
+					object.addProperty(tag, pts.get(i).getValue().getDoubleValue());
 				}
 				array.add(object);
 			}
