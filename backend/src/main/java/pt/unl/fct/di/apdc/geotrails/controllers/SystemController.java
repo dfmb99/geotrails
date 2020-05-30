@@ -46,13 +46,13 @@ public class SystemController {
 
 	@GetMapping("/metrics/{filter}")
 	public ResponseEntity<Object> getMetrics(@PathVariable String filter, @RequestParam(defaultValue = "0") Long start,
-			HttpServletRequest request, HttpServletResponse response) {
-		//validate(request, response, BACK_OFFICE);
-		return asResponse(service.metrics(start == 0 ? System.currentTimeMillis() - 1800000 : start, filter));
+			@RequestParam(defaultValue = "1") Long merge, HttpServletRequest request, HttpServletResponse response) {
+		// validate(request, response, BACK_OFFICE);
+		return asResponse(service.metrics(start == 0 ? System.currentTimeMillis() - 1800000 : start, filter, merge));
 	}
 
 	@GetMapping("/try")
 	public void trystuff() {
-		
+
 	}
 }

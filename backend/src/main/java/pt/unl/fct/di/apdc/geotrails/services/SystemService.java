@@ -64,7 +64,7 @@ public class SystemService {
 		return null;
 	}
 
-	public Object metrics(Long start, String filter) {
+	public Object metrics(Long start, String filter, Long merge) {
 		log.info(start.toString());
 		Stats stats = Stats.parse(filter);
 		if (stats.filter().equalsIgnoreCase("datastore")) {
@@ -84,7 +84,7 @@ public class SystemService {
 			TimeInterval interval = TimeInterval.newBuilder().setStartTime(Timestamps.fromMillis(start))
 					.setEndTime(Timestamps.fromMillis(System.currentTimeMillis())).build();
 			Aggregation aggregation = Aggregation.newBuilder() 
-					.setAlignmentPeriod(Duration.newBuilder().setSeconds(600).build())
+					.setAlignmentPeriod(Duration.newBuilder().setSeconds(merge).build())
 					.setPerSeriesAligner(Aggregation.Aligner.ALIGN_MEAN).build();
 			ListTimeSeriesRequest request = ListTimeSeriesRequest.newBuilder().setAggregation(aggregation)
 					.setName(name.toString()).setFilter(stats.filter()).setInterval(interval).build();
