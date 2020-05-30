@@ -1,8 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.configuration;
 
 import java.lang.reflect.Type;
-import java.util.List;
-
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,12 +15,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
-<<<<<<< HEAD
-import com.google.monitoring.v3.Point;
 import com.google.monitoring.v3.TimeSeries;
-import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetrics;
-=======
->>>>>>> parent of 40bb188... 1.4.3
+
 
 @Configuration
 @ConditionalOnClass(Gson.class)
@@ -31,14 +25,8 @@ public class GsonConfig {
 	@Bean
 	public GsonHttpMessageConverter getGson() {
 		return new GsonHttpMessageConverter(new GsonBuilder().setPrettyPrinting()
-<<<<<<< HEAD
 				.registerTypeAdapter(Page.class, new PageAdapter<>()).registerTypeAdapter(Key.class, new KeyAdapter())
-				.registerTypeAdapter(GCPMetrics.class, new TimeSeriesAdapter()).create());
-=======
-				.registerTypeAdapter(Page.class, new PageAdapter<>())
-				.registerTypeAdapter(Key.class, new KeyAdapter())
-				.create());
->>>>>>> parent of 40bb188... 1.4.3
+				.registerTypeAdapter(TimeSeries.class, new TimeSeriesAdapter()).create());
 	}
 
 	static class KeyAdapter implements JsonSerializer<Key> {
@@ -66,30 +54,22 @@ public class GsonConfig {
 			return object;
 		}
 	}
-<<<<<<< HEAD
 
-	static class TimeSeriesAdapter implements JsonSerializer<GCPMetrics> {
+	static class TimeSeriesAdapter implements JsonSerializer<TimeSeries> {
 
 		@Override
-		public JsonElement serialize(GCPMetrics source, Type typeOfSrc, JsonSerializationContext context) {
-			List<TimeSeries> src = source.getSeries();
-			JsonArray array = new JsonArray();
-			for (int i = 0; i < src.get(0).getPointsList().size(); i++) {
-				JsonObject object = new JsonObject();
-				for (int j = 0; j < src.size(); j++) {
-					TimeSeries ts = src.get(j);
-					List<Point> pts = ts.getPointsList();
-					String tag = ts.getMetric().getLabelsMap().get("state");
-					if (tag.equals(""))
-						continue;
-					object.addProperty("timestamp", pts.get(i).getInterval().getStartTime().getSeconds());
-					object.addProperty(tag, pts.get(i).getValue().getDoubleValue());
-				}
-				array.add(object);
-			}
-			return array;
+		public JsonElement serialize(TimeSeries src, Type typeOfSrc, JsonSerializationContext context) {
+			JsonObject object = new JsonObject();
+			object.addProperty("tag", src.getMetric().getLabelsMap().get("state"));
+			JsonArray points = new JsonArray();
+			src.getPointsList().forEach((p) -> {
+				JsonObject point = new JsonObject();
+				point.addProperty("timestamp", p.getInterval().getStartTime().getSeconds());
+				point.addProperty("value", p.getValue().getDoubleValue());
+				points.add(point);
+			});
+			object.add("points", points);
+			return object;
 		}
 	}
-=======
->>>>>>> parent of 40bb188... 1.4.3
 }
