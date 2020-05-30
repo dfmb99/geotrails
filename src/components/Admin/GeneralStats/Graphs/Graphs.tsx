@@ -20,64 +20,53 @@ interface IProps extends StateProps {
     selected: boolean
 }
 
-const data02 = [
-    { name: 'Page A', uv: 300, pv: 2600, amt: 3400 },
-    { name: 'Page B', uv: 400, pv: 4367, amt: 6400 },
-    { name: 'Page C', uv: 300, pv: 1398, amt: 2400 },
-    { name: 'Page D', uv: 200, pv: 9800, amt: 2400 },
-    { name: 'Page E', uv: 278, pv: 3908, amt: 2400 },
-    { name: 'Page F', uv: 189, pv: 4800, amt: 2400 },
-    { name: 'Page G', uv: 189, pv: 4800, amt: 2400 },
-];
-
 const Graphs: FC<IProps> = (props: IProps) => {
 
     const [data, setData] = useState([])
 
     useEffect(() => {
         if (props.token !== '' && props.selected) {
-            stats(props.token, "GAE_INST", 'pt', Date.now() - 86400000).then(
+            stats(props.token, "GAE_INST", 'pt', Date.now() - 21600000).then(
                 res => {
-                    console.log(res.data)
-                    let data: any = []
-
-                    for(let i = 0; i < res.data[0].points.length; i++) {
-                        let object : any = {}
-                        for(let j = 0; j < res.data.length; j++) {
-                            object[res.data[j].tag] = res.data[j].points[i]
-                        }
-                        console.log(object)
-                        break
-                    }
-                    console.log(data)
+                    setData(res.data)
                 }
             )
         }
     }, [props.token, props.selected])
 
-
+    useEffect(() =>{
+        console.log(data)
+    }, [data])
 
     return (
         <div>
-            <LineChart width={800} height={400} data={data02} syncId="test">
+            <LineChart width={800} height={400} data={data} syncId="test">
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis type="number" dataKey="pv" height={40}>
+                <XAxis type="number" dataKey="timestamp" height={40} domain={['dataMin', 'dataMax']}>
                     <Label value="pv" position="insideBottom" />
                 </XAxis>
-                <YAxis type="number" unit="%" width={80}>
+                <YAxis type="number" dataKey="idle" width={80}>
                     <Label value="Y" position="insideLeft" angle={90} />
                 </YAxis>
                 <Line
                     type="monotone"
-                    dataKey="uv"
+                    dataKey="active"
                     stroke="#3e8e41"
-
                 />
                 <Line
                     type="monotone"
-                    dataKey="pv"
+                    dataKey="idle"
                     stroke="#ff7300"
-
+                />
+                <Line
+                    type="monotone"
+                    dataKey="lameduck"
+                    stroke="#0020b3"
+                />f5e900
+                <Line
+                    type="monotone"
+                    dataKey="loading"
+                    stroke="#f5e900"
                 />
             </LineChart>
         </div>
