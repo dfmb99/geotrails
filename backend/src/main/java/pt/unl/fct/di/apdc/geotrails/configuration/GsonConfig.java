@@ -58,6 +58,7 @@ public class GsonConfig {
 	static class TimeSeriesAdapter implements JsonSerializer<TimeSeries> {
 
 		@Override
+<<<<<<< HEAD
 		public JsonElement serialize(TimeSeries src, Type typeOfSrc, JsonSerializationContext context) {
 			JsonObject object = new JsonObject();
 			object.addProperty("tag", src.getMetric().getLabelsMap().get("state"));
@@ -70,6 +71,25 @@ public class GsonConfig {
 			});
 			object.add("points", points);
 			return object;
+=======
+		public JsonElement serialize(GCPMetrics source, Type typeOfSrc, JsonSerializationContext context) {
+			List<TimeSeries> src = source.getSeries();
+			JsonArray array = new JsonArray();
+			for (int i = 0; i < src.get(0).getPointsList().size(); i++) {
+				JsonObject object = new JsonObject();
+				for (int j = 0; j < src.size(); j++) {
+					TimeSeries ts = src.get(j);
+					List<Point> pts = ts.getPointsList();
+					String tag = ts.getMetric().getLabelsMap().get("state");
+					if (tag.equals(""))
+						continue;
+					object.addProperty("timestamp", pts.get(i).getInterval().getStartTime().getSeconds());
+					object.addProperty(tag, pts.get(i).getValue().getDoubleValue());
+				}
+				array.add(object);
+			}
+			return array;
+>>>>>>> parent of dc5405e... 1.5.3
 		}
 	}
 }
