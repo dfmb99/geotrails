@@ -53,10 +53,9 @@ const App: FC<IProps> = (props) => {
                res => {
                },
                err => {
-                   if(err.status === 401) {
-                       props.setFeedback({message: props.idiom.expired, isOpen: true, type: "error"})
-                       props.logout()
-                   }
+                   props.setFeedback({message: props.idiom.expired.expire, isOpen: true, type: "error"})
+                   localStorage.clear()
+                   props.logout()
                }
            )
        }

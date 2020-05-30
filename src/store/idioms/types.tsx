@@ -261,5 +261,10 @@ export interface Idiom {
         indexes: string
         indexBytes: string
         count: string
+    },
+    graphs: {
+        appEngine: string[]
+        cloudStorage: string[]
+        timestamps: string[]
     }
 }

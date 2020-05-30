@@ -11,6 +11,7 @@ import Graphs from "./Graphs/Graphs";
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
 
+const appEngine : string[] = ['GAE_MEM', 'GAE_CPU', 'GAE_BILL', 'GAE_INST', 'GAE_IN', 'GAE_OUT']
 
 const GeneralStats: FC<IProps> = (props: IProps) => {
 
@@ -40,7 +41,7 @@ const GeneralStats: FC<IProps> = (props: IProps) => {
                 {set === 0 ?
                     <Datastore selected={set === 0} {...props}/>
                     : set === 1 ?
-                        <Graphs selected={set === 1} {...props}/>
+                        <Graphs values={props.idiom.graphs.appEngine} queries={appEngine} selected={set === 1} {...props}/>
                         : null
                 }
             </div>

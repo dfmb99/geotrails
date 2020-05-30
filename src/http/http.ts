@@ -39,6 +39,7 @@ export async function loginUser(data: LoginForm, idioms: string) {
 
 export async function getUser(auth: string, user: string, idioms: string) {
     try {
+        console.log(auth)
         const user64 = base64url.encode(user)
         const result = await axios.get(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result
@@ -278,11 +279,12 @@ export async function delPath(auth: string, id: number, idioms: string) {
     }
 }
 
-export async function stats(auth: string, kind: string, idioms: string, from?: number) {
+export async function stats(auth: string, kind: string, idioms: string, from?: number, interval?: number) {
     try {
         let path = server + 'system/metrics/' + kind
         if(from !== undefined)
             path += '?start=' + from
+        console.log(path)
         const result = axios.get(path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
