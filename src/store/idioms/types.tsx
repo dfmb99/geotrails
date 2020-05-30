@@ -266,5 +266,6 @@ export interface Idiom {
         appEngine: string[]
         cloudStorage: string[]
         timestamps: string[]
+        update: string
     }
 }

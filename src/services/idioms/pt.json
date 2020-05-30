@@ -283,6 +283,7 @@
             "6 Meses",
             "1 Ano",
             "2 Anos"
-        ]
+        ],
+        "update": "Atualizar"
     }
 }
