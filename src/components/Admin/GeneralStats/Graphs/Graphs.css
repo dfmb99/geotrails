@@ -19,8 +19,7 @@
     width: 15%;
     background-color: #3e8e41;
     color: black;
-    user-select: none;
-    border: none;
+    outline: none;
 }
 
 .graph-flex-wrapper .graph-button-wrapper:hover {

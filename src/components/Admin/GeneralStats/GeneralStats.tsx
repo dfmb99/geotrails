@@ -12,6 +12,7 @@ interface IProps extends RouteComponentProps<any>, StoreProps {
 }
 
 const appEngine : string[] = ['GAE_MEM', 'GAE_CPU', 'GAE_BILL', 'GAE_INST', 'GAE_IN', 'GAE_OUT']
+const cloudStorage : string[] = ['GCS_OBJ_COUNT', 'GCS_TOT_BYTES', 'GCS_REQ_COUNT']
 
 const GeneralStats: FC<IProps> = (props: IProps) => {
 
@@ -38,11 +39,13 @@ const GeneralStats: FC<IProps> = (props: IProps) => {
                 </div>
             </div>
             <div className='display-wrapper'>
-                {set === 0 ?
+                {set === -1 ?
+                    <span>cucu</span> :
+                    set === 0 ?
                     <Datastore selected={set === 0} {...props}/>
                     : set === 1 ?
-                        <Graphs values={props.idiom.graphs.appEngine} queries={appEngine} selected={set === 1} {...props}/>
-                        : null
+                        <Graphs defValue={'GAE'} values={props.idiom.graphs.appEngine} queries={appEngine} selected={set === 1} {...props}/>
+                        : <Graphs defValue={'GCS'} values={props.idiom.graphs.cloudStorage} queries={cloudStorage} selected={set === 2} {...props}/>
                 }
             </div>
         </div>
