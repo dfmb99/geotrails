@@ -16,14 +16,14 @@ import com.example.geotrails.R;
 import com.example.geotrails.Utils.Trail;
 import com.google.gson.Gson;
 
-public class RecyclerViewAdapter extends RecyclerView.Adapter<RecyclerViewAdapter.MyViewHolder> {
+public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerView.MyViewHolder> {
 
     Trail[] trails;
     int[] img;
     Context context;
     Gson g;
 
-    public RecyclerViewAdapter(Context context, Trail[] trails, int[] img) {
+    public MainPageRecyclerView(Context context, Trail[] trails, int[] img) {
         this.context = context;
         this.trails = trails;
         this.img = img;
