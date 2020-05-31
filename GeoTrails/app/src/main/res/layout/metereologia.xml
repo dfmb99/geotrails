@@ -28,42 +28,53 @@
         app:layout_constraintTop_toBottomOf="@+id/weather_image" />
 
     <TextView
-        android:id="@+id/temp"
+        android:id="@+id/description"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="75dp"
-        android:layout_marginTop="50dp"
-        android:text="Temperatura °C"
-        android:textColor="@color/geoTrailsColor"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/location" />
-
-    <TextView
-        android:id="@+id/tempValue"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="250dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="92dp"
-        android:text="tempValue"
+        android:layout_marginTop="25dp"
+        android:text="Description"
         android:textColor="@color/geoTrailsColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/location" />
 
     <TextView
-        android:id="@+id/precipitacao"
+        android:id="@+id/temp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="75dp"
+        android:layout_marginTop="25dp"
+        android:text="Temperatura"
+        android:textColor="@color/geoTrailsColor"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/description" />
+
+    <TextView
+        android:id="@+id/tempValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="250dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginEnd="92dp"
+        android:text="tempValue"
+        android:textColor="@color/geoTrailsColor"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/description" />
+
+    <TextView
+        android:id="@+id/uvIndex"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="75dp"
         android:layout_marginTop="30dp"
-        android:text="Precipitação %"
+        android:text="Índice UV"
         android:textColor="@color/geoTrailsColor"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/temp" />
 
     <TextView
-        android:id="@+id/precipitacaoValue"
+        android:id="@+id/uvIndexValue"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="250dp"
@@ -81,10 +92,10 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="75dp"
         android:layout_marginTop="30dp"
-        android:text="Humidade %"
+        android:text="Humidade"
         android:textColor="@color/geoTrailsColor"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/precipitacao" />
+        app:layout_constraintTop_toBottomOf="@+id/uvIndex" />
 
     <TextView
         android:id="@+id/humidadeValue"
@@ -97,7 +108,7 @@
         android:textColor="@color/geoTrailsColor"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/precipitacaoValue" />
+        app:layout_constraintTop_toBottomOf="@+id/uvIndexValue" />
 
     <TextView
         android:id="@+id/vento"
@@ -105,7 +116,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="75dp"
         android:layout_marginTop="30dp"
-        android:text="Vento Km/h"
+        android:text="Vento"
         android:textColor="@color/geoTrailsColor"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/humidade" />
