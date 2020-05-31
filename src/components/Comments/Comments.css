@@ -1,0 +1,79 @@
+.comments-wrapper  {
+    margin: 0 auto;
+    max-height: 80vh;
+    overflow-y: scroll;
+}
+
+.comments-wrapper .comment-wrapper {
+    width: 90%;
+    margin: 2vh auto;
+    border: 3px solid #3e8e41;
+    border-radius: 25px;
+    padding: 2vh;
+}
+
+.comments-wrapper .comment-wrapper .header-flex-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+}
+
+.comments-wrapper .comment-wrapper .header-flex-wrapper .avatar-wrapper {
+    height: 50px;
+    width: 50px;
+}
+
+.comments-wrapper .comment-wrapper .header-flex-wrapper .username-style {
+    font-size: larger;
+    font-weight: bolder;
+    margin-left: 2vh;
+    display: block;
+    width: 100%;
+}
+
+.comments-wrapper .comment-wrapper .header-flex-wrapper .instant-style {
+    font-size: small;
+    margin-left: 2vh;
+    color: gray;
+    display: block;
+    width: 100%;
+}
+
+.comments-wrapper .comment-wrapper .comment-text-wrapper {
+    font-size: large;
+}
+
+.add-comment-wrapper {
+    width: 90%;
+    margin: 2vh auto;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+}
+
+.add-comment-wrapper .my-avatar-wrapper {
+    height: 100px;
+    width: 100px;
+}
+
+.add-comment-wrapper .add-comment-text {
+    display: block;
+    width: 100%;
+    margin-left: 4vh;
+}
+
+.add-comment-wrapper .add-comment-button {
+    width: 10%;
+    margin-top: 7vh;
+    transform: scale(2.5);
+    color: #3e8e41;
+    cursor: pointer;
+}

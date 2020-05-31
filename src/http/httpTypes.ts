@@ -98,3 +98,12 @@ export interface Statistics {
     diff2Path: number
     diff3Path: number
 }
+
+export interface Message {
+    id: number
+    path: number
+    text: string
+    owner: string
+    instant: string
+    profilePic: string
+}

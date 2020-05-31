@@ -21,6 +21,7 @@ import {
     TiWeatherStormy,
     TiWeatherSunny
 } from "react-icons/ti";
+import Comments from "../Comments/Comments";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -434,22 +435,9 @@ const AddPath: FC<IProps> = (props) => {
                     : null
                 }
             </div>
-            <div className = "comments">
-                {(path.comments !== undefined) ?
-                    <div>
-                    </div>
-                    : null
-                }
-            </div>
-            <Form.Group controlId={COMMENTS}>
-                <Form.Label>{props.idiom.path.comments}</Form.Label>
-                <Form.Control type="comment"
-                              placeholder={props.idiom.path.insertComment}
-                              onChange={(event: any) => checkValidity(event)}
-                              hidden={id !== undefined}
-                              onKeyPress={(event: any) => handleComment(event)}
-                />
-            </Form.Group>
+            {path !== undefined ?
+            <Comments path={path.id} {...props}/>
+            : null }
         </div>
     );
 }
