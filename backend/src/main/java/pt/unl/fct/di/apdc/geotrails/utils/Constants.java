@@ -145,7 +145,6 @@ public class Constants {
 		DATASTORE("datastore"),
 		GCS_OBJ_COUNT("metric.type=\"storage.googleapis.com/storage/object_count\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),
 		GCS_TOT_BYTES("metric.type=\"storage.googleapis.com/storage/total_bytes\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),
-		GCS_REQ_COUNT("metric.type=\"storage.googleapis.com/api/request_count\" AND resource.label.bucket_name=\"geotrails.appspot.com\""),
 		GAE_MEM("metric.type=\"appengine.googleapis.com/system/memory/usage\" AND resource.label.version_id=\"1\""),
 		GAE_CPU("metric.type=\"appengine.googleapis.com/system/cpu/usage\" AND resource.label.version_id=\"1\""),
 		GAE_BILL("metric.type=\"appengine.googleapis.com/system/billed_instance_estimate_count\" AND resource.label.version_id=\"1\""),

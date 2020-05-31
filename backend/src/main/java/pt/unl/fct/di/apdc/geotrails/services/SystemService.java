@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -32,9 +33,12 @@ import com.google.protobuf.Duration;
 import com.google.protobuf.util.Timestamps;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
-import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetrics;
+import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetricsDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
@@ -46,6 +50,12 @@ public class SystemService {
 
 	@Autowired
 	private LogRepository logs;
+
+	@Autowired
+	private UserRepository users;
+
+	@Autowired
+	private PathRepository paths;
 
 	@Autowired
 	private Gson g;
@@ -95,10 +105,16 @@ public class SystemService {
 						.setFilter(stats.filter()).setInterval(interval).build();
 			}
 			ListTimeSeriesPagedResponse response = client.listTimeSeries(request);
-			return new GCPMetrics(Lists.newArrayList(response.iterateAll()));
+			return new GCPMetricsDTO(Lists.newArrayList(response.iterateAll()));
 		} catch (IOException e) {
 			throw new InternalServerException("");
 		}
+	}
+
+	public StatsDTO simpleStats() {
+		return new StatsDTO(users.countByRole(END_USER), users.countByRole(PREMIUM), users.countByRole(BACK_OFFICE),
+				users.countByRole(ROOT), paths.countByDiff(0), paths.countByDiff(1), paths.countByDiff(2),
+				paths.countByDiff(3));
 	}
 
 	@SuppressWarnings("unchecked")

@@ -18,7 +18,9 @@ import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
 import com.google.monitoring.v3.Point;
 import com.google.monitoring.v3.TimeSeries;
-import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetrics;
+import com.google.monitoring.v3.TypedValue;
+import com.google.monitoring.v3.TypedValue.ValueCase;
+import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetricsDTO;
 
 @Configuration
 @ConditionalOnClass(Gson.class)
@@ -28,7 +30,7 @@ public class GsonConfig {
 	public GsonHttpMessageConverter getGson() {
 		return new GsonHttpMessageConverter(new GsonBuilder().setPrettyPrinting()
 				.registerTypeAdapter(Page.class, new PageAdapter<>()).registerTypeAdapter(Key.class, new KeyAdapter())
-				.registerTypeAdapter(GCPMetrics.class, new TimeSeriesAdapter()).create());
+				.registerTypeAdapter(GCPMetricsDTO.class, new TimeSeriesAdapter()).create());
 	}
 
 	static class KeyAdapter implements JsonSerializer<Key> {
@@ -57,31 +59,33 @@ public class GsonConfig {
 		}
 	}
 
-	static class TimeSeriesAdapter implements JsonSerializer<GCPMetrics> {
+	static class TimeSeriesAdapter implements JsonSerializer<GCPMetricsDTO> {
 
 		@Override
-		public JsonElement serialize(GCPMetrics source, Type typeOfSrc, JsonSerializationContext context) {
-			try {
-				List<TimeSeries> src = source.getSeries();
-				JsonArray array = new JsonArray();
-				for (int i = 0; i < src.get(0).getPointsList().size(); i++) {
-					JsonObject object = new JsonObject();
-					for (int j = 0; j < src.size(); j++) {
-						TimeSeries ts = src.get(j);
-						List<Point> pts = ts.getPointsList();
-						String tag = ts.getMetric().getLabelsMap().get("state");
-						if (tag == null || tag.equals(""))
-							tag = "data";
-						object.addProperty("timestamp", pts.get(i).getInterval().getStartTime().getSeconds());
-						object.addProperty(tag, pts.get(i).getValue().getInt64Value());
-					}
-					array.add(object);
+		public JsonElement serialize(GCPMetricsDTO source, Type typeOfSrc, JsonSerializationContext context) {
+
+			List<TimeSeries> src = source.getSeries();
+			JsonArray array = new JsonArray();
+			for (int i = 0; i < src.get(0).getPointsList().size(); i++) {
+				JsonObject object = new JsonObject();
+				for (int j = 0; j < src.size(); j++) {
+					TimeSeries ts = src.get(j);
+					List<Point> pts = ts.getPointsList();
+					String tag = ts.getMetric().getLabelsMap().get("state");
+					if (tag == null || tag.equals(""))
+						tag = "data";
+					object.addProperty("timestamp", pts.get(i).getInterval().getStartTime().getSeconds());
+					Point p = pts.get(i);
+					TypedValue val = p.getValue();
+					ValueCase valCase = val.getValueCase();
+					if (valCase == ValueCase.INT64_VALUE)
+						object.addProperty(tag, val.getInt64Value());
+					else if (valCase == ValueCase.DOUBLE_VALUE)
+						object.addProperty(tag, val.getDoubleValue());
 				}
-				return array;
-			} catch (Exception e) {
-				e.printStackTrace();
-				return null;
+				array.add(object);
 			}
+			return array;
 		}
 	}
 }

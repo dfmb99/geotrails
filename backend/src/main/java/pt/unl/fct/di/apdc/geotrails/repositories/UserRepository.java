@@ -23,4 +23,6 @@ public interface UserRepository extends DatastoreRepository<UserDAO, String> {
 	Optional<UserDAO> findByGoogle(String google);
 
 	Optional<UserDAO> findByEmail(String email);
+	
+	long countByRole(int role);
 }

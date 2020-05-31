@@ -18,4 +18,6 @@ public interface PathRepository extends DatastoreRepository<PathDAO, Long> {
 	Page<PathDAO> findByEuclidean(double euclidean, Pageable page);
 	
 	boolean existsByTitleAndOwner(String title, String owner);
+	
+	long countByDiff(int diff);
 }

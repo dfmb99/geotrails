@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
@@ -51,6 +52,12 @@ public class SystemController {
 		return asResponse(service.metrics(start, filter, merge));
 	}
 
+	@GetMapping("/metrics")
+	public ResponseEntity<StatsDTO> getMetrics(HttpServletRequest request, HttpServletResponse response) {
+		// validate(request, response, BACK_OFFICE);
+		return asResponse(service.simpleStats());
+	}
+	
 	@GetMapping("/try")
 	public void trystuff() {
 

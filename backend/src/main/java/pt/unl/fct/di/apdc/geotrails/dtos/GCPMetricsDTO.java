@@ -8,7 +8,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class GCPMetrics implements Serializable {
+public class GCPMetricsDTO implements Serializable {
 
 	private static final long serialVersionUID = 1430340043870660068L;
 	
