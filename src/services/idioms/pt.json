@@ -287,5 +287,13 @@
             "2 Anos"
         ],
         "update": "Atualizar"
+    },
+    "weather":{
+        "getWeather":"Ver Meteorologia",
+        "now": "Agora",
+        "humidity": "Humidade",
+        "uvi": "Índice UV",
+        "wind":"Vento",
+        "forecast":"Próximos Dias"
     }
 }

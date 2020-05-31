@@ -12,9 +12,11 @@ import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 import Moment from 'react-moment';
-
 import {
-    TiWeatherCloudy, TiWeatherNight, TiWeatherShower,
+    TiWeatherCloudy,
+    TiWeatherNight,
+    TiWeatherPartlySunny,
+    TiWeatherShower,
     TiWeatherSnow,
     TiWeatherStormy,
     TiWeatherSunny
@@ -47,7 +49,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const id = props.match.params.id;
 
-    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
+    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0, comments: [] })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
 
@@ -232,7 +234,7 @@ const AddPath: FC<IProps> = (props) => {
                     console.log(response.data);
                     setTemp({temp: response.data.current.temp.toFixed(1),
                                     humidity: response.data.current.humidity,
-                                    uvi:response.data.current.uvi,
+                                    uvi:response.data.current.uvi.toFixed(1),
                                     wind:response.data.current.wind_speed})
                     let w = []
                     let ic = []
@@ -261,54 +263,62 @@ const AddPath: FC<IProps> = (props) => {
                 return <TiWeatherNight className='weather-icon'/>
             }
         }
-        else if(weather > 800 || (weather > 700 && weather < 782)) {
+        else if(weather === 801)
+            return <TiWeatherPartlySunny className='weather-icon'/>
+
+        else if(weather > 800 || (weather > 700 && weather < 782))
             return <TiWeatherCloudy className='weather-icon'/>
-        }
-        else if(weather>=600 && weather <623) {
+
+        else if(weather>=600 && weather <623)
             return <TiWeatherSnow className='weather-icon'/>
-        }
-        else if(weather>=300 && weather <532) {
+
+        else if(weather>=300 && weather <532)
             return <TiWeatherShower className='weather-icon'/>
-        }
-        else {
+
+        else
             return <TiWeatherStormy className='weather-icon'/>
-        }
+
     }
 
     return (
         <div className="add-path-wrapper">
 
             <Form>
+                {path !== undefined ?
+                    <div className='path-header'>
+                    <h4 className='title-wrapper'>{path.title}</h4>
+                    <Button className='weather-button' variant='light'
+                            onClick={weatherHandler}>{props.idiom.weather.getWeather}</Button><p/>
+                    </div>
+                :
                 <Form.Group controlId={TITLE}>
                     <Form.Label>{props.idiom.path.title}</Form.Label>
-                    <Form.Control type="title" value={id !== undefined ? path.title : undefined}
+                    <Form.Control type="title"
                                   placeholder={props.idiom.path.titleBar}
                                   onChange={(event: any) => checkValidity(event)}
-                                  disabled={id !== undefined}/>
+                                  />
                 </Form.Group>
-
+                }
                 <div className='weather-wrapper' >
                     {(forecast !== undefined  && openWeather) ?
                     <>
-                       <p/>
-                       <h5>Agora</h5>
+                       <h5>{props.idiom.weather.now}</h5>
                         <p className='row'>
                         <div className='weather-extra-one'>
                             <p/><br/>
                             <span> {forecastIcon[0]} </span><p/>
                             <p> {temp.temp}º </p>
-
                         </div>
 
                         <div className='weather-extra-two' >
                             <br/>
-                            <b>Humidade: </b>{temp.humidity}%<br/>
-                            <b>Índice UV: </b>{temp.uvi}<br/>
-                            <b>Vento: </b>{temp.wind} Km/h<p/>
+                            <b>{props.idiom.weather.humidity}: </b>{temp.humidity}%<br/>
+                            <b>{props.idiom.weather.uvi}: </b>{temp.uvi}<br/>
+                            <b>{props.idiom.weather.wind}: </b>{temp.wind} Km/h<p/>
 
                         </div>
                         </p><br/>
-                        <b>Próximos Dias: </b><p/>
+                        <b>{props.idiom.weather.forecast}: </b><p/>
                         <div className='week-weather-wrapper'>
                             {forecast.map((i: string, index: number) => (
                                 <div className='week-weather'>
@@ -323,12 +333,14 @@ const AddPath: FC<IProps> = (props) => {
                         </div>
                     </>
                     : null}
-                   <Button className='weather-button' onClick={weatherHandler}>Meteorologia Local</Button><p/>
+
 
 
                 </div>
-
+                {path == undefined ?
                 <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
+                    :
+                    <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>}
                 <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
                      containerElement={<div
                          style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
@@ -336,7 +348,7 @@ const AddPath: FC<IProps> = (props) => {
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                 />
 
-                <b>Distância: </b>
+                <b>{props.idiom.path.distance}: </b>
                 {path.euclidean !== undefined ?
                     <>
                     <b>{path.euclidean.toFixed(2)} km</b>

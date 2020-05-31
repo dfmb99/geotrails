@@ -280,5 +280,14 @@
             "2 Years"
         ],
         "update": "Refresh"
+    },
+
+    "weather":{
+        "getWeather":"Weather Forecast",
+        "now": "Now",
+        "humidity": "Humidity",
+        "uvi": "UV Index",
+        "wind":"Wind",
+        "forecast":"Next Days"
     }
 }
