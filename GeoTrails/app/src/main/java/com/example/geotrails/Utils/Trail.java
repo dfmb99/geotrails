@@ -1,10 +1,13 @@
 package com.example.geotrails.Utils;
 
 import com.google.android.gms.maps.model.LatLng;
+import com.google.gson.annotations.Expose;
+import com.google.gson.annotations.SerializedName;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class Trail {
+public class Trail implements Serializable {
 
     private Long id;
     private String owner, title, description;
@@ -12,7 +15,7 @@ public class Trail {
     private Integer diff;
     private List<String> topics;
     private List<LatitudeLongitude> points;
-
+    private List<String> photos;
     private List<String> followers;
 
     public Trail() {
@@ -48,6 +51,10 @@ public class Trail {
 
     public int getFollowers() {
         return this.followers.size();
+    }
+
+    public List<String> getPhotos() {
+        return this.photos;
     }
 
     public double getDistance() {

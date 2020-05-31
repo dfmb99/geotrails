@@ -1,14 +1,18 @@
 package com.example.geotrails.UI;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -37,8 +41,13 @@ import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.gson.Gson;
+import com.google.gson.annotations.Expose;
+import com.google.gson.annotations.SerializedName;
 
-public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback {
+import java.io.Serializable;
+import java.util.List;
+
+public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable {
 
     private static final String LOG_TAG = "MAP";
     private static final int DEFAULT_ZOOM = 14;
@@ -71,7 +80,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
         mapFragment.getMapAsync(this);
-
     }
 
     @Override
@@ -79,6 +87,25 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.trail_menu, menu);
         return super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        InputMethodManager imm = (InputMethodManager) this.getSystemService(Context.INPUT_METHOD_SERVICE);
+        switch (item.getItemId()) {
+            case R.id.trail_photos:
+
+                Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
+                myIntent.putExtra("trailPhotos", (Serializable) trail.getPhotos());
+                Log.d("CENAS", "CENAS 1");
+                startActivity(myIntent);
+                break;
+            case R.id.trail_comments:
+                break;
+            default:
+                return super.onOptionsItemSelected(item);
+        }
+        return false;
     }
 
     @Override
@@ -108,10 +135,9 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         int ciclo = 0;
 
         for (LatitudeLongitude i : trail.getPoints()) {
-            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getLat(), i.getLng())).title("Ponto " + ciclo + 1));
+            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getLat(), i.getLng())).title("Ponto " + ciclo++));
             avgX += i.getLat();
             avgY += i.getLng();
-            ciclo++;
         }
 
         PolylineOptions polylineOptions = new PolylineOptions();

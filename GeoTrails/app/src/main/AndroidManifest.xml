@@ -14,8 +14,7 @@
         android:roundIcon="@drawable/logo_final"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-        tools:ignore="LockedOrientationActivity"
-        >
+        tools:ignore="LockedOrientationActivity">
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
@@ -40,21 +39,17 @@
             android:name=".UI.Activity_CompleteRegist"
             android:screenOrientation="portrait"></activity>
         <activity
-            android:name=".UI.Fragment_EditProfile"
-            android:screenOrientation="portrait">
-
-        </activity>
-        <activity
             android:name=".UI.Activity_MainPage"
-            android:screenOrientation="portrait">
-
-        </activity>
+            android:screenOrientation="portrait"></activity>
         <activity
             android:name=".UI.Activity_TrailDetails"
             android:label="TrailDetails"
             android:parentActivityName=".UI.Activity_MainPage"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.ActionBar.FullScreen"></activity>
+        <activity
+            android:name=".UI.Activity_TrailPhotos"
+            android:screenOrientation="portrait"></activity>
     </application>
 
     <uses-permission android:name="android.permission.CALL_PHONE"></uses-permission>

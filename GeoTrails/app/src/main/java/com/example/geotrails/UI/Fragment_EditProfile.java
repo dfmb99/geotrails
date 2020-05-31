@@ -269,7 +269,7 @@ public class Fragment_EditProfile extends Fragment {
 
                 UserUtil u = r.getBody();
 
-                Picasso.with(avatar.getContext()).load(u.getPhoto()).into(avatar);
+                Picasso.get().load(u.getPhoto()).into(avatar);
                 username.setText(u.getUsername());
                 email.setText(u.getEmail());
                 phone.setText(u.getCellPhone());
