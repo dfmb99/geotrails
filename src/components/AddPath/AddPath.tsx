@@ -43,8 +43,10 @@ const AddPath: FC<IProps> = (props) => {
     const DESCRIPTION = "DESCRIPTION_GROUP"
     const TOPICS = "TOPICS_GROUP"
     const DIFFICULTY = "DIFFICULTY_GROUP"
+    const COMMENTS = "COMMENTS_GROUP"
 
     const id = props.match.params.id;
+
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
@@ -162,8 +164,19 @@ const AddPath: FC<IProps> = (props) => {
     const handleTopic = (event: any) => {
         if (event.key === 'Enter') {
             const val = event.target.value
-            setPath({...path, topics: [...path.topics, val]})
-            event.target.value = ''
+            if(val !== '') {
+                setPath({...path, topics: [...path.topics, val]})
+                event.target.value = ''
+            }
+        }
+    }
+    const handleComment = (event : any) =>{
+        if (event.key === 'Enter') {
+            const val = event.target.value
+            if(val !== '') {
+                setPath({...path, comments: [...path.comments, val]})
+                event.target.value = ''
+            }
         }
     }
 
@@ -177,6 +190,14 @@ const AddPath: FC<IProps> = (props) => {
     const addPic = (event: any) => {
         setPics(event.target.files);
     }
+    const submitComment = (event: any) =>{
+        const val = event.target.value
+        if(val !== '') {
+            setPath({...path, comments: [...path.comments, val]})
+            event.target.value = '';
+        }
+    }
+
 
     const reorderHandler = (event: any, previousIndex: number, nextIndex: number, fromId: number, toId: number) => {
         setPath({...path, points: reorder(path.points, previousIndex, nextIndex)})
@@ -400,7 +421,22 @@ const AddPath: FC<IProps> = (props) => {
                     : null
                 }
             </div>
-
+            <div className = "comments">
+                {(path.comments !== undefined) ?
+                    <div>
+                    </div>
+                    : null
+                }
+            </div>
+            <Form.Group controlId={COMMENTS}>
+                <Form.Label>{props.idiom.path.comments}</Form.Label>
+                <Form.Control type="comment"
+                              placeholder={props.idiom.path.insertComment}
+                              onChange={(event: any) => checkValidity(event)}
+                              hidden={id !== undefined}
+                              onKeyPress={(event: any) => handleComment(event)}
+                />
+            </Form.Group>
         </div>
     );
 }

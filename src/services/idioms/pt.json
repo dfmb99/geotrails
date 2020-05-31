@@ -152,7 +152,9 @@
         "reorder": "Arraste os valores para reordenar os marcadores do caminho!",
         "pathCreated": "O Trilho foi criado!",
         "distance": "Distância",
-        "open":"Ver Trilho"
+        "open":"Ver Trilho",
+        "comments": "Comentários",
+        "insertComment": "Comente este percurso"
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
