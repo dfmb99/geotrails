@@ -115,8 +115,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                 Log.d("CENAS", "CENAS 1");
                 startActivity(myIntent);
                 break;
-            case R.id.trail_comments:
-                break;
             default:
                 return super.onOptionsItemSelected(item);
         }
