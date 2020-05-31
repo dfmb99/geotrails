@@ -45,6 +45,7 @@ export interface Path {
     topics: string[]
     points: google.maps.LatLng[]
     photos?: string[]
+    comments: string[]
 }
 
 
