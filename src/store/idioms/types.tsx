@@ -267,5 +267,16 @@ export interface Idiom {
         cloudStorage: string[]
         timestamps: string[]
         update: string
-    }
+    },
+
+    weather: {
+        getWeather: string
+        now: string
+        humidity: string
+        uvi: string
+        wind: string
+        forecast: string
+    },
+        stats: string
+    
 }

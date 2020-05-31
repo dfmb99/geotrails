@@ -252,7 +252,8 @@
         "compBytes": "Composite index size",
         "indexes": "Indexes",
         "indexBytes": "Index size",
-        "count": "Number of entities"
+        "count": "Number of entities",
+        "stats": "General Stats"
     },
     "graphs": {
         "appEngine": [
@@ -265,8 +266,7 @@
         ],
         "cloudStorage": [
             "GCS Object Count",
-            "GCS Total Bytes",
-            "GCS Request Count"
+            "GCS Total Bytes"
         ],
         "timestamps": [
             "1 Hour",
@@ -280,5 +280,14 @@
             "2 Years"
         ],
         "update": "Refresh"
+    },
+
+    "weather":{
+        "getWeather":"Weather Forecast",
+        "now": "Now",
+        "humidity": "Humidity",
+        "uvi": "UV Index",
+        "wind":"Wind",
+        "forecast":"Next Days"
     }
 }

@@ -260,7 +260,8 @@
         "compBytes": "Tamanho de índices compostos",
         "indexes": "Índices",
         "indexBytes": "Tamanho de índices",
-        "count": "Número de entidades"
+        "count": "Número de entidades",
+        "stats": "Estatísticas Gerais"
     },
     "graphs": {
         "appEngine": [
@@ -273,8 +274,7 @@
         ],
         "cloudStorage": [
             "GCS Contagem de Objetos",
-            "GCS Bytes Totais",
-            "GCS Contagem de Pedidos"
+            "GCS Bytes Totais"
         ],
         "timestamps": [
             "1 Hora",
@@ -288,5 +288,13 @@
             "2 Anos"
         ],
         "update": "Atualizar"
+    },
+    "weather":{
+        "getWeather":"Ver Meteorologia",
+        "now": "Agora",
+        "humidity": "Humidade",
+        "uvi": "Índice UV",
+        "wind":"Vento",
+        "forecast":"Próximos Dias"
     }
 }

@@ -1,7 +1,37 @@
 .add-path-wrapper {
     width: 90%;
     margin: 0 auto;
+    margin-top: 5vh;
+}
 
+.title-wrapper{
+    padding-bottom: 2vh;
+    margin-bottom: 2vh;
+    margin-left: 1vh;
+    width: 80%;
+    border: 1px #3e8e41;
+    user-select: none;
+    outline: none;
+    border-style: none none solid none;
+
+}
+
+.path-header {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+
+}
+
+.weather-button {
+    width: 20%;
+    height: 42px;
+    margin-left: 2vh;
 }
 
 .add-path-wrapper .point-reorder {
@@ -139,7 +169,7 @@
     width: 40vw;
     text-align: center;
     margin-left: 23%;
-    transform: scale(1.4)
+    transform: scale(1.4);
 }
 
 
@@ -147,6 +177,7 @@
     width: 25vw;
     text-align: left;
     margin-left: -14%;
+    font-size: 14px;
 }
 .add-path-wrapper.comments-wrapper{
 
