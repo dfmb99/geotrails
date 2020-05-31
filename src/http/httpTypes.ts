@@ -86,3 +86,14 @@ export interface DatastoreDetails {
     indexBytes: number
     indexes: number
 }
+
+export interface Statistics {
+    end: number
+    premium: number
+    backOffice: number
+    root: number
+    diff0Path: number
+    diff1Path: number
+    diff2Path: number
+    diff3Path: number
+}

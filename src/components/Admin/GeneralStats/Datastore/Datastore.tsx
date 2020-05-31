@@ -16,7 +16,7 @@ const Datastore: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (props.token !== '' && props.selected && datastore.length === 0)
-            stats(props.token, "datastore", 'pt').then(
+            stats(props.token, 'pt',"datastore").then(
                 res => {
                     setDatastore(res.data)
                 }

@@ -257,7 +257,8 @@
         "compBytes": "Tamanho de índices compostos",
         "indexes": "Índices",
         "indexBytes": "Tamanho de índices",
-        "count": "Número de entidades"
+        "count": "Número de entidades",
+        "stats": "Estatísticas Gerais"
     },
     "graphs": {
         "appEngine": [
@@ -270,8 +271,7 @@
         ],
         "cloudStorage": [
             "GCS Contagem de Objetos",
-            "GCS Bytes Totais",
-            "GCS Contagem de Pedidos"
+            "GCS Bytes Totais"
         ],
         "timestamps": [
             "1 Hora",
