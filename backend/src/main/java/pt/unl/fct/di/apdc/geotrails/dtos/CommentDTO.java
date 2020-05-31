@@ -18,6 +18,6 @@ public class CommentDTO {
 		this.path = comment.getPath();
 		this.text = comment.getText();
 		this.owner = comment.getOwner();
-		this.instant = comment.getInstant();
+		this.instant = comment.getInstant().toString();
 	}
 }

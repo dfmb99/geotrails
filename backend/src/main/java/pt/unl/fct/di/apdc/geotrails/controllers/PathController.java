@@ -67,10 +67,10 @@ public class PathController {
 	}
 	
 	@PostMapping("/comment")
-	public ResponseEntity<Void> addComment(@RequestBody CommentDTO comment, HttpServletRequest request,
+	public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO comment, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(service.addComment(CommentDAO.newInstance(comment)).get());
+		return asResponse(new CommentDTO(service.addComment(CommentDAO.newInstance(comment)).get()));
 	}
 	
 	@GetMapping("/comment/{id}")

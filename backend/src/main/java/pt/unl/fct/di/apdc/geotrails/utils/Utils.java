@@ -157,7 +157,7 @@ public class Utils {
 			throw new ForbiddenException(JWT_TYPE);
 		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
 		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip).compact();
-		handleHeaders(auth, response);
+		handleHeaders("Bearer: " + auth, response);
 		return (String) claims.get(NAME);
 	}
 

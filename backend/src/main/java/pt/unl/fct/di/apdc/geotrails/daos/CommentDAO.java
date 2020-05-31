@@ -1,16 +1,15 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
-import java.time.LocalDateTime;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
-import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Getter
 @Setter
@@ -29,10 +28,13 @@ public class CommentDAO implements DAO {
 	private String owner, instant;
 
 	private Long path;
+	
+	@Transient
+	private String profilePic;
 
 	protected CommentDAO(CommentDTO dto) {
 		this.text = dto.getText();
-		this.instant = Utils.toString(LocalDateTime.now());
+		this.instant = Long.toString(System.currentTimeMillis());
 		this.owner = dto.getOwner();
 		this.path = dto.getPath();
 	}

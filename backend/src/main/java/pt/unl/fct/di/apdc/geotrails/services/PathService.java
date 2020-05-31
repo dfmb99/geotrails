@@ -28,8 +28,10 @@ import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependencyException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.repositories.CommentRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
@@ -100,19 +102,26 @@ public class PathService {
 	// PATH COMMENTS
 	
 	@Transactional
-	public Optional<Void> addComment(CommentDAO comment) {
+	public Optional<CommentDAO> addComment(CommentDAO comment) {
 		existsOrThrow(comment.getOwner());
 		existsOrThrow(comment.getPath());
+		UserDAO u = users.findById(comment.getOwner()).get();
 		comments.save(comment);
+		u.setPhoto(u.getPhone());
 		log.info(created(COMMENT, comment.getId()));
-		return empty();
+		return of(comment);
 	}
 
 	public CommentDAO getComment(Long id) {
 		Optional<CommentDAO> comment = comments.findById(id);
 		if (comment.isPresent()) {
 			log.info(got(COMMENT, id));
-			return comment.get();
+			CommentDAO c = comment.get();
+			Optional<UserDAO> u = users.findById(c.getOwner());
+			if(!u.isPresent())
+				throw new InternalServerException("");
+			c.setProfilePic(u.get().getPhoto());
+			return c;
 		} else
 			throw new NotFoundException(notFound(COMMENT, id));
 	}
@@ -184,6 +193,7 @@ public class PathService {
 		case "owner":
 			return new AsyncResult<Page<CommentDAO>>(comments.findByOwner(value, pageable));
 		case "path":
+			log.info(value);
 			return new AsyncResult<Page<CommentDAO>>(comments.findByPath(Long.parseLong(value), pageable));
 		case "instant":
 			return new AsyncResult<Page<CommentDAO>>(comments.findByInstant(value, pageable));
