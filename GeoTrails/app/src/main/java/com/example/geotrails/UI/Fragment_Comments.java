@@ -2,15 +2,21 @@ package com.example.geotrails.UI;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.geotrails.Network.MyTaskParams;
@@ -26,6 +32,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.util.Base64;
 import java.util.Collections;
 
 public class Fragment_Comments extends Fragment {
@@ -34,15 +41,67 @@ public class Fragment_Comments extends Fragment {
     private TrailComment comments[];
     private int counter = 0;
     private int pageNum = 0;
+    private Long pathID;
 
+    public Fragment_Comments(Long pathID) {
+        this.pathID = pathID;
+    }
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mView = inflater.inflate(R.layout.trail_comment_section, container, false);
         recyclerView = mView.findViewById(R.id.trail_comments_recyclerView);
 
-        //getCommentsList();
+        getCommentsList();
+        postComment();
         return mView;
     }
 
+    public void postComment() {
+        TextView tv = mView.findViewById(R.id.post_comment);
+        tv.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.O)
+            @Override
+            public void onClick(View v) {
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+                headers.add("User-Agent", "android");
+
+                SharedPreferences sharedPref = getActivity().getSharedPreferences(
+                        "GeoTrails", Context.MODE_PRIVATE);
+                String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
+                String username = sharedPref.getString("USER", "");
+
+                headers.add("Authorization", retrievedToken);
+
+                EditText tv2 = mView.findViewById(R.id.add_comment);
+
+                TrailComment comment = new TrailComment(-1L, pathID, username, tv2.getText().toString(), null);
+
+                MyTaskParams params = new MyTaskParams("/rest/path/comment", HttpMethod.POST,"", comment , headers, Void.class);
+
+                try {
+                    ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+                    if (r.getStatusCode().value() == 200) {
+                        Toast.makeText(getActivity(), "Comment added with success!", Toast.LENGTH_SHORT).show();
+                        InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+                        imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
+                        getFragmentManager() .beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID)).commit();
+                    } else {
+                        JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                        if (!obj.isJsonNull())
+                            Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    }
+                } catch (Exception e) {
+                    Log.e("Exception", e.toString());
+                    System.exit(1);
+                }
+            }
+        });
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public void getCommentsList() {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -54,7 +113,9 @@ public class Fragment_Comments extends Fragment {
         String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
 
         headers.add("Authorization", retrievedToken);
-        MyTaskParams params = new MyTaskParams("/rest/comment/all", HttpMethod.GET, "?page="+pageNum, headers, TrailCommentList.class);
+        String pathEncoded = Base64.getUrlEncoder().encodeToString(pathID.toString().getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/path/comment/all", HttpMethod.GET, String.format("?by=path&value=%s&page=%d", pathEncoded, pageNum), headers, TrailCommentList.class);
         try {
             ResponseEntity<TrailCommentList> r = new RestTask<TrailCommentList>().execute(params).get();
 
@@ -64,16 +125,16 @@ public class Fragment_Comments extends Fragment {
                 pageNum++;
 
                 this.comments = new TrailComment[comments.getContents().length];
-                for(TrailComment comment: comments.getContents())
+                for (TrailComment comment : comments.getContents())
                     this.comments[counter++] = comment;
 
-                //RecyclerViewAdapter myAdapter = new RecyclerViewAdapter(this, this.comments, img);
-                //recyclerView.setAdapter(myAdapter);
-                //recyclerView.setLayoutManager(new LinearLayoutManager(this));
+                TrailCommentsRecyclerView myAdapter = new TrailCommentsRecyclerView(getActivity(), this.comments);
+                recyclerView.setAdapter(myAdapter);
+                recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                if(!obj.isJsonNull())
+                if (!obj.isJsonNull())
                     Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {

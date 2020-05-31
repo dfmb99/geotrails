@@ -33,6 +33,10 @@ public class Trail implements Serializable {
         this.followers = followers;
     }
 
+    public Long getId() {
+        return id;
+    }
+
     public String getOwner() {
         return this.owner;
     }
