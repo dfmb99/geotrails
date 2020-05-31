@@ -1,5 +1,15 @@
-import {GoogleMap, Marker, withGoogleMap, WithGoogleMapProps, withScriptjs, WithScriptjsProps,DirectionsRenderer} from "react-google-maps";
+import {
+    GoogleMap,
+    Marker,
+    withGoogleMap,
+    WithGoogleMapProps,
+    withScriptjs,
+    WithScriptjsProps,
+    DirectionsRenderer, InfoWindow
+} from "react-google-maps";
 import React, {FC, useEffect, useState} from "react";
+import TextField from "@material-ui/core/TextField";
+import {Form} from "react-bootstrap";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: google.maps.LatLng[]
@@ -9,7 +19,8 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
 }
 
 const Map : FC<IProps> = (props) => {
-
+    const [edit,setEdit] = useState<boolean>(false)
+    const [open,setOpen] = useState<any>({i:null, open:false})
     const [directions,setDirections] = useState<any>()
     const [points, setPoints] = useState<google.maps.LatLng[]>([])
     const directionsService = new google.maps.DirectionsService();
@@ -47,13 +58,40 @@ const Map : FC<IProps> = (props) => {
         setPoints(props.markers)
     }, [props.markers])
 
+    const clicked=(index:number)=>{
+            setOpen({i:index, open:true})
+        console.log("click")
+
+    }
+
+    const addInfo=()=>{
+        console.log(edit)
+
+    }
+
     return (
         <GoogleMap onClick={props.onClick}
             defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
             defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
             {points.map((p:google.maps.LatLng, index) => (
-                <Marker label={{text: `${index}`, color: 'white'}}
-                        onRightClick={() => props.markerHandler(index)} position={p}/>
+
+                    <Marker label={{text: `${index}`, color: 'white'}}
+                            onRightClick={() => props.markerHandler(index)} position={p}
+                            onClick={() => clicked(index)} onDblClick={addInfo}>
+                        {open.open && open.i === index ?
+                        <InfoWindow onCloseClick={() => setOpen({i:index, open:false})}>
+                            <div>
+                                <TextField  disabled={edit} placeholder="Titulo"/><p/>
+                                <Form.Group >
+                                    <Form.Control as="textarea" rows={4} maxLength={500} style={{resize: 'none'}}
+                                                  placeholder='descrição'
+                                                  />
+                                </Form.Group>
+                                <span  style={{"fontSize": "small", "color":"grey"}}>lat: {p.lat} <br/> lon: {p.lng}</span>
+                            </div>
+                        </InfoWindow>
+                            :null}
+                    </Marker>
             ))}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true}}
