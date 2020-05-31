@@ -284,7 +284,7 @@ const AddPath: FC<IProps> = (props) => {
         <div className="add-path-wrapper">
 
             <Form>
-                {path !== undefined ?
+                {id !== undefined ?
                     <div className='path-header'>
                     <h4 className='title-wrapper'>{path.title}</h4>
                     <Button className='weather-button' variant='light'
@@ -337,10 +337,11 @@ const AddPath: FC<IProps> = (props) => {
 
 
                 </div>
-                {path == undefined ?
-                <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
+                {id !== undefined ?
+                    <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>
+
                     :
-                    <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>}
+                    <p className='intro-text-wrapper'>{props.idiom.path.text}</p>}
                 <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
                      containerElement={<div
                          style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
