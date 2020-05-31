@@ -139,7 +139,7 @@
     width: 40vw;
     text-align: center;
     margin-left: 23%;
-    transform: scale(1.4)
+    transform: scale(1.4);
 }
 
 
@@ -147,4 +147,5 @@
     width: 25vw;
     text-align: left;
     margin-left: -14%;
+    font-size: 14px;
 }
