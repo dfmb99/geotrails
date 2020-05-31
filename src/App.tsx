@@ -18,6 +18,7 @@ import Backoffice from "./components/Backoffice/Backoffice";
 import Admin from "./components/Admin/Admin";
 import Paths from "./components/Paths/Paths";
 import Expired from "./components/Expired/Expired";
+import {getUser} from "./http/http";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -44,6 +45,21 @@ export function validateAuthentication(path: string, logged: boolean, role: numb
 }
 
 const App: FC<IProps> = (props) => {
+
+    useEffect(() => {
+        let token = localStorage.getItem("token")
+        if(token !== null) {
+           getUser(token, localStorage.getItem("user") as string, 'pt').then(
+               res => {
+               },
+               err => {
+                   props.setFeedback({message: props.idiom.expired.expire, isOpen: true, type: "error"})
+                   localStorage.clear()
+                   props.logout()
+               }
+           )
+       }
+    }, [])
 
     useEffect(() => {
         initCheckSession()

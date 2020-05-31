@@ -1,5 +1,4 @@
-
-import {AllUsersOrder, LoginForm, PasswordChanger, RegisterForm, User, Path, MailUpdate} from "./httpTypes";
+import {AllUsersOrder, LoginForm, MailUpdate, PasswordChanger, Path, RegisterForm, User} from "./httpTypes";
 
 import axios from 'axios';
 import base64url from "base64url";
@@ -18,7 +17,7 @@ function requestHeaders(auth: string | null, idioms: string) {
 }
 
 
-export async function registerUser(data: RegisterForm , idioms: string) {
+export async function registerUser(data: RegisterForm, idioms: string) {
     try {
         const result = await axios.post(server + 'user', data, requestHeaders(null, idioms));
         return result
@@ -40,6 +39,7 @@ export async function loginUser(data: LoginForm, idioms: string) {
 
 export async function getUser(auth: string, user: string, idioms: string) {
     try {
+        console.log(auth)
         const user64 = base64url.encode(user)
         const result = await axios.get(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result
@@ -61,7 +61,7 @@ export async function logoutUser(auth: string, idioms: string) {
 export async function deleteUser(auth: string, user: string, idioms: string) {
     try {
         const user64 = base64url.encode(user)
-        const result = await axios.delete(server  + 'user/' + user64, requestHeaders(auth, idioms))
+        const result = await axios.delete(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -90,7 +90,7 @@ export async function updateEmail(auth: string, data: MailUpdate, idioms: string
 
 export async function setPassword(auth: string, pwdData: PasswordChanger, idioms: string) {
     try {
-        const result = axios.put(server + 'user/password/update/',pwdData, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/password/update/', pwdData, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -121,19 +121,19 @@ export async function getUsers(auth: string, page: number, elements: number, val
     try {
         let path = 'page=' + page;
 
-        if(elements !== 0 &&  elements !== undefined)
+        if (elements !== 0 && elements !== undefined)
             path = path + '&size=' + elements;
 
-        if(value.by !== ''){
+        if (value.by !== '') {
             let value64;
-            if(value.value > 0 && value.value < 5)
-                value64= value.value
-           else
-               value64= base64url.encode(value.value)
+            if (value.value > 0 && value.value < 5)
+                value64 = value.value
+            else
+                value64 = base64url.encode(value.value)
 
             path = path + '&by=' + value.by + '&value=' + value64;
         }
-        if(value.order !== '')
+        if (value.order !== '')
             path = path + '&order=' + value.order;
 
         const result = axios.get(server + 'user/all?' + path, requestHeaders(auth, idioms))
@@ -147,19 +147,19 @@ export async function getLogs(auth: string, page: number, elements: number, valu
     try {
         let path = 'page=' + page;
 
-        if(elements !== 0 &&  elements !== undefined)
+        if (elements !== 0 && elements !== undefined)
             path = path + '&size=' + elements;
 
-        if(value.by !== ''){
+        if (value.by !== '') {
             let value64;
-            if(value.value > 0 && value.value < 5)
-                value64= value.value
+            if (value.value > 0 && value.value < 5)
+                value64 = value.value
             else
-                value64= base64url.encode(value.value)
+                value64 = base64url.encode(value.value)
 
             path = path + '&by=' + value.by + '&value=' + value64;
         }
-        if(value.order !== '')
+        if (value.order !== '')
             path = path + '&order=' + value.order;
 
         const result = axios.get(server + 'system/logs?' + path, requestHeaders(auth, idioms))
@@ -235,15 +235,17 @@ export async function postPath(auth: string, path: Path, idioms: string) {
         throw err.response;
     }
 }
-export async function getPath(auth : string , id:number, idioms: string){
+
+export async function getPath(auth: string, id: number, idioms: string) {
     try {
-        const result = axios.get(server + 'path/'+ id, requestHeaders(auth, idioms))
+        const result = axios.get(server + 'path/' + id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
-export async function addPathPic(auth: string, id:number, pic: FormData, idioms: string) {
+
+export async function addPathPic(auth: string, id: number, pic: FormData, idioms: string) {
     try {
         const result = axios.put(server + 'path/pic/' + id, pic, requestHeaders(auth, idioms))
         return result
@@ -252,14 +254,14 @@ export async function addPathPic(auth: string, id:number, pic: FormData, idioms:
     }
 }
 
-export async function getPaths(auth: string, by: string | null, value: string, order: string | null, idioms: string) {
+export async function getPaths(auth: string, by: string | null, value: string, order: string | null, page:number,size:number, idioms: string) {
     try {
-        let query = '?page=0&size=25'
+        let query = '?page=' + page + '&size='+size;
         if(by !== null)
             query = query + '&by=' + by + '&value=' + base64url.encode(value)
-       else if(order !== null)
+        else if (order !== null)
             query += '&order=' + order
-
+        console.log(query)
         const result = axios.get(server + 'path/all' + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {
@@ -268,14 +270,33 @@ export async function getPaths(auth: string, by: string | null, value: string, o
 }
 
 
-export async function delPath(auth : string , id:number, idioms: string){
-        try {
-            const result = axios.delete(server + 'path/'+ id, requestHeaders(auth, idioms))
-            return result
-        } catch (err) {
-            throw err.response;
-        }
+export async function delPath(auth: string, id: number, idioms: string) {
+    try {
+        const result = axios.delete(server + 'path/' + id, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
     }
+}
 
+export async function stats(auth: string, kind: string, idioms: string, from?: number, interval?: number) {
+    try {
+        let path = server + 'system/metrics/' + kind
+        if(from !== undefined)
+            path += '?start=' + from
+        console.log(path)
+        const result = axios.get(path, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
 
-
+export async function weather(points: google.maps.LatLng[]) {
+   try{
+    const result = axios.get('http://api.openweathermap.org/data/2.5/onecall?lat='+points[0].lat.toString()+'&lon='+points[0].lng.toString()+'&units=metric&exclude=hourly,minutely&appid=db6598650db1ba9ff1f688fcf7213911')
+       return result
+    } catch (err) {
+    throw err.response;
+}
+}

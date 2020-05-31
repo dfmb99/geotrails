@@ -1,6 +1,6 @@
 import React, {CSSProperties, FC, useState} from 'react';
 import {RouteComponentProps} from "react-router";
-import {feedbackToProps, IdiomFeedbackProps, idiomToProps} from "../../store/appStore";
+import {dispatchToProps, StoreProps, stateToProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import {Tab, Tabs, Typography} from "@material-ui/core";
 import GeneralStats from "./GeneralStats/GeneralStats";
@@ -10,7 +10,7 @@ import AllLogs from "./AllLogs/AllLogs";
 import AllUsers from "./AllUsers/AllUsers";
 import Docs from "./Docs/Docs";
 
-interface IProps extends RouteComponentProps<any>, IdiomFeedbackProps {
+interface IProps extends RouteComponentProps<any>, StoreProps {
 
 }
 
@@ -45,7 +45,7 @@ const Admin: FC<IProps> = (props) => {
         return (
             <Typography component='div' role='tabpanel' aria-labelledby={`scrollable-prevent-tab-${index}`}
                         id={`scrollable-prevent-tabpanel-${index}`} hidden={value !== index} {...other}>
-                {index === 0 ? <GeneralStats /> : null}
+                {index === 0 ? <GeneralStats {...props}/> : null}
                 {index === 1 ? <AllUsers {...props}/> : null}
                 {index === 2 ? <AllLogs {...props}/> : null}
                 {index === 3 ? <Docs {...props}/> : null}
@@ -78,4 +78,4 @@ const Admin: FC<IProps> = (props) => {
     );
 }
 
-export default connect(idiomToProps, feedbackToProps)(Admin);
+export default connect(stateToProps, dispatchToProps)(Admin);

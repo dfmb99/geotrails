@@ -252,5 +252,20 @@ export interface Idiom {
         expire: string
         text: string
         send: string
+    },
+    genStats: {
+        entity: string
+        bytes: string
+        compIndexes: string
+        compBytes: string
+        indexes: string
+        indexBytes: string
+        count: string
+    },
+    graphs: {
+        appEngine: string[]
+        cloudStorage: string[]
+        timestamps: string[]
+        update: string
     }
 }

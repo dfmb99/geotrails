@@ -1,18 +1,33 @@
 import {Button, Carousel, Form} from 'react-bootstrap';
 import React, {CSSProperties, FC, useEffect, useState} from 'react';
-import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appStore";
+import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path} from "../../http/httpTypes";
 import "./AddPath.css";
-import {addPathPic, getPath, postPath} from "../../http/http";
+import {addPathPic, getPath, postPath, weather} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from './../../utils/Map'
 import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
+import Moment from 'react-moment';
+
+import {
+    TiWeatherCloudy, TiWeatherNight, TiWeatherShower,
+    TiWeatherSnow,
+    TiWeatherStormy,
+    TiWeatherSunny
+} from "react-icons/ti";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
+}
+
+export interface IWeather{
+    temp: number
+    humidity: number
+    uvi: number
+    wind: number
 }
 
 const ChipStyle: CSSProperties = {
@@ -31,9 +46,11 @@ const AddPath: FC<IProps> = (props) => {
     const COMMENTS = "COMMENTS_GROUP"
 
     const id = props.match.params.id;
-    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [],comments:[], diff: 0})
+
+    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
     const [pics, setPics] = useState<FileList | null>(null);
-    const [comments, setComments] = useState<String|null>(null);
+    const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
+
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
             interval: 3000,
@@ -42,6 +59,10 @@ const AddPath: FC<IProps> = (props) => {
             loop: true
         }
     )
+    const [forecast, setForecast] = useState<any>([])
+    const [forecastIcon, setForecastIcon] = useState<any>([])
+    const [openWeather, setOpenWeather] = useState<boolean>(false)
+    const today = new Date()
 
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
@@ -53,22 +74,33 @@ const AddPath: FC<IProps> = (props) => {
         }
     }, [props.token])
 
+
+
     const handleClick = (event: any) => {
+        let distance = 0;
+        let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
         if (id === undefined) {
             if (path.points.length < 51) {
+                if(path.points.length>0){
+                    distance = window.google.maps.geometry.spherical.computeDistanceBetween(
+                        path.points[path.points.length-1],
+                        newPoint
+                    )}
                 setPath({
                     ...path,
-                    points: [...path.points, new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())]
+                    points: [...path.points, newPoint], euclidean: (path.euclidean + distance)*0.001
                 });
             } else
                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
         }
+
     }
 
     const handleMarker = (index: number) => {
         if (id === undefined) {
             path.points.splice(index, 1);
             setPath({...path, points: path.points})
+            getDistance()
         }
     }
 
@@ -100,7 +132,8 @@ const AddPath: FC<IProps> = (props) => {
         } else if (path.topics.length === 0) {
             props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
-            postPath(props.token, path, props.idiom.idiom).then(
+            getDistance()
+                postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
                         const data = new FormData();
@@ -118,7 +151,6 @@ const AddPath: FC<IProps> = (props) => {
                     cancel()
                 },
                 err => {
-
                 }
             )
         }
@@ -169,10 +201,83 @@ const AddPath: FC<IProps> = (props) => {
 
     const reorderHandler = (event: any, previousIndex: number, nextIndex: number, fromId: number, toId: number) => {
         setPath({...path, points: reorder(path.points, previousIndex, nextIndex)})
+        getDistance()
+    }
+
+    const getDistance = () => {
+        let distance = 0;
+        let i;
+        for(i = 0; i<path.points.length-1; i++) {
+            distance = distance + window.google.maps.geometry.spherical.computeDistanceBetween(
+                path.points[i],
+                path.points[i + 1]
+            )
+        }
+        console.log((distance*0.001))
+        setPath({...path, euclidean: distance*0.001})
+    }
+
+    const weatherHandler = () => {
+        if(!openWeather)
+            getWeather()
+
+        setOpenWeather(!openWeather)
+
+    }
+
+    const getWeather =() => {
+        if (id !== undefined && props.token !== '') {
+            weather(path.points).then(
+                response => {
+                    console.log(response.data);
+                    setTemp({temp: response.data.current.temp.toFixed(1),
+                                    humidity: response.data.current.humidity,
+                                    uvi:response.data.current.uvi,
+                                    wind:response.data.current.wind_speed})
+                    let w = []
+                    let ic = []
+                    for(let i = 0; i<7; i++) {
+                        w[i] = response.data.daily[i].temp.min.toFixed(0)
+                            + "º " + response.data.daily[i].temp.max.toFixed(0) + 'º'
+
+                        ic[i] =  getWeatherIcon( response.data.daily[i].weather[0].id)
+                    }
+                    setForecast(w)
+                    setForecastIcon(ic)
+                }
+            );
+        }
+    }
+
+    const getWeatherIcon = (weather: number) =>{
+
+        let date = new Date()
+
+        if(weather === 800) {
+            if (date.getHours() > 7 && date.getHours() < 20 ) {
+                return <TiWeatherSunny className='weather-icon'/>
+            }
+            else {
+                return <TiWeatherNight className='weather-icon'/>
+            }
+        }
+        else if(weather > 800 || (weather > 700 && weather < 782)) {
+            return <TiWeatherCloudy className='weather-icon'/>
+        }
+        else if(weather>=600 && weather <623) {
+            return <TiWeatherSnow className='weather-icon'/>
+        }
+        else if(weather>=300 && weather <532) {
+            return <TiWeatherShower className='weather-icon'/>
+        }
+        else {
+            return <TiWeatherStormy className='weather-icon'/>
+        }
     }
 
     return (
         <div className="add-path-wrapper">
+
             <Form>
                 <Form.Group controlId={TITLE}>
                     <Form.Label>{props.idiom.path.title}</Form.Label>
@@ -181,6 +286,48 @@ const AddPath: FC<IProps> = (props) => {
                                   onChange={(event: any) => checkValidity(event)}
                                   disabled={id !== undefined}/>
                 </Form.Group>
+
+                <div className='weather-wrapper' >
+                    {(forecast !== undefined  && openWeather) ?
+                    <>
+                       <p/>
+                       <h5>Agora</h5>
+                        <p className='row'>
+                        <div className='weather-extra-one'>
+                            <p/><br/>
+                            <span> {forecastIcon[0]} </span><p/>
+                            <p> {temp.temp}º </p>
+
+                        </div>
+
+                        <div className='weather-extra-two' >
+                            <br/>
+                            <b>Humidade: </b>{temp.humidity}%<br/>
+                            <b>Índice UV: </b>{temp.uvi}<br/>
+                            <b>Vento: </b>{temp.wind} Km/h<p/>
+
+                        </div>
+                        </p><br/>
+                        <b>Próximos Dias: </b><p/>
+                        <div className='week-weather-wrapper'>
+                            {forecast.map((i: string, index: number) => (
+                                <div className='week-weather'>
+                                    <Moment  add={ {days:index} } format="DD-MM-YYYY">{today}</Moment><p/>
+                                    <span > {forecastIcon[index]} </span><p/>
+                                    <span className='min-temp' style={{"color": "dodgerblue"}}> {i.split(' ')[0]+' '} </span>
+                                    <span style={{"color": "white"}}>-</span>
+                                    <b className='max-temp' style={{"color": "firebrick"}}> {' '+i.split(' ')[1]} </b>
+
+                                </div>
+                            ))}
+                        </div>
+                    </>
+                    : null}
+                   <Button className='weather-button' onClick={weatherHandler}>Meteorologia Local</Button><p/>
+
+
+                </div>
+
                 <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
                 <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
                      containerElement={<div
@@ -188,6 +335,13 @@ const AddPath: FC<IProps> = (props) => {
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                 />
+
+                <b>Distância: </b>
+                {path.euclidean !== undefined ?
+                    <>
+                    <b>{path.euclidean.toFixed(2)} km</b>
+                    </>
+                    :null}
                 {id === undefined && path.points.length > 0 ?
                     <div className='point-reorder'>
                         <p>{props.idiom.path.reorder}</p>

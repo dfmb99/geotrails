@@ -1,5 +1,3 @@
-
-
 export interface User {
     username: string
     name: string
@@ -17,7 +15,7 @@ export interface User {
 }
 
 
-export interface LoginForm{
+export interface LoginForm {
     username: string
     password: string
 }
@@ -37,14 +35,14 @@ export interface RegisterForm {
 }
 
 
-export interface Path{
-    id:number
+export interface Path {
+    id: number
     owner: string
     description?: string
-    euclidean?: number
+    euclidean: number
     diff: number
-    title:string
-    topics:string[]
+    title: string
+    topics: string[]
     points: google.maps.LatLng[]
     photos?: string[]
     comments: string[]
@@ -57,7 +55,7 @@ export interface PasswordChanger {
     pwd: string
 }
 
-export interface MailUpdate{
+export interface MailUpdate {
     email: string
     username: string
 }
@@ -74,9 +72,18 @@ export interface Log {
     loginInstant: number
 }
 
-export interface AllUsersOrder{
+export interface AllUsersOrder {
     by: string
     value: any
     order: string
 }
 
+export interface DatastoreDetails {
+    kind: string
+    bytes: number
+    compositeBytes: number
+    compositeIndexes: number
+    count: number
+    indexBytes: number
+    indexes: number
+}

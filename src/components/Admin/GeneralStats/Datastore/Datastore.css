@@ -1,0 +1,15 @@
+.stats-content-wrapper {
+    width: 95%;
+    margin: 2vh auto;
+    overflow-x: auto;
+}
+
+.stats-content-wrapper .stats-firstRow-wrapper {
+    background-color: #3e8e41;
+}
+
+.stats-content-wrapper .stats-firstRow-wrapper > * {
+    color: white;
+    font-weight: bold;
+    outline: none;
+}

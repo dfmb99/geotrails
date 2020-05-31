@@ -1,0 +1,27 @@
+.graph-flex-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+    width: 85%;
+    margin: 2vh auto;
+}
+
+.graph-flex-wrapper .select-flex-wrapper {
+    width: 35%;
+}
+
+.graph-flex-wrapper .graph-button-wrapper {
+    width: 15%;
+    background-color: #3e8e41;
+    color: black;
+    outline: none;
+}
+
+.graph-flex-wrapper .graph-button-wrapper:hover {
+    background-color: #58c85b;
+}

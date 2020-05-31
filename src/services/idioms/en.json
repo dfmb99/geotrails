@@ -244,5 +244,41 @@
         "expire": "Your email expired ",
         "text": "Email links have 12 hours validity. Please request a new one!",
         "send": "Resend email"
+    },
+    "genStats": {
+        "entity": "Entity",
+        "bytes": "Total Size",
+        "compIndexes": "Composite Indexes",
+        "compBytes": "Composite index size",
+        "indexes": "Indexes",
+        "indexBytes": "Index size",
+        "count": "Number of entities"
+    },
+    "graphs": {
+        "appEngine": [
+            "GAE Memory Usage",
+            "GAE CPU Usage",
+            "GAE Billed Instances",
+            "GAE Instance Count",
+            "GAE Received Bytes",
+            "GAE Sent Bytes"
+        ],
+        "cloudStorage": [
+            "GCS Object Count",
+            "GCS Total Bytes",
+            "GCS Request Count"
+        ],
+        "timestamps": [
+            "1 Hour",
+            "6 Hours",
+            "12 Hours",
+            "1 Day",
+            "1 Week",
+            "1 Month",
+            "6 Months",
+            "1 Year",
+            "2 Years"
+        ],
+        "update": "Refresh"
     }
 }

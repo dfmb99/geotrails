@@ -1,0 +1,53 @@
+.gen-stats-wrapper {
+    min-height: 50vh;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.gen-stats-wrapper .panel-wrapper {
+    background-color: #e0e0e0;
+    width: 20%;
+}
+
+.gen-stats-wrapper .panel-wrapper .panel-type-wrapper {
+    margin: 2vh auto;
+    font-weight: bold;
+    font-size: large;
+}
+
+.gen-stats-wrapper .panel-wrapper .panel-type-wrapper .stats-text-wrapper {
+    color: #3e8e41;
+    font-weight: bold;
+}
+
+.gen-stats-wrapper .panel-wrapper > * > * {
+    margin: 2vh auto;
+}
+
+.gen-stats-wrapper .panel-wrapper .panel-avatar-wrapper {
+    width: 15vh;
+    height: 15vh;
+    background-color: white;
+    cursor: pointer;
+}
+
+.gen-stats-wrapper .panel-wrapper .panel-avatar-wrapper > * {
+    background-color: white;
+    color: #3e8e41;
+    height: 80%;
+    width: 80%
+}
+
+.gen-stats-wrapper .panel-wrapper .panel-avatar-wrapper > *:hover {
+    color: #58c85b;
+}
+
+.gen-stats-wrapper .display-wrapper {
+    width: 80%;
+}
