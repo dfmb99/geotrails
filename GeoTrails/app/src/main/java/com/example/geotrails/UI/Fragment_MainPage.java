@@ -38,7 +38,7 @@ public class Fragment_MainPage extends Fragment {
 
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mView = inflater.inflate(R.layout.main_page, container, false);
-        recyclerView = mView.findViewById(R.id.recyclerView);
+        recyclerView = mView.findViewById(R.id.main_page_recyclerView);
 
         getTrailsList();
         return mView;
@@ -67,7 +67,7 @@ public class Fragment_MainPage extends Fragment {
                 for(Trail trail: trails.getContents())
                     this.trails[counter++] = trail;
 
-                RecyclerViewAdapter myAdapter = new RecyclerViewAdapter(getActivity(), this.trails, img);
+                MainPageRecyclerView myAdapter = new MainPageRecyclerView(getActivity(), this.trails, img);
                 recyclerView.setAdapter(myAdapter);
                 recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
 

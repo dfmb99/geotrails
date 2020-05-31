@@ -80,6 +80,21 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
         mapFragment.getMapAsync(this);
+
+        TextView tv = findViewById(R.id.viewComments);
+        tv.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getSupportFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments()).addToBackStack("comments").commit();
+            }
+        });
+
+
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
     }
 
     @Override
@@ -120,12 +135,10 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         getDeviceLocation();
 
         TextView title = findViewById(R.id.trailTitle);
-        TextView description = findViewById(R.id.trailDescription);
         TextView followers = findViewById(R.id.followersValue);
         TextView distance = findViewById(R.id.distanceValue);
 
         title.setText(trail.getTitle());
-        description.setText(trail.getDescription());
         // followers.setText(String.format("%d", trail.getFollowers()));
         followers.setText(String.format("%d", 0));
         distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
