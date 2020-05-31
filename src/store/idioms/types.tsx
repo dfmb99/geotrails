@@ -276,5 +276,7 @@ export interface Idiom {
         uvi: string
         wind: string
         forecast: string
-    }
+    },
+        stats: string
+    
 }

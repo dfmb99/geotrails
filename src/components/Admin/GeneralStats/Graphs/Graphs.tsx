@@ -28,14 +28,14 @@ const Graphs: FC<IProps> = (props: IProps) => {
     }, [props.values, props.defValue])
 
     useEffect(() => {
-            setLoad(true)
-            stats(props.token, type, 'pt', Date.now() - time).then(
-                res => {
-                    setData(res.data)
-                    console.log(res.data)
-                }
-            )
-            setClick(false)
+        setLoad(true)
+        stats(props.token, 'pt', type, Date.now() - time).then(
+            res => {
+                setData(res.data)
+                console.log(res.data)
+            }
+        )
+        setClick(false)
     }, [type, time, click])
 
     useEffect(() => {
@@ -44,7 +44,6 @@ const Graphs: FC<IProps> = (props: IProps) => {
 
     const parser = (secs: number) => {
         let d: Date = new Date(secs * 1000)
-
         if (time === 3600000 || time === 21600000 || time === 43200000 || time === 86400000) {
             d = rounder(d)
             return `${d.getHours()}:${d.getMinutes()}`
@@ -86,14 +85,16 @@ const Graphs: FC<IProps> = (props: IProps) => {
                         ))}
                     </Select>
                 </FormControl>
-                <Button className='graph-button-wrapper' onClick={() => setClick(true)}>{props.idiom.graphs.update}</Button>
+                <Button className='graph-button-wrapper'
+                        onClick={() => setClick(true)}>{props.idiom.graphs.update}</Button>
             </div>
             <div>
-                <CircularProgress size={100} style={{color: '#3e8e41', position: 'absolute', top: '65%', left: '55%'}} hidden={!load}/>
+                <CircularProgress size={100} style={{color: '#3e8e41', position: 'absolute', top: '65%', left: '55%'}}
+                                  hidden={!load}/>
                 <LineChart width={1000} height={400} data={data} syncId="test">
                     <XAxis scale={"time"} tickCount={10} angle={-45} dataKey="timestamp" height={40}
                            domain={['dataMin', 'dataMax']} tickFormatter={parser}/>
-                    <YAxis type="number" dataKey="data" width={80}/>
+                    <YAxis type="number" dataKey="data"/>
                     <Line type="monotone" dataKey="active" stroke="#3e8e41" dot={false} hide={type !== 'GAE_INST'}/>
                     <Line type="monotone" dataKey="idle" stroke="#ff7300" dot={false} hide={type !== 'GAE_INST'}/>
                     <Line type="monotone" dataKey="lameduck" stroke="#0020b3" dot={false} hide={type !== 'GAE_INST'}/>
