@@ -2,9 +2,9 @@ import {Button, Carousel, Form} from 'react-bootstrap';
 import React, {CSSProperties, FC, useEffect, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
-import {Path} from "../../http/httpTypes";
+import {Comments, Path} from "../../http/httpTypes";
 import "./AddPath.css";
-import {addPathPic, getPath, postPath, weather} from "../../http/http";
+import {addComment, addPathPic, getPath, postPath, weather} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from './../../utils/Map'
@@ -12,6 +12,7 @@ import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 import Moment from 'react-moment';
+import { Comment, Header, Form as FormSem, Button  as ButtonSem} from 'semantic-ui-react';
 
 import {
     TiWeatherCloudy, TiWeatherNight, TiWeatherShower,
@@ -19,6 +20,7 @@ import {
     TiWeatherStormy,
     TiWeatherSunny
 } from "react-icons/ti";
+import {MdAccountBox} from "react-icons/md";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -50,7 +52,7 @@ const AddPath: FC<IProps> = (props) => {
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
-
+    const [comments,setComments] = useState<Comments[]>([]);
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
             interval: 3000,
@@ -174,8 +176,17 @@ const AddPath: FC<IProps> = (props) => {
         if (event.key === 'Enter') {
             const val = event.target.value
             if(val !== '') {
-                setPath({...path, comments: [...path.comments, val]})
-                event.target.value = ''
+                const val = event.target.value
+                if(val !== '')
+                    addComment(props.token,props.idiom.idiom,val).then(
+                        response=>{
+                            setComments([...comments, response.data])
+                        },
+                        err=>{
+
+                        }
+                    )
+                event.target.value = '';
             }
         }
     }
@@ -193,7 +204,14 @@ const AddPath: FC<IProps> = (props) => {
     const submitComment = (event: any) =>{
         const val = event.target.value
         if(val !== '') {
-            setPath({...path, comments: [...path.comments, val]})
+            addComment(props.token,props.idiom.idiom,val).then(
+                response=>{
+                    setComments([...comments, response.data])
+                },
+                err=>{
+
+                }
+            )
             event.target.value = '';
         }
     }
@@ -421,22 +439,39 @@ const AddPath: FC<IProps> = (props) => {
                     : null
                 }
             </div>
-            <div className = "comments">
-                {(path.comments !== undefined) ?
-                    <div>
-                    </div>
-                    : null
-                }
-            </div>
-            <Form.Group controlId={COMMENTS}>
-                <Form.Label>{props.idiom.path.comments}</Form.Label>
-                <Form.Control type="comment"
-                              placeholder={props.idiom.path.insertComment}
-                              onChange={(event: any) => checkValidity(event)}
-                              hidden={id !== undefined}
-                              onKeyPress={(event: any) => handleComment(event)}
-                />
-            </Form.Group>
+
+
+                    <Comment.Group>
+                        <Header as='h3' dividing>
+                            Comentários
+                        </Header>
+                        {comments.map((c: Comments) => (
+                        <Comment>
+                            { c.profilePic === undefined ?
+                                <MdAccountBox /> :
+                                <Comment.Avatar src={c.profilePic}
+                                />
+                            }
+
+                            <Comment.Content>
+                                <Comment.Author as='a'>{c.owner}</Comment.Author>
+                                <Comment.Metadata>
+                                    <div>Today at 5:42PM</div>
+                                </Comment.Metadata>
+                                <Comment.Text>{c.text}</Comment.Text>
+                                <Comment.Actions>
+                                    <Comment.Action>Responde</Comment.Action>
+                                </Comment.Actions>
+                            </Comment.Content>
+                        </Comment>
+                        ))}
+                        <FormSem reply >
+                            <FormSem.TextArea onKeyPress={(event: any) => handleComment(event)}/>
+                            <ButtonSem content={props.idiom.path.insertComment} onClick ={(event:any) =>submitComment}
+                                       labelPosition='left' icon='edit' primary />
+                        </FormSem>
+                    </Comment.Group>
+
         </div>
     );
 }

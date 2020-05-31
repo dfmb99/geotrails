@@ -1,4 +1,4 @@
-import {AllUsersOrder, LoginForm, MailUpdate, PasswordChanger, Path, RegisterForm, User} from "./httpTypes";
+import {AllUsersOrder, Comments, LoginForm, MailUpdate, PasswordChanger, Path, RegisterForm, User} from "./httpTypes";
 
 import axios from 'axios';
 import base64url from "base64url";
@@ -286,6 +286,15 @@ export async function stats(auth: string, kind: string, idioms: string, from?: n
             path += '?start=' + from
         console.log(path)
         const result = axios.get(path, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function addComment(auth : string, idioms: string, comment : Comments){
+    try {
+        const result = axios.post(server + 'path/comment/', comment, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
