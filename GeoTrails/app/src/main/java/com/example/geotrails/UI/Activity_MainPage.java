@@ -88,7 +88,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             case R.id.daily_trail:
                 break;
             case R.id.metereologia:
-                Intent newAct = new Intent(this, Activity_Metereologia.class);
+                Intent newAct = new Intent(this, Activity_Meteorology.class);
                 startActivity(newAct);
                 break;
             case R.id.nav_directions:

@@ -11,7 +11,6 @@ import android.location.LocationManager;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -20,26 +19,25 @@ import androidx.core.app.ActivityCompat;
 
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Weather.OpenWeatherMap;
-import com.example.geotrails.Utils.Weather.WeatherCommon;
-import com.example.geotrails.Utils.Weather.WeatherHelper;
+import com.example.geotrails.Utils.Weather.Common;
+import com.example.geotrails.Utils.Weather.Helper;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.squareup.picasso.Picasso;
 
 import java.lang.reflect.Type;
 
-public class Activity_Metereologia extends AppCompatActivity implements LocationListener {
+public class Activity_Meteorology extends AppCompatActivity implements LocationListener {
 
-    private static final int MY_PERMISSION = 0;
-
-    View mView;
-
-    ImageView weatherImage;
-    String provider;
     TextView location, description, tempVal, humVal, uvVal, windVal;
+    ImageView weatherImage;
+
     LocationManager locationManager;
+    String provider;
     static double lat, lng;
     OpenWeatherMap openWeatherMap = new OpenWeatherMap();
+
+    int MY_PERMISSION = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,7 +47,6 @@ public class Activity_Metereologia extends AppCompatActivity implements Location
         location = findViewById(R.id.location);
         description = findViewById(R.id.description);
         tempVal = findViewById(R.id.tempValue);
-        uvVal = findViewById(R.id.uvIndexValue);
         humVal = findViewById(R.id.humidadeValue);
         windVal = findViewById(R.id.ventoValue);
         weatherImage = findViewById(R.id.weather_image);
@@ -77,12 +74,14 @@ public class Activity_Metereologia extends AppCompatActivity implements Location
         if (location == null)
             Log.e("TAG", "No Location");
 
-        onLocationChanged(location);
+        new GetWeather().execute(Common.apiRequest(String.valueOf(location.getLatitude()), String.valueOf(location.getLongitude())));
 
     }
 
     @Override
     public void onPause() {
+        Log.d("CENAS", "PAUSE");
+
         super.onPause();
         if (ActivityCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
@@ -103,6 +102,8 @@ public class Activity_Metereologia extends AppCompatActivity implements Location
 
     @Override
     public void onResume() {
+        Log.d("CENAS", "RESUME");
+
         super.onResume();
         if (ActivityCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
@@ -123,10 +124,12 @@ public class Activity_Metereologia extends AppCompatActivity implements Location
 
     @Override
     public void onLocationChanged(Location location) {
+        Log.d("CENAS", "LOCATION CHANGED");
+
         lat = location.getLatitude();
         lng = location.getLongitude();
 
-        new GetWeather().execute(WeatherCommon.apiRequest(String.valueOf(lat), String.valueOf(lng)));
+        new GetWeather().execute(Common.apiRequest(String.valueOf(lat), String.valueOf(lng)));
     }
 
     @Override
@@ -142,10 +145,12 @@ public class Activity_Metereologia extends AppCompatActivity implements Location
     }
 
     private class GetWeather extends AsyncTask<String, Void, String> {
-        ProgressDialog pd = new ProgressDialog(Activity_Metereologia.this);
+        ProgressDialog pd = new ProgressDialog(Activity_Meteorology.this);
 
         @Override
         protected void onPreExecute() {
+            Log.d("CENAS", "PRE-EXECUTE");
+
             super.onPreExecute();
             pd.setTitle("Please wait...");
             pd.show();
@@ -153,17 +158,20 @@ public class Activity_Metereologia extends AppCompatActivity implements Location
 
         @Override
         protected String doInBackground(String... params) {
+            Log.d("CENAS", "BACKGROUND");
+
             String stream = null;
             String urlString = params[0];
 
-            WeatherHelper http = new WeatherHelper();
+            Helper http = new Helper();
             stream = http.getHTTPData(urlString);
             return stream;
         }
 
         @Override
         protected void onPostExecute(String s) {
-            Log.d("CENAS", "CENAS " + s);
+            Log.d("CENAS", "POST-EXECUTE " + s);
+
             super.onPostExecute(s);
             if (s.contains("Error: Not found city")) {
                 pd.dismiss();
@@ -177,11 +185,12 @@ public class Activity_Metereologia extends AppCompatActivity implements Location
 
             location.setText(String.format("%s,%s", openWeatherMap.getName(), openWeatherMap.getSys().getCountry()));
             description.setText(String.format("%s", openWeatherMap.getWeather().get(0).getDescription()));
-
+            windVal.setText(String.format("%s Km/h", openWeatherMap.getWind().getSpeed()));
             tempVal.setText(String.format("%.2f °C", openWeatherMap.getMain().getTemp()));
             humVal.setText(String.format("%d%%", openWeatherMap.getMain().getHumidity()));
+
             Picasso.get()
-                    .load(WeatherCommon.getImage(openWeatherMap.getWeather().get(0).getIcon()))
+                    .load(Common.getImage(openWeatherMap.getWeather().get(0).getIcon()))
                     .into(weatherImage);
         }
     }

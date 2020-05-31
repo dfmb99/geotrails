@@ -1,17 +1,20 @@
 package com.example.geotrails.Utils.Weather;
 
+import androidx.annotation.NonNull;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-public class WeatherCommon {
+public class Common {
 
     public static String API_KEY = "db6598650db1ba9ff1f688fcf7213911";
-    public static String API_LINK = "http://api.openweathermap.org/data/2.5/weather";
+    public static String API_LINK = "https://api.openweathermap.org/data/2.5/weather";
 
+    @NonNull
     public static String apiRequest(String lat, String lng) {
         StringBuilder sb = new StringBuilder(API_LINK);
-        sb.append(String.format("?lat=%s&lon=%s&appid=%s",lat,lng,API_KEY));
+        sb.append(String.format("?lat=%s&lon=%s&appid=%s&units=metric&lang=pt", lat, lng, API_KEY));
         return sb.toString();
     }
 
@@ -22,8 +25,9 @@ public class WeatherCommon {
         return dateFormat.format(date);
     }
 
-    public static String getImage(String icon) {
-        return String.format("http://openweathermap.org/img/w/%s.png", icon);
+    public static String getImage(String iconcode) {
+        String icon = "https://openweathermap.org/img/wn/" + iconcode + "@4x.png";
+        return icon;
     }
 
     public static String getDateNow() {

@@ -9,11 +9,11 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-public class WeatherHelper {
+public class Helper {
 
     static String stream = null;
 
-    public WeatherHelper() {
+    public Helper() {
     }
 
     public String getHTTPData(String urlString) {
@@ -21,7 +21,6 @@ public class WeatherHelper {
             URL url = new URL(urlString);
             HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
             if (httpURLConnection.getResponseCode() == 200) {
-                Log.d("CENAS", "PEDIDO CORRETO");
                 BufferedReader r = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream()));
                 StringBuilder sb = new StringBuilder();
                 String line;
@@ -30,13 +29,10 @@ public class WeatherHelper {
                 stream = sb.toString();
                 httpURLConnection.disconnect();
             }
-            Log.d("CENAS", "PEDIDO INCORRETO1");
 
         } catch (MalformedURLException e) {
-            Log.d("CENAS", "PEDIDO INCORRETO2");
             e.printStackTrace();
         } catch (IOException e) {
-            Log.d("CENAS", "PEDIDO INCORRETO3");
             e.printStackTrace();
         }
 
