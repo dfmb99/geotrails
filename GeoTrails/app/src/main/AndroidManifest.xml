@@ -55,6 +55,9 @@
         <activity
             android:name=".UI.Activity_TrailPhotos"
             android:screenOrientation="portrait"></activity>
+        <activity
+            android:name=".UI.Activity_Metereologia"
+            android:screenOrientation="portrait"></activity>
     </application>
 
     <uses-permission android:name="android.permission.CALL_PHONE"></uses-permission>

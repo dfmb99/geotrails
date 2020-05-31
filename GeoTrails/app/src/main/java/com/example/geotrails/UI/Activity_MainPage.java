@@ -88,7 +88,8 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             case R.id.daily_trail:
                 break;
             case R.id.metereologia:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Metereologia()).commit();
+                Intent newAct = new Intent(this, Activity_Metereologia.class);
+                startActivity(newAct);
                 break;
             case R.id.nav_directions:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MyTrails()).commit();

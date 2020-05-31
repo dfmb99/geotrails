@@ -11,16 +11,12 @@ import android.location.LocationManager;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
-import androidx.fragment.app.Fragment;
 
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Weather.OpenWeatherMap;
@@ -32,9 +28,9 @@ import com.squareup.picasso.Picasso;
 
 import java.lang.reflect.Type;
 
-public class Fragment_Metereologia extends Fragment implements LocationListener {
+public class Activity_Metereologia extends AppCompatActivity implements LocationListener {
 
-    private static final int MY_PERMISSION = 1;
+    private static final int MY_PERMISSION = 0;
 
     View mView;
 
@@ -45,27 +41,28 @@ public class Fragment_Metereologia extends Fragment implements LocationListener 
     static double lat, lng;
     OpenWeatherMap openWeatherMap = new OpenWeatherMap();
 
-    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        mView = inflater.inflate(R.layout.metereologia, container, false);
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.metereologia);
 
-        location = mView.findViewById(R.id.location);
-        description = mView.findViewById(R.id.description);
-        tempVal = mView.findViewById(R.id.tempValue);
-        uvVal = mView.findViewById(R.id.uvIndexValue);
-        humVal = mView.findViewById(R.id.humidadeValue);
-        windVal = mView.findViewById(R.id.ventoValue);
-        weatherImage = mView.findViewById(R.id.weather_image);
+        location = findViewById(R.id.location);
+        description = findViewById(R.id.description);
+        tempVal = findViewById(R.id.tempValue);
+        uvVal = findViewById(R.id.uvIndexValue);
+        humVal = findViewById(R.id.humidadeValue);
+        windVal = findViewById(R.id.ventoValue);
+        weatherImage = findViewById(R.id.weather_image);
 
-
-        locationManager = (LocationManager) getActivity().getSystemService(Context.LOCATION_SERVICE);
+        locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         provider = locationManager.getBestProvider(new Criteria(), false);
 
-        if (ActivityCompat.checkSelfPermission(getActivity(),
+        if (ActivityCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
-                ActivityCompat.checkSelfPermission(getActivity(),
+                ActivityCompat.checkSelfPermission(this,
                         Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
 
-            ActivityCompat.requestPermissions(getActivity(), new String[]{
+            ActivityCompat.requestPermissions(this, new String[]{
                     Manifest.permission.INTERNET,
                     Manifest.permission.ACCESS_COARSE_LOCATION,
                     Manifest.permission.ACCESS_FINE_LOCATION,
@@ -80,24 +77,24 @@ public class Fragment_Metereologia extends Fragment implements LocationListener 
         if (location == null)
             Log.e("TAG", "No Location");
 
-        return mView;
+        onLocationChanged(location);
+
     }
 
     @Override
     public void onPause() {
         super.onPause();
-        if (ActivityCompat.checkSelfPermission(getActivity(),
+        if (ActivityCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
-                ActivityCompat.checkSelfPermission(getActivity(),
+                ActivityCompat.checkSelfPermission(this,
                         Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(getActivity(), new String[]{
+            ActivityCompat.requestPermissions(this, new String[]{
                     Manifest.permission.INTERNET,
                     Manifest.permission.ACCESS_COARSE_LOCATION,
                     Manifest.permission.ACCESS_FINE_LOCATION,
                     Manifest.permission.ACCESS_NETWORK_STATE,
                     Manifest.permission.SYSTEM_ALERT_WINDOW,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
-
 
             }, MY_PERMISSION);
         }
@@ -107,18 +104,17 @@ public class Fragment_Metereologia extends Fragment implements LocationListener 
     @Override
     public void onResume() {
         super.onResume();
-        if (ActivityCompat.checkSelfPermission(getActivity(),
+        if (ActivityCompat.checkSelfPermission(this,
                 Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
-                ActivityCompat.checkSelfPermission(getActivity(),
+                ActivityCompat.checkSelfPermission(this,
                         Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(getActivity(), new String[]{
+            ActivityCompat.requestPermissions(this, new String[]{
                     Manifest.permission.INTERNET,
                     Manifest.permission.ACCESS_COARSE_LOCATION,
                     Manifest.permission.ACCESS_FINE_LOCATION,
                     Manifest.permission.ACCESS_NETWORK_STATE,
                     Manifest.permission.SYSTEM_ALERT_WINDOW,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
-
 
             }, MY_PERMISSION);
         }
@@ -133,18 +129,27 @@ public class Fragment_Metereologia extends Fragment implements LocationListener 
         new GetWeather().execute(WeatherCommon.apiRequest(String.valueOf(lat), String.valueOf(lng)));
     }
 
-    private class GetWeather extends AsyncTask<String, Void, String> {
-        ProgressDialog pd = new ProgressDialog(getActivity());
+    @Override
+    public void onStatusChanged(String provider, int status, Bundle extras) {
+    }
 
+    @Override
+    public void onProviderEnabled(String provider) {
+    }
+
+    @Override
+    public void onProviderDisabled(String provider) {
+    }
+
+    private class GetWeather extends AsyncTask<String, Void, String> {
+        ProgressDialog pd = new ProgressDialog(Activity_Metereologia.this);
 
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
             pd.setTitle("Please wait...");
             pd.show();
-
         }
-
 
         @Override
         protected String doInBackground(String... params) {
@@ -158,6 +163,7 @@ public class Fragment_Metereologia extends Fragment implements LocationListener 
 
         @Override
         protected void onPostExecute(String s) {
+            Log.d("CENAS", "CENAS " + s);
             super.onPostExecute(s);
             if (s.contains("Error: Not found city")) {
                 pd.dismiss();
@@ -178,21 +184,5 @@ public class Fragment_Metereologia extends Fragment implements LocationListener 
                     .load(WeatherCommon.getImage(openWeatherMap.getWeather().get(0).getIcon()))
                     .into(weatherImage);
         }
-
-    }
-
-    @Override
-    public void onStatusChanged(String provider, int status, Bundle extras) {
-
-    }
-
-    @Override
-    public void onProviderEnabled(String provider) {
-
-    }
-
-    @Override
-    public void onProviderDisabled(String provider) {
-
     }
 }

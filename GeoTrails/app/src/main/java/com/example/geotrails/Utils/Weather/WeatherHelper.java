@@ -1,5 +1,7 @@
 package com.example.geotrails.Utils.Weather;
 
+import android.util.Log;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -19,6 +21,7 @@ public class WeatherHelper {
             URL url = new URL(urlString);
             HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
             if (httpURLConnection.getResponseCode() == 200) {
+                Log.d("CENAS", "PEDIDO CORRETO");
                 BufferedReader r = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream()));
                 StringBuilder sb = new StringBuilder();
                 String line;
@@ -27,10 +30,13 @@ public class WeatherHelper {
                 stream = sb.toString();
                 httpURLConnection.disconnect();
             }
+            Log.d("CENAS", "PEDIDO INCORRETO1");
 
         } catch (MalformedURLException e) {
+            Log.d("CENAS", "PEDIDO INCORRETO2");
             e.printStackTrace();
         } catch (IOException e) {
+            Log.d("CENAS", "PEDIDO INCORRETO3");
             e.printStackTrace();
         }
 
