@@ -2,32 +2,26 @@ package com.example.geotrails.UI;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
-import android.os.Parcelable;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
-import com.example.geotrails.Network.MyTaskParams;
-import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
-import com.example.geotrails.Utils.LatitudeLongitude;
+import com.example.geotrails.Utils.Marker;
 import com.example.geotrails.Utils.Trail;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -41,11 +35,8 @@ import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.gson.Gson;
-import com.google.gson.annotations.Expose;
-import com.google.gson.annotations.SerializedName;
 
 import java.io.Serializable;
-import java.util.List;
 
 public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable {
 
@@ -145,7 +136,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         Double avgY = 0.0;
         int ciclo = 0;
 
-        for (LatitudeLongitude i : trail.getPoints()) {
+        for (Marker i : trail.getPoints()) {
             mMap.addMarker(new MarkerOptions().position(new LatLng(i.getLat(), i.getLng())).title("Ponto " + ciclo++));
             avgX += i.getLat();
             avgY += i.getLng();
@@ -153,7 +144,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         PolylineOptions polylineOptions = new PolylineOptions();
 
-        for (LatitudeLongitude i : trail.getPoints()) {
+        for (Marker i : trail.getPoints()) {
             polylineOptions.add(new LatLng(i.getLat(), i.getLng()));
         }
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
