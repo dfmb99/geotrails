@@ -19,8 +19,8 @@ import {
     TextField
 } from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
-import {MdExpandMore,MdExpandLess,MdDelete,MdExplore,MdFavorite,MdFavoriteBorder,MdArrowForward,MdArrowBack} from "react-icons/md";
-import {Form} from "react-bootstrap";
+import {MdArrowBack, MdArrowForward, MdDelete, MdExpandLess, MdExpandMore, MdExplore, MdFavorite} from "react-icons/md";
+
 interface IProps extends RouteComponentProps<any>, StateProps {
 }
 
@@ -39,7 +39,7 @@ const Paths: FC<IProps> = (props) => {
     const [paths, setPaths] = useState<Path[]>([])
     const [search, setSearch] = useState<string>('')
     const [deleted, setDeleted] = useState<number>(-1)
-    const [expanded, setExpanded] = useState<ICard>({expand:false, title:''});
+    const [expanded, setExpanded] = useState<ICard>({expand: false, title: ''});
     const [page, setPage] = useState<number>(0)
     const [total, setTotal] = useState<number>(0)
     const [elements, setElements] = useState<number>(9)
@@ -61,12 +61,12 @@ const Paths: FC<IProps> = (props) => {
     }
 
     const handleSearch = () => {
-        if(search !== '' && search !== undefined)
-        getPaths(props.token, 'title', search, 'owner', page, elements, props.idiom.idiom).then(
-            response => {
-                setPaths(response.data.content)
-            }
-        )
+        if (search !== '' && search !== undefined)
+            getPaths(props.token, 'title', search, 'owner', page, elements, props.idiom.idiom).then(
+                response => {
+                    setPaths(response.data.content)
+                }
+            )
         else seeAll(0)
     }
     const handleButton = (id: number) => {
@@ -96,15 +96,15 @@ const Paths: FC<IProps> = (props) => {
     }, [deleted])
 
 
-    const seeAll = (p:number) => {
-        if (p>=0)
-        getPaths(props.token, null, '', 'owner', p, elements, props.idiom.idiom).then(
-            response => {
-                setPaths(response.data.content)
-                setTotal(response.data.total)
-                setPage(p)
-            }
-        )
+    const seeAll = (p: number) => {
+        if (p >= 0)
+            getPaths(props.token, null, '', 'owner', p, elements, props.idiom.idiom).then(
+                response => {
+                    setPaths(response.data.content)
+                    setTotal(response.data.total)
+                    setPage(p)
+                }
+            )
     }
 
     const handleExpandClick = (t: string) => {
@@ -124,7 +124,16 @@ const Paths: FC<IProps> = (props) => {
         }
     }
 
-        return (
+    const asString = (array: string[]) : string => {
+        let result : string = ''
+        array.forEach( (s) => {
+            result += s + ', '
+        })
+        result = result.substring(0, result.length-2)
+        return result
+    }
+
+    return (
         <div className="paths-wrapper">
             <p className='welcome-wrapper'>{props.idiom.paths.welcome}</p>
             <div className='paths-input-wrapper'>
@@ -134,112 +143,84 @@ const Paths: FC<IProps> = (props) => {
                 <Button onClick={() => seeAll(0)} className='button-input-wrapper'>{props.idiom.paths.seeAll}</Button>
                 <Button onClick={createNew} className='button-input-wrapper'>{props.idiom.paths.create}</Button>
             </div>
-
-            {paths.map((p: Path, index: number) => (
-
-                <div className='card-wrapper'>
-                <Card className='root' >
-                <CardHeader
-
-                      avatar={
-                             <Avatar aria-label="recipe" className='avatar' style={{'backgroundColor':"#3e8e41"}}>
-                                 {p.owner.charAt(0)}
-                             </Avatar>
-                      }
-                      title= {
-                              <h6  style={{'fontWeight':"bold"}}>
-                                 {p.title}
-                              </h6>
-                      }
-                      subheader={p.owner}
-                >
-                    </CardHeader>
-                       {p.photos !== undefined ?
-                         <CardMedia
-                             className='media'
-                             image={p.photos[0]}
-                             title={p.title}
-                         />
-                      :
-                          <CardMedia
-                            className='media'
-                             image={Logotipo}
-                             title={p.title}
-                          />
-                    }
-                <CardContent className='content-wrapper'>
-                <div>
-                    <b>{props.idiom.path.distance}: </b>
-
-                    {p.euclidean !== undefined ?
-                        <>
-                            {p.euclidean.toFixed(2)} km
-                        </>
-                        :null}<p/>
-                    <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/>
-                    <b>{props.idiom.path.topics}: </b>
-                         {p.topics.map((t: string) => (
-                                 <span>{t}, </span>
-                         ))}<p/>
-
-                    <Collapse   in={expanded.expand && expanded.title === p.title} timeout="auto" unmountOnExit>
-                        <CardContent>
-                            <div style={{"textAlign": "justify", "color":"grey"}}>{p.description}</div>
+            <div className='cards-wrapper'>
+                {paths.map((p: Path, index: number) => (
+                    <Card className='card-wrapper'>
+                        <CardHeader
+                            avatar={
+                                <Avatar aria-label="recipe" className='card-header-avatar-wrapper'>
+                                    {p.owner.charAt(0)}
+                                </Avatar>
+                            }
+                            title={
+                                <h6 className='card-header-title-wrapper'>
+                                    {p.title}
+                                </h6>
+                            }
+                            subheader={p.owner}
+                        >
+                        </CardHeader>
+                        <CardMedia className='card-media' title={p.title}
+                                   image={p.photos !== undefined ? p.photos[0] : Logotipo}/>
+                        <CardContent className='card-content-wrapper'>
+                                <b>{props.idiom.path.distance}: </b>
+                                {p.euclidean !== undefined ?
+                                    <>
+                                        {p.euclidean.toFixed(2)} km
+                                    </>
+                                    : null}<p/>
+                                <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/>
+                                <div className='card-topics-wrapper'>
+                                    <b>{props.idiom.path.topics}: </b>
+                                    {asString(p.topics)}<p/>
+                                </div>
+                                <Collapse in={expanded.expand && expanded.title === p.title}
+                                           unmountOnExit>
+                                    <CardContent>
+                                        <div className='card-details-wrapper'>{p.description}</div>
+                                    </CardContent>
+                                </Collapse>
+                                <IconButton className='card-content-collapse-button'
+                                            onClick={() => handleExpandClick(p.title)}
+                                            aria-expanded={expanded.expand}
+                                            aria-label="show more">
+                                    {expanded.expand && expanded.title === p.title ? <MdExpandLess/> : <MdExpandMore/>}
+                                </IconButton>
                         </CardContent>
-                    </Collapse>
-                    {console.log(p)}
-                    <IconButton style={{"marginTop":"-18px"}}
-                        onClick={() => handleExpandClick(p.title)}
-                        aria-expanded={expanded.expand}
-                        aria-label="show more">
-                        {expanded.expand && expanded.title === p.title ?
-                            <MdExpandLess />
-                            :
-                            <MdExpandMore />
-                        }
+                        <CardActions disableSpacing className='card-actions-wrapper'>
+                                <Button className='go-button-wrapper'
+                                        onClick={() => handleButton(p.id)}><MdExplore className='icon-button'/>
+                                    {props.idiom.path.open}</Button>
+                                {props.user === p.owner ?
+                                    <Button className='go-button-wrapper'
+                                            onClick={() => deletePath(p.id, index)}><MdDelete className='icon-button'/>
+                                        {props.idiom.path.delete}</Button>
+                                    :
+                                    <Button><MdFavorite className='icon-button'/></Button>}
+                        </CardActions>
 
-                    </IconButton>
-                </div>
-
-                </CardContent>
-
-
-                <CardActions disableSpacing className='action-wrapper'>
-                    <div className='paths-buttons-wrapper'>
-                        <Button className='go-button-wrapper'
-                                onClick={() => handleButton(p.id)}><MdExplore className='icon-button'/>
-                                {props.idiom.path.open}</Button>
-                        {props.user === p.owner ?
-                        <Button className='go-button-wrapper'
-                                onClick={() => deletePath(p.id, index)}><MdDelete className='icon-button'/>
-                                {props.idiom.path.delete}</Button>
-                            :
-                        <Button><MdFavorite className='icon-button'/></Button>}
-                    </div>
-                </CardActions>
-
-                </Card>
-                </div>
-            ))}
+                    </Card>
+                ))}
+            </div>
             <div className='paging-wrapper'>
                 {total > elements ?
-                <>
-                    {total <= (page+1) * elements ?
-                        <Button className='page-wrapper' onClick={() => seeAll(page-1)}>
-                            <MdArrowBack className='icon-button'/> Voltar </Button>
+                    <>
+                        {total <= (page + 1) * elements ?
+                            <Button className='page-wrapper' onClick={() => seeAll(page - 1)}>
+                                <MdArrowBack className='icon-button'/> Voltar </Button>
+                            : null}
+
+                        {total > (page + 1) * elements ?
+                            <>
+                                <Button className='page-wrapper' onClick={() => seeAll(page - 1)}>
+                                    <MdArrowBack className='icon-button'/> Voltar </Button>
+                                <Button className='page-wrapper' onClick={() => seeAll(page + 1)}>
+                                    Ver Mais <MdArrowForward className='icon-button'/></Button>
+                            </>
+                            : null}
+
+                    </>
                     : null}
-
-                    {total > (page+1) * elements ?
-                        <>
-                        <Button  className='page-wrapper' onClick={() => seeAll(page-1)}>
-                            <MdArrowBack className='icon-button'/> Voltar </Button>
-                        <Button  className='page-wrapper' onClick={() => seeAll(page+1)}>
-                            Ver Mais <MdArrowForward className='icon-button'/></Button>
-                        </>
-                    :null}
-
-                 </>
-            :null}
             </div>
         </div>
     );
