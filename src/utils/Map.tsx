@@ -11,16 +11,23 @@ import React, {FC, useEffect, useState} from "react";
 import TextField from "@material-ui/core/TextField";
 import {Form} from "react-bootstrap";
 import {Point} from "../http/httpTypes";
+import {connect} from "react-redux";
+import {idiomToProps, StateProps} from "../store/appStore";
+import {Button} from "@material-ui/core";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: Point[]
     onClick: any
     markerHandler: any
+    callback: any
 
 }
 
 const Map : FC<IProps> = (props) => {
-    const [edit,setEdit] = useState<boolean>(false)
+    const TITLE = "TITLE_GROUP"
+    const DESCRIPTION = "DESCRIPTION_GROUP"
+
+    const [edit,setEdit] = useState<boolean>(true)
     const [open,setOpen] = useState<any>({i:null, open:false})
     const [directions,setDirections] = useState<any>()
     const [points, setPoints] = useState<Point[]>([])
@@ -59,20 +66,46 @@ const Map : FC<IProps> = (props) => {
         setPoints(props.markers)
     }, [props.markers])
 
+
     const clicked=(index:number)=>{
             setOpen({i:index, open:true})
         console.log("click")
-
     }
 
     const addInfo=()=>{
+        setEdit(!edit)
         console.log(edit)
-
     }
 
-    const handleDesc= (event: any) => {
+    const handleDesc = (event: any, i:number) => {
+        const input = event.currentTarget
+        const value = input.value
+        const id = input.id
+        let titleInput = points[i].title
+        let textInput = points[i].text
+        let pt = points[i].point
 
+        switch (id) {
+            case TITLE:
+                titleInput = value as string
+                break;
+            case DESCRIPTION:
+                textInput = value as string
+                break;
+        }
+
+        let p = [...points]
+        p[i].text = textInput
+        p[i].title = titleInput
+        p[i].point = pt
+
+        setPoints(p)
     }
+
+    useEffect(() =>{
+            props.callback(points)
+    },[points]
+    )
 
 
     return (
@@ -83,19 +116,27 @@ const Map : FC<IProps> = (props) => {
 
                     <Marker label={{text: `${index}`, color: 'white'}}
                             onRightClick={() => props.markerHandler(index)} position={p.point}
-                            onClick={() => clicked(index)} onDblClick={addInfo}>
+                            onClick={() => clicked(index)} >
                         {open.open && open.i === index ?
                         <InfoWindow onCloseClick={() => setOpen({i:index, open:false})}>
                             <div>
-                                <TextField  disabled={edit} placeholder="Título" value={p.title}/><p/>
-                                <Form.Group>
-                                    <Form.Control as="textarea" rows={4} maxLength={500} style={{resize: 'none'}}
-                                                  placeholder='Escreva algo sobre este local'
-                                                  value={p.text}
-                                               //   onChange={(event: any) => handleDesc(event)}
+                                <Form.Group controlId={TITLE}>
+                                    <Form.Control style={{fontSize:"small"}} disabled={edit} placeholder={p.title !== ""? p.title
+                                    :
+                                    "Local"}
+                                     onChange={(event: any) => handleDesc(event, index)}/>
+                                </Form.Group>
+                                <Form.Group controlId={DESCRIPTION}>
+                                    <Form.Control disabled={edit} as="textarea" maxLength={500} style={{fontSize:"small",resize: 'none'}}
+                                                  placeholder={p.text !== "" ? p.text
+                                                      :
+                                                      'Escreva algo sobre este local'}
+                                                  onChange={(event: any) => handleDesc(event, index)}
                                                   />
                                 </Form.Group>
-                                <span  style={{"fontSize": "small", "color":"grey"}}>lat: {p.point.lat} <br/> lon: {p.point.lng}</span>
+                                <Button style={{"fontSize": "smaller", "backgroundColor": "#3e8e41"}} onClick={addInfo}>Editar</Button><p/>
+
+                                <span  style={{"fontSize": "smaller", "color":"grey"}}>lat: {p.point.lat} <br/> lon: {p.point.lng}</span>
                             </div>
                         </InfoWindow>
                             :null}
@@ -109,4 +150,4 @@ const Map : FC<IProps> = (props) => {
     )
 }
 
-export default withScriptjs(withGoogleMap(Map))
+export default connect(idiomToProps)(withScriptjs(withGoogleMap(Map)))
