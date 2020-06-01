@@ -44,7 +44,7 @@ public class Activity_Login extends AppCompatActivity {
 
         SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
-        
+
         if (actualUser != "") {
             Toast.makeText(Activity_Login.this, "Current user is " + actualUser, Toast.LENGTH_SHORT).show();
             Intent myIntent = new Intent(this, Activity_MainPage.class);
