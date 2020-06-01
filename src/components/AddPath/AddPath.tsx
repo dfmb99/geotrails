@@ -2,7 +2,7 @@ import {Button, Carousel, Form} from 'react-bootstrap';
 import React, {CSSProperties, FC, useEffect, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
-import {Comments, Path} from "../../http/httpTypes";
+import { Path} from "../../http/httpTypes";
 import "./AddPath.css";
 import {addComment, addPathPic, getPath, postPath, weather} from "../../http/http";
 import {RouteComponentProps} from "react-router";
@@ -56,7 +56,6 @@ const AddPath: FC<IProps> = (props) => {
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
-    const [comments,setComments] = useState<Comments[]>([]);
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
             interval: 3000,
@@ -184,7 +183,7 @@ const AddPath: FC<IProps> = (props) => {
                 if(val !== '')
                     addComment(props.token,props.idiom.idiom,val).then(
                         response=>{
-                            setComments([...comments, response.data])
+
                         },
                         err=>{
 
@@ -210,7 +209,7 @@ const AddPath: FC<IProps> = (props) => {
         if(val !== '') {
             addComment(props.token,props.idiom.idiom,val).then(
                 response=>{
-                    setComments([...comments, response.data])
+
                 },
                 err=>{
 
