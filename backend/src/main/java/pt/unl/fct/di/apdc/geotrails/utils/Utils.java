@@ -11,7 +11,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
-
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -23,10 +22,8 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -34,12 +31,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
-
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -47,12 +42,10 @@ import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
-import pt.unl.fct.di.apdc.geotrails.daos.RiskZoneDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
-import pt.unl.fct.di.apdc.geotrails.dtos.RiskZoneDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
@@ -177,31 +170,25 @@ public class Utils {
 	public static Page<UserDTO> toUserDTO(Page<UserDAO> page) {
 		List<UserDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		log.info(Long.toString(page.get().count()));
-		page.get().forEach((obj) -> dtos.add(new UserDTO(obj)));
+		page.get().forEach((obj) -> dtos.add(UserDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
 	public static Page<CommentDTO> toCommentDTO(Page<CommentDAO> page) {
 		List<CommentDTO> dtos = new ArrayList<>(page.getNumberOfElements());
-		page.get().forEach((obj) -> dtos.add(new CommentDTO(obj)));
+		page.get().forEach((obj) -> dtos.add(CommentDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
 	public static Page<PathDTO> toPathDTO(Page<PathDAO> page) {
 		List<PathDTO> dtos = new ArrayList<>(page.getNumberOfElements());
-		page.get().forEach((obj) -> dtos.add(new PathDTO(obj)));
-		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
-	}
-
-	public static Page<RiskZoneDTO> toRiskDTO(Page<RiskZoneDAO> page) {
-		List<RiskZoneDTO> dtos = new ArrayList<>(page.getNumberOfElements());
-		page.get().forEach((obj) -> dtos.add(new RiskZoneDTO(obj)));
+		page.get().forEach((obj) -> dtos.add(PathDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
 	public static Page<RatingDTO> toRatingDTO(Page<RatingDAO> page) {
 		List<RatingDTO> dtos = new ArrayList<>(page.getNumberOfElements());
-		page.get().forEach((obj) -> dtos.add(new RatingDTO(obj)));
+		page.get().forEach((obj) -> dtos.add(RatingDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 

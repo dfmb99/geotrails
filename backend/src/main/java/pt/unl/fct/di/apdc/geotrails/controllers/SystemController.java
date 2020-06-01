@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
@@ -25,6 +27,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @RestController
 @RequestMapping(Constants.Rest.SYSTEM)
+@Slf4j
 public class SystemController {
 
 	@Autowired
@@ -60,6 +63,6 @@ public class SystemController {
 	
 	@GetMapping("/try")
 	public void trystuff() {
-
+		log.info("ola");
 	}
 }

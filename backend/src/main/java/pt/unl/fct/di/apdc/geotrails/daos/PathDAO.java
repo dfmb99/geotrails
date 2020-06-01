@@ -1,8 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import java.util.LinkedList;
 import java.util.List;
-import org.eclipse.collections.impl.list.mutable.FastList;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
@@ -13,6 +13,7 @@ import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+import pt.unl.fct.di.apdc.geotrails.utils.types.Marker;
 
 @Getter
 @Setter
@@ -39,7 +40,10 @@ public class PathDAO implements DAO {
 	private List<String> topics;
 
 	@Unindexed
-	private List<LatLng> points;
+	private List<Marker> points;
+	
+	@Unindexed
+	private List<Marker> riskZones;
 
 	@Unindexed
 	private List<String> followers;
@@ -56,7 +60,8 @@ public class PathDAO implements DAO {
 		this.diff = path.getDiff();
 		this.topics = path.getTopics();
 		this.points = path.getPoints();
-		this.followers = FastList.newList();
+		this.riskZones = path.getRiskZones();
+		this.followers = new LinkedList<>();
 	}
 
 	public static PathDAO newInstance(PathDTO path) {

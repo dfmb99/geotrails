@@ -193,7 +193,6 @@ public class PathService {
 		case "owner":
 			return new AsyncResult<Page<CommentDAO>>(comments.findByOwner(value, pageable));
 		case "path":
-			log.info(value);
 			return new AsyncResult<Page<CommentDAO>>(comments.findByPath(Long.parseLong(value), pageable));
 		case "instant":
 			return new AsyncResult<Page<CommentDAO>>(comments.findByInstant(value, pageable));

@@ -60,21 +60,21 @@ public class UserController {
 	public ResponseEntity<UserDTO> getUser(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new UserDTO(service.getUser(decode(username))));
+		return asResponse(UserDTO.newInstance(service.getUser(decode(username))));
 	}
 
 	@PutMapping("/update")
 	public ResponseEntity<UserDTO> updateUser(@RequestBody UserDTO update, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new UserDTO(service.update(update).get()));
+		return asResponse(UserDTO.newInstance(service.update(update).get()));
 	}
 
 	@PutMapping("/password/update")
 	public ResponseEntity<UserDTO> updatePassword(@RequestBody PasswordChangeDTO change, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new UserDTO(service.updatePassword(change).get()));
+		return asResponse(UserDTO.newInstance(service.updatePassword(change).get()));
 	}
 
 	@PutMapping("/password/reset/{username}")
@@ -94,7 +94,7 @@ public class UserController {
 	public ResponseEntity<UserDTO> updateEmail(@RequestBody EmailChangeDTO change, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new UserDTO(service.updateEmail(change, request).get()));
+		return asResponse(UserDTO.newInstance(service.updateEmail(change, request).get()));
 	}
 	
 	@PutMapping("/email/{username}")

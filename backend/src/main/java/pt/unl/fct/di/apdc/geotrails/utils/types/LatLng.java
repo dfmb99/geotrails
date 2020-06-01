@@ -1,4 +1,4 @@
-package pt.unl.fct.di.apdc.geotrails.daos;
+package pt.unl.fct.di.apdc.geotrails.utils.types;
 
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 

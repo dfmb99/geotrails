@@ -1,19 +1,17 @@
 package pt.unl.fct.di.apdc.geotrails.dtos;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 
 @Getter
-@AllArgsConstructor
 @NoArgsConstructor
 public class UserDTO {
 
 	private String username, name, email, password, phone, cellPhone, city, district, address, dateOfBirth, start, photo;
 	private int role;
 	
-	public UserDTO(UserDAO dao) {
+	protected UserDTO(UserDAO dao) {
 		this.username = dao.getUsername();
 		this.name = dao.getName();
 		this.email = dao.getEmail();
@@ -27,5 +25,9 @@ public class UserDTO {
 		this.start = dao.getStart();
 		this.role = dao.getRole();
 		this.photo = dao.getPhoto();
+	}
+	
+	public static UserDTO newInstance(UserDAO dao) {
+		return new UserDTO(dao);
 	}
 }

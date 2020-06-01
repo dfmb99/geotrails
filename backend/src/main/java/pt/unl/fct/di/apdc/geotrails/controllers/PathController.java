@@ -42,7 +42,7 @@ public class PathController {
 	public ResponseEntity<PathDTO> addPath(@RequestBody PathDTO path, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new PathDTO(service.addPath(PathDAO.newInstance(path)).get()));
+		return asResponse(PathDTO.newInstance(service.addPath(PathDAO.newInstance(path)).get()));
 	}
 
 	@PutMapping("/pic/{id}")
@@ -56,7 +56,7 @@ public class PathController {
 	public ResponseEntity<PathDTO> getPath(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new PathDTO(service.getPath(id)));
+		return asResponse(PathDTO.newInstance(service.getPath(id)));
 	}
 
 	@DeleteMapping("/{id}")
@@ -70,14 +70,14 @@ public class PathController {
 	public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO comment, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new CommentDTO(service.addComment(CommentDAO.newInstance(comment)).get()));
+		return asResponse(CommentDTO.newInstance(service.addComment(CommentDAO.newInstance(comment)).get()));
 	}
 	
 	@GetMapping("/comment/{id}")
 	public ResponseEntity<CommentDTO> getComment(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(new CommentDTO(service.getComment(id)));
+		return asResponse(CommentDTO.newInstance(service.getComment(id)));
 	}
 	
 	@DeleteMapping("/comment/{id}")

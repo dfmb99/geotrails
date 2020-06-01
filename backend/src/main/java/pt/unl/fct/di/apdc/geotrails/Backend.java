@@ -1,11 +1,21 @@
 package pt.unl.fct.di.apdc.geotrails;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.stereotype.Component;
+
+import com.google.appengine.repackaged.com.google.api.client.util.Lists;
+
+import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
+import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 
 @SpringBootApplication(exclude = { JacksonAutoConfiguration.class })
 @EnableScheduling
@@ -26,21 +36,15 @@ public class Backend {
 	class CMD implements CommandLineRunner {
 		
 		@Autowired
-		QuestionRepository repo;
+		UserRepository repo;
 
 		@Override
 		public void run(String... args) throws Exception {
-			repo.saveAll(Arrays.asList(new QuestionDAO(null, 1, "p1", Arrays.asList("r1", "r2")),
-					new QuestionDAO(null, 1, "p2", Arrays.asList("r1", "r2")),
-					new QuestionDAO(null, 2, "p3", Arrays.asList("r1", "r2")),
-					new QuestionDAO(null, 2, "p4", Arrays.asList("r1", "r2")),
-					new QuestionDAO(null, 2, "p5", Arrays.asList("r1", "r2")),
-					new QuestionDAO(null, 3, "p6", Arrays.asList("r1", "r2")),
-					new QuestionDAO(null, 2, "p7", Arrays.asList("r1", "r2"))));
-			System.out.println(repo.countByDiff(1));
-			System.out.println(repo.countByDiff(2));
-			System.out.println(repo.countByDiff(3));
-			System.out.println(repo.countByDiff(4));
+			List<UserDAO> users = Lists.newArrayList(repo.findAll());
+			for(UserDAO u : users)
+				u.getUuids().clear();
+			repo.saveAll(users);
+			System.exit(0);
 		}	
 		
 	}*/

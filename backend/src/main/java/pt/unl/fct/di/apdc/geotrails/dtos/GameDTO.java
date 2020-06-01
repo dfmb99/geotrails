@@ -2,16 +2,14 @@ package pt.unl.fct.di.apdc.geotrails.dtos;
 
 import java.util.List;
 import java.util.Set;
-
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import pt.unl.fct.di.apdc.geotrails.daos.GameDAO;
 
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class GameDTO {
 
 	private Long id;
@@ -22,4 +20,19 @@ public class GameDTO {
 
 	private Set<String> users;
 	
+	protected GameDTO(GameDAO game) {
+		this.id = game.getId();
+		this.name = game.getName();
+		this.gen = game.getGen();
+		this.owner = game.getOwner();
+		this.questions1 = game.getQuestions1();
+		this.questions2 = game.getQuestions2();
+		this.questions3 = game.getQuestions3();
+		this.questions4 = game.getQuestions4();
+		this.users = game.getUsers();
+	}
+	
+	public static GameDTO newInstance(GameDAO dao) {
+		return new GameDTO(dao);
+	}
 }
