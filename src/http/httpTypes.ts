@@ -50,7 +50,7 @@ export interface Path {
     diff: number
     title: string
     topics: string[]
-    points: google.maps.LatLng[]
+    points: Point[]
     photos?: string[]
 
 }
@@ -113,4 +113,10 @@ export interface Message {
     owner: string
     instant: string
     profilePic: string
+}
+
+export interface Point {
+    title: string
+    text: string
+    point: google.maps.LatLng
 }
