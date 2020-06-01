@@ -276,10 +276,10 @@ const AddPath: FC<IProps> = (props) => {
 
         if(weather === 800) {
             if (date.getHours() > 7 && date.getHours() < 20 ) {
-                return <TiWeatherSunny className='weather-icon'/>
+                return <TiWeatherSunny style={{color:"yellow"}} className='weather-icon'/>
             }
             else {
-                return <TiWeatherNight className='weather-icon'/>
+                return <TiWeatherNight style={{color:"midnightblue"}} className='weather-icon'/>
             }
         }
         else if(weather === 801)
@@ -301,7 +301,6 @@ const AddPath: FC<IProps> = (props) => {
 
     return (
         <div className="add-path-wrapper">
-
             <Form>
                 {id !== undefined ?
                     <div className='path-header'>
@@ -327,6 +326,7 @@ const AddPath: FC<IProps> = (props) => {
                             <p/><br/>
                             <span> {forecastIcon[0]} </span><p/>
                             <p> {temp.temp}º </p>
+
                         </div>
 
                         <div className='weather-extra-two' >
@@ -412,7 +412,7 @@ const AddPath: FC<IProps> = (props) => {
                     </Form.Control>
                 </Form.Group>
                 <Form.Row>
-                    <Form.Group controlId={DIFFICULTY} style={{width: "15%"}}>
+                    <Form.Group controlId={DIFFICULTY} style={{"width": "15%"}}>
                         <Form.Label>{props.idiom.path.difficulty}</Form.Label>
                         <Form.Control as="select" value={id !== undefined ? path.diff : undefined}
                                       disabled={id !== undefined} onChange={(event: any) => checkValidity(event)}>
