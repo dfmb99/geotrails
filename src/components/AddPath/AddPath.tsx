@@ -69,6 +69,7 @@ const AddPath: FC<IProps> = (props) => {
     const [openWeather, setOpenWeather] = useState<boolean>(false)
     const today = new Date()
 
+
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
             getPath(props.token, id, props.idiom.idiom).then(
@@ -218,6 +219,7 @@ const AddPath: FC<IProps> = (props) => {
             event.target.value = '';
         }
     }
+
 
 
     const reorderHandler = (event: any, previousIndex: number, nextIndex: number, fromId: number, toId: number) => {
@@ -455,8 +457,8 @@ const AddPath: FC<IProps> = (props) => {
             </div>
 
 
-            {path !== undefined ?
-            <Comments path={path.id} {...props}/>
+            {id !== undefined && path !== undefined?
+            <Comments path={path.id} {...props} onClick = {submitComment} onEnter = {handleComment} />
             : null }
 
         </div>
