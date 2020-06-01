@@ -2,7 +2,7 @@ import {Button, Carousel, Form} from 'react-bootstrap';
 import React, {CSSProperties, FC, useEffect, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
-import { Path} from "../../http/httpTypes";
+import {Path} from "../../http/httpTypes";
 import "./AddPath.css";
 import {addComment, addPathPic, getPath, postPath, weather} from "../../http/http";
 import {RouteComponentProps} from "react-router";
@@ -12,7 +12,6 @@ import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 import Moment from 'react-moment';
-
 import {
     TiWeatherCloudy,
     TiWeatherNight,
@@ -88,17 +87,16 @@ const AddPath: FC<IProps> = (props) => {
             if (path.points.length < 51) {
                 if(path.points.length>0){
                     distance = window.google.maps.geometry.spherical.computeDistanceBetween(
-                        path.points[path.points.length-1],
+                        path.points[path.points.length-1].point,
                         newPoint
                     )}
                 setPath({
                     ...path,
-                    points: [...path.points, newPoint], euclidean: (path.euclidean + distance)*0.001
+                    points: [...path.points, {title: "titulo", text: "descricao", point: newPoint}], euclidean: (path.euclidean + distance)*0.001
                 });
             } else
                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
         }
-
     }
 
     const handleMarker = (index: number) => {
@@ -230,8 +228,8 @@ const AddPath: FC<IProps> = (props) => {
         let i;
         for(i = 0; i<path.points.length-1; i++) {
             distance = distance + window.google.maps.geometry.spherical.computeDistanceBetween(
-                path.points[i],
-                path.points[i + 1]
+                path.points[i].point,
+                path.points[i + 1].point
             )
         }
         console.log((distance*0.001))
@@ -248,7 +246,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const getWeather =() => {
         if (id !== undefined && props.token !== '') {
-            weather(path.points).then(
+            weather(path.points[0].point).then(
                 response => {
                     console.log(response.data);
                     setTemp({temp: response.data.current.temp.toFixed(1),
@@ -361,6 +359,7 @@ const AddPath: FC<IProps> = (props) => {
 
                     :
                     <p className='intro-text-wrapper'>{props.idiom.path.text}</p>}
+
                 <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
                      containerElement={<div
                          style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
