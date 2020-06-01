@@ -8,6 +8,9 @@ import {IoMdSend} from "react-icons/all";
 
 interface IProps extends StateProps {
     path: number
+    onClick: any
+    onEnter: any
+
 }
 
 const msgs: Message[] = [
@@ -33,16 +36,19 @@ const msgs: Message[] = [
 const Comments: FC<IProps> = (props: IProps) => {
 
     const [messages, setMessages] = useState<Message[]>(msgs)
-
+    /*useEffect(() => {
+        setMessages(props.messages)
+    }, [props.messages])*/
     return (
         <div>
+            <header>Comentários</header>
             <div className='comments-wrapper'>
                 {messages.map((m, index) => (
                     <>
-                        {m.owner === props.user ?
+
                             <div className='comment-wrapper'>
                                 <div className='header-flex-wrapper'>
-                                    <Avatar className='avatar-wrapper' src={require('./goncalo.jpg')}/>
+                                    <Avatar className='avatar-wrapper' src={m.profilePic}/>
                                     <div>
                                         <span className='username-style'>{m.owner}</span>
                                         <span className='instant-style'>{m.instant}</span>
@@ -50,25 +56,14 @@ const Comments: FC<IProps> = (props: IProps) => {
                                 </div>
                                 <span className='comment-text-wrapper'>{m.text}</span>
                             </div>
-                            :
-                            <div className='comment-wrapper'>
-                                <div className='header-flex-wrapper'>
-                                    <Avatar className='avatar-wrapper' src={require('./ze.jpg')}/>
-                                    <div>
-                                        <span className='username-style'>{m.owner}</span>
-                                        <span className='instant-style'>{m.instant}</span>
-                                    </div>
-                                </div>
-                                <span className='comment-text-wrapper'>{m.text}</span>
-                            </div>
-                        }
+
                     </>
                 ))}
             </div>
             <div className='add-comment-wrapper'>
-                <Avatar className='my-avatar-wrapper' src={require('./ze.jpg')}></Avatar>
+                <Avatar className='my-avatar-wrapper' src={props.user}></Avatar>
                 <TextField multiline rows={4} fullWidth className='add-comment-text'/>
-                <IoMdSend className='add-comment-button'/>
+                <IoMdSend className='add-comment-button' onClick = {props.onClick}/>
             </div>
         </div>
     )

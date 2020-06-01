@@ -52,6 +52,7 @@ export interface Path {
     topics: string[]
     points: Point[]
     photos?: string[]
+
 }
 
 
