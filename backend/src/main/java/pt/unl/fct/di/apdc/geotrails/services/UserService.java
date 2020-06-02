@@ -8,7 +8,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.WRONG_PWD;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
@@ -51,7 +50,6 @@ import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PasswordChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
@@ -69,8 +67,6 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 @Service
 public class UserService {
 
-	private static final String USERNAME = "username", MAIL = "email", FACE = "facebook id", GOOGLE = "google id";
-
 	@Autowired
 	private UserRepository repository;
 
@@ -87,22 +83,37 @@ public class UserService {
 	}
 
 	@Transactional
-	public Optional<Void> registerWith(Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
-		String name = data.get("username");
+	public Optional<String> with(Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
+		String username = data.get("username");
+		String name = data.get("name");
 		String email = data.get("email");
+		String type = data.get("type");
 		String id = data.get("id");
+		String photo = data.get("photo");
 		doRegisterCheck(request, name, email);
-		if (repository.findByFacebook(id).isPresent())
-			throw new ConflictException(alreadyExists(USER, FACE, email));
-		if (repository.findByGoogle(id).isPresent())
-			throw new ConflictException(alreadyExists(USER, GOOGLE, email));
-		UserDAO user = UserDAO.newInstance(name, data.get("name"), email, data.get("photo"), data.get("type"), id);
+		Optional<UserDAO> user;
+		if(type.equals("google"))
+			user = repository.findByGoogle(id);
+		else
+			user = repository.findByFacebook(id);
+		if (!user.isPresent()) 
+			user = repository.findByEmailAndUsername(email, username);
+		UserDAO me;
+		if (!user.isPresent())
+			me = UserDAO.newInstance(username, name, email, photo, type, id);
+		else
+			me = user.get();
+		if(type.equals("google"))
+			me.setGoogle(id);
+		else
+			me.setFacebook(id);
 		String uuid = UUID.randomUUID().toString();
-		String token = buildToken(user, uuid, request);
+		me.addUUID(uuid);
+		String token = buildToken(me, uuid, request);
 		handleHeaders("Bearer: " + token, response);
-		repository.save(user);
-		return empty();
-	}
+		repository.save(me);
+		return me.getPhoto() == null ? empty() : of(me.getPhoto());
+	}	
 	
 	@Transactional
 	public Optional<String> login(CredentialsDTO credentials, HttpServletRequest request, HttpServletResponse response) {
@@ -123,32 +134,6 @@ public class UserService {
 		return me.getPhoto() == null ? empty() : of(me.getPhoto());
 	}
 
-	@Transactional
-	public Optional<String> loginWith(Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
-		if (request.getHeader(OS) == null)
-			throw new NotAcceptableException(noHeader(OS));
-		String type = data.get("type");
-		String id = data.get("id");
-		Optional<UserDAO> user;
-		if(type.equals("google"))
-			user = repository.findByGoogle(id);
-		else
-			user = repository.findByFacebook(id);
-		if(!user.isPresent())
-			throw new NotFoundException(notFound(USER, id));
-		UserDAO me = user.get();
-		me.setName(data.get("name"));
-		me.setEmail(data.get("email"));
-		String uuid = UUID.randomUUID().toString();
-		String token = buildToken(me, uuid, request);
-		me.addUUID(uuid);
-		repository.save(me);
-		logs.save(new LogDAO(me.getUsername(), request));
-		log.info(logged(me.getUsername(), "in"));
-		handleHeaders("Bearer: " + token, response);
-		return me.getPhoto() == null ? empty() : of(me.getPhoto());
-	}
-	
 	@Transactional
 	public Optional<Void> logout(HttpServletRequest request, HttpServletResponse response) {
 		String auth = request.getHeader(AUTH);
@@ -311,10 +296,6 @@ public class UserService {
 			throw new NotAcceptableException(noHeader(OS));
 		if (request.getHeader(LANG) == null)
 			throw new NotAcceptableException(noHeader(LANG));
-		if (repository.existsById(name))
-			throw new ConflictException(alreadyExists(USER, USERNAME, name));
-		if (repository.existsByEmail(email))
-			throw new ConflictException(alreadyExists(USER, MAIL, email));
 	}
 
 	private Optional<UserDAO> doGet(String username) {

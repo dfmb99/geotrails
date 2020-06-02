@@ -46,20 +46,14 @@ public class UserController {
 	}
 	
 	@PostMapping("/with")
-	public ResponseEntity<Void> registerWith(@RequestBody Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
-		return asResponse(service.registerWith(data, request, response));
+	public ResponseEntity<String> registerWith(@RequestBody Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
+		return asResponse(service.with(data, request, response));
 	}
 
 	@PutMapping
 	public ResponseEntity<String> login(@RequestBody CredentialsDTO credentials, HttpServletRequest request,
 			HttpServletResponse response) {
 		return asResponse(service.login(credentials, request, response));
-	}
-
-	@PutMapping("/with")
-	public ResponseEntity<String> loginWith(@RequestBody Map<String, String> data, HttpServletRequest request,
-			HttpServletResponse response) {
-		return asResponse(service.loginWith(data, request, response));
 	}
 	
 	@DeleteMapping
