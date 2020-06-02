@@ -33,14 +33,7 @@ export interface RegisterForm {
     dateOfBirth?: string
     role: number
 }
-export interface Comments{
-    text : string
-    owner : string
-    profilePic ?: string
-    path : number
 
-
-}
 
 export interface Path {
     id: number
@@ -52,7 +45,7 @@ export interface Path {
     topics: string[]
     points: Point[]
     photos?: string[]
-
+    messages : Message[]
 }
 
 

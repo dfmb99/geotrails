@@ -3,7 +3,8 @@
     "idiom" : "idiom",
     "token" :"token",
     "role" : "role",
-    "user" : "user"
+    "user" : "user",
+    "profilePic": "profilePic"
 
   },
   "apiKeys": {

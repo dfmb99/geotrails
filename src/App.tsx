@@ -70,14 +70,17 @@ const App: FC<IProps> = (props) => {
         let token = localStorage.getItem(GeneralServices.localStorage.token);
         let role = localStorage.getItem(GeneralServices.localStorage.role);
         let user = localStorage.getItem(GeneralServices.localStorage.user);
-        if (token !== undefined && user !== undefined && role !== undefined &&
-            token !== null && user !== null && role !== null) {
+        let profilePic = localStorage.getItem(GeneralServices.localStorage.profilePic);
+        if (token !== undefined && user !== undefined && role !== undefined && profilePic !== undefined &&
+            token !== null && user !== null && role !== null && profilePic !== null) {
             try {
                 const parsedToken: any = jwt_decode(token)
                 props.login({
                     token: token,
                     user: parsedToken.username,
-                    role: parsedToken.role
+                    role: parsedToken.role,
+                    profilePic:profilePic
+
                 })
 
             } catch (e) {

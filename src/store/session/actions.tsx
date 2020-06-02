@@ -1,4 +1,4 @@
-import {LOGIN, LoginAction, LOGOUT, LogoutAction, SessionCookies} from "./types"
+import {CHANGE_PIC, ChangePicAction, LOGIN, LoginAction, LOGOUT, LogoutAction, SessionCookies} from "./types"
 
 export function login(newSession: SessionCookies) : LoginAction {
     return {
@@ -7,9 +7,17 @@ export function login(newSession: SessionCookies) : LoginAction {
     }
 }
 
+
 export function  logout() : LogoutAction {
     return {
         type: LOGOUT
     }
 
+}
+export function changePic(newPic: string) : ChangePicAction{
+    console.log(newPic)
+    return {
+        type: CHANGE_PIC,
+        data: newPic
+    }
 }
