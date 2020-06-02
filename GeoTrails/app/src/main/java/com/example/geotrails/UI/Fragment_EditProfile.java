@@ -204,42 +204,64 @@ public class Fragment_EditProfile extends Fragment {
         deleteButton.setOnClickListener(new View.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.O)
             @Override
-            public void onClick(View v) {
-                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                String actualUser = sharedPref.getString("USER", "");
-                String retrievedToken = sharedPref.getString("TOKEN", "");
+            public void onClick(final View v) {
 
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_JSON);
-                headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-                headers.add("User-Agent", "android");
-                headers.add("Authorization", retrievedToken);
+                AlertDialog.Builder builder1 = new AlertDialog.Builder(getActivity());
+                builder1.setMessage("Tem a certeza que pretende apagar a sua conta?");
+                builder1.setCancelable(true);
 
-                String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+                builder1.setPositiveButton(
+                        "Sim",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int id) {
+                                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                                String actualUser = sharedPref.getString("USER", "");
+                                String retrievedToken = sharedPref.getString("TOKEN", "");
 
-                MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.DELETE, userEncoded, headers, UserUtil.class);
+                                HttpHeaders headers = new HttpHeaders();
+                                headers.setContentType(MediaType.APPLICATION_JSON);
+                                headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+                                headers.add("User-Agent", "android");
+                                headers.add("Authorization", retrievedToken);
 
-                try {
-                    ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+                                String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-                    if (r.getStatusCode().value() == 200) {
+                                MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.DELETE, userEncoded, headers, UserUtil.class);
 
-                        SharedPreferences preferences = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                        preferences.edit().clear().commit();
+                                try {
+                                    ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
-                        Toast.makeText(getContext(), String.format("Successfully deleted account"), Toast.LENGTH_SHORT).show();
+                                    if (r.getStatusCode().value() == 200) {
 
-                        Intent myIntent = new Intent(v.getContext(), Activity_MainPage.class);
-                        startActivityForResult(myIntent, 0);
+                                        SharedPreferences preferences = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                                        preferences.edit().clear().commit();
 
-                    } else {
-                        JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                        Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-                    }
+                                        Toast.makeText(getContext(), String.format("Successfully deleted account"), Toast.LENGTH_SHORT).show();
 
-                } catch (Exception e) {
-                    Log.e("Exception", e.toString());
-                }
+                                        Intent myIntent = new Intent(v.getContext(), Activity_MainPage.class);
+                                        startActivityForResult(myIntent, 0);
+
+                                    } else {
+                                        JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                                        Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                                    }
+
+                                } catch (Exception e) {
+                                    Log.e("Exception", e.toString());
+                                }
+                            }
+                        });
+
+                builder1.setNegativeButton(
+                        "Não",
+                        new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int id) {
+                                dialog.cancel();
+                            }
+                        });
+
+                AlertDialog alert11 = builder1.create();
+                alert11.show();
             }
         });
     }
@@ -392,7 +414,7 @@ public class Fragment_EditProfile extends Fragment {
                 String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
                 MultiValueMap<String, Object> map = new LinkedMultiValueMap<String, Object>();
-                    map.add("file", new FileSystemResource(fileBody.getFile()));
+                map.add("file", new FileSystemResource(fileBody.getFile()));
 
                 MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", map, headers, String.class);
 
