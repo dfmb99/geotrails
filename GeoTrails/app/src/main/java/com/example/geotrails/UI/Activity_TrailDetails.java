@@ -106,7 +106,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                 List<String> imageUrls = new LinkedList<String>();
 
                 if (trail.getPhotos() == null) {
-                    imageUrls.add("https://upload.wikimedia.org/wikipedia/commons/a/ac/No_image_available.svg");
+                    imageUrls.add("GeoTrails/app/src/main/res/drawable/ic_baseline_not_interested_24.xml");
                 }
 
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
@@ -144,7 +144,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         int ciclo = 0;
 
         for (Marker i : trail.getPoints()) {
-            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getPoint().lat, i.getPoint().lng)).title(i.getTitle()));
+            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getPoint().lat, i.getPoint().lng)).title(i.getTitle()).snippet(i.getText()));
             avgX += i.getPoint().lat;
             avgY += i.getPoint().lng;
             ciclo++;
@@ -162,9 +162,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         avgX /= ciclo;
         avgY /= ciclo;
-
-        Log.d("CENAS", avgX.toString());
-        Log.d("CENAS", avgY.toString());
 
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), DEFAULT_ZOOM));
     }
