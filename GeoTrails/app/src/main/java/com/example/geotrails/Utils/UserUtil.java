@@ -14,6 +14,7 @@ public class UserUtil implements Serializable {
     private String address;
     private String dateOfBirth;
     private String photo;
+    private String type;
     private long start;
     private int role;
 
@@ -26,6 +27,14 @@ public class UserUtil implements Serializable {
         this.name = name;
         this.email = email;
         this.password = pwd;
+    }
+
+    public UserUtil(String username, String name, String email, String photo, String type) {
+        this.username = username;
+        this.name = name;
+        this.email = email;
+        this.photo = photo;
+        this.type = type;
     }
 
     public void setEmail(String email) {

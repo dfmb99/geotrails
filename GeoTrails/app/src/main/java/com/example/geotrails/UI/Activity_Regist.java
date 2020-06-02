@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import com.example.geotrails.Utils.UserUtil;
@@ -61,8 +62,6 @@ public class Activity_Regist extends Activity {
                 }
                 return (maisculas > 0 && minusculas > 0 && numeros > 0);
             }
-
         });
     }
-
 }

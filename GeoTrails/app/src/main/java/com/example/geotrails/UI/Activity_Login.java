@@ -11,10 +11,12 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -23,6 +25,16 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.TimerTask;
+import com.example.geotrails.Utils.UserUtil;
+import com.google.android.gms.auth.api.Auth;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.GoogleSignInResult;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.SignInButton;
+import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -33,11 +45,16 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.Base64;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 
-public class Activity_Login extends AppCompatActivity {
+public class Activity_Login extends AppCompatActivity implements GoogleApiClient.OnConnectionFailedListener {
+
+    private static final int GOOGLE_SIGN_IN = 1;
 
     String emailValue;
+    private GoogleApiClient googleApiClient;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +68,14 @@ public class Activity_Login extends AppCompatActivity {
             startActivity(myIntent);
         }
 
+        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestEmail()
+                .build();
+        googleApiClient = new GoogleApiClient.Builder(this)
+                .enableAutoManage(this, this)
+                .addApi(Auth.GOOGLE_SIGN_IN_API, gso)
+                .build();
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
         eventListeners();
@@ -58,6 +83,13 @@ public class Activity_Login extends AppCompatActivity {
 
     private void eventListeners() {
         TextView registButton = findViewById(R.id.ifNoAccount);
+        TextView recoverPwd = findViewById(R.id.pwdForgot);
+
+        final Button loginButton = findViewById(R.id.loginButton);
+
+        ImageView googleButton = findViewById(R.id.googleButton);
+        ImageView facebookButton = findViewById(R.id.facebookButton);
+
         registButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -66,7 +98,6 @@ public class Activity_Login extends AppCompatActivity {
             }
         });
 
-        TextView recoverPwd = findViewById(R.id.pwdForgot);
         recoverPwd.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -100,7 +131,6 @@ public class Activity_Login extends AppCompatActivity {
             }
         });
 
-        final Button loginButton = findViewById(R.id.loginButton);
         loginButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 ProgressBar loading = findViewById(R.id.progress_circular);
@@ -155,6 +185,22 @@ public class Activity_Login extends AppCompatActivity {
                 }
             }
         });
+
+        googleButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = Auth.GoogleSignInApi.getSignInIntent(googleApiClient);
+                startActivityForResult(intent, GOOGLE_SIGN_IN);
+            }
+        });
+
+        facebookButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+            }
+
+        });
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -188,4 +234,64 @@ public class Activity_Login extends AppCompatActivity {
             Log.e("ERROR", e.toString());
         }
     }
+
+    //************************************GOOGLE LOGIN HANDLERS************************************
+
+    @Override
+    public void onConnectionFailed(@NonNull ConnectionResult connectionResult) {
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == GOOGLE_SIGN_IN) {
+            GoogleSignInResult result = Auth.GoogleSignInApi.getSignInResultFromIntent(data);
+            handleSignInResult(result);
+        }
+    }
+
+    private void handleSignInResult(GoogleSignInResult result) {
+        if (result.isSuccess()) {
+            GoogleSignInAccount gsa = result.getSignInAccount();
+
+            Map<String, String> googleSignIn = new HashMap<>();
+            googleSignIn.put("username", gsa.getGivenName());
+            googleSignIn.put("name", gsa.getDisplayName());
+            googleSignIn.put("email", gsa.getEmail());
+            googleSignIn.put("photo", gsa.getPhotoUrl().toString());
+            googleSignIn.put("id", gsa.getId());
+            googleSignIn.put("type", "google");
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+            headers.add("User-Agent", "android");
+            headers.add("Accept-Language", "pt");
+
+            MyTaskParams params = new MyTaskParams("/rest/user/with", HttpMethod.POST, "", googleSignIn, headers, Void.class);
+
+            try {
+                ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+                if (r.getStatusCode().value() == 200) {
+                    String token = r.getHeaders().get("Authorization").get(0);
+
+                    SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                    preferences.edit().putString("TOKEN", token).commit();
+                    preferences.edit().putString("USER", googleSignIn.get("username")).commit();
+                    Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", googleSignIn.get("username")), Toast.LENGTH_SHORT).show();
+
+                    Intent myIntent = new Intent(this, Activity_MainPage.class);
+                    startActivityForResult(myIntent, 0);
+                } else {
+                    Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
+                }
+            } catch (ExecutionException | InterruptedException e) {
+                Log.e("Exception", e.toString());
+            }
+
+        } else {
+            Toast.makeText(getApplicationContext(), "Sign in failed", Toast.LENGTH_LONG).show();
+        }
+    }
+
 }
