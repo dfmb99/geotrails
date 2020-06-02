@@ -8,11 +8,11 @@ import {
     DirectionsRenderer, InfoWindow
 } from "react-google-maps";
 import React, {FC, useEffect, useState} from "react";
-import TextField from "@material-ui/core/TextField";
+import "./Map.css"
 import {Form} from "react-bootstrap";
-import {Point} from "../http/httpTypes";
+import {Point} from "../../http/httpTypes";
 import {connect} from "react-redux";
-import {idiomToProps, StateProps} from "../store/appStore";
+import {idiomToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
@@ -24,24 +24,24 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
 }
 
 const Map : FC<IProps> = (props) => {
+
     const TITLE = "TITLE_GROUP"
     const DESCRIPTION = "DESCRIPTION_GROUP"
 
-    const [edit,setEdit] = useState<boolean>(true)
+    const [edit,setEdit] = useState<boolean>(false)
     const [open,setOpen] = useState<any>({i:null, open:false})
     const [directions,setDirections] = useState<any>()
     const [points, setPoints] = useState<Point[]>([])
     const directionsService = new google.maps.DirectionsService();
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
-    useEffect(()=>{
 
+    useEffect(()=>{
         directionsService.route(
             {
                 origin: points.length < 2 ? undefined : points[0].point,
                 destination: points.length < 2 ? undefined : points[points.length-1].point,
                 travelMode: google.maps.TravelMode.WALKING,
                 waypoints: ways
-
             },
             (result, status) => {
                 if (status === google.maps.DirectionsStatus.OK) {
@@ -51,8 +51,8 @@ const Map : FC<IProps> = (props) => {
                 }
             }
         );
-
     },[ways])
+
 
     useEffect(()=>{
         let intPoints : google.maps.DirectionsWaypoint[] = [];
@@ -61,6 +61,7 @@ const Map : FC<IProps> = (props) => {
         };
         setWays(intPoints);
     },[points])
+
 
     useEffect(() => {
         setPoints(props.markers)
@@ -73,8 +74,7 @@ const Map : FC<IProps> = (props) => {
     }
 
     const addInfo=()=>{
-        setEdit(!edit)
-        console.log(edit)
+        setEdit(true)
     }
 
     const handleDesc = (event: any, i:number) => {
@@ -102,11 +102,10 @@ const Map : FC<IProps> = (props) => {
         setPoints(p)
     }
 
-    useEffect(() =>{
-            props.callback(points)
-    },[points]
-    )
-
+    const submit = () =>{
+        props.callback(points)
+        setEdit(false)
+    }
 
     return (
         <GoogleMap onClick={props.onClick}
@@ -119,24 +118,34 @@ const Map : FC<IProps> = (props) => {
                             onClick={() => clicked(index)} >
                         {open.open && open.i === index ?
                         <InfoWindow onCloseClick={() => setOpen({i:index, open:false})}>
-                            <div>
-                                <Form.Group controlId={TITLE}>
-                                    <Form.Control style={{fontSize:"small"}} disabled={edit} placeholder={p.title !== ""? p.title
+                            <div className='info-wrapper'>
+                                { !edit ?
+                                    <>
+                                        <span className='info-title-wrapper'>{p.title}</span>
+                                        <span className='text-wrapper' >{p.text}</span>
+                                        <div className='button-wrapper' >
+                                            <Button className='button' onClick={addInfo}>Editar</Button><br/>
+                                        </div>
+                                    </>
                                     :
-                                    "Local"}
-                                     onChange={(event: any) => handleDesc(event, index)}/>
-                                </Form.Group>
-                                <Form.Group controlId={DESCRIPTION}>
-                                    <Form.Control disabled={edit} as="textarea" maxLength={500} style={{fontSize:"small",resize: 'none'}}
-                                                  placeholder={p.text !== "" ? p.text
-                                                      :
-                                                      'Escreva algo sobre este local'}
-                                                  onChange={(event: any) => handleDesc(event, index)}
-                                                  />
-                                </Form.Group>
-                                <Button style={{"fontSize": "smaller", "backgroundColor": "#3e8e41"}} onClick={addInfo}>Editar</Button><p/>
-
-                                <span  style={{"fontSize": "smaller", "color":"grey"}}>lat: {p.point.lat} <br/> lon: {p.point.lng}</span>
+                                    <>
+                                     <Form.Group controlId={TITLE}>
+                                        <Form.Control size="sm" className='input-title-wrapper' 
+                                                      placeholder={p.title !== "" ? p.title : "Local" }
+                                                   onChange={(event: any) => handleDesc(event, index)}/>
+                                     </Form.Group>
+                                     <Form.Group controlId={DESCRIPTION}>
+                                        <Form.Control size="sm" className='input-text-wrapper' as="textarea" maxLength={500}
+                                                          placeholder={p.text !== "" ? p.text : 'Escreva algo sobre este local' }
+                                                          onChange={(event: any) => handleDesc(event, index)}
+                                                         />
+                                     </Form.Group>
+                                     <div className='button-wrapper' >
+                                        <Button className='button' onClick={submit}>Guardar</Button><br/>
+                                     </div>
+                                    </>
+                                }
+                                <span className='info-footer' >lat: {p.point.lat} <br/> lon: {p.point.lng}</span>
                             </div>
                         </InfoWindow>
                             :null}
