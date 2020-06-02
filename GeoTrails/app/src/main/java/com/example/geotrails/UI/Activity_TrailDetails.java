@@ -37,11 +37,13 @@ import com.google.android.gms.tasks.Task;
 import com.google.gson.Gson;
 
 import java.io.Serializable;
+import java.util.LinkedList;
+import java.util.List;
 
 public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable {
 
     private static final String LOG_TAG = "MAP";
-    private static final int DEFAULT_ZOOM = 14;
+    private static final int DEFAULT_ZOOM = 10;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;
@@ -80,7 +82,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             }
         });
 
-
     }
 
     @Override
@@ -101,8 +102,14 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         switch (item.getItemId()) {
             case R.id.trail_photos:
 
+                List<String> imageUrls = new LinkedList<String>();
+
+                if (trail.getPhotos() == null) {
+                    imageUrls.add("https://i.ibb.co/Srp8Rgw/no-image.jpg");
+                }
+
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
-                myIntent.putExtra("trailPhotos", (Serializable) trail.getPhotos());
+                myIntent.putExtra("trailPhotos", (Serializable) imageUrls);
                 startActivity(myIntent);
                 break;
             default:
@@ -136,9 +143,10 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         int ciclo = 0;
 
         for (Marker i : trail.getPoints()) {
-            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getPoint().lat, i.getPoint().lng)).title(i.getTitle()));
+            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getPoint().lat, i.getPoint().lng)).title(i.getTitle()).snippet(i.getText()));
             avgX += i.getPoint().lat;
             avgY += i.getPoint().lng;
+            ciclo++;
         }
 
         PolylineOptions polylineOptions = new PolylineOptions();

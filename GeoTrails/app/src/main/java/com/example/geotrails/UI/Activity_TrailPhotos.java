@@ -1,8 +1,6 @@
 package com.example.geotrails.UI;
 
 import android.os.Bundle;
-import android.util.Log;
-import android.widget.GridView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
