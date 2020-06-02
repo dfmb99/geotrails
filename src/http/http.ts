@@ -26,6 +26,14 @@ export async function registerUser(data: RegisterForm, idioms: string) {
     }
 }
 
+export async function registerWidth(data: any, idioms: string) {
+    try {
+        const result = await axios.post(server + 'user/with', data, requestHeaders(null, idioms));
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
 
 export async function loginUser(data: LoginForm, idioms: string) {
     try {
