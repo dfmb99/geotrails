@@ -82,7 +82,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             }
         });
 
-
     }
 
     @Override
@@ -106,7 +105,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                 List<String> imageUrls = new LinkedList<String>();
 
                 if (trail.getPhotos() == null) {
-                    imageUrls.add("GeoTrails/app/src/main/res/drawable/ic_baseline_not_interested_24.xml");
+                    imageUrls.add("https://i.ibb.co/Srp8Rgw/no-image.jpg");
                 }
 
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
