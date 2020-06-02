@@ -7,7 +7,7 @@ import "./AddPath.css";
 import {addComment, addPathPic, getPath, postPath, weather} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
-import Map from './../../utils/Map'
+import Map from '../../utils/Map/Map'
 import {Chip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
@@ -112,12 +112,10 @@ const AddPath: FC<IProps> = (props) => {
     const markerCallbackFunction = useCallback(
         (callbackInfo: any) => {
             console.log(callbackInfo)
-            if (callbackInfo === "done") {
+            if (callbackInfo !== path.points) {
                 setPath({...path, points:callbackInfo})
-                props.setFeedback({isOpen: true, type: "success", message: "ponto adicionado"})
             }
-            else
-                props.setFeedback({isOpen: true, type: "error", message:"erro a criar o ponto"})
+
         }, []
     )
 
