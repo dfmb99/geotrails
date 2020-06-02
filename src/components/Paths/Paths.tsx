@@ -198,7 +198,6 @@ const Paths: FC<IProps> = (props) => {
                                     :
                                     <Button><MdFavorite className='icon-button'/></Button>}
                         </CardActions>
-
                     </Card>
                 ))}
             </div>
@@ -218,7 +217,6 @@ const Paths: FC<IProps> = (props) => {
                                     Ver Mais <MdArrowForward className='icon-button'/></Button>
                             </>
                             : null}
-
                     </>
                     : null}
             </div>
