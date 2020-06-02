@@ -106,6 +106,8 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
                 if (trail.getPhotos() == null) {
                     imageUrls.add("https://i.ibb.co/Srp8Rgw/no-image.jpg");
+                } else {
+                    imageUrls = trail.getPhotos();
                 }
 
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
