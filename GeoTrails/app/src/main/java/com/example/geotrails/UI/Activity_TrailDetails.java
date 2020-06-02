@@ -103,7 +103,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
                 myIntent.putExtra("trailPhotos", (Serializable) trail.getPhotos());
-                Log.d("CENAS", "CENAS 1");
                 startActivity(myIntent);
                 break;
             default:
@@ -137,15 +136,15 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         int ciclo = 0;
 
         for (Marker i : trail.getPoints()) {
-            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getLat(), i.getLng())).title("Ponto " + ciclo++));
-            avgX += i.getLat();
-            avgY += i.getLng();
+            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getPoint().lat, i.getPoint().lng)).title(i.getTitle()));
+            avgX += i.getPoint().lat;
+            avgY += i.getPoint().lng;
         }
 
         PolylineOptions polylineOptions = new PolylineOptions();
 
         for (Marker i : trail.getPoints()) {
-            polylineOptions.add(new LatLng(i.getLat(), i.getLng()));
+            polylineOptions.add(new LatLng(i.getPoint().lat, i.getPoint().lng));
         }
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)

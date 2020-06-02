@@ -62,7 +62,10 @@ public class Trail implements Serializable {
         for (int i = 0; i < points.size() - 1; i++) {
             Marker p1 = points.get(i);
             Marker p2 = points.get(i + 1);
-            dist += distance(p1.getLat(), p1.getLng(), p2.getLat(), p2.getLng());
+            dist += distance(p1.getPoint().lat,
+                    p1.getPoint().lng,
+                    p2.getPoint().lat,
+                    p2.getPoint().lng);
         }
         return dist;
     }
