@@ -2,39 +2,22 @@ package com.example.geotrails.UI;
 
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
-import android.os.Build;
-import android.text.format.DateFormat;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.InputMethodManager;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.geotrails.Network.MyTaskParams;
-import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.TrailComment;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 
 import java.text.SimpleDateFormat;
-import java.util.Collections;
 import java.util.Date;
 
 public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailCommentsRecyclerView.MyViewHolder> {
@@ -85,10 +68,7 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
         holder.delete_comment.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(context, Activity_CommentDelete.class);
-                intent.putExtra("pathID", pathID);
-                intent.putExtra("commentID", comments[position].getId());
-                context.startActivity(intent);
+                ((AppCompatActivity)context).getSupportFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_CommentDelete(pathID, comments[position].getId())).commit();
             }
         });
     }

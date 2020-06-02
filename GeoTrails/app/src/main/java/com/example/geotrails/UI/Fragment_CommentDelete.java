@@ -6,11 +6,16 @@ import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
@@ -25,29 +30,31 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.Collections;
 
-public class Activity_CommentDelete extends AppCompatActivity {
+public class Fragment_CommentDelete extends Fragment {
 
     private Long pathID;
     private Long commentID;
+    private View mView;
+    private RecyclerView recyclerView;
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.trail_description);
-        if (getIntent().hasExtra("pathID") && getIntent().hasExtra("commentID")) {
-            pathID = getIntent().getLongExtra("pathID", 1);
-            commentID = getIntent().getLongExtra("commentID", 1);
-            deleteAlert();
-        } else {
-            Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
-        }
+    public Fragment_CommentDelete(Long pathID, Long commentID) {
+        this.pathID = pathID;
+        this.commentID = commentID;
+    }
+
+    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        mView = inflater.inflate(R.layout.trail_comment_section, container, false);
+        recyclerView = mView.findViewById(R.id.trail_comments_recyclerView);
+
+        deleteComment();
+        return mView;
     }
 
     private void deleteAlert() {
-        AlertDialog.Builder dialog = new AlertDialog.Builder(this);
-        dialog.setTitle("Delete comment");
 
-        View mView = getLayoutInflater().inflate(R.layout.dialog_delete_comment, null);
+        AlertDialog.Builder dialog = new AlertDialog.Builder(getActivity());
+        dialog.setTitle("Delete comment");
+        LayoutInflater inflater = getActivity().getLayoutInflater();
 
         dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
             @Override
@@ -59,9 +66,10 @@ public class Activity_CommentDelete extends AppCompatActivity {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.cancel();
+                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID)).commit();
             }
         });
-        dialog.setView(mView);
+        dialog.setView(inflater.inflate(R.layout.dialog_delete_comment, null));
         dialog.show();
     }
 
@@ -71,7 +79,7 @@ public class Activity_CommentDelete extends AppCompatActivity {
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
         headers.add("User-Agent", "android");
 
-        SharedPreferences sharedPref = this.getSharedPreferences(
+        SharedPreferences sharedPref = getActivity().getSharedPreferences(
                 "GeoTrails", Context.MODE_PRIVATE);
         String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
 
@@ -83,12 +91,12 @@ public class Activity_CommentDelete extends AppCompatActivity {
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(this, "Comment deleted with success!", Toast.LENGTH_SHORT).show();
-                getSupportFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID)).commit();
+                Toast.makeText(getActivity(), "Comment deleted with success!", Toast.LENGTH_SHORT).show();
+                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID)).commit();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
-                    Toast.makeText(this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
