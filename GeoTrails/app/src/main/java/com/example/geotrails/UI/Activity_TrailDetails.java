@@ -37,11 +37,13 @@ import com.google.android.gms.tasks.Task;
 import com.google.gson.Gson;
 
 import java.io.Serializable;
+import java.util.LinkedList;
+import java.util.List;
 
 public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable {
 
     private static final String LOG_TAG = "MAP";
-    private static final int DEFAULT_ZOOM = 14;
+    private static final int DEFAULT_ZOOM = 10;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;
@@ -101,8 +103,14 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         switch (item.getItemId()) {
             case R.id.trail_photos:
 
+                List<String> imageUrls = new LinkedList<String>();
+
+                if (trail.getPhotos() == null) {
+                    imageUrls.add("https://upload.wikimedia.org/wikipedia/commons/a/ac/No_image_available.svg");
+                }
+
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
-                myIntent.putExtra("trailPhotos", (Serializable) trail.getPhotos());
+                myIntent.putExtra("trailPhotos", (Serializable) imageUrls);
                 startActivity(myIntent);
                 break;
             default:
@@ -139,6 +147,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             mMap.addMarker(new MarkerOptions().position(new LatLng(i.getPoint().lat, i.getPoint().lng)).title(i.getTitle()));
             avgX += i.getPoint().lat;
             avgY += i.getPoint().lng;
+            ciclo++;
         }
 
         PolylineOptions polylineOptions = new PolylineOptions();
@@ -153,6 +162,9 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         avgX /= ciclo;
         avgY /= ciclo;
+
+        Log.d("CENAS", avgX.toString());
+        Log.d("CENAS", avgY.toString());
 
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), DEFAULT_ZOOM));
     }
