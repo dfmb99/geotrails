@@ -4,21 +4,15 @@ import com.google.gson.annotations.SerializedName;
 
 public class Marker {
 
-    @SerializedName("lat")
-    private Double lattitude;
-    @SerializedName("lng")
-    private Double longitude;
+    private LatLng point;
+
     private String title, text;
 
     public Marker() {
     }
 
-    public Double getLat() {
-        return lattitude;
-    }
-
-    public Double getLng() {
-        return longitude;
+    public LatLng getPoint() {
+        return point;
     }
 
     public String getTitle() {
