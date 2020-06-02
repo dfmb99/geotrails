@@ -57,6 +57,9 @@
         <activity
             android:name=".UI.Activity_Meteorology"
             android:screenOrientation="portrait"></activity>
+        <activity
+            android:name=".UI.Activity_CommentDelete"
+            android:screenOrientation="portrait"></activity>
     </application>
 
     <uses-permission android:name="android.permission.CALL_PHONE"></uses-permission>

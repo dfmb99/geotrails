@@ -73,6 +73,7 @@
             android:id="@+id/comment_delete"
             android:layout_width="25dp"
             android:layout_height="22dp"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@+id/comment"
             app:layout_constraintEnd_toEndOf="@+id/comment"
             app:srcCompat="@android:drawable/ic_menu_delete" />

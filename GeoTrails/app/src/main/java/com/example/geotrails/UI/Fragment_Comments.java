@@ -16,6 +16,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -87,7 +88,7 @@ public class Fragment_Comments extends Fragment {
                         Toast.makeText(getActivity(), "Comment added with success!", Toast.LENGTH_SHORT).show();
                         InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                         imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
-                        getFragmentManager() .beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID)).commit();
+                        getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID)).commit();
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                         if (!obj.isJsonNull())
@@ -111,6 +112,7 @@ public class Fragment_Comments extends Fragment {
         SharedPreferences sharedPref = getActivity().getSharedPreferences(
                 "GeoTrails", Context.MODE_PRIVATE);
         String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
+        String username = sharedPref.getString("USER", "");
 
         headers.add("Authorization", retrievedToken);
         String pathEncoded = Base64.getUrlEncoder().encodeToString(pathID.toString().getBytes());
@@ -128,9 +130,20 @@ public class Fragment_Comments extends Fragment {
                 for (TrailComment comment : comments.getContents())
                     this.comments[counter++] = comment;
 
-                TrailCommentsRecyclerView myAdapter = new TrailCommentsRecyclerView(getActivity(), this.comments);
+                TrailCommentsRecyclerView myAdapter = new TrailCommentsRecyclerView(getActivity(), this.comments, pathID, username);
                 recyclerView.setAdapter(myAdapter);
                 recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+                recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
+                // event that triggers when last comment is displayed and user want to see more comments
+                recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                    @Override
+                    public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                        super.onScrollStateChanged(recyclerView, newState);
+                        if (!recyclerView.canScrollVertically(1)) {
+                            //Toast.makeText(getActivity(), "Last", Toast.LENGTH_LONG).show();
+                        }
+                    }
+                });
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
