@@ -5,7 +5,7 @@ import VisibilityOutlinedIcon from '@material-ui/icons/VisibilityOutlined';
 import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
 import {connect} from "react-redux";
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
-import {registerUser} from "../../../http/http";
+import {registerUser, registerWidth} from "../../../http/http";
 import {PasswordChecker} from "../../../utils/PasswordChecker";
 import {GoogleLogin} from "react-google-login";
 import {FaFacebook, FcGoogle} from "react-icons/all";
@@ -450,7 +450,19 @@ const Register: FC<IProps> = (props) => {
     }
 
     const responseGoogle = (response: any) => {
-        console.log(response)
+        let googleRegister : Map<string, string> = new Map()
+        googleRegister.set('username', response.profileObj.name)
+        googleRegister.set('id', response.profileObj.googleId)
+        googleRegister.set('email', response.profileObj.email)
+        googleRegister.set('photo', response.profileObj.imageUrl)
+        googleRegister.set('name', response.profileObj.givenName + ' ' + response.profileObj.familyName)
+        googleRegister.set('type', 'google')
+        console.log(googleRegister)
+        registerWidth(googleRegister, props.idiom.idiom).then(
+            response => {
+                console.log(response)
+            }
+        )
     }
 
     const responseFacebook = (response: any) => {

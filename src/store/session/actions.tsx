@@ -15,7 +15,7 @@ export function  logout() : LogoutAction {
 
 }
 export function changePic(newPic: string) : ChangePicAction{
-    console.log(newPic)
+  
     return {
         type: CHANGE_PIC,
         data: newPic
