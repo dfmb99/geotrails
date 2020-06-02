@@ -85,8 +85,8 @@ const AddPath: FC<IProps> = (props) => {
 
     const handleClick = (event: any) => {
         let distance = 0;
-        let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
         if (id === undefined) {
+            let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (path.points.length < 51) {
                 if(path.points.length>0){
                     distance = window.google.maps.geometry.spherical.computeDistanceBetween(
@@ -95,12 +95,13 @@ const AddPath: FC<IProps> = (props) => {
                     )}
                 setPath({
                     ...path,
-                    points: [...path.points, {title: "titulo", text: "descricao", point: newPoint}], euclidean: (path.euclidean + distance)*0.001
+                    points: [...path.points, {title: "", text: "", point: newPoint}], euclidean: (path.euclidean + distance)*0.001
                 });
             } else
                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
         }
     }
+
 
     const handleMarker = (index: number) => {
         if (id === undefined) {
@@ -109,6 +110,18 @@ const AddPath: FC<IProps> = (props) => {
             getDistance()
         }
     }
+
+    const markerCallbackFunction = useCallback(
+        (callbackInfo: any) => {
+            console.log(callbackInfo)
+            if (callbackInfo === "done") {
+                setPath({...path, points:callbackInfo})
+                props.setFeedback({isOpen: true, type: "success", message: "ponto adicionado"})
+            }
+            else
+                props.setFeedback({isOpen: true, type: "error", message:"erro a criar o ponto"})
+        }, []
+    )
 
     const checkValidity = (event: any) => {
         event.preventDefault()
@@ -346,7 +359,7 @@ const AddPath: FC<IProps> = (props) => {
                          style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
-                />
+                     callback={markerCallbackFunction}/>
 
                 <b>{props.idiom.path.distance}: </b>
                 {path.euclidean !== undefined ?
