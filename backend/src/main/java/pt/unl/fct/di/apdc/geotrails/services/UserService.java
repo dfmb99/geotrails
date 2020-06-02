@@ -105,7 +105,7 @@ public class UserService {
 	}
 	
 	@Transactional
-	public Optional<Void> login(CredentialsDTO credentials, HttpServletRequest request, HttpServletResponse response) {
+	public Optional<String> login(CredentialsDTO credentials, HttpServletRequest request, HttpServletResponse response) {
 		if (credentials == null || credentials.getPassword() == null || credentials.getUsername() == null)
 			throw new BadRequestException(BAD_REQUEST);
 		if (request.getHeader(OS) == null)
@@ -120,11 +120,11 @@ public class UserService {
 		logs.save(new LogDAO(credentials.getUsername(), request));
 		log.info(logged(me.getUsername(), "in"));
 		handleHeaders("Bearer: " + token, response);
-		return empty();
+		return me.getPhoto() == null ? empty() : of(me.getPhoto());
 	}
 
 	@Transactional
-	public Optional<Void> loginWith(Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
+	public Optional<String> loginWith(Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
 		if (request.getHeader(OS) == null)
 			throw new NotAcceptableException(noHeader(OS));
 		String type = data.get("type");
@@ -146,7 +146,7 @@ public class UserService {
 		logs.save(new LogDAO(me.getUsername(), request));
 		log.info(logged(me.getUsername(), "in"));
 		handleHeaders("Bearer: " + token, response);
-		return empty();
+		return me.getPhoto() == null ? empty() : of(me.getPhoto());
 	}
 	
 	@Transactional

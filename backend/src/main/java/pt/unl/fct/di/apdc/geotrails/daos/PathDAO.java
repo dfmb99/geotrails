@@ -37,19 +37,10 @@ public class PathDAO implements DAO {
 	private Integer diff;
 
 	@Unindexed
-	private List<String> topics;
+	private List<String> topics, followers, photos;
 
 	@Unindexed
-	private List<Marker> points;
-	
-	@Unindexed
-	private List<Marker> riskZones;
-
-	@Unindexed
-	private List<String> followers;
-	
-	@Unindexed
-	private List<String> photos;
+	private List<Marker> points, riskZones;
 	
 	protected PathDAO(PathDTO path) {
 		this.owner = path.getOwner();

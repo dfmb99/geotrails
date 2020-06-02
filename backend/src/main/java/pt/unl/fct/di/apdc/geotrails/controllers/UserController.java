@@ -6,6 +6,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -43,13 +44,24 @@ public class UserController {
 	public ResponseEntity<Void> register(@RequestBody UserDTO user, HttpServletRequest request) {
 		return asResponse(service.register(UserDAO.newInstance(user), request));
 	}
+	
+	@PostMapping("/with")
+	public ResponseEntity<Void> registerWith(@RequestBody Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
+		return asResponse(service.registerWith(data, request, response));
+	}
 
 	@PutMapping
-	public ResponseEntity<Void> login(@RequestBody CredentialsDTO credentials, HttpServletRequest request,
+	public ResponseEntity<String> login(@RequestBody CredentialsDTO credentials, HttpServletRequest request,
 			HttpServletResponse response) {
 		return asResponse(service.login(credentials, request, response));
 	}
 
+	@PutMapping("/with")
+	public ResponseEntity<String> loginWith(@RequestBody Map<String, String> data, HttpServletRequest request,
+			HttpServletResponse response) {
+		return asResponse(service.loginWith(data, request, response));
+	}
+	
 	@DeleteMapping
 	public ResponseEntity<Void> logout(HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
