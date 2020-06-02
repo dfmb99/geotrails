@@ -1,10 +1,10 @@
 import {Button, Carousel, Form} from 'react-bootstrap';
-import React, {CSSProperties, FC, useEffect, useState} from 'react';
+import React, {CSSProperties, FC, useCallback, useEffect, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
-import {Path} from "../../http/httpTypes";
+import {Path, Message} from "../../http/httpTypes";
 import "./AddPath.css";
-import {addComment, addPathPic, getPath, postPath, weather} from "../../http/http";
+import {addComment, addPathPic, getComments, getPath, postPath, weather} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from './../../utils/Map'
@@ -50,9 +50,10 @@ const AddPath: FC<IProps> = (props) => {
     const DIFFICULTY = "DIFFICULTY_GROUP"
     const COMMENTS = "COMMENTS_GROUP"
 
-    const id = props.match.params.id;
+    const id = props.match.params.id === undefined ? 0 : props.match.params.id;
 
-    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [], points: [], diff: 0, euclidean: 0 })
+    const [path, setPath] = useState<Path>({id: id, owner: props.user, title: "", topics: [],
+        points: [], diff: 0, euclidean: 0,messages:[] })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
     const [slides, setSlides] = useState<ISlides>({
@@ -74,6 +75,7 @@ const AddPath: FC<IProps> = (props) => {
             getPath(props.token, id, props.idiom.idiom).then(
                 response => {
                     setPath(response.data);
+
                 }
             );
         }
@@ -174,24 +176,7 @@ const AddPath: FC<IProps> = (props) => {
             }
         }
     }
-    const handleComment = (event : any) =>{
-        if (event.key === 'Enter') {
-            const val = event.target.value
-            if(val !== '') {
-                const val = event.target.value
-                if(val !== '')
-                    addComment(props.token,props.idiom.idiom,val).then(
-                        response=>{
 
-                        },
-                        err=>{
-
-                        }
-                    )
-                event.target.value = '';
-            }
-        }
-    }
 
     const deleteTopic = (index: number) => {
         if (id === undefined) {
@@ -202,20 +187,6 @@ const AddPath: FC<IProps> = (props) => {
 
     const addPic = (event: any) => {
         setPics(event.target.files);
-    }
-    const submitComment = (event: any) =>{
-        const val = event.target.value
-        if(val !== '') {
-            addComment(props.token,props.idiom.idiom,val).then(
-                response=>{
-
-                },
-                err=>{
-
-                }
-            )
-            event.target.value = '';
-        }
     }
 
 
@@ -298,6 +269,14 @@ const AddPath: FC<IProps> = (props) => {
             return <TiWeatherStormy className='weather-icon'/>
 
     }
+    const callbackComments = useCallback(
+        (callbackInfo: Message[]) => {
+            setPath({
+                ...path,
+                messages: callbackInfo
+            })
+        },[])
+
 
     return (
         <div className="add-path-wrapper">
@@ -457,7 +436,7 @@ const AddPath: FC<IProps> = (props) => {
 
 
             {id !== undefined && path !== undefined?
-            <Comments path={path.id} {...props} onClick = {submitComment} onEnter = {handleComment} />
+            <Comments path={path.id} {...props} callback = {callbackComments}/>
             : null }
 
         </div>

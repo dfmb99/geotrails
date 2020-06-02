@@ -296,6 +296,7 @@ const Profile: FC<IProps> = (props) => {
                     setUser({...user, photo: response.data})
                     setSnackbar({...snackbar, type: "success", isOpen: true, message: props.idiom.profile.changed})
                     setNewPic(false)
+                    props.setProfilePic(response.data)
                     window.location.reload()
                 },
                 err => {

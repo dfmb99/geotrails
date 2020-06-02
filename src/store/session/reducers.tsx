@@ -4,7 +4,8 @@ const start : SessionState = {
     isLogged: false,
     token: '',
     user: '',
-    role: ''
+    role: '',
+    profilePic : ''
 }
 
 export default function sessionReducer(state = start, action: SessionActionTypes) {
@@ -18,6 +19,13 @@ export default function sessionReducer(state = start, action: SessionActionTypes
             break;
         case "LOGOUT":
             state = start
+            break;
+        case "CHANGE_PIC":
+            state={
+                ...state,
+                profilePic: action.data
+
+            }
             break;
     }
     return state

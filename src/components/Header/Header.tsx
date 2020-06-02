@@ -102,7 +102,7 @@ const Header: FC<IProps> = (props) => {
     )
 
     const loginCallbackFunction = useCallback(
-        (callbackInfo: any) => {
+        (callbackInfo: any, data : string) => {
             if (callbackInfo === 'forgot') {
                 setOpenLogin(false)
                 setForgot(true)
@@ -115,11 +115,13 @@ const Header: FC<IProps> = (props) => {
                         props.login({
                             token: callbackInfo,
                             user: parsedToken.username,
-                            role: parsedToken.role
+                            role: parsedToken.role,
+                            profilePic : data
                         })
                         localStorage.setItem("token", callbackInfo)
                         localStorage.setItem("user", parsedToken.username)
                         localStorage.setItem("role", parsedToken.role)
+                        localStorage.setItem("profilePic",data)
                         props.setFeedback({isOpen: true, type: "success", message: props.idiom.header.loggedIn})
                     } else if (callbackInfo === "400") {
                         props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})

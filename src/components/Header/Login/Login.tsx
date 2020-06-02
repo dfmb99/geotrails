@@ -33,9 +33,9 @@ const Login: FC<IProps> = (props) => {
         setOpen(props.opened);
     }, [props.opened])
 
-    const close = (feedback: any) => {
+    const close = (feedback: any, data: string) => {
         setOpen(false)
-        props.callback(feedback)
+        props.callback(feedback,data)
         setValidForm({username: '', password: ''})
         setSubmitActive(true)
         setHasChanged({username: false, password: false})
@@ -46,7 +46,10 @@ const Login: FC<IProps> = (props) => {
         setTimeout(() => setSubmitActive(true), 3000)
         loginUser(validForm, props.idiom.idiom).then(
             response => {
-                close(response.headers.authorization)
+                if(response.data !== null && response.data !== undefined)
+                    close(response.headers.authorization, response.data)
+                else
+                    close(response.headers.authorization, "")
             },
             err => {
                 props.callback(err.status.toString())
@@ -91,7 +94,7 @@ const Login: FC<IProps> = (props) => {
     }
 
     return (
-        <Modal show={open} onHide={() => close(false)}
+        <Modal show={open} onHide={() => close(false, "")}
                onKeyPress={(event: any) => onKeyPress(event)}>
             <Modal.Header className='login-header'>{props.idiom.login.title}</Modal.Header>
             <Modal.Body>
@@ -107,7 +110,7 @@ const Login: FC<IProps> = (props) => {
                             <Form.Text>{props.idiom.login.password} </Form.Text>
                             <Form.Control type="password" placeholder={props.idiom.login.password}
                                           onChange={(event: any) => checkValidity(event)}/>
-                            <span onClick={() => close('forgot')} style={
+                            <span onClick={() => close('forgot',"")} style={
                                 {color: 'dodgerblue', textDecoration: 'underline', cursor: 'pointer', fontSize: 'small'}
                             }>{props.idiom.login.forgot}</span>
                         </Form.Group>

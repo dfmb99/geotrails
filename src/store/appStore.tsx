@@ -1,7 +1,7 @@
 import { createStore, combineReducers } from 'redux'
 import sessionReducer from "./session/reducers";
 import idiomReducer from "./idioms/reducers";
-import {LOGIN, LOGOUT, SessionCookies} from "./session/types";
+import {CHANGE_PIC, LOGIN, LOGOUT, SessionCookies} from "./session/types";
 import {Idiom, SET_IDIOM} from "./idioms/types";
 import feedbackReducer from "./feedback/reducers";
 import {AutoSnackbarProps} from "../utils/AutoSnackbar";
@@ -24,7 +24,8 @@ export const stateToProps = (state: any) => {
         user: state.session.user,
         role: state.session.role,
         idiom: state.idiom,
-        feedback: state.feedback
+        feedback: state.feedback,
+        profilePic: state.session.profilePic
     }
 }
 
@@ -34,7 +35,9 @@ export const dispatchToProps = (dispatch: any) => {
         login: (newSession: SessionCookies) => dispatch({type: LOGIN, data: newSession}),
         setIdiom: (newIdiom: Idiom) => dispatch({type: SET_IDIOM, data: newIdiom}),
         setFeedback: (newFeedback: AutoSnackbarProps) => dispatch({type: SET_FEEDBACK, data: newFeedback}),
-        resetFeedback: () => dispatch({type: RESET_FEEDBACK})
+        resetFeedback: () => dispatch({type: RESET_FEEDBACK}),
+        setProfilePic: (newProfilePic : string)=> dispatch({type: CHANGE_PIC, data: newProfilePic})
+
     }
 }
 
