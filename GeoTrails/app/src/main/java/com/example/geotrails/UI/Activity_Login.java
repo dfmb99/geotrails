@@ -256,7 +256,11 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             GoogleSignInAccount gsa = result.getSignInAccount();
 
             Map<String, String> googleSignIn = new HashMap<>();
-            googleSignIn.put("username", gsa.getGivenName());
+
+            int index = gsa.getEmail().indexOf('@');
+            String username = gsa.getEmail().substring(0, index);
+
+            googleSignIn.put("username", username);
             googleSignIn.put("name", gsa.getDisplayName());
             googleSignIn.put("email", gsa.getEmail());
             if (gsa.getPhotoUrl() != null)
