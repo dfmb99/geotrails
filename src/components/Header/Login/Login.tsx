@@ -35,7 +35,7 @@ const Login: FC<IProps> = (props) => {
 
     const close = (feedback: any, data: string) => {
         setOpen(false)
-        props.callback(feedback,data)
+        props.callback(feedback, data)
         setValidForm({username: '', password: ''})
         setSubmitActive(true)
         setHasChanged({username: false, password: false})
@@ -46,7 +46,7 @@ const Login: FC<IProps> = (props) => {
         setTimeout(() => setSubmitActive(true), 3000)
         loginUser(validForm, props.idiom.idiom).then(
             response => {
-                if(response.data !== null && response.data !== undefined)
+                if (response.data !== null && response.data !== undefined)
                     close(response.headers.authorization, response.data)
                 else
                     close(response.headers.authorization, "")
@@ -86,23 +86,29 @@ const Login: FC<IProps> = (props) => {
     }
 
     const responseGoogle = (response: any) => {
-        let googleRegister : Map<string, string> = new Map()
-        googleRegister.set('username', response.profileObj.name)
-        googleRegister.set('id', response.profileObj.googleId)
-        googleRegister.set('email', response.profileObj.email)
-        googleRegister.set('photo', response.profileObj.imageUrl)
-        googleRegister.set('name', response.profileObj.givenName + ' ' + response.profileObj.familyName)
-        googleRegister.set('type', 'google')
-        console.log(googleRegister)
-        registerWidth(googleRegister, props.idiom.idiom).then(
+        registerWidth({
+            username: response.profileObj.name,
+            id: response.profileObj.googleId,
+            email: response.profileObj.email,
+            photo: response.profileObj.imageUrl,
+            name: response.profileObj.givenName + ' ' + response.profileObj.familyName,
+            type: 'google'
+        }, props.idiom.idiom).then(
             response => {
-                console.log(response)
+                close(response.headers.authorization, response.data)
             }
         )
     }
 
     const responseFacebook = (response: any) => {
-        console.log(response)
+        registerWidth({
+            username: response.name, id: response.id, email: response.email,
+            photo: response.picture.data.url, name: response.name, type: 'facebook'
+        }, props.idiom.idiom).then(
+            response => {
+                close(response.headers.authorization, response.data)
+            }
+        )
     }
 
     return (
@@ -122,31 +128,30 @@ const Login: FC<IProps> = (props) => {
                             <Form.Text>{props.idiom.login.password} </Form.Text>
                             <Form.Control type="password" placeholder={props.idiom.login.password}
                                           onChange={(event: any) => checkValidity(event)}/>
-                            <span onClick={() => close('forgot',"")} style={
+                            <span onClick={() => close('forgot', "")} style={
                                 {color: 'dodgerblue', textDecoration: 'underline', cursor: 'pointer', fontSize: 'small'}
                             }>{props.idiom.login.forgot}</span>
                         </Form.Group>
                     </Form>
-
                 </div>
             </Modal.Body>
             <Modal.Footer>
-                <GoogleLogin
-                    clientId="280810228711-f441idkt4e9up19ghtkp2lii6l4k7525.apps.googleusercontent.com"
-                    render={renderProps => (
-                        <FcGoogle onClick={renderProps.onClick} style={{backgroundColor: 'white', cursor: 'pointer', width: '8vh', height: '8vh'}}/>
-                    )}
-                    onSuccess={responseGoogle}
-                    onFailure={responseGoogle}
-                    cookiePolicy={'single_host_origin'}
+                <GoogleLogin clientId="280810228711-f441idkt4e9up19ghtkp2lii6l4k7525.apps.googleusercontent.com"
+                             render={renderProps => (
+                                 <FcGoogle onClick={renderProps.onClick}
+                                           style={{
+                                               backgroundColor: 'white',
+                                               cursor: 'pointer',
+                                               width: '8vh',
+                                               height: '8vh'
+                                           }}/>
+                             )}
+                             onSuccess={responseGoogle} onFailure={responseGoogle} cookiePolicy={'single_host_origin'}
                 />
-                <FacebookLogin
-                    textButton={''}
-                    appId="273837627136329"
-                    fields="name,email,picture"
-                    callback={responseFacebook}
-                    buttonStyle={{backgroundColor: 'white', border: 'none'}}
-                    icon={<FaFacebook style={{color: '#3B5998', cursor: 'pointer', width: '7vh', height: '7vh'}}/>}
+                <FacebookLogin textButton={''} appId="273837627136329" fields="name,email,picture"
+                               callback={responseFacebook} buttonStyle={{backgroundColor: 'white', border: 'none'}}
+                               icon={<FaFacebook
+                                   style={{color: '#3B5998', cursor: 'pointer', width: '7vh', height: '7vh'}}/>}
                 />
                 <div className='login-buttons-wrapper'>
                     <Button type="submit" onClick={submit}>
@@ -157,6 +162,5 @@ const Login: FC<IProps> = (props) => {
         </Modal>
     );
 }
-
 
 export default connect(idiomToProps)(Login);

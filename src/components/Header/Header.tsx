@@ -158,7 +158,6 @@ const Header: FC<IProps> = (props) => {
 
     const idiomHandler = (event: any) => {
         props.setIdiom(changeIdiom(event.target.value));
-
     }
 
     return (
@@ -186,8 +185,8 @@ const Header: FC<IProps> = (props) => {
                     </div>
                     :
                     <div className='buttons-wrapper'>
-                        <Button onClick={loginHandler}>{props.idiom.header.login}</Button>
-                        <Button onClick={registerHandler}>{props.idiom.header.register}</Button>
+                        <Button style={{outline: 'none'}} onClick={loginHandler}>{props.idiom.header.login}</Button>
+                        <Button style={{outline: 'none'}} onClick={registerHandler}>{props.idiom.header.register}</Button>
                     </div>
                 }
             </header>
