@@ -5,11 +5,8 @@ import VisibilityOutlinedIcon from '@material-ui/icons/VisibilityOutlined';
 import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
 import {connect} from "react-redux";
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
-import {registerUser, registerWidth} from "../../../http/http";
+import {registerUser} from "../../../http/http";
 import {PasswordChecker} from "../../../utils/PasswordChecker";
-import {GoogleLogin} from "react-google-login";
-import {FaFacebook, FcGoogle} from "react-icons/all";
-import FacebookLogin from "react-facebook-login";
 
 interface IProps extends IdiomProps {
     opened: boolean;
@@ -449,57 +446,12 @@ const Register: FC<IProps> = (props) => {
             submit()
     }
 
-    const responseGoogle = (response: any) => {
-        let googleRegister : Map<string, string> = new Map()
-        googleRegister.set('username', response.profileObj.name)
-        googleRegister.set('id', response.profileObj.googleId)
-        googleRegister.set('email', response.profileObj.email)
-        googleRegister.set('photo', response.profileObj.imageUrl)
-        googleRegister.set('name', response.profileObj.givenName + ' ' + response.profileObj.familyName)
-        googleRegister.set('type', 'google')
-        console.log(googleRegister)
-        registerWidth(googleRegister, props.idiom.idiom).then(
-            response => {
-                console.log(response)
-            }
-        )
-    }
-
-    const responseFacebook = (response: any) => {
-        console.log(response)
-    }
-
     return (
         <Modal show={open} onHide={() => close(false)} backdropprops={{timeout: 500,}}
                onKeyPress={(event: any) => onKeyPress(event)}>
             <Modal.Header className="register-modal-header">{props.idiom.register.newAccount}</Modal.Header>
             <Modal.Body>
                 <div>
-                    <div className='external-buttons-wrapper'>
-                        <GoogleLogin
-                            clientId="280810228711-f441idkt4e9up19ghtkp2lii6l4k7525.apps.googleusercontent.com"
-                            render={renderProps => (
-                                <FcGoogle onClick={renderProps.onClick} style={{
-                                    backgroundColor: 'white',
-                                    cursor: 'pointer',
-                                    width: '8vh',
-                                    height: '8vh'
-                                }}/>
-                            )}
-                            onSuccess={responseGoogle}
-                            onFailure={responseGoogle}
-                            cookiePolicy={'single_host_origin'}
-                        />
-                        <FacebookLogin
-                            textButton={''}
-                            appId="273837627136329"
-                            fields="name,email,picture"
-                            callback={responseFacebook}
-                            buttonStyle={{backgroundColor: 'white', border: 'none'}}
-                            icon={<FaFacebook
-                                style={{color: '#3B5998', cursor: 'pointer', width: '7vh', height: '7vh'}}/>}
-                        />
-                    </div>
                     <Form>
                         <Form.Group as={Form.Row}>
                             <Col>

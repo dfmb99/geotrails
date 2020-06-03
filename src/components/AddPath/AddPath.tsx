@@ -50,9 +50,9 @@ const AddPath: FC<IProps> = (props) => {
     const DIFFICULTY = "DIFFICULTY_GROUP"
     const COMMENTS = "COMMENTS_GROUP"
 
-    const id = props.match.params.id === undefined ? 0 : props.match.params.id;
+    const id = props.match.params.id
 
-    const [path, setPath] = useState<Path>({id: id, owner: props.user, title: "", topics: [],
+    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [],
         points: [], diff: 0, euclidean: 0,messages:[] })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
@@ -69,19 +69,15 @@ const AddPath: FC<IProps> = (props) => {
     const [openWeather, setOpenWeather] = useState<boolean>(false)
     const today = new Date()
 
-
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
             getPath(props.token, id, props.idiom.idiom).then(
                 response => {
-                    setPath(response.data);
-
+                    setPath(response.data)
                 }
             );
         }
     }, [props.token])
-
-
 
     const handleClick = (event: any) => {
         let distance = 0;
@@ -113,12 +109,10 @@ const AddPath: FC<IProps> = (props) => {
 
     const markerCallbackFunction = useCallback(
         (callbackInfo: any) => {
-            console.log(callbackInfo)
             if (callbackInfo !== path.points) {
                 setPath({...path, points:callbackInfo})
             }
-
-        }, []
+        }, [path]
     )
 
     const checkValidity = (event: any) => {
@@ -173,7 +167,6 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
-
     const cancel = () => {
         props.history.push(GeneralServices.paths.paths)
     }
@@ -188,7 +181,6 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
-
     const deleteTopic = (index: number) => {
         if (id === undefined) {
             path.topics.splice(index, 1)
@@ -199,8 +191,6 @@ const AddPath: FC<IProps> = (props) => {
     const addPic = (event: any) => {
         setPics(event.target.files);
     }
-
-
 
     const reorderHandler = (event: any, previousIndex: number, nextIndex: number, fromId: number, toId: number) => {
         setPath({...path, points: reorder(path.points, previousIndex, nextIndex)})
@@ -216,23 +206,19 @@ const AddPath: FC<IProps> = (props) => {
                 path.points[i + 1].point
             )
         }
-        console.log((distance*0.001))
         setPath({...path, euclidean: distance*0.001})
     }
 
     const weatherHandler = () => {
         if(!openWeather)
             getWeather()
-
         setOpenWeather(!openWeather)
-
     }
 
     const getWeather =() => {
         if (id !== undefined && props.token !== '') {
             weather(path.points[0].point).then(
                 response => {
-                    console.log(response.data);
                     setTemp({temp: response.data.current.temp.toFixed(1),
                                     humidity: response.data.current.humidity,
                                     uvi:response.data.current.uvi.toFixed(1),
@@ -253,9 +239,7 @@ const AddPath: FC<IProps> = (props) => {
     }
 
     const getWeatherIcon = (weather: number) =>{
-
         let date = new Date()
-
         if(weather === 800) {
             if (date.getHours() > 7 && date.getHours() < 20 ) {
                 return <TiWeatherSunny style={{color:"yellow"}} className='weather-icon'/>
@@ -266,28 +250,23 @@ const AddPath: FC<IProps> = (props) => {
         }
         else if(weather === 801)
             return <TiWeatherPartlySunny className='weather-icon'/>
-
         else if(weather > 800 || (weather > 700 && weather < 782))
             return <TiWeatherCloudy className='weather-icon'/>
-
         else if(weather>=600 && weather <623)
             return <TiWeatherSnow className='weather-icon'/>
-
         else if(weather>=300 && weather <532)
             return <TiWeatherShower className='weather-icon'/>
-
         else
             return <TiWeatherStormy className='weather-icon'/>
-
     }
+
     const callbackComments = useCallback(
         (callbackInfo: Message[]) => {
             setPath({
                 ...path,
                 messages: callbackInfo
             })
-        },[])
-
+        },[path])
 
     return (
         <div className="add-path-wrapper">

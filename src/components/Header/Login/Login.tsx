@@ -2,7 +2,7 @@ import React, {FC, useEffect, useState} from 'react';
 import {connect} from "react-redux";
 import {IdiomProps, idiomToProps} from "../../../store/appStore";
 import {LoginForm} from "../../../http/httpTypes";
-import {loginUser} from "../../../http/http";
+import {loginUser, registerWidth} from "../../../http/http";
 import "./Login.css";
 import {Button, Form, Modal} from 'react-bootstrap';
 import {GoogleLogin} from 'react-google-login'
@@ -86,7 +86,19 @@ const Login: FC<IProps> = (props) => {
     }
 
     const responseGoogle = (response: any) => {
-        console.log(response)
+        let googleRegister : Map<string, string> = new Map()
+        googleRegister.set('username', response.profileObj.name)
+        googleRegister.set('id', response.profileObj.googleId)
+        googleRegister.set('email', response.profileObj.email)
+        googleRegister.set('photo', response.profileObj.imageUrl)
+        googleRegister.set('name', response.profileObj.givenName + ' ' + response.profileObj.familyName)
+        googleRegister.set('type', 'google')
+        console.log(googleRegister)
+        registerWidth(googleRegister, props.idiom.idiom).then(
+            response => {
+                console.log(response)
+            }
+        )
     }
 
     const responseFacebook = (response: any) => {
