@@ -6,6 +6,18 @@
     android:layout_height="match_parent"
     tools:context=".UI.Activity_Login">
 
+    <ImageView
+        android:id="@+id/imageView4"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="50dp"
+        app:layout_constraintBottom_toTopOf="@+id/userBox"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/logo_final" />
+
     <EditText
         android:id="@+id/userBox"
         android:layout_width="210dp"
@@ -25,7 +37,6 @@
         android:layout_marginTop="50dp"
         android:layout_marginBottom="15dp"
         android:ems="10"
-
         android:hint="Password"
         android:inputType="textPassword"
         app:layout_constraintBottom_toTopOf="@+id/pwdForgot"
@@ -55,32 +66,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/pwdForgot" />
 
-    <TextView
-        android:id="@+id/ifNoAccount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="176dp"
-        android:layout_marginTop="49dp"
-        android:layout_marginEnd="176dp"
-        android:layout_marginBottom="50dp"
-        android:text="Não tem uma conta? Registe-se aqui"
-        android:textColor="@color/geoTrailsColor"
-        app:layout_constraintBottom_toBottomOf="parent"
+    <com.facebook.login.widget.LoginButton
+        android:id="@+id/facebookButton"
+        android:layout_width="200dp"
+        android:layout_height="40dp"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/googleButton" />
-
-    <ImageView
-        android:id="@+id/imageView4"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginBottom="50dp"
-        app:layout_constraintBottom_toTopOf="@+id/userBox"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/logo_final" />
+        app:layout_constraintTop_toBottomOf="@+id/loginButton" />
 
     <ProgressBar
         android:id="@+id/progress_circular"
@@ -96,16 +90,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/pwdForgot" />
 
-    <com.facebook.login.widget.LoginButton
-        android:id="@+id/facebookButton"
-        android:layout_width="200dp"
-        android:layout_height="40dp"
-        android:layout_centerInParent="true"
-        android:layout_marginTop="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/loginButton" />
-
     <com.google.android.gms.common.SignInButton
         android:id="@+id/googleButton"
         android:layout_width="210dp"
@@ -114,8 +98,22 @@
         android:layout_marginTop="20dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/facebookButton">
+        app:layout_constraintTop_toBottomOf="@+id/facebookButton" />
 
-    </com.google.android.gms.common.SignInButton>
+    <TextView
+        android:id="@+id/ifNoAccount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="176dp"
+        android:layout_marginTop="49dp"
+        android:layout_marginEnd="176dp"
+        android:layout_marginBottom="50dp"
+        android:text="Não tem uma conta? Registe-se aqui"
+        android:textColor="@color/geoTrailsColor"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/googleButton" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
