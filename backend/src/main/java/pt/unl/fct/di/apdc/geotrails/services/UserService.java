@@ -91,14 +91,14 @@ public class UserService {
 		String id = data.get("id");
 		String photo = data.get("photo");
 		doRegisterCheck(request, name, email);
-		Optional<UserDAO> user;
+		Optional<UserDAO> user = null;
 		if(type.equals("google"))
 			user = repository.findByGoogle(id);
 		else
 			user = repository.findByFacebook(id);
 		if (!user.isPresent()) 
 			user = repository.findByEmailAndUsername(email, username);
-		UserDAO me;
+		UserDAO me = null;
 		if (!user.isPresent())
 			me = UserDAO.newInstance(username, name, email, photo, type, id);
 		else
