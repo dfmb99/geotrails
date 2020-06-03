@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.IntentSender;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
@@ -26,6 +27,15 @@ import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.TimerTask;
 import com.example.geotrails.Utils.UserUtil;
+import com.facebook.AccessToken;
+import com.facebook.CallbackManager;
+import com.facebook.FacebookCallback;
+import com.facebook.FacebookException;
+import com.facebook.FacebookSdk;
+import com.facebook.appevents.AppEventsLogger;
+import com.facebook.login.LoginManager;
+import com.facebook.login.LoginResult;
+import com.facebook.login.widget.LoginButton;
 import com.google.android.gms.auth.api.Auth;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -33,6 +43,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.auth.api.signin.GoogleSignInResult;
 import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.google.android.gms.common.SignInButton;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.plus.Plus;
@@ -44,6 +55,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
@@ -56,6 +68,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
     String emailValue;
     private GoogleApiClient googleApiClient;
+    CallbackManager callbackManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +90,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 .addApi(Auth.GOOGLE_SIGN_IN_API, gso)
                 .build();
 
+        callbackManager = CallbackManager.Factory.create();
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
         eventListeners();
@@ -88,8 +103,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
         final Button loginButton = findViewById(R.id.loginButton);
 
-        ImageView googleButton = findViewById(R.id.googleButton);
-        ImageView facebookButton = findViewById(R.id.facebookButton);
+        SignInButton googleButton = findViewById(R.id.googleButton);
+        LoginButton facebookButton = findViewById(R.id.facebookButton);
 
         registButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -195,13 +210,26 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             }
         });
 
-        facebookButton.setOnClickListener(new View.OnClickListener() {
+        facebookButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
             @Override
-            public void onClick(View v) {
+            public void onSuccess(LoginResult loginResult) {
+                Map<String, String> facebookSignIn = new HashMap<>();
+
+
 
             }
 
+            @Override
+            public void onCancel() {
+
+            }
+
+            @Override
+            public void onError(FacebookException error) {
+
+            }
         });
+
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
