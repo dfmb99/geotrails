@@ -238,7 +238,7 @@ public class Fragment_EditProfile extends Fragment {
 
                                         Toast.makeText(getContext(), String.format("Successfully deleted account"), Toast.LENGTH_SHORT).show();
 
-                                        Intent myIntent = new Intent(v.getContext(), Activity_MainPage.class);
+                                        Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
                                         startActivityForResult(myIntent, 0);
 
                                     } else {

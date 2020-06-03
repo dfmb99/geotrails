@@ -30,4 +30,6 @@
         <item>Description 7</item>
         <item>Description 8</item>
     </string-array>
+    <string name="facebook_app_id">facebook_app_id</string>
+    <string name="fb_login_protocol_scheme">fb_facebook_app_id</string>
 </resources>

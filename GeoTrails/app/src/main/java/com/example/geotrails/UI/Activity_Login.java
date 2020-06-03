@@ -290,7 +290,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             }
 
         } else {
-            Toast.makeText(getApplicationContext(), "Sign in failed", Toast.LENGTH_LONG).show();
+            Toast.makeText(getApplicationContext(), "Sign in failed: " + result.getStatus().getStatusCode()
+                    , Toast.LENGTH_LONG).show();
         }
     }
 

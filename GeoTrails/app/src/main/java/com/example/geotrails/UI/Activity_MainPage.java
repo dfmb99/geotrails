@@ -24,8 +24,11 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.UserUtil;
+import com.google.android.gms.auth.api.signin.GoogleSignInApi;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.navigation.NavigationView;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -139,6 +142,9 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
                 SharedPreferences preferences = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 preferences.edit().clear().commit();
+
+
+
 
                 Toast.makeText(Activity_MainPage.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
 
