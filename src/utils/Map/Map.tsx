@@ -31,9 +31,10 @@ const Map : FC<IProps> = (props) => {
     const [edit,setEdit] = useState<boolean>(false)
     const [open,setOpen] = useState<any>({i:null, open:false})
     const [directions,setDirections] = useState<any>()
-    const [points, setPoints] = useState<Point[]>([])
+    const [points, setPoints] = useState<Point[]>(props.markers)
     const directionsService = new google.maps.DirectionsService();
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
+
 
     useEffect(()=>{
         directionsService.route(
@@ -69,7 +70,7 @@ const Map : FC<IProps> = (props) => {
 
 
     const clicked=(index:number)=>{
-            setOpen({i:index, open:true})
+        setOpen({i:index, open:true})
         console.log("click")
     }
 
@@ -109,14 +110,14 @@ const Map : FC<IProps> = (props) => {
 
     return (
         <GoogleMap onClick={props.onClick}
-            defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
-            defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
+                   defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
+                   defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
             {points.map((p:Point, index) => (
 
-                    <Marker label={{text: `${index}`, color: 'white'}}
-                            onRightClick={() => props.markerHandler(index)} position={p.point}
-                            onClick={() => clicked(index)} >
-                        {open.open && open.i === index ?
+                <Marker label={{text: `${index}`, color: 'white'}}
+                        onRightClick={() => props.markerHandler(index)} position={p.point}
+                        onClick={() => clicked(index)} >
+                    {open.open && open.i === index ?
                         <InfoWindow onCloseClick={() => setOpen({i:index, open:false})}>
                             <div className='info-wrapper'>
                                 { !edit ?
@@ -129,27 +130,27 @@ const Map : FC<IProps> = (props) => {
                                     </>
                                     :
                                     <>
-                                     <Form.Group controlId={TITLE}>
-                                        <Form.Control size="sm" className='input-title-wrapper' 
-                                                      placeholder={p.title !== "" ? p.title : "Local" }
-                                                   onChange={(event: any) => handleDesc(event, index)}/>
-                                     </Form.Group>
-                                     <Form.Group controlId={DESCRIPTION}>
-                                        <Form.Control size="sm" className='input-text-wrapper' as="textarea" maxLength={500}
+                                        <Form.Group controlId={TITLE}>
+                                            <Form.Control size="sm" className='input-title-wrapper'
+                                                          placeholder={p.title !== "" ? p.title : "Local" }
+                                                          onChange={(event: any) => handleDesc(event, index)}/>
+                                        </Form.Group>
+                                        <Form.Group controlId={DESCRIPTION}>
+                                            <Form.Control size="sm" className='input-text-wrapper' as="textarea" maxLength={500}
                                                           placeholder={p.text !== "" ? p.text : 'Escreva algo sobre este local' }
                                                           onChange={(event: any) => handleDesc(event, index)}
-                                                         />
-                                     </Form.Group>
-                                     <div className='button-wrapper' >
-                                        <Button className='button' onClick={submit}>Guardar</Button><br/>
-                                     </div>
+                                            />
+                                        </Form.Group>
+                                        <div className='button-wrapper' >
+                                            <Button className='button' onClick={submit}>Guardar</Button><br/>
+                                        </div>
                                     </>
                                 }
                                 <span className='info-footer' >lat: {p.point.lat} <br/> lon: {p.point.lng}</span>
                             </div>
                         </InfoWindow>
-                            :null}
-                    </Marker>
+                        :null}
+                </Marker>
             ))}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true}}

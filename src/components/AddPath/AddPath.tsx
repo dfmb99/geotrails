@@ -23,6 +23,7 @@ import {
 } from "react-icons/ti";
 
 import Comments from "../Comments/Comments";
+import {pathToFileURL} from "url";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -70,8 +71,8 @@ const AddPath: FC<IProps> = (props) => {
     const today = new Date()
 
     useEffect(() => {
-        if (id !== undefined && props.token !== '') {
-            getPath(props.token, id, props.idiom.idiom).then(
+        if (path.id !== 0 && props.token !== '') {
+            getPath(props.token, path.id, props.idiom.idiom).then(
                 response => {
                     setPath(response.data)
                 }
@@ -81,7 +82,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const handleClick = (event: any) => {
         let distance = 0;
-        if (id === undefined) {
+        if (path.id === 0) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (path.points.length < 51) {
                 if(path.points.length>0){
@@ -100,7 +101,7 @@ const AddPath: FC<IProps> = (props) => {
 
 
     const handleMarker = (index: number) => {
-        if (id === undefined) {
+        if (path.id === 0) {
             path.points.splice(index, 1);
             setPath({...path, points: path.points})
             getDistance()
@@ -144,6 +145,7 @@ const AddPath: FC<IProps> = (props) => {
             props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
             getDistance()
+            console.log(path)
                 postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
@@ -182,7 +184,7 @@ const AddPath: FC<IProps> = (props) => {
     }
 
     const deleteTopic = (index: number) => {
-        if (id === undefined) {
+        if (path.id === 0) {
             path.topics.splice(index, 1)
             setPath({...path, topics: path.topics})
         }
@@ -216,7 +218,7 @@ const AddPath: FC<IProps> = (props) => {
     }
 
     const getWeather =() => {
-        if (id !== undefined && props.token !== '') {
+        if (path.id !== 0 && props.token !== '') {
             weather(path.points[0].point).then(
                 response => {
                     setTemp({temp: response.data.current.temp.toFixed(1),
@@ -271,7 +273,7 @@ const AddPath: FC<IProps> = (props) => {
     return (
         <div className="add-path-wrapper">
             <Form>
-                {id !== undefined ?
+                {path.id !== 0 ?
                     <div className='path-header'>
                     <h4 className='title-wrapper'>{path.title}</h4>
                     <Button className='weather-button' variant='light'
@@ -287,7 +289,7 @@ const AddPath: FC<IProps> = (props) => {
                 </Form.Group>
                 }
                 <div className='weather-wrapper' >
-                    {(forecast !== undefined  && openWeather) ?
+                    {(forecast !== 0  && openWeather) ?
                     <>
                        <h5>{props.idiom.weather.now}</h5>
                         <p className='row'>
@@ -325,7 +327,7 @@ const AddPath: FC<IProps> = (props) => {
 
 
                 </div>
-                {id !== undefined ?
+                {path.id !== 0 ?
                     <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>
 
                     :
@@ -339,12 +341,12 @@ const AddPath: FC<IProps> = (props) => {
                      callback={markerCallbackFunction}/>
 
                 <b>{props.idiom.path.distance}: </b>
-                {path.euclidean !== undefined ?
+                {path.euclidean !== 0 ?
                     <>
                     <b>{path.euclidean.toFixed(2)} km</b>
                     </>
                     :null}
-                {id === undefined && path.points.length > 0 ?
+                {path.id === 0 && path.points.length > 0 ?
                     <div className='point-reorder'>
                         <p>{props.idiom.path.reorder}</p>
                         <Reorder reorderId="my-list" onReorder={reorderHandler}>
@@ -357,7 +359,7 @@ const AddPath: FC<IProps> = (props) => {
                 <Form.Group controlId={TOPICS}>
                     <Form.Label>{props.idiom.path.topics}</Form.Label>
                     <Form.Control style={{resize: 'none'}} placeholder={props.idiom.path.topicsBar}
-                                  disabled={id !== undefined}
+                                  disabled={path.id !== 0}
                                   onKeyPress={(event: any) => handleTopic(event)}
                                   onChange={(event: any) => checkValidity(event)}/>
                     <div>
@@ -377,15 +379,15 @@ const AddPath: FC<IProps> = (props) => {
                     <Form.Control as="textarea" rows={3} maxLength={500} style={{resize: 'none'}}
                                   placeholder={props.idiom.path.descBar}
                                   onChange={(event: any) => checkValidity(event)}
-                                  disabled={id !== undefined}
-                                  value={id !== undefined ? path.description : undefined}>
+                                  disabled={path.id !== 0}
+                                  value={path.id !== 0 ? path.description : undefined}>
                     </Form.Control>
                 </Form.Group>
                 <Form.Row>
                     <Form.Group controlId={DIFFICULTY} style={{"width": "15%"}}>
                         <Form.Label>{props.idiom.path.difficulty}</Form.Label>
-                        <Form.Control as="select" value={id !== undefined ? path.diff : undefined}
-                                      disabled={id !== undefined} onChange={(event: any) => checkValidity(event)}>
+                        <Form.Control as="select" value={path.id !== 0 ? path.diff : undefined}
+                                      disabled={path.id !== 0} onChange={(event: any) => checkValidity(event)}>
                             <option disabled selected hidden value={0}>{props.idiom.path.diffEmpty}</option>
                             <option value={1}>{props.idiom.path.diffEasy}</option>
                             <option value={2}>{props.idiom.path.diffMedium}</option>
@@ -393,14 +395,14 @@ const AddPath: FC<IProps> = (props) => {
                         </Form.Control>
                     </Form.Group>
                     <Form.File id="customFile" accept="image/*" multiple style={{marginTop: "5vh", marginLeft: "4vh"}}
-                               hidden={id !== undefined} onChange={(event: any) => addPic(event)}/>
+                               hidden={path.id !== 0} onChange={(event: any) => addPic(event)}/>
                 </Form.Row>
             </Form>
             <div className='add-path-buttons-wrapper'>
-                <Button className='add-path-confirm-button' onClick={submit} hidden={id !== undefined}>
+                <Button className='add-path-confirm-button' onClick={submit} hidden={path.id !== 0}>
                     {props.idiom.path.submit}
                 </Button>
-                <Button className='add-path-cancel-button' onClick={cancel} hidden={id !== undefined}>
+                <Button className='add-path-cancel-button' onClick={cancel} hidden={path.id !== 0}>
                     {props.idiom.path.cancel}
                 </Button>
             </div>
@@ -425,7 +427,7 @@ const AddPath: FC<IProps> = (props) => {
             </div>
 
 
-            {id !== undefined && path !== undefined?
+            {path.id !== 0 && path !== undefined?
             <Comments path={path.id} {...props} callback = {callbackComments}/>
             : null }
 
