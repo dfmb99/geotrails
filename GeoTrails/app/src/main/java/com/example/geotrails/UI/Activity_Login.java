@@ -35,6 +35,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInResult;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.SignInButton;
 import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.plus.Plus;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -258,7 +259,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             googleSignIn.put("username", gsa.getGivenName());
             googleSignIn.put("name", gsa.getDisplayName());
             googleSignIn.put("email", gsa.getEmail());
-            googleSignIn.put("photo", gsa.getPhotoUrl().toString());
+            if (gsa.getPhotoUrl() != null)
+                googleSignIn.put("photo", gsa.getPhotoUrl().toString());
             googleSignIn.put("id", gsa.getId());
             googleSignIn.put("type", "google");
 

@@ -143,9 +143,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 SharedPreferences preferences = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 preferences.edit().clear().commit();
 
-
-
-
                 Toast.makeText(Activity_MainPage.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
 
                 Intent myIntent = new Intent(this, Activity_Login.class);
