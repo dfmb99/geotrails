@@ -23,6 +23,7 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     dangerMarkerHandler: any
     callback: any
     dangerMarkers: Point[]
+    dangerCallback: any
 
 }
 
@@ -32,7 +33,9 @@ const Map : FC<IProps> = (props) => {
     const DESCRIPTION = "DESCRIPTION_GROUP"
 
     const [edit,setEdit] = useState<boolean>(false)
+    const [editDanger,setEditDanger] = useState<boolean>(false)
     const [open,setOpen] = useState<any>({i:null, open:false})
+    const [openDanger,setOpenDanger ] =useState<any>({i:null, open:false})
     const [directions,setDirections] = useState<any>()
     const [points, setPoints] = useState<Point[]>(props.markers)
     const directionsService = new google.maps.DirectionsService();
@@ -80,11 +83,17 @@ const Map : FC<IProps> = (props) => {
         setOpen({i:index, open:true})
         console.log("click")
     }
+    const dangerClicked=(index:number)=>{
+        setOpenDanger({i:index, openDanger:true})
+        console.log("click")
+    }
 
     const addInfo=()=>{
         setEdit(true)
     }
-
+    const addInfoDanger=()=>{
+        setEditDanger(true)
+    }
     const handleDesc = (event: any, i:number) => {
         const input = event.currentTarget
         const value = input.value
@@ -109,10 +118,36 @@ const Map : FC<IProps> = (props) => {
 
         setPoints(p)
     }
+    const handleDangerDesc = (event: any, i:number) => {
+        const input = event.currentTarget
+        const value = input.value
+        const id = input.id
+        let titleInput = dangerPoints[i].title
+        let textInput = dangerPoints[i].text
+        let pt = dangerPoints[i].point
+
+        switch (id) {
+            case TITLE:
+                titleInput = value as string
+                break;
+            case DESCRIPTION:
+                textInput = value as string
+                break;
+        }
+
+        let p = [...dangerPoints]
+        p[i].text = textInput
+        p[i].title = titleInput
+        p[i].point = pt
+
+        setDangerPoints(p)
+    }
 
     const submit = () =>{
         props.callback(points)
+        props.dangerCallback(dangerPoints)
         setEdit(false)
+        setEditDanger(false)
     }
 
     return (
@@ -161,7 +196,42 @@ const Map : FC<IProps> = (props) => {
             ))}
             {dangerPoints.map((p:Point, index) => (
 
-                <Marker onRightClick={() => props.dangerMarkerHandler(index)} position={p.point} icon = {warning}/>
+                <Marker onRightClick={() => props.dangerMarkerHandler(index)} position={p.point}
+                        onClick={() => dangerClicked(index)} icon = {warning}>
+            {openDanger.openDanger && openDanger.i === index ?
+                <InfoWindow onCloseClick={() => setOpen({i:index, open:false})}>
+                <div className='info-wrapper'>
+                { !editDanger ?
+                    <>
+                        <span className='info-title-wrapper'>{p.title}</span>
+                        <span className='text-wrapper' >{p.text}</span>
+                        <div className='button-wrapper' >
+                            <Button className='button' onClick={addInfoDanger}>Editar</Button><br/>
+                        </div>
+                    </>
+                    :
+                    <>
+                        <Form.Group controlId={TITLE}>
+                            <Form.Control size="sm" className='input-title-wrapper'
+                                          placeholder={p.title !== "" ? p.title : "Local" }
+                                          onChange={(event: any) => handleDangerDesc(event, index)}/>
+                        </Form.Group>
+                        <Form.Group controlId={DESCRIPTION}>
+                            <Form.Control size="sm" className='input-text-wrapper' as="textarea" maxLength={500}
+                                          placeholder={p.text !== "" ? p.text : 'Escreva algo sobre este local' }
+                                          onChange={(event: any) => handleDangerDesc(event, index)}
+                            />
+                        </Form.Group>
+                        <div className='button-wrapper' >
+                            <Button className='button' onClick={submit}>Guardar</Button><br/>
+                        </div>
+                    </>
+                }
+                <span className='info-footer' >lat: {p.point.lat} <br/> lon: {p.point.lng}</span>
+                </div>
+                </InfoWindow>
+                :null}
+                </Marker>
 
             ))}
             <DirectionsRenderer

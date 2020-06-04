@@ -92,6 +92,7 @@ const AddPath: FC<IProps> = (props) => {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (!danger) {
                 if (path.points.length < 51) {
+
                     if (path.points.length > 0) {
                         distance = window.google.maps.geometry.spherical.computeDistanceBetween(
                             path.points[path.points.length - 1].point,
@@ -136,6 +137,13 @@ const AddPath: FC<IProps> = (props) => {
         (callbackInfo: any) => {
             if (callbackInfo !== path.points) {
                 setPath({...path, points: callbackInfo})
+            }
+        }, [path]
+    )
+    const dangerMarkerCallbackFunction = useCallback(
+        (callbackInfo : any)=>{
+            if(callbackInfo !== path.riskZones){
+                setPath({...path,riskZones: callbackInfo})
             }
         }, [path]
     )
@@ -377,7 +385,7 @@ const AddPath: FC<IProps> = (props) => {
                          style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
-                     callback={markerCallbackFunction}/>
+                     callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}/>
 
                 <b>{props.idiom.path.distance}: </b>
                 {path.euclidean !== 0 ?
