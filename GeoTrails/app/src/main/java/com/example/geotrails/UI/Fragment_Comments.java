@@ -44,8 +44,9 @@ public class Fragment_Comments extends Fragment {
     private int pageNum = 0;
     private Long pathID;
 
-    public Fragment_Comments(Long pathID) {
+    public Fragment_Comments(Long pathID, int pageNum) {
         this.pathID = pathID;
+        this.pageNum = pageNum;
     }
     @RequiresApi(api = Build.VERSION_CODES.O)
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -88,7 +89,7 @@ public class Fragment_Comments extends Fragment {
                         Toast.makeText(getActivity(), "Comment added with success!", Toast.LENGTH_SHORT).show();
                         InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
                         imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
-                        getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID)).commit();
+                        getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, pageNum)).commit();
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                         if (!obj.isJsonNull())
@@ -123,8 +124,7 @@ public class Fragment_Comments extends Fragment {
 
             if (r.getStatusCode().value() == 200) {
 
-                TrailCommentList comments = r.getBody();
-                pageNum++;
+                final TrailCommentList comments = r.getBody();
 
                 this.comments = new TrailComment[comments.getContents().length];
                 for (TrailComment comment : comments.getContents())
@@ -140,7 +140,14 @@ public class Fragment_Comments extends Fragment {
                     public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
                         super.onScrollStateChanged(recyclerView, newState);
                         if (!recyclerView.canScrollVertically(1)) {
-                            //Toast.makeText(getActivity(), "Last", Toast.LENGTH_LONG).show();
+                            recyclerView.clearOnScrollListeners();
+                            if(pageNum + 1 < comments.getTotalPages()) {
+                                pageNum++;
+                                Toast.makeText(getActivity(), String.format("Loading more comments Page %d/%d", pageNum , (int) comments.getTotalPages() - 1), Toast.LENGTH_LONG).show();
+                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, pageNum)).commit();
+                            } else {
+                                Toast.makeText(getActivity(), "All comments loaded", Toast.LENGTH_LONG).show();
+                            }
                         }
                     }
                 });

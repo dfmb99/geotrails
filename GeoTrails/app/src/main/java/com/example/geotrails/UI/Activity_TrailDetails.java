@@ -78,7 +78,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         tv.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                getSupportFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(trail.getId())).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(trail.getId(), 0)).commit();
             }
         });
 

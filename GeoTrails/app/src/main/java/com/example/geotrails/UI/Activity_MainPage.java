@@ -69,7 +69,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         drawer.addDrawerListener(toggle);
         toggle.syncState();
 
-        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
     }
 
     @Override
@@ -83,7 +83,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
         switch (menuItem.getItemId()) {
             case R.id.nav_home:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
                 break;
             case R.id.nav_account:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_EditProfile()).commit();
@@ -95,7 +95,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 startActivity(newAct);
                 break;
             case R.id.nav_directions:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MyTrails()).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MyTrails(0)).commit();
                 break;
             case R.id.game_button:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Game()).commit();

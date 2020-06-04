@@ -36,6 +36,11 @@ public class Fragment_MainPage extends Fragment {
     Trail trails[];
     int counter = 0;
     int[] img= new int[]{R.drawable.ic_transfer_within_a_station_black_24dp};
+    int pageNum;
+
+    public Fragment_MainPage(int pageNum) {
+        this.pageNum = pageNum;
+    }
 
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mView = inflater.inflate(R.layout.main_page, container, false);
@@ -56,13 +61,13 @@ public class Fragment_MainPage extends Fragment {
         String retrievedToken = sharedPref.getString("TOKEN", "");//second parameter default value.
 
         headers.add("Authorization", retrievedToken);
-        MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, "?page=0", headers, TrailList.class);
+        MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, "?page=" + pageNum, headers, TrailList.class);
         try {
             ResponseEntity<TrailList> r = new RestTask<TrailList>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
 
-                TrailList trails = r.getBody();
+                final TrailList trails = r.getBody();
 
                 this.trails = new Trail[trails.getContents().length];
                 for(Trail trail: trails.getContents())
@@ -72,6 +77,23 @@ public class Fragment_MainPage extends Fragment {
                 recyclerView.setAdapter(myAdapter);
                 recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
                 recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
+                // event that triggers when last comment is displayed and user want to see more comments
+                recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                    @Override
+                    public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                        super.onScrollStateChanged(recyclerView, newState);
+                        if (!recyclerView.canScrollVertically(1)) {
+                            recyclerView.clearOnScrollListeners();
+                            if(pageNum + 1 < trails.getTotalPages()) {
+                                pageNum++;
+                                Toast.makeText(getActivity(), String.format("Loading more trails Page %d/%d", pageNum , (int) trails.getTotalPages() - 1), Toast.LENGTH_LONG).show();
+                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_MainPage(pageNum)).commit();
+                            } else {
+                                Toast.makeText(getActivity(), "All trails loaded", Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    }
+                });
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
