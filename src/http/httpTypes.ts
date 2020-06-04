@@ -44,6 +44,7 @@ export interface Path {
     title: string
     topics: string[]
     points: Point[]
+    riskZones : Point[]
     photos?: string[]
     messages : Message[]
 }

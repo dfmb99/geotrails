@@ -14,12 +14,15 @@ import {Point} from "../../http/httpTypes";
 import {connect} from "react-redux";
 import {idiomToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
+import warning from "../../assets/warning.svg";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: Point[]
     onClick: any
     markerHandler: any
+    dangerMarkerHandler: any
     callback: any
+    dangerMarkers: Point[]
 
 }
 
@@ -34,6 +37,7 @@ const Map : FC<IProps> = (props) => {
     const [points, setPoints] = useState<Point[]>(props.markers)
     const directionsService = new google.maps.DirectionsService();
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
+    const [dangerPoints, setDangerPoints] = useState<Point[]>(props.dangerMarkers);
 
 
     useEffect(()=>{
@@ -68,6 +72,9 @@ const Map : FC<IProps> = (props) => {
         setPoints(props.markers)
     }, [props.markers])
 
+    useEffect(()=>{
+        setDangerPoints(props.dangerMarkers)
+    },[props.dangerMarkers])
 
     const clicked=(index:number)=>{
         setOpen({i:index, open:true})
@@ -151,6 +158,11 @@ const Map : FC<IProps> = (props) => {
                         </InfoWindow>
                         :null}
                 </Marker>
+            ))}
+            {dangerPoints.map((p:Point, index) => (
+
+                <Marker onRightClick={() => props.dangerMarkerHandler(index)} position={p.point} icon = {warning}/>
+
             ))}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true}}
