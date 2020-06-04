@@ -32,6 +32,8 @@ import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
 import com.facebook.FacebookException;
 import com.facebook.FacebookSdk;
+import com.facebook.GraphRequest;
+import com.facebook.GraphResponse;
 import com.facebook.appevents.AppEventsLogger;
 import com.facebook.login.LoginManager;
 import com.facebook.login.LoginResult;
@@ -50,6 +52,8 @@ import com.google.android.gms.plus.Plus;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
@@ -104,7 +108,12 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
         final Button loginButton = findViewById(R.id.loginButton);
 
         SignInButton googleButton = findViewById(R.id.googleButton);
-        LoginButton facebookButton = findViewById(R.id.facebookButton);
+        final LoginButton facebookButton = findViewById(R.id.facebookButton);
+
+        facebookButton.setPermissions(Arrays
+                .asList("email", "first_name",
+                        "last_name", "picture", "id"));
+
 
         registButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -213,20 +222,68 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
         facebookButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
             @Override
             public void onSuccess(LoginResult loginResult) {
-                Map<String, String> facebookSignIn = new HashMap<>();
 
+                AccessToken authToken = loginResult.getAccessToken();
+                GraphRequest request = GraphRequest.newMeRequest(authToken, new GraphRequest.GraphJSONObjectCallback() {
+                    @Override
+                    public void onCompleted(JSONObject object, GraphResponse response) {
+                        Map<String, String> facebookSignIn = new HashMap<>();
+                        int index = 0;
+                        try {
 
+                            index = object.getString("email").indexOf('@');
+                            String username = object.getString("email").substring(0, index);
 
+                            facebookSignIn.put("username", username);
+                            facebookSignIn.put("name", object.getString("first_name") + " " + object.getString("last_name"));
+                            facebookSignIn.put("email", object.getString("email"));
+                            if (object.getString("picture") != null)
+                                facebookSignIn.put("photo", object.getString("picture"));
+                            facebookSignIn.put("id", object.getString("id"));
+                            facebookSignIn.put("type", "facebook");
+
+                            HttpHeaders headers = new HttpHeaders();
+                            headers.setContentType(MediaType.APPLICATION_JSON);
+                            headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+                            headers.add("User-Agent", "android");
+                            headers.add("Accept-Language", "pt");
+
+                            MyTaskParams params = new MyTaskParams("/rest/user/with", HttpMethod.POST, "", facebookSignIn, headers, Void.class);
+
+                            try {
+                                ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+                                if (r.getStatusCode().value() == 200) {
+                                    String token = r.getHeaders().get("Authorization").get(0);
+
+                                    SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                                    preferences.edit().putString("TOKEN", token).commit();
+                                    preferences.edit().putString("USER", facebookSignIn.get("username")).commit();
+                                    Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", facebookSignIn.get("username")), Toast.LENGTH_SHORT).show();
+
+                                    Intent myIntent = new Intent(Activity_Login.this, Activity_MainPage.class);
+                                    startActivityForResult(myIntent, 0);
+                                } else {
+                                    Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
+                                }
+                            } catch (ExecutionException | InterruptedException e) {
+                                Log.e("Exception", e.toString());
+                            }
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                });
             }
 
             @Override
             public void onCancel() {
-
+                Toast.makeText(Activity_Login.this, "Login attempt canceled", Toast.LENGTH_SHORT).show();
             }
 
             @Override
             public void onError(FacebookException error) {
-
+                Toast.makeText(Activity_Login.this, "Login attempt failed", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -276,7 +333,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
         if (requestCode == GOOGLE_SIGN_IN) {
             GoogleSignInResult result = Auth.GoogleSignInApi.getSignInResultFromIntent(data);
             handleSignInResult(result);
-        }
+        } else
+            callbackManager.onActivityResult(requestCode, resultCode, data);
     }
 
     private void handleSignInResult(GoogleSignInResult result) {
