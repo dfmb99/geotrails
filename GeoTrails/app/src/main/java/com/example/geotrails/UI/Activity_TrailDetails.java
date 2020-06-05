@@ -29,6 +29,7 @@ import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
@@ -143,23 +144,34 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         Double avgX = 0.0;
         Double avgY = 0.0;
         int ciclo = 0;
-
-        for (Marker i : trail.getPoints()) {
-            mMap.addMarker(new MarkerOptions().position(new LatLng(i.getPoint().lat, i.getPoint().lng)).title(i.getTitle()).snippet(i.getText()));
-            avgX += i.getPoint().lat;
-            avgY += i.getPoint().lng;
-            ciclo++;
-        }
-
         PolylineOptions polylineOptions = new PolylineOptions();
 
-        for (Marker i : trail.getPoints()) {
-            polylineOptions.add(new LatLng(i.getPoint().lat, i.getPoint().lng));
-        }
+        if (trail.hasPoints())
+            for (Marker i : trail.getPoints()) {
+                mMap.addMarker(new MarkerOptions()
+                        .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
+                        .title(i.getTitle())
+                        .snippet(i.getText())
+                        .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)));
+                polylineOptions.add(new LatLng(i.getPoint().lat, i.getPoint().lng));
+
+                avgX += i.getPoint().lat;
+                avgY += i.getPoint().lng;
+                ciclo++;
+            }
+
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
                 .clickable(true);
         mMap.addPolyline(polylineOptions);
+
+        if (trail.hasRiskPoints())
+            for (Marker i : trail.getRiskZones()) {
+                mMap.addMarker(new MarkerOptions()
+                        .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
+                        .title(i.getTitle())
+                        .snippet(i.getText()));
+            }
 
         avgX /= ciclo;
         avgY /= ciclo;

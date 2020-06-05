@@ -1,6 +1,7 @@
 package com.example.geotrails.Utils;
 
 import java.io.Serializable;
+import java.util.LinkedList;
 import java.util.List;
 
 public class Trail implements Serializable {
@@ -11,22 +12,13 @@ public class Trail implements Serializable {
     private Integer diff;
     private List<String> topics;
     private List<Marker> points;
+    private List<Marker> riskZones;
     private List<String> photos;
     private List<String> followers;
 
     public Trail() {
-    }
-
-    public Trail(Long id, String owner, String title, String description, Double euclidean, int diff, List<String> topics, List<Marker> points, List<String> followers) {
-        this.id = id;
-        this.owner = owner;
-        this.title = title;
-        this.description = description;
-        this.euclidean = euclidean;
-        this.diff = diff;
-        this.topics = topics;
-        this.points = points;
-        this.followers = followers;
+        points = new LinkedList<>();
+        riskZones = new LinkedList<>();
     }
 
     public Long getId() {
@@ -47,6 +39,18 @@ public class Trail implements Serializable {
 
     public List<Marker> getPoints() {
         return this.points;
+    }
+
+    public boolean hasPoints() {
+        return this.points.size() > 0;
+    }
+
+    public boolean hasRiskPoints() {
+        return this.riskZones.size() > 0;
+    }
+
+    public List<Marker> getRiskZones() {
+        return this.riskZones;
     }
 
     public int getFollowers() {

@@ -223,7 +223,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             @Override
             public void onSuccess(LoginResult loginResult) {
 
-                AccessToken authToken = loginResult.getAccessToken();
+                final AccessToken authToken = loginResult.getAccessToken();
                 GraphRequest request = GraphRequest.newMeRequest(authToken, new GraphRequest.GraphJSONObjectCallback() {
                     @Override
                     public void onCompleted(JSONObject object, GraphResponse response) {
@@ -231,15 +231,15 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                         int index = 0;
                         try {
 
-                            index = object.getString("email").indexOf('@');
+                            String email = object.getString("email");
+                            index = email.indexOf('@');
                             String username = object.getString("email").substring(0, index);
 
                             facebookSignIn.put("username", username);
-                            facebookSignIn.put("name", object.getString("first_name") + " " + object.getString("last_name"));
+                            facebookSignIn.put("name", object.getString("name"));
                             facebookSignIn.put("email", object.getString("email"));
-                            if (object.getString("picture") != null)
-                                facebookSignIn.put("photo", object.getString("picture"));
-                            facebookSignIn.put("id", object.getString("id"));
+                            facebookSignIn.put("photo", "https://graph.facebook.com/" + authToken.getUserId() + "picture?return_ssl_resources=1");
+                            facebookSignIn.put("id", authToken.getUserId());
                             facebookSignIn.put("type", "facebook");
 
                             HttpHeaders headers = new HttpHeaders();
@@ -274,6 +274,10 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                         }
                     }
                 });
+                Bundle parameters = new Bundle();
+                parameters.putString("fields", "id,name,email");
+                request.setParameters(parameters);
+                request.executeAsync();
             }
 
             @Override
