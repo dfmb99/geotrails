@@ -8,12 +8,13 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+import pt.unl.fct.di.apdc.geotrails.utils.types.Result;
 
-@Entity(name = "game result")
+@Entity(name = "game results")
 @Setter
 @Getter
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
-public class GameResultDAO {
+public class GameResultsDAO {
 
 	@Id
 	private Long id;
@@ -26,6 +27,7 @@ public class GameResultDAO {
 	private Long game;
 	
 	@Unindexed
-	private List<Long> results;
+	private List<Result> results;
+	
 	
 }

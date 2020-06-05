@@ -4,7 +4,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
@@ -35,7 +34,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @RestController
 @RequestMapping(Constants.Rest.USERS)
-public class UserController {
+public class UserController extends AbstractController {
 
 	@Autowired
 	private UserService service;

@@ -11,6 +11,11 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
+import static be.quodlibet.boxable.HorizontalAlignment.CENTER;
+import static be.quodlibet.boxable.VerticalAlignment.MIDDLE;
+import static java.awt.Color.BLACK;
+import java.awt.Color;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -21,7 +26,7 @@ import java.util.Arrays;
 import java.util.Base64;
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
+import java.util.function.Function;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.data.domain.Page;
@@ -29,8 +34,6 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
@@ -53,12 +56,14 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapotException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.TableCellStyle;
 
 @Slf4j
 public class Utils {
 
 	public static long DURATION = 43200000L;
 	public static long MAIL_EXPIRATION_TIME = 43200000L;
+	private static Color geotrails = new Color(62, 142, 65);
 	private static final String SUBJECT = "Json Web Token for APDC Project";
 	private static final byte[] JUNK = "Izz+r97En5uTOWtT".getBytes();
 	private static final List<String> users = Arrays.asList("username", "name", "role");
@@ -69,11 +74,18 @@ public class Utils {
 	private static final List<String> questions = Arrays.asList("id", "diff", "random");
 	private static final List<String> games = Arrays.asList("id", "owner", "name");
 	private static final List<String> ratings = Arrays.asList("id", "owner", "path");
-
-	/**
-	 * Geo hash
-	 */
-
+	
+	private final Function<String, TableCellStyle> evaluator = input -> {
+		if(input.equals("1"))
+			return new TableCellStyle(null, new Color(204, 255, 204), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+		else if(input.equals("0"))
+			return new TableCellStyle(null, new Color(255, 255, 230), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+		else if(input.equals("-1"))
+			return new TableCellStyle(null, new Color(255, 179, 179), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+		else
+			return new TableCellStyle(null, geotrails, BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+	};
+	
 	/**
 	 * Base64 stuff
 	 */
@@ -88,24 +100,6 @@ public class Utils {
 
 	public static String encode(String str) {
 		return new String(Base64.getUrlEncoder().encode(str.getBytes()), StandardCharsets.UTF_8);
-	}
-
-	/**
-	 * ResponseEntity builders
-	 */
-
-	public static <T> ResponseEntity<T> asResponse(Optional<T> param) {
-		if (!param.isPresent())
-			return ResponseEntity.status(HttpStatus.OK).build();
-		else
-			return ResponseEntity.status(HttpStatus.OK).body(param.get());
-	}
-
-	public static <T> ResponseEntity<T> asResponse(T param) {
-		if (param == null)
-			return ResponseEntity.status(HttpStatus.OK).build();
-		else
-			return ResponseEntity.status(HttpStatus.OK).body(param);
 	}
 
 	/**
@@ -193,16 +187,17 @@ public class Utils {
 	}
 
 	/**
-	 * Google Cloud Language
+	 * Google Cloud Natural Language
 	 */
 
-	public static void evaluate(String text) {
+	public static String evaluate(String text) {
 		try (LanguageServiceClient client = LanguageServiceClient.create()) {
 			Document document = Document.newBuilder().setContent(text).setType(Type.PLAIN_TEXT).build();
 			Sentiment sentiment = client.analyzeSentiment(document).getDocumentSentiment();
 			if (sentiment.getScore() < -0.5f) {
 				throw new ImATeapotException("That is offensive!!");
 			}
+			return text;
 		} catch (IOException e) {
 			throw new InternalServerException(UNKNOWN);
 		}
@@ -255,7 +250,14 @@ public class Utils {
 	}
 
 	/**
-	 * Payments
+	 * Pdf
 	 */
 
+	public static void simplePdfResult() {
+		
+	}
+	
+	public static void detailedPdfResult() {
+		
+	}
 }

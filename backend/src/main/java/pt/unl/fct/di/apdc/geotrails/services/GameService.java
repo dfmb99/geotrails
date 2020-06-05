@@ -25,7 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.GameDAO;
-import pt.unl.fct.di.apdc.geotrails.daos.GameResultDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.GameResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
@@ -103,18 +103,14 @@ public class GameService {
 
 	
 	@Transactional
-	public Optional<Void> addResult(GameResultDAO result) {
+	public Optional<Void> addResult(GameResultsDAO result) {
 		if(results.existsByOwnerAndGame(result.getOwner(), result.getGame())) 
 			throw new ConflictException(alreadyExists(RESULT, "game + owner", result.getGame()));
 		results.save(result);
 		log.info(created(RESULT, result.getId()));
 		return empty();
 	}
-	
-	
-	
-	
-	
+		
 	@Async
 	public Future<Page<QuestionDAO>> findQuestions(String by, String value, Integer page, Integer size, String order) {
 		Pageable pageable = Utils.questionPage(page, by, size, order);

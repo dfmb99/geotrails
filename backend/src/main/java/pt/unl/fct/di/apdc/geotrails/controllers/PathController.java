@@ -1,7 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.util.concurrent.ExecutionException;
@@ -20,7 +19,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
@@ -33,7 +31,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @RestController
 @RequestMapping(Constants.Rest.PATH)
-public class PathController {
+public class PathController extends AbstractController {
 
 	@Autowired
 	private PathService service;

@@ -97,7 +97,7 @@ public class UserService {
 		else
 			user = repository.findByFacebook(id);
 		if (!user.isPresent()) 
-			user = repository.findByEmailAndUsername(email, username);
+			user = repository.findByEmail(email);
 		UserDAO me = null;
 		if (!user.isPresent())
 			me = UserDAO.newInstance(username, name, email, photo, type, id);
@@ -107,6 +107,8 @@ public class UserService {
 			me.setGoogle(id);
 		else
 			me.setFacebook(id);
+		if(me.getPhoto() == null)
+			me.setPhoto(photo);
 		String uuid = UUID.randomUUID().toString();
 		me.addUUID(uuid);
 		String token = buildToken(me, uuid, request);

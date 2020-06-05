@@ -1,7 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.asResponse;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.nio.charset.StandardCharsets;
@@ -25,7 +24,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @RestController
 @RequestMapping(Constants.Rest.SYSTEM)
-public class SystemController {
+public class SystemController extends AbstractController {
 
 	@Autowired
 	private SystemService service;

@@ -13,6 +13,7 @@ import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 import pt.unl.fct.di.apdc.geotrails.utils.types.Marker;
 
 @Getter
@@ -41,17 +42,26 @@ public class PathDAO implements DAO {
 
 	@Unindexed
 	private List<Marker> points, riskZones;
-	
+
 	protected PathDAO(PathDTO path) {
 		this.owner = path.getOwner();
-		this.title = path.getTitle();
+		this.title = (path.getTitle());
 		this.rating = path.getRating();
-		this.description = path.getDescription();
+		this.description = (path.getDescription());
 		this.euclidean = path.getEuclidean();
 		this.diff = path.getDiff();
 		this.topics = path.getTopics();
 		this.points = path.getPoints();
+		/*points.forEach((p) -> {
+			Utils.evaluate(p.getText());
+			Utils.evaluate(p.getTitle());
+		});*/
 		this.riskZones = path.getRiskZones();
+		/*if(riskZones != null)
+			riskZones.forEach((r) -> {
+				Utils.evaluate(r.getText());
+				Utils.evaluate(r.getTitle());
+			});*/
 		this.followers = new LinkedList<>();
 	}
 

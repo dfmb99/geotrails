@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Getter
 @Setter
@@ -33,7 +34,7 @@ public class CommentDAO implements DAO {
 	private String profilePic;
 
 	protected CommentDAO(CommentDTO dto) {
-		this.text = dto.getText();
+		this.text = (dto.getText());
 		this.instant = Long.toString(System.currentTimeMillis());
 		this.owner = dto.getOwner();
 		this.path = dto.getPath();

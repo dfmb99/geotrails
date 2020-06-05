@@ -14,6 +14,7 @@ import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Getter
 @Setter
@@ -39,15 +40,15 @@ public class UserDAO implements DAO {
 	private Boolean confirmed, blocked;
 	
 	protected UserDAO(UserDTO dto, String external) {
-		this.username = dto.getUsername();
-		this.name = dto.getName();
+		this.username = (dto.getUsername());
+		this.name = (dto.getName());
 		this.email = dto.getEmail();
 		this.hashedPassword = DigestUtils.sha512Hex(dto.getPassword());
 		this.phone = dto.getPhone();
 		this.cellPhone = dto.getCellPhone();
-		this.city = dto.getCity();
-		this.district = dto.getDistrict();
-		this.address = dto.getAddress();
+		this.city = (dto.getCity());
+		this.district = (dto.getDistrict());
+		this.address = (dto.getAddress());
 		this.dob = dto.getDateOfBirth();
 		this.role = 1;
 		this.start = Long.toString(System.currentTimeMillis());
