@@ -284,7 +284,7 @@ const AddPath: FC<IProps> = (props) => {
         let date = new Date()
         if (weather === 800) {
             if (date.getHours() > 7 && date.getHours() < 20) {
-                return <TiWeatherSunny style={{color: "yellow"}} className='weather-icon'/>
+                return <TiWeatherSunny style={{color: "#fdcc42"}} className='weather-icon'/>
             } else {
                 return <TiWeatherNight style={{color: "midnightblue"}} className='weather-icon'/>
             }
@@ -331,7 +331,9 @@ const AddPath: FC<IProps> = (props) => {
                     <div className='path-header'>
                     <h4 className='title-wrapper'>{path.title}</h4>
                     <Button className='weather-button' variant='light'
-                            onClick={weatherHandler}>{props.idiom.weather.getWeather}</Button>
+                            onClick={weatherHandler}>{openWeather ? "Esconder"
+                                                        :
+                                                    props.idiom.weather.getWeather}</Button>
 
                     {path.owner === props.user || props.role > 2 ?
                             <Button className='weather-button' variant='light'
@@ -408,7 +410,8 @@ const AddPath: FC<IProps> = (props) => {
                          style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
-                     callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}/>
+                     callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}
+                        editPath={editPath}/>
 
                 <b>{props.idiom.path.distance}: </b>
                 {path.euclidean !== 0 ?
