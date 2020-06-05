@@ -40,15 +40,7 @@ public class Trail implements Serializable {
     public List<Marker> getPoints() {
         return this.points;
     }
-
-    public boolean hasPoints() {
-        return this.points.size() > 0;
-    }
-
-    public boolean hasRiskPoints() {
-        return this.riskZones.size() > 0;
-    }
-
+    
     public List<Marker> getRiskZones() {
         return this.riskZones;
     }

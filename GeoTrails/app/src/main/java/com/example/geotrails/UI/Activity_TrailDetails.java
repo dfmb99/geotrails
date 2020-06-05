@@ -146,32 +146,30 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         int ciclo = 0;
         PolylineOptions polylineOptions = new PolylineOptions();
 
-        if (trail.hasPoints())
-            for (Marker i : trail.getPoints()) {
-                mMap.addMarker(new MarkerOptions()
-                        .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
-                        .title(i.getTitle())
-                        .snippet(i.getText())
-                        .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)));
-                polylineOptions.add(new LatLng(i.getPoint().lat, i.getPoint().lng));
+        for (Marker i : trail.getPoints()) {
+            mMap.addMarker(new MarkerOptions()
+                    .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
+                    .title(i.getTitle())
+                    .snippet(i.getText())
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)));
+            polylineOptions.add(new LatLng(i.getPoint().lat, i.getPoint().lng));
 
-                avgX += i.getPoint().lat;
-                avgY += i.getPoint().lng;
-                ciclo++;
-            }
+            avgX += i.getPoint().lat;
+            avgY += i.getPoint().lng;
+            ciclo++;
+        }
 
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
                 .clickable(true);
         mMap.addPolyline(polylineOptions);
 
-        if (trail.hasRiskPoints())
-            for (Marker i : trail.getRiskZones()) {
-                mMap.addMarker(new MarkerOptions()
-                        .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
-                        .title(i.getTitle())
-                        .snippet(i.getText()));
-            }
+        for (Marker i : trail.getRiskZones()) {
+            mMap.addMarker(new MarkerOptions()
+                    .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
+                    .title(i.getTitle())
+                    .snippet(i.getText()));
+        }
 
         avgX /= ciclo;
         avgY /= ciclo;
