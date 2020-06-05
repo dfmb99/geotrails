@@ -3,7 +3,6 @@ package com.example.geotrails.UI;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -35,12 +34,12 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
 import java.io.File;
-import java.util.Base64;
 import java.util.List;
 
 public class Activity_TrailPhotos extends AppCompatActivity {
 
     List<String> imageUrls;
+    long trailID;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -48,6 +47,7 @@ public class Activity_TrailPhotos extends AppCompatActivity {
         setContentView(R.layout.trail_photos);
 
         imageUrls = (List<String>) getIntent().getSerializableExtra("trailPhotos");
+        trailID = getIntent().getLongExtra("trailId", -1);
 
         ViewPager viewPager = findViewById(R.id.view_pager);
         ViewPagerAdapter adapter = new ViewPagerAdapter(this, imageUrls);
@@ -79,7 +79,6 @@ public class Activity_TrailPhotos extends AppCompatActivity {
             builder.addPart("my_file", fileBody);
 
             SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-            String actualUser = sharedPref.getString("USER", "");
             String retrievedToken = sharedPref.getString("TOKEN", "");
 
             HttpHeaders headers = new HttpHeaders();
@@ -87,12 +86,10 @@ public class Activity_TrailPhotos extends AppCompatActivity {
             headers.add("User-Agent", "android");
             headers.add("Authorization", retrievedToken);
 
-            String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
-
             MultiValueMap<String, Object> map = new LinkedMultiValueMap<String, Object>();
             map.add("file", new FileSystemResource(fileBody.getFile()));
 
-            /*MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", map, headers, String.class);
+            MyTaskParams params = new MyTaskParams("/rest/path/pic/" + trailID, HttpMethod.POST, "", map, headers, String.class);
 
             try {
                 ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
@@ -104,7 +101,7 @@ public class Activity_TrailPhotos extends AppCompatActivity {
                 }
             } catch (Exception e) {
                 Log.e("ERROR", e.toString());
-            }*/
+            }
 
         }
     }

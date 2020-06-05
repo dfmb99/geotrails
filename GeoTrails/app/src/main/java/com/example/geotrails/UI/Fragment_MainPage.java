@@ -35,7 +35,6 @@ public class Fragment_MainPage extends Fragment {
     RecyclerView recyclerView;
     Trail trails[];
     int counter = 0;
-    int[] img= new int[]{R.drawable.ic_transfer_within_a_station_black_24dp};
     int pageNum;
 
     public Fragment_MainPage(int pageNum) {
@@ -70,10 +69,10 @@ public class Fragment_MainPage extends Fragment {
                 final TrailList trails = r.getBody();
 
                 this.trails = new Trail[trails.getContents().length];
-                for(Trail trail: trails.getContents())
+                for (Trail trail : trails.getContents())
                     this.trails[counter++] = trail;
 
-                MainPageRecyclerView myAdapter = new MainPageRecyclerView(getActivity(), this.trails, img);
+                MainPageRecyclerView myAdapter = new MainPageRecyclerView(getActivity(), this.trails);
                 recyclerView.setAdapter(myAdapter);
                 recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
                 recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
@@ -84,9 +83,9 @@ public class Fragment_MainPage extends Fragment {
                         super.onScrollStateChanged(recyclerView, newState);
                         if (!recyclerView.canScrollVertically(1)) {
                             recyclerView.clearOnScrollListeners();
-                            if(pageNum + 1 < trails.getTotalPages()) {
+                            if (pageNum + 1 < trails.getTotalPages()) {
                                 pageNum++;
-                                Toast.makeText(getActivity(), String.format("Loading more trails Page %d/%d", pageNum , (int) trails.getTotalPages() - 1), Toast.LENGTH_LONG).show();
+                                Toast.makeText(getActivity(), String.format("Loading more trails Page %d/%d", pageNum, (int) trails.getTotalPages() - 1), Toast.LENGTH_LONG).show();
                                 getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_MainPage(pageNum)).commit();
                             } else {
                                 Toast.makeText(getActivity(), "All trails loaded", Toast.LENGTH_LONG).show();
@@ -97,7 +96,7 @@ public class Fragment_MainPage extends Fragment {
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                if(!obj.isJsonNull())
+                if (!obj.isJsonNull())
                     Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {

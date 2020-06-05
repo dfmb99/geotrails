@@ -13,6 +13,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -67,12 +68,10 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         // Construct a FusedLocationProviderClient.
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
-        if (getIntent().hasExtra("trail") && getIntent().hasExtra("img")) {
+        if (getIntent().hasExtra("trail"))
             trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
-            imgData = getIntent().getIntExtra("img", 1);
-        } else {
+        else
             Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
-        }
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
         mapFragment.getMapAsync(this);
@@ -82,6 +81,16 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             @Override
             public void onClick(View v) {
                 getSupportFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(trail.getId(), 0)).commit();
+            }
+        });
+
+        ImageView startButton = findViewById(R.id.startButton);
+        startButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_Full_Screen_Trail.class);
+                myIntent.putExtra("trail", String.valueOf(mMap));
+                startActivityForResult(myIntent, 0);
             }
         });
 
@@ -104,7 +113,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         InputMethodManager imm = (InputMethodManager) this.getSystemService(Context.INPUT_METHOD_SERVICE);
         switch (item.getItemId()) {
             case R.id.trail_photos:
-
                 List<String> imageUrls = new LinkedList<String>();
 
                 if (trail.getPhotos() == null) {
@@ -115,6 +123,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
                 myIntent.putExtra("trailPhotos", (Serializable) imageUrls);
+                myIntent.putExtra("trailId", trail.getId());
                 startActivity(myIntent);
                 break;
             default:

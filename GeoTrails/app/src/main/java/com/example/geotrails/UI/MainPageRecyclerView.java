@@ -15,18 +15,19 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Trail;
 import com.google.gson.Gson;
+import com.squareup.picasso.Picasso;
+
+import java.util.List;
 
 public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerView.MyViewHolder> {
 
     Trail[] trails;
-    int[] img;
     Context context;
     Gson g;
 
-    public MainPageRecyclerView(Context context, Trail[] trails, int[] img) {
+    public MainPageRecyclerView(Context context, Trail[] trails) {
         this.context = context;
         this.trails = trails;
-        this.img = img;
         this.g = new Gson();
     }
 
@@ -40,20 +41,32 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-       holder.title.setText(trails[position].getTitle());
-       holder.owner.setText(trails[position].getOwner());
-       holder.desc.setText(trails[position].getDescription());
-       holder.img.setImageResource(img[0]);
 
-       holder.mainlayout.setOnClickListener(new View.OnClickListener() {
-           @Override
-           public void onClick(View view) {
-               Intent intent = new Intent(context, Activity_TrailDetails.class);
-               intent.putExtra("trail", g.toJson(trails[position]));
-               intent.putExtra("img", img[0]);
-               context.startActivity(intent);
-           }
-       });
+        List<String> trailPhotos = trails[position].getPhotos();
+
+        holder.title.bringToFront();
+
+        holder.title.setText(trails[position].getTitle());
+        holder.owner.setText(trails[position].getOwner());
+        holder.desc.setText(trails[position].getDescription());
+
+        if (trailPhotos != null)
+            Picasso.get()
+                    .load(trails[position].getPhotos().get(0))
+                    .fit()
+                    .centerCrop()
+                    .into(holder.img);
+        else
+            Picasso.get().load("https://i.ibb.co/Srp8Rgw/no-image.jpg").into(holder.img);
+
+        holder.mainlayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(context, Activity_TrailDetails.class);
+                intent.putExtra("trail", g.toJson(trails[position]));
+                context.startActivity(intent);
+            }
+        });
     }
 
     @Override

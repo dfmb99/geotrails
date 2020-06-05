@@ -43,7 +43,6 @@ import java.util.Collections;
 public class Activity_MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     FusedLocationProviderClient mFusedLocationProviderClient;
     private DrawerLayout drawer;
-    private Menu action;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -157,5 +156,4 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             Log.e("Exception", e.toString());
         }
     }
-
 }

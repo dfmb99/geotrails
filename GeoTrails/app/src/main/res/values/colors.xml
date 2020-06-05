@@ -11,6 +11,7 @@
     <color name="salmon">#FF6E6E</color>
     <color name="yellow">#F1C40F</color>
     <color name="yellow_fluorescent">#FBFF72</color>
-    <color name="LightGrey">#666666</color>
+    <color name="grey">#666666</color>
+    <color name="lightGrey">#CECECE</color>
     <color name="black">#000000</color>
 </resources>

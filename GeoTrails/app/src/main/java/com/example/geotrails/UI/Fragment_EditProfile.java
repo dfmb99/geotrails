@@ -123,7 +123,6 @@ public class Fragment_EditProfile extends Fragment {
                 return true;
             case R.id.menu_save:
                 // Update user
-
                 action.findItem(R.id.menu_edit).setVisible(true);
                 action.findItem(R.id.menu_save).setVisible(false);
 

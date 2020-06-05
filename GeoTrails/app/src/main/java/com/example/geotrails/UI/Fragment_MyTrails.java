@@ -39,7 +39,6 @@ public class Fragment_MyTrails extends Fragment {
     RecyclerView recyclerView;
     Trail trails[];
     int counter = 0;
-    int[] img= new int[]{R.drawable.ic_transfer_within_a_station_black_24dp};
     int pageNum;
 
     public Fragment_MyTrails(int pageNum) {
@@ -83,7 +82,7 @@ public class Fragment_MyTrails extends Fragment {
                 for(Trail trail: trailsResp.getContents())
                     this.trails[counter++] = trail;
 
-                MainPageRecyclerView myAdapter = new MainPageRecyclerView(getActivity(), this.trails, img);
+                MainPageRecyclerView myAdapter = new MainPageRecyclerView(getActivity(), this.trails);
                 recyclerView.setAdapter(myAdapter);
                 recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
                 recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
