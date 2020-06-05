@@ -3,6 +3,8 @@ package com.example.geotrails.UI;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
@@ -164,11 +166,17 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                 .clickable(true);
         mMap.addPolyline(polylineOptions);
 
+        BitmapDrawable bitmapdraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
+        Bitmap b = bitmapdraw.getBitmap();
+        Bitmap smallMarker = Bitmap.createScaledBitmap(b, 75, 75, false);
+
+
         for (Marker i : trail.getRiskZones()) {
             mMap.addMarker(new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
                     .title(i.getTitle())
-                    .snippet(i.getText()));
+                    .snippet(i.getText())
+                    .icon(BitmapDescriptorFactory.fromBitmap(smallMarker)));
         }
 
         avgX /= ciclo;
