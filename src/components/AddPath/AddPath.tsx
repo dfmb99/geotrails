@@ -51,9 +51,9 @@ const AddPath: FC<IProps> = (props) => {
     const DIFFICULTY = "DIFFICULTY_GROUP"
     const COMMENTS = "COMMENTS_GROUP"
 
-    const id = props.match.params.id === undefined ? 0 : props.match.params.id;
+    const id = props.match.params.id
 
-    const [path, setPath] = useState<Path>({id: id, owner: props.user, title: "", topics: [],
+   const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [],
              points: [], diff: 0, euclidean: 0, messages: [], riskZones: []})
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp: 0, humidity: 0, uvi: 0, wind: 0});
@@ -75,7 +75,7 @@ const AddPath: FC<IProps> = (props) => {
     const today = new Date()
 
     useEffect(() => {
-        if (id !== 0 && props.token !== '') {
+        if (id !== undefined && props.token !== '') {
             getPath(props.token, id, props.idiom.idiom).then(
                 response => {
                     let p: Path = response.data
@@ -86,14 +86,14 @@ const AddPath: FC<IProps> = (props) => {
     }, [props.token])
 
     useEffect( () => {
-        if(id === 0)
+        if(id === undefined)
             setEditPath(true)
     })
 
 
     const handleClick = (event: any) => {
         let distance = 0;
-        if (id === 0) {
+        if (id === undefined || editPath) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (!danger) {
                 if (path.points.length < 51) {
@@ -122,7 +122,7 @@ const AddPath: FC<IProps> = (props) => {
 
 
     const handleMarker = (index: number) => {
-        if (id === 0) {
+        if (id === undefined) {
 
             path.points.splice(index, 1);
             setPath({...path, points: path.points})
@@ -132,7 +132,7 @@ const AddPath: FC<IProps> = (props) => {
 
     }
     const handleDangerMarker = (index: number) => {
-        if (id === 0) {
+        if (id === undefined) {
             path.riskZones.splice(index, 1);
             setPath({...path, riskZones: path.riskZones})
         }
@@ -222,7 +222,7 @@ const AddPath: FC<IProps> = (props) => {
     }
 
     const deleteTopic = (index: number) => {
-        if (id === 0) {
+        if (id === undefined) {
             path.topics.splice(index, 1)
             setPath({...path, topics: path.topics})
         }
@@ -256,7 +256,7 @@ const AddPath: FC<IProps> = (props) => {
     }
 
     const getWeather = () => {
-        if (id !== 0 && props.token !== '') {
+        if (id !== undefined && props.token !== '') {
             weather(path.points[0].point).then(
                 response => {
                     setTemp({
@@ -313,7 +313,10 @@ const AddPath: FC<IProps> = (props) => {
     }
 
     const editable = () => {
+        if(path.owner === props.user || props.role > 2)
         setEditPath(true)
+        else
+            setEditPath(false)
     }
 
     const update = () =>{
@@ -324,7 +327,7 @@ const AddPath: FC<IProps> = (props) => {
     return (
         <div className="add-path-wrapper">
             <Form>
-                {id !== 0 ?
+                {id !== undefined ?
                     <div className='path-header'>
                     <h4 className='title-wrapper'>{path.title}</h4>
                     <Button className='weather-button' variant='light'
@@ -348,7 +351,7 @@ const AddPath: FC<IProps> = (props) => {
                 }
 
                 <div className='weather-wrapper' >
-                    {(forecast !== 0  && openWeather) ?
+                    {(forecast !== []  && openWeather) ?
                     <>
                        <h5>{props.idiom.weather.now}</h5>
                         <p className='row'>
@@ -385,7 +388,7 @@ const AddPath: FC<IProps> = (props) => {
 
                 </div>
 
-                {id !== 0 ?
+                {id !== undefined ?
                     <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>
 
                     :
@@ -413,7 +416,7 @@ const AddPath: FC<IProps> = (props) => {
                         <b>{path.euclidean.toFixed(2)} km</b>
                     </>
                     : null}
-                {id === 0 && path.points.length > 0 ?
+                {id === undefined && path.points.length > 0 ?
                     <div className='point-reorder'>
                         <p>{props.idiom.path.reorder}</p>
                         <Reorder reorderId="my-list" onReorder={reorderHandler}>
@@ -448,13 +451,13 @@ const AddPath: FC<IProps> = (props) => {
                                   placeholder={props.idiom.path.descBar}
                                   onChange={(event: any) => checkValidity(event)}
                                   disabled={!editPath}
-                                  value={path.id !== 0 ? path.description : undefined}>
+                                  value={path.id !== undefined ? path.description : undefined}>
                     </Form.Control>
                 </Form.Group>
                 <Form.Row>
                     <Form.Group controlId={DIFFICULTY} style={{"width": "15%"}}>
                         <Form.Label>{props.idiom.path.difficulty}</Form.Label>
-                        <Form.Control as="select" value={path.id !== 0 ? path.diff : undefined}
+                        <Form.Control as="select" value={path.id !== undefined ? path.diff : undefined}
                                       disabled={!editPath}
                                       onChange={(event: any) => checkValidity(event)}>
                             <option disabled selected hidden value={0}>{props.idiom.path.diffEmpty}</option>
@@ -464,19 +467,19 @@ const AddPath: FC<IProps> = (props) => {
                         </Form.Control>
                     </Form.Group>
                     <Form.File id="customFile" accept="image/*" multiple style={{marginTop: "5vh", marginLeft: "4vh"}}
-                               hidden={id !== 0} onChange={(event: any) => addPic(event)}/>
+                               hidden={id !== undefined} onChange={(event: any) => addPic(event)}/>
                 </Form.Row>
             </Form>
             <div className='add-path-buttons-wrapper'>
                 <Button className='add-path-confirm-button' onClick={update}
-                        hidden={id === 0 || !editPath}>
+                        hidden={id === undefined || !editPath}>
                     Guardar Alterações
                 </Button>
-                <Button className='add-path-confirm-button' onClick={submit} hidden={path.id !== 0}>
+                <Button className='add-path-confirm-button' onClick={submit} hidden={id !== undefined}>
                     {props.idiom.path.submit }
                 </Button>
                 <Button className='add-path-cancel-button' onClick={cancel}
-                        hidden={ id !== 0 && !editPath}>
+                        hidden={ id !== undefined && !editPath}>
                     {props.idiom.path.cancel}
                 </Button>
             </div>
@@ -500,7 +503,7 @@ const AddPath: FC<IProps> = (props) => {
             </div>
 
 
-            {id !== 0 && path !== undefined ?
+            {id !== undefined && path !== undefined ?
                 <Comments path={id} {...props} callback={callbackComments}/>
                 : null}
 
