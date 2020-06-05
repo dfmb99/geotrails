@@ -8,7 +8,7 @@ import {addComment, addPathPic, getComments, getPath, postPath, weather} from ".
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from '../../utils/Map/Map'
-import {Chip} from "@material-ui/core";
+import {Chip, Switch} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 import Moment from 'react-moment';
@@ -29,7 +29,7 @@ import {pathToFileURL} from "url";
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
 
-export interface IWeather{
+export interface IWeather {
     temp: number
     humidity: number
     uvi: number
@@ -53,10 +53,10 @@ const AddPath: FC<IProps> = (props) => {
 
     const id = props.match.params.id === undefined ? 0 : props.match.params.id;
 
-    const [path, setPath] = useState<Path>({id: id as number, owner: props.user, title: "", topics: [],
-        points: [], diff: 0, euclidean: 0,messages:[] })
+    const [path, setPath] = useState<Path>({id: id, owner: props.user, title: "", topics: [],
+             points: [], diff: 0, euclidean: 0, messages: [], riskZones: []})
     const [pics, setPics] = useState<FileList | null>(null);
-    const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
+    const [temp, setTemp] = useState<IWeather>({temp: 0, humidity: 0, uvi: 0, wind: 0});
     const [slides, setSlides] = useState<ISlides>({
             indicator: true,
             interval: 3000,
@@ -68,51 +68,87 @@ const AddPath: FC<IProps> = (props) => {
     const [forecast, setForecast] = useState<any>([])
     const [forecastIcon, setForecastIcon] = useState<any>([])
     const [openWeather, setOpenWeather] = useState<boolean>(false)
+
     const [editPath,setEditPath] = useState<boolean>(false)
+    const [danger, setDanger] = useState<boolean>(false);
+
     const today = new Date()
 
     useEffect(() => {
-        if (path.id !== 0 && props.token !== '') {
-            getPath(props.token, path.id, props.idiom.idiom).then(
+        if (id !== 0 && props.token !== '') {
+            getPath(props.token, id, props.idiom.idiom).then(
                 response => {
-                    setPath(response.data)
+                    let p: Path = response.data
+                    setPath({...path, ...p})
                 }
             );
         }
     }, [props.token])
 
+    useEffect( () => {
+        if(id === 0)
+            setEditPath(true)
+    })
+
+
     const handleClick = (event: any) => {
         let distance = 0;
-        if (path.id === 0) {
+        if (id === 0) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
-            if (path.points.length < 51) {
-                if(path.points.length>0){
-                    distance = window.google.maps.geometry.spherical.computeDistanceBetween(
-                        path.points[path.points.length-1].point,
-                        newPoint
-                    )}
+            if (!danger) {
+                if (path.points.length < 51) {
+
+                    if (path.points.length > 0) {
+                        distance = window.google.maps.geometry.spherical.computeDistanceBetween(
+                            path.points[path.points.length - 1].point,
+                            newPoint
+                        )
+                    }
+                    setPath({
+                        ...path,
+                        points: [...path.points, {title: "", text: "", point: newPoint}],
+                        euclidean: (path.euclidean + distance) * 0.001
+                    });
+                } else
+                    props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
+            } else {
                 setPath({
                     ...path,
-                    points: [...path.points, {title: "", text: "", point: newPoint}], euclidean: (path.euclidean + distance)*0.001
+                    riskZones: [...path.riskZones, {title: "", text: "", point: newPoint}]
                 });
-            } else
-                props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
+            }
         }
     }
 
 
     const handleMarker = (index: number) => {
-        if (path.id === 0) {
+        if (id === 0) {
+
             path.points.splice(index, 1);
             setPath({...path, points: path.points})
             getDistance()
+        }
+
+
+    }
+    const handleDangerMarker = (index: number) => {
+        if (id === 0) {
+            path.riskZones.splice(index, 1);
+            setPath({...path, riskZones: path.riskZones})
         }
     }
 
     const markerCallbackFunction = useCallback(
         (callbackInfo: any) => {
             if (callbackInfo !== path.points) {
-                setPath({...path, points:callbackInfo})
+                setPath({...path, points: callbackInfo})
+            }
+        }, [path]
+    )
+    const dangerMarkerCallbackFunction = useCallback(
+        (callbackInfo : any)=>{
+            if(callbackInfo !== path.riskZones){
+                setPath({...path,riskZones: callbackInfo})
             }
         }, [path]
     )
@@ -147,7 +183,7 @@ const AddPath: FC<IProps> = (props) => {
         } else {
             getDistance()
             console.log(path)
-                postPath(props.token, path, props.idiom.idiom).then(
+            postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
                         const data = new FormData();
@@ -178,7 +214,7 @@ const AddPath: FC<IProps> = (props) => {
     const handleTopic = (event: any) => {
         if (event.key === 'Enter') {
             const val = event.target.value
-            if(val !== '') {
+            if (val !== '') {
                 setPath({...path, topics: [...path.topics, val]})
                 event.target.value = ''
             }
@@ -186,7 +222,7 @@ const AddPath: FC<IProps> = (props) => {
     }
 
     const deleteTopic = (index: number) => {
-        if (path.id === 0) {
+        if (id === 0) {
             path.topics.splice(index, 1)
             setPath({...path, topics: path.topics})
         }
@@ -204,36 +240,38 @@ const AddPath: FC<IProps> = (props) => {
     const getDistance = () => {
         let distance = 0;
         let i;
-        for(i = 0; i<path.points.length-1; i++) {
+        for (i = 0; i < path.points.length - 1; i++) {
             distance = distance + window.google.maps.geometry.spherical.computeDistanceBetween(
                 path.points[i].point,
                 path.points[i + 1].point
             )
         }
-        setPath({...path, euclidean: distance*0.001})
+        setPath({...path, euclidean: distance * 0.001})
     }
 
     const weatherHandler = () => {
-        if(!openWeather)
+        if (!openWeather)
             getWeather()
         setOpenWeather(!openWeather)
     }
 
-    const getWeather =() => {
-        if (path.id !== 0 && props.token !== '') {
+    const getWeather = () => {
+        if (id !== 0 && props.token !== '') {
             weather(path.points[0].point).then(
                 response => {
-                    setTemp({temp: response.data.current.temp.toFixed(1),
-                                    humidity: response.data.current.humidity,
-                                    uvi:response.data.current.uvi.toFixed(1),
-                                    wind:response.data.current.wind_speed})
+                    setTemp({
+                        temp: response.data.current.temp.toFixed(1),
+                        humidity: response.data.current.humidity,
+                        uvi: response.data.current.uvi.toFixed(1),
+                        wind: response.data.current.wind_speed
+                    })
                     let w = []
                     let ic = []
-                    for(let i = 0; i<7; i++) {
+                    for (let i = 0; i < 7; i++) {
                         w[i] = response.data.daily[i].temp.min.toFixed(0)
                             + "º " + response.data.daily[i].temp.max.toFixed(0) + 'º'
 
-                        ic[i] =  getWeatherIcon( response.data.daily[i].weather[0].id)
+                        ic[i] = getWeatherIcon(response.data.daily[i].weather[0].id)
                     }
                     setForecast(w)
                     setForecastIcon(ic)
@@ -242,23 +280,21 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
-    const getWeatherIcon = (weather: number) =>{
+    const getWeatherIcon = (weather: number) => {
         let date = new Date()
-        if(weather === 800) {
-            if (date.getHours() > 7 && date.getHours() < 20 ) {
-                return <TiWeatherSunny style={{color:"yellow"}} className='weather-icon'/>
+        if (weather === 800) {
+            if (date.getHours() > 7 && date.getHours() < 20) {
+                return <TiWeatherSunny style={{color: "yellow"}} className='weather-icon'/>
+            } else {
+                return <TiWeatherNight style={{color: "midnightblue"}} className='weather-icon'/>
             }
-            else {
-                return <TiWeatherNight style={{color:"midnightblue"}} className='weather-icon'/>
-            }
-        }
-        else if(weather === 801)
+        } else if (weather === 801)
             return <TiWeatherPartlySunny className='weather-icon'/>
-        else if(weather > 800 || (weather > 700 && weather < 782))
+        else if (weather > 800 || (weather > 700 && weather < 782))
             return <TiWeatherCloudy className='weather-icon'/>
-        else if(weather>=600 && weather <623)
+        else if (weather >= 600 && weather < 623)
             return <TiWeatherSnow className='weather-icon'/>
-        else if(weather>=300 && weather <532)
+        else if (weather >= 300 && weather < 532)
             return <TiWeatherShower className='weather-icon'/>
         else
             return <TiWeatherStormy className='weather-icon'/>
@@ -270,7 +306,11 @@ const AddPath: FC<IProps> = (props) => {
                 ...path,
                 messages: callbackInfo
             })
-        },[path])
+        }, [path])
+
+    const dangerPoint = () => {
+        setDanger(!danger)
+    }
 
     const editable = () => {
         setEditPath(true)
@@ -284,7 +324,7 @@ const AddPath: FC<IProps> = (props) => {
     return (
         <div className="add-path-wrapper">
             <Form>
-                {path.id !== 0 ?
+                {id !== 0 ?
                     <div className='path-header'>
                     <h4 className='title-wrapper'>{path.title}</h4>
                     <Button className='weather-button' variant='light'
@@ -297,15 +337,16 @@ const AddPath: FC<IProps> = (props) => {
                         null}
 
                     </div>
-                :
-                <Form.Group controlId={TITLE}>
-                    <Form.Label>{props.idiom.path.title}</Form.Label>
-                    <Form.Control type="title"
-                                  placeholder={props.idiom.path.titleBar}
-                                  onChange={(event: any) => checkValidity(event)}
-                                  />
-                </Form.Group>
+                    :
+                    <Form.Group controlId={TITLE}>
+                        <Form.Label>{props.idiom.path.title}</Form.Label>
+                        <Form.Control type="title"
+                                      placeholder={props.idiom.path.titleBar}
+                                      onChange={(event: any) => checkValidity(event)}
+                        />
+                    </Form.Group>
                 }
+
                 <div className='weather-wrapper' >
                     {(forecast !== 0  && openWeather) ?
                     <>
@@ -343,26 +384,36 @@ const AddPath: FC<IProps> = (props) => {
                     : null}
 
                 </div>
-                {path.id !== 0 ?
+
+                {id !== 0 ?
                     <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>
 
                     :
-                    <p className='intro-text-wrapper'>{props.idiom.path.text}</p>}
+                    <>
+                        <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
+                        <Form.Group>
+                            <Form.Label>Ponto de Perigo</Form.Label>
+                            <Switch onChange={dangerPoint}></Switch>
+                        </Form.Group>
+                    </>
+                }
 
-                <Map markers={path.points} googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
+
+                <Map markers={path.points} dangerMarkers={path.riskZones} dangerMarkerHandler={handleDangerMarker}
+                     googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
                      containerElement={<div
                          style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
-                     callback={markerCallbackFunction}/>
+                     callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}/>
 
                 <b>{props.idiom.path.distance}: </b>
                 {path.euclidean !== 0 ?
                     <>
-                    <b>{path.euclidean.toFixed(2)} km</b>
+                        <b>{path.euclidean.toFixed(2)} km</b>
                     </>
-                    :null}
-                {path.id === 0 && path.points.length > 0 ?
+                    : null}
+                {id === 0 && path.points.length > 0 ?
                     <div className='point-reorder'>
                         <p>{props.idiom.path.reorder}</p>
                         <Reorder reorderId="my-list" onReorder={reorderHandler}>
@@ -413,12 +464,12 @@ const AddPath: FC<IProps> = (props) => {
                         </Form.Control>
                     </Form.Group>
                     <Form.File id="customFile" accept="image/*" multiple style={{marginTop: "5vh", marginLeft: "4vh"}}
-                               hidden={path.id !== 0} onChange={(event: any) => addPic(event)}/>
+                               hidden={id !== 0} onChange={(event: any) => addPic(event)}/>
                 </Form.Row>
             </Form>
             <div className='add-path-buttons-wrapper'>
                 <Button className='add-path-confirm-button' onClick={update}
-                        hidden={!editPath}>
+                        hidden={id === 0 || !editPath}>
                     Guardar Alterações
                 </Button>
                 <Button className='add-path-confirm-button' onClick={submit} hidden={path.id !== 0}>
@@ -449,9 +500,9 @@ const AddPath: FC<IProps> = (props) => {
             </div>
 
 
-            {path.id !== 0 && path !== undefined?
-            <Comments path={path.id} {...props} callback = {callbackComments}/>
-            : null }
+            {id !== 0 && path !== undefined ?
+                <Comments path={id} {...props} callback={callbackComments}/>
+                : null}
 
         </div>
     );
