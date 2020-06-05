@@ -51,9 +51,9 @@ const AddPath: FC<IProps> = (props) => {
     const DIFFICULTY = "DIFFICULTY_GROUP"
     const COMMENTS = "COMMENTS_GROUP"
 
-    const id = props.match.params.id
+    const id = props.match.params.id === undefined ? 0 : props.match.params.id;
 
-    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [],
+    const [path, setPath] = useState<Path>({id: id as number, owner: props.user, title: "", topics: [],
         points: [], diff: 0, euclidean: 0,messages:[] })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp:0, humidity:0,uvi:0, wind:0});
@@ -68,6 +68,7 @@ const AddPath: FC<IProps> = (props) => {
     const [forecast, setForecast] = useState<any>([])
     const [forecastIcon, setForecastIcon] = useState<any>([])
     const [openWeather, setOpenWeather] = useState<boolean>(false)
+    const [editPath,setEditPath] = useState<boolean>(false)
     const today = new Date()
 
     useEffect(() => {
@@ -171,6 +172,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const cancel = () => {
         props.history.push(GeneralServices.paths.paths)
+        setEditPath(false)
     }
 
     const handleTopic = (event: any) => {
@@ -270,6 +272,15 @@ const AddPath: FC<IProps> = (props) => {
             })
         },[path])
 
+    const editable = () => {
+        setEditPath(true)
+    }
+
+    const update = () =>{
+        //updatePath
+        setEditPath(false)
+    }
+
     return (
         <div className="add-path-wrapper">
             <Form>
@@ -277,7 +288,14 @@ const AddPath: FC<IProps> = (props) => {
                     <div className='path-header'>
                     <h4 className='title-wrapper'>{path.title}</h4>
                     <Button className='weather-button' variant='light'
-                            onClick={weatherHandler}>{props.idiom.weather.getWeather}</Button><p/>
+                            onClick={weatherHandler}>{props.idiom.weather.getWeather}</Button>
+
+                    {path.owner === props.user || props.role > 2 ?
+                            <Button className='weather-button' variant='light'
+                            onClick={editable}>Editar</Button>
+                            :
+                        null}
+
                     </div>
                 :
                 <Form.Group controlId={TITLE}>
@@ -324,8 +342,6 @@ const AddPath: FC<IProps> = (props) => {
                     </>
                     : null}
 
-
-
                 </div>
                 {path.id !== 0 ?
                     <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>
@@ -356,10 +372,11 @@ const AddPath: FC<IProps> = (props) => {
                         </Reorder>
                     </div>
                     : null}
+
                 <Form.Group controlId={TOPICS}>
                     <Form.Label>{props.idiom.path.topics}</Form.Label>
                     <Form.Control style={{resize: 'none'}} placeholder={props.idiom.path.topicsBar}
-                                  disabled={path.id !== 0}
+                                  disabled={!editPath}
                                   onKeyPress={(event: any) => handleTopic(event)}
                                   onChange={(event: any) => checkValidity(event)}/>
                     <div>
@@ -379,7 +396,7 @@ const AddPath: FC<IProps> = (props) => {
                     <Form.Control as="textarea" rows={3} maxLength={500} style={{resize: 'none'}}
                                   placeholder={props.idiom.path.descBar}
                                   onChange={(event: any) => checkValidity(event)}
-                                  disabled={path.id !== 0}
+                                  disabled={!editPath}
                                   value={path.id !== 0 ? path.description : undefined}>
                     </Form.Control>
                 </Form.Group>
@@ -387,7 +404,8 @@ const AddPath: FC<IProps> = (props) => {
                     <Form.Group controlId={DIFFICULTY} style={{"width": "15%"}}>
                         <Form.Label>{props.idiom.path.difficulty}</Form.Label>
                         <Form.Control as="select" value={path.id !== 0 ? path.diff : undefined}
-                                      disabled={path.id !== 0} onChange={(event: any) => checkValidity(event)}>
+                                      disabled={!editPath}
+                                      onChange={(event: any) => checkValidity(event)}>
                             <option disabled selected hidden value={0}>{props.idiom.path.diffEmpty}</option>
                             <option value={1}>{props.idiom.path.diffEasy}</option>
                             <option value={2}>{props.idiom.path.diffMedium}</option>
@@ -399,16 +417,20 @@ const AddPath: FC<IProps> = (props) => {
                 </Form.Row>
             </Form>
             <div className='add-path-buttons-wrapper'>
-                <Button className='add-path-confirm-button' onClick={submit} hidden={path.id !== 0}>
-                    {props.idiom.path.submit}
+                <Button className='add-path-confirm-button' onClick={update}
+                        hidden={!editPath}>
+                    Guardar Alterações
                 </Button>
-                <Button className='add-path-cancel-button' onClick={cancel} hidden={path.id !== 0}>
+                <Button className='add-path-confirm-button' onClick={submit} hidden={path.id !== 0}>
+                    {props.idiom.path.submit }
+                </Button>
+                <Button className='add-path-cancel-button' onClick={cancel}
+                        hidden={ id !== 0 && !editPath}>
                     {props.idiom.path.cancel}
                 </Button>
             </div>
 
-
-            <div className="debugme">
+            <div className="carousel-wrapper">
                 {(path.photos !== undefined) ?
                     <Carousel indicators={slides.indicator} interval={slides.interval}
                               controls={slides.controls} fade={slides.fade} wrap={slides.loop}>
