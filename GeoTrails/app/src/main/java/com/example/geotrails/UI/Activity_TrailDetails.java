@@ -23,6 +23,8 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
+import com.example.geotrails.Network.FetchURL;
+import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Marker;
 import com.example.geotrails.Utils.Trail;
@@ -35,6 +37,7 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -44,7 +47,7 @@ import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 
-public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable {
+public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable, TaskLoadedCallback {
 
     private static final String LOG_TAG = "MAP";
     private static final int DEFAULT_ZOOM = 10;
@@ -53,7 +56,9 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
     Location mLastKnownLocation;
+    Polyline currentPolyline;
     boolean mLocationPermissionGranted = false;
+
 
     Trail trail;
     Gson g;
@@ -168,6 +173,11 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             avgY += i.getPoint().lng;
             ciclo++;
         }
+        MarkerOptions place1 = new MarkerOptions().position(new LatLng(27.658143, 85.3199503)).title("Location 1");
+        MarkerOptions place2 = new MarkerOptions().position(new LatLng(37.667491, 95.3208583)).title("Location 2");
+        String url = getUrl(place1.getPosition(), place2.getPosition(), "driving");
+        Toast.makeText(this, url, Toast.LENGTH_SHORT).show();
+        new FetchURL(this).execute(url, "driving");
 
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
@@ -190,6 +200,31 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         avgY /= ciclo;
 
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), DEFAULT_ZOOM));
+    }
+
+    private String getUrl(LatLng origin, LatLng dest, String directionMode) {
+        // Origin of route
+        String str_origin = "origin=" + origin.latitude + "," + origin.longitude;
+        // Destination of route
+        String str_dest = "destination=" + dest.latitude + "," + dest.longitude;
+        // Mode
+        String mode = "mode=" + directionMode;
+        // Building the parameters to the web service
+        String parameters = str_origin + "&" + str_dest + "&" + mode;
+        // Output format
+        String output = "json";
+        // Building the url to the web service
+        String url = "https://maps.googleapis.com/maps/api/directions/" + output + "?" + parameters + "&key=AIzaSyAVyJmQL7vRmXJl4UcJ4zyGqqfk8utSQrc" ;
+        Log.d("asdasd", url);
+        return url;
+    }
+
+    @Override
+    public void onTaskDone(Object... values) {
+        if (currentPolyline != null)
+            currentPolyline.remove();
+        currentPolyline = mMap.addPolyline((PolylineOptions) values[0]);
+        Toast.makeText(this, "IN", Toast.LENGTH_SHORT).show();
     }
 
     private void getLocationPermission() {
