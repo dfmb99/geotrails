@@ -52,7 +52,6 @@ public class Notifications {
 					StandardCharsets.UTF_8);
 			data = data.replaceAll(Pattern.quote("$name"), name);
 			data = data.replaceAll(Pattern.quote("$path"), path);
-			data = data.replaceAll(Pattern.quote("$time"), Long.toString(Utils.MAIL_EXPIRATION_TIME));
 			Multipart multi = new MimeMultipart();
 			MimeBodyPart html = new MimeBodyPart();
 			html.setContent(data, "text/html");

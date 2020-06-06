@@ -9,7 +9,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 public class CommentDTO {
 
 	private Long id, path;
-	private String text, owner, instant;
+	private String text, owner, instant, profilePic;
 	
 	protected CommentDTO(CommentDAO comment) {
 		this.id = comment.getId();
@@ -17,6 +17,7 @@ public class CommentDTO {
 		this.text = comment.getText();
 		this.owner = comment.getOwner();
 		this.instant = comment.getInstant().toString();
+		this.profilePic = comment.getProfilePic();
 	}
 	
 	public static CommentDTO newInstance(CommentDAO comment) {

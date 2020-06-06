@@ -1,16 +1,15 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.evaluate;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.Transient;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
-import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Getter
 @Setter
@@ -30,14 +29,15 @@ public class CommentDAO implements DAO {
 
 	private Long path;
 	
-	@Transient
+	@Unindexed
 	private String profilePic;
 
 	protected CommentDAO(CommentDTO dto) {
-		this.text = (dto.getText());
+		this.text = dto.getText();
 		this.instant = Long.toString(System.currentTimeMillis());
 		this.owner = dto.getOwner();
 		this.path = dto.getPath();
+		this.profilePic = dto.getProfilePic();
 	}
 
 	public static CommentDAO newInstance(CommentDTO comment) {
@@ -50,6 +50,7 @@ public class CommentDAO implements DAO {
 	public void validOrThrow() {
 		if(text == null || owner == null || path == null)
 			throw new BadRequestException(BAD_REQUEST);
+		evaluate(text);
 	}
 
 }

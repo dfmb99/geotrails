@@ -1,11 +1,13 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.evaluate;
 import java.util.LinkedList;
 import java.util.List;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,7 +21,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.types.Marker;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity(name = Constants.Sterotype.PATH)
 public class PathDAO implements DAO {
 
@@ -45,23 +47,14 @@ public class PathDAO implements DAO {
 
 	protected PathDAO(PathDTO path) {
 		this.owner = path.getOwner();
-		this.title = (path.getTitle());
+		this.title = path.getTitle();
 		this.rating = path.getRating();
-		this.description = (path.getDescription());
+		this.description = path.getDescription();
 		this.euclidean = path.getEuclidean();
 		this.diff = path.getDiff();
 		this.topics = path.getTopics();
 		this.points = path.getPoints();
-		/*points.forEach((p) -> {
-			Utils.evaluate(p.getText());
-			Utils.evaluate(p.getTitle());
-		});*/
 		this.riskZones = path.getRiskZones();
-		/*if(riskZones != null)
-			riskZones.forEach((r) -> {
-				Utils.evaluate(r.getText());
-				Utils.evaluate(r.getTitle());
-			});*/
 		this.followers = new LinkedList<>();
 	}
 
@@ -76,5 +69,17 @@ public class PathDAO implements DAO {
 		if (owner == null || title == null || topics == null || topics.size() == 0 || points == null
 				|| points.size() < 2)
 			throw new BadRequestException(BAD_REQUEST);
+		topics.forEach(Utils::evaluate);
+		points.forEach(p -> {
+			evaluate(p.getText());
+			evaluate(p.getTitle());
+		});
+		if (riskZones != null)
+			riskZones.forEach(r -> {
+				evaluate(r.getText());
+				evaluate(r.getTitle());
+			});
+		evaluate(description);
+		evaluate(title);
 	}
 }

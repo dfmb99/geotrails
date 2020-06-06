@@ -1,93 +1,70 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 	<head>
-		<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
-		<style type="text/css">
-			.nav-wrapper {
-				background-image: linear-gradient(lightgrey, white);
-				height: 12vh;
-				text-align: center;
-				width: 90%;
-			}
-
-			.nav-wrapper .nav-title {
-				color: black;
-				font-family: "Times New Roman", Times, serif;
-				font-size: 6vh;
-				padding-top: 2vh;
-				text-align: center;
-			}
-
-			.body-wrapper {
-				padding-top: 2vh;
-				width: 90%;
-			}
-
-			.body-wrapper .body-wrapper-style {
-				width: 80%;
-				margin: 0 auto;
-			}
-
-			.body-wrapper .body-wrapper-style .body-img {
-				display: block;
-				margin-left: auto;
-				margin-right: auto;
-				margin-top: 4vh;
-				margin-bottom: 4vh;
-			}
-
-			.body-wrapper .body-wrapper-style .intro-text {
-				font-size: large;
-				font-family: "Times New Roman", Times, serif;
-				width: 90%;
-				margin: 0 auto;
-				text-align: center;
-			}
-
-			.body-wrapper .body-wrapper-style .button-div-wrapper {
-				text-align: center;
-				margin: 0 auto;
-			}
-			
-			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper {
-				background-color: #3e8e41;
-				color: white;
-				font-size: 5vh;
-				border: none;
-				height: 8vh;
-				width: 15vmax;
-				margin: 2vh 0;
-				border-radius: 20px;
-			}
-			
-			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper :hover {
-				background-color: #58c85b;
-			}
-
-			.end-warning {
-				font-size: smaller;
-				font-family: "Times New Roman", Times, serif;
-				text-align: center;
-			}
-
-			.footer-wrapper {
-				width: 90%;
-				padding-top: 2vh;
-   				height: 10vh;
-    			background-image: linear-gradient(white,lightgrey);
-    			text-align: center;
-    			font-family: Courier;
-			}
-		</style>
-		<script type="text/javascript">
-			function doClick() {
-				var time = $time
-				if(time < new Date().getTime())
-					window.open("https://geotrails.oa.r.appspot.com/confirm/expired/0/$name", "_blank")
-				else
-					window.open("https://geotrails.oa.r.appspot.com/confirm/$path", "_blank")
-			}
-		</script>
+	<link rel="stylesheet"
+		href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css" />
+	<style type="text/css">
+	.nav-wrapper {
+		background-image: linear-gradient(lightgrey, white);
+		height: 12vh;
+		text-align: center;
+		width: 90%;
+	}
+	
+	.nav-wrapper .nav-title {
+		color: black;
+		font-family: "Times New Roman", Times, serif;
+		font-size: 6vh;
+		padding-top: 2vh;
+		text-align: center;
+	}
+	
+	.body-wrapper {
+		padding-top: 2vh;
+		width: 90%;
+	}
+	
+	.body-wrapper .body-wrapper-style {
+		width: 80%;
+		margin: 0 auto;
+	}
+	
+	.body-wrapper .body-wrapper-style .body-img {
+		display: block;
+		margin-left: auto;
+		margin-right: auto;
+		margin-top: 4vh;
+		margin-bottom: 4vh;
+	}
+	
+	.intro-text {
+		font-size: large;
+		font-family: "Times New Roman", Times, serif;
+		width: 90%;
+		margin: 0 auto;
+		text-align: center;
+	}
+	
+	.button-div-wrapper {
+		text-align: center;
+		margin: 0 auto;
+	}
+	
+	.end-warning {
+		font-size: smaller;
+		font-family: "Times New Roman", Times, serif;
+		text-align: center;
+	}
+	
+	.footer-wrapper {
+		width: 90%;
+		padding-top: 2vh;
+		height: 10vh;
+		background-image: linear-gradient(white, lightgrey);
+		text-align: center;
+		font-family: Courier;
+	}
+	</style>
 	</head>
 	<body>
 		<div class="nav-wrapper">
@@ -95,25 +72,24 @@
 		</div>
 		<div class="body-wrapper">
 			<div class="body-wrapper-style">
-				<img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg"/>
-				<br/>
-				<div class="intro-text">
-					Está a um passo de confirmar o seu email, $name! Daqui em diante poderá aceder ao nosso site sem ter de passar por aqui. Disfrute!
-					Para confirmar, carregue no link!
-				</div>
-				<br/>
+				<img class="body-img"
+					src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg" />
+				<br />
+				<div class="intro-text">Está a um passo de confirmar o seu
+					email, $name! Daqui em diante poderá aceder ao nosso site sem ter de
+					passar por aqui. Disfrute! Para confirmar, carregue no link!</div>
+				<br />
 				<div class="button-div-wrapper">
-					<button class="button-wrapper" onclick="doClick()">Confirmar</button>
+					<a href="https://geotrails.oa.r.appspot.com/confirm/$path">https://geotrails.oa.r.appspot.com/confirm/$path</a>
 				</div>
 			</div>
 			<p class="end-warning">
-				Recebeu este email porque o seu endereço de email foi utilizado para registo no site GeoTrails.<br/>
-				Se recebeu este email e não sabe porquê, por favor ignore.<br/>
-				Copyright © 2020 "GeoTrails". Todos os direitos reservados e protegidos por lei.
+				Recebeu este email porque o seu endereço de email foi utilizado para
+				registo no site GeoTrails.<br /> Se recebeu este email e não sabe
+				porquê, por favor ignore.<br /> Copyright © 2020 "GeoTrails". Todos
+				os direitos reservados e protegidos por lei.
 			</p>
 		</div>
-		<div class="footer-wrapper">
-			Powered by Geogrammers.
-		</div>
+		<div class="footer-wrapper">Powered by Geogrammers.</div>
 	</body>
 </html>

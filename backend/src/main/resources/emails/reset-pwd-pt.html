@@ -3,7 +3,7 @@
     <head>
         <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
         <style type="text/css">
-			.nav-wrapper {
+            .nav-wrapper {
 				background-image: linear-gradient(lightgrey, white);
 				height: 12vh;
 				text-align: center;
@@ -36,7 +36,7 @@
 				margin-bottom: 4vh;
 			}
 
-			.body-wrapper .body-wrapper-style .intro-text {
+			.intro-text {
 				font-size: large;
 				font-family: "Times New Roman", Times, serif;
 				width: 90%;
@@ -44,24 +44,9 @@
 				text-align: center;
 			}
 
-			.body-wrapper .body-wrapper-style .button-div-wrapper {
+			.button-div-wrapper {
 				text-align: center;
 				margin: 0 auto;
-			}
-			
-			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper {
-				background-color: #3e8e41;
-				color: white;
-				font-size: 5vh;
-				border: none;
-				height: 8vh;
-				width: 15vmax;
-				margin: 2vh 0;
-				border-radius: 20px;
-			}
-			
-			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper :hover {
-				background-color: #58c85b;
 			}
 
 			.end-warning {
@@ -78,16 +63,7 @@
     			text-align: center;
     			font-family: Courier;
 			}
-		</style>
-		<script type="text/javascript">
-			function doClick() {
-				var time = $time
-				if(time < new Date().getTime())
-					window.open("https://geotrails.oa.r.appspot.com/confirm/expired/1/$name", "_blank")
-				else
-					window.open("https://geotrails.oa.r.appspot.com/confirm/$path", "_blank")
-			}
-		</script>
+        </style>
     </head>
 	<body>
 		<div class="nav-wrapper">
@@ -104,11 +80,11 @@
 				</div>
 				<br/>
 				<div class="button-div-wrapper">
-					<button class="button-wrapper" onclick="doClick()">Confirmar</button>
+					<a href="https://geotrails.oa.r.appspot.com/reset/$name">https://geotrails.oa.r.appspot.com/confirm/$reset</a>
 				</div>
 			</div>
 			<p class="end-warning">
-				Recebeu este email porque o seu endereço de email foi utilizado para redefinir a sua password no site GeoTrails.<br>
+				Recebeu este email porque o seu endereço de email foi utilizado para redefinir a sua password no site GeoTrails.<br/>
 				Copyright © 2020 "GeoTrails". Todos os direitos reservados e protegidos por lei.
 			</p>
 		</div>

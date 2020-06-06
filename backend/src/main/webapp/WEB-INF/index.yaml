@@ -1,0 +1,5 @@
+indexes:
+  - kind: comment
+    properties:
+    - name: path
+    - name: instant

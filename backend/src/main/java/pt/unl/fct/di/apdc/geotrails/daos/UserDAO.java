@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.evaluate;
 import java.util.HashSet;
 import java.util.Set;
 import org.apache.commons.codec.digest.DigestUtils;
@@ -14,7 +15,6 @@ import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
-import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Getter
 @Setter
@@ -87,6 +87,11 @@ public class UserDAO implements DAO {
 	public void validOrThrow() {
 		if (username == null || email == null || (google == null && facebook == null && hashedPassword == null))
 			throw new BadRequestException(BAD_REQUEST);
+		evaluate(username);
+		evaluate(name);
+		evaluate(city);
+		evaluate(district);
+		evaluate(address);
 	}
 
 	public boolean addUUID(String uuid) {

@@ -36,7 +36,7 @@
 				margin-bottom: 4vh;
 			}
 
-			.body-wrapper .body-wrapper-style .intro-text {
+			.intro-text {
 				font-size: large;
 				font-family: "Times New Roman", Times, serif;
 				width: 90%;
@@ -44,24 +44,9 @@
 				text-align: center;
 			}
 
-			.body-wrapper .body-wrapper-style .button-div-wrapper {
+			.button-div-wrapper {
 				text-align: center;
 				margin: 0 auto;
-			}
-			
-			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper {
-				background-color: #3e8e41;
-				color: white;
-				font-size: 5vh;
-				border: none;
-				height: 8vh;
-				width: 15vmax;
-				margin: 2vh 0;
-				border-radius: 20px;
-			}
-			
-			.body-wrapper .body-wrapper-style .button-div-wrapper .button-wrapper :hover {
-				background-color: #58c85b;
 			}
 
 			.end-warning {
@@ -79,15 +64,6 @@
     			font-family: Courier;
 			}
 		</style>
-		<script type="text/javascript">
-			function doClick() {
-				var time = $time
-				if(time < new Date().getTime())
-					window.open("https://geotrails.oa.r.appspot.com/confirm/expired/0/$name", "_blank")
-				else
-					window.open("https://geotrails.oa.r.appspot.com/confirm/$name", "_blank")
-			}
-		</script>
 	</head>
 	<body>
 		<div class="nav-wrapper">
@@ -102,7 +78,7 @@
 				</p>
 				<br/>
 				<div class="button-div-wrapper">
-					<button class="button-wrapper" onclick="doClick()">Confirmar</button>
+					<a href="https://geotrails.oa.r.appspot.com/rest/user/confirm/$name">https://geotrails.oa.r.appspot.com/rest/user/confirm/$name</a>
 				</div>
 			</div>
 			<p class="end-warning">

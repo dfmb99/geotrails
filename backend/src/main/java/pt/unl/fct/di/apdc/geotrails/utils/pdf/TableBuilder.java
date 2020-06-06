@@ -19,7 +19,7 @@ public class TableBuilder {
 			float h = builder.page.getMediaBox().getHeight();
 			float w = builder.page.getMediaBox().getWidth();
 			float y = builder.page.getMediaBox().getUpperRightY() - 40;
-			table = new BaseTable(y, h - 100, 70, w - 100, 50, builder.document, builder.page, true, true);
+			table = new BaseTable(y, h - 60, 70, w - 60, 30, builder.document, builder.page, true, true);
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
@@ -52,7 +52,7 @@ public class TableBuilder {
 		for (int i = 0; i < titles.size(); i++) {
 			if (i == 0 && firstMultiplier != null) {
 				style(header.createCell(percent * firstMultiplier, titles.get(i)), style);
-				percent = (100 - (2 * percent)) / (titles.size() - 1);
+				percent = (100 - (firstMultiplier * percent)) / (titles.size() - 1);
 				continue;
 			}
 			style(header.createCell(percent, titles.get(i)), style);

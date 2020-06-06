@@ -1,6 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.utils.pdf;
 
 import java.io.IOException;
+import java.io.OutputStream;
+
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
@@ -70,10 +72,10 @@ public class PDFBuilder {
 		}
 	}
 
-	public void create() {
+	public void create(OutputStream stream) {
 		try {
-			stream.close();
-			document.save("apache.pdf");
+			this.stream.close();
+			document.save(stream);
 			document.close();
 		} catch (IOException e) {
 			e.printStackTrace();

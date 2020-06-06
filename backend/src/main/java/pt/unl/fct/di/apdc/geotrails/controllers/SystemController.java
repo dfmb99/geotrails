@@ -21,6 +21,8 @@ import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @RestController
 @RequestMapping(Constants.Rest.SYSTEM)
@@ -47,17 +49,18 @@ public class SystemController extends AbstractController {
 	@GetMapping("/metrics/{filter}")
 	public ResponseEntity<Object> getMetrics(@PathVariable String filter, @RequestParam(defaultValue = "10") Long start,
 			@RequestParam(defaultValue = "1") Long merge, HttpServletRequest request, HttpServletResponse response) {
-		// validate(request, response, BACK_OFFICE);
+		validate(request, response, BACK_OFFICE);
 		return asResponse(service.metrics(start, filter, merge));
 	}
 
 	@GetMapping("/metrics")
 	public ResponseEntity<StatsDTO> getMetrics(HttpServletRequest request, HttpServletResponse response) {
-		// validate(request, response, BACK_OFFICE);
+		validate(request, response, BACK_OFFICE);
 		return asResponse(service.simpleStats());
 	}
 	
 	@GetMapping("/try")
 	public void trystuff() {
+		Utils.simplePdfResult(true);
 	}
 }

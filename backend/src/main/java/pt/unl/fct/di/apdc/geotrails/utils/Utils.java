@@ -12,10 +12,13 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
 import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
 import static be.quodlibet.boxable.HorizontalAlignment.CENTER;
 import static be.quodlibet.boxable.VerticalAlignment.MIDDLE;
 import static java.awt.Color.BLACK;
+import static java.awt.Color.WHITE;
 import java.awt.Color;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -29,6 +32,7 @@ import java.util.List;
 import java.util.function.Function;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -38,6 +42,7 @@ import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
+import be.quodlibet.boxable.VerticalAlignment;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -56,6 +61,9 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapotException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.Align;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFBuilder;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.TableCellStyle;
 
 @Slf4j
@@ -74,18 +82,7 @@ public class Utils {
 	private static final List<String> questions = Arrays.asList("id", "diff", "random");
 	private static final List<String> games = Arrays.asList("id", "owner", "name");
 	private static final List<String> ratings = Arrays.asList("id", "owner", "path");
-	
-	private final Function<String, TableCellStyle> evaluator = input -> {
-		if(input.equals("1"))
-			return new TableCellStyle(null, new Color(204, 255, 204), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else if(input.equals("0"))
-			return new TableCellStyle(null, new Color(255, 255, 230), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else if(input.equals("-1"))
-			return new TableCellStyle(null, new Color(255, 179, 179), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else
-			return new TableCellStyle(null, geotrails, BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-	};
-	
+
 	/**
 	 * Base64 stuff
 	 */
@@ -191,6 +188,8 @@ public class Utils {
 	 */
 
 	public static String evaluate(String text) {
+		if (text == null || text.isEmpty())
+			return text;
 		try (LanguageServiceClient client = LanguageServiceClient.create()) {
 			Document document = Document.newBuilder().setContent(text).setType(Type.PLAIN_TEXT).build();
 			Sentiment sentiment = client.analyzeSentiment(document).getDocumentSentiment();
@@ -253,11 +252,55 @@ public class Utils {
 	 * Pdf
 	 */
 
-	public static void simplePdfResult() {
-		
+	private static final Function<String, TableCellStyle> evaluator = input -> {
+		if (input.equals("1"))
+			return new TableCellStyle(null, new Color(204, 255, 204), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+		else if (input.equals("0"))
+			return new TableCellStyle(null, new Color(255, 255, 230), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+		else if (input.equals("-1"))
+			return new TableCellStyle(null, new Color(255, 179, 179), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+		else
+			return new TableCellStyle(null, geotrails, BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+	};
+
+	private static String logo = "https://storage.googleapis.com/geotrails.appspot.com/system/logopng.png";
+	private static final TableCellStyle headers = new TableCellStyle(null, geotrails, WHITE, 15f, null, CENTER, MIDDLE,
+			TIMES_BOLD);
+
+	public static void simplePdfResult(boolean frontPage) {
+		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
+			PDFBuilder builder = PDFBuilder.newInstance();
+			if (frontPage) {
+				builder.withY(650).withText().withColor(geotrails).withTitle("Geotrails Score Report")
+						.withFont(TIMES_BOLD, 32).withAlign(Align.CENTER).create().withImage(logo).create().withY(150)
+						.withText().withTitle("This report was auto generated.").withFont(TIMES_ROMAN, 16)
+						.withColor(BLACK).withAlign(Align.CENTER).create().newPage();
+			}
+			builder.withTable()
+					.withStyledHeaders(Arrays.asList("Alunos", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11",
+							"12", "13"), 3f, headers)
+					.withConditionalStyleRow(Arrays.asList("Pedro Antunes", "1", "0", "-1", "1", "1", "0", "-1", "0",
+							"1", "1", "1", "-1", "0"), evaluator)
+					.create();
+			builder.create(stream);
+			stream.close();
+			CloudStorage.uploadPrivate("attempt.pdf", CloudStorageFolder.SYSTEM, "attempts", stream.toByteArray());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
-	
-	public static void detailedPdfResult() {
-		
+
+	public static void detailedPdfResult(boolean frontPage) {
+		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
+			PDFBuilder builder = PDFBuilder.newInstance();
+			if(frontPage) {
+				builder.withY(650).withText().withColor(geotrails).withTitle("Geotrails Score Report")
+				.withFont(TIMES_BOLD, 32).withAlign(Align.CENTER).create().withImage(logo).create().withY(150)
+				.withText().withTitle("This report was auto generated.").withFont(TIMES_ROMAN, 16)
+				.withColor(BLACK).withAlign(Align.CENTER).create().newPage();
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 }
