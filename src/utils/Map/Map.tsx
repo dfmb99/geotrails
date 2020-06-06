@@ -15,6 +15,7 @@ import {connect} from "react-redux";
 import {idiomToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
 import warning from "../../assets/warning.svg";
+import markerImg from "../../assets/markerImg.png";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: Point[]
@@ -158,7 +159,7 @@ const Map : FC<IProps> = (props) => {
 
                 <Marker label={{text: `${index}`, color: 'white'}}
                         onRightClick={() => props.markerHandler(index)} position={p.point}
-                        onClick={() => clicked(index)} >
+                        onClick={() => clicked(index)} icon = {markerImg}>
                     {open.open && open.i === index ?
                         <InfoWindow onCloseClick={() => setOpen({i:index, open:false})}>
                             <div className='info-wrapper'>

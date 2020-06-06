@@ -37,11 +37,16 @@ const Comments: FC<IProps> = (props: IProps) => {
 
     const [messages, setMessages] = useState<Message[]>([])
     const [text,setText] = useState<string>("");
+    const reference = useRef<any>(null);
 
     useEffect(() => {
         props.callback(messages)
     }, [messages])
 
+    useEffect(()=>{
+        if(reference.current !== null)
+            reference.current.scrollIntoView({ behavior: "smooth" });
+    },[])
     useEffect(()=>{
 
         if(props.token !== '' && props.path !== undefined) {
@@ -62,24 +67,27 @@ const Comments: FC<IProps> = (props: IProps) => {
             addComment(props.token,props.idiom.idiom,{id : 0, path : props.path, text: text,owner:props.user,
                 instant : "", profilePic:props.profilePic}).then(
                 response=>{
-                    setMessages([...messages,{id : 0, path : props.path, text: text,owner:props.user,
-                        instant : "", profilePic:props.profilePic}])
+                    setMessages([...messages,response.data])
+                    reference.current.scrollIntoView({ behavior: "smooth" });
                 },
                 err=>{
 
                 }
             )
-            setText("");
+            setText("")
         }
     }
     const handleComment = (event : any) =>{
         if (event.key === 'Enter') {
             submitComment();
+            event.target.value="";
         }
     }
     const changeMessage = (event : any) =>{
         setText(event.target.value)
     }
+
+
     return (
         <div>
             <header>Comentários</header>
@@ -89,17 +97,17 @@ const Comments: FC<IProps> = (props: IProps) => {
                     {
                         messages.map((m, index) => (
                             <>
-
-                                <div className='comment-wrapper'>
+                                <div className='comment-wrapper' ref={index === messages.length-1? reference : null}>
                                     <div className='header-flex-wrapper'>
                                         <Avatar className='avatar-wrapper' src={m.profilePic}/>
                                         <div>
                                             <span className='username-style'>{m.owner}</span>
-                                            <span className='instant-style'>{m.instant}</span>
+                                            <span className='instant-style'>{new Date(parseInt(m.instant)).toLocaleString()}</span>
                                         </div>
                                     </div>
                                     <span className='comment-text-wrapper'>{m.text}</span>
                                 </div>
+                                <footer>Página: {(index/25 +1).toFixed(0)}/{(messages.length/25 +1).toFixed(0)}</footer>
 
                             </>
                         ))
@@ -110,8 +118,8 @@ const Comments: FC<IProps> = (props: IProps) => {
             </div>
             <div className='add-comment-wrapper'>
                 <Avatar className='my-avatar-wrapper' src={props.profilePic}></Avatar>
-                <TextField multiline rows={4} fullWidth className='add-comment-text' onChange = {changeMessage}/>
-                <IoMdSend className='add-comment-button' onClick = {submitComment} onKeyPress = {handleComment}/>
+                <TextField multiline rows={4} fullWidth className='add-comment-text' onChange = {changeMessage} onKeyPress = {handleComment}/>
+                <IoMdSend className='add-comment-button' onClick = {submitComment} />
             </div>
         </div>
     )
