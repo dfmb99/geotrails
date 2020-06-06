@@ -55,7 +55,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     Location mLastKnownLocation;
     boolean mLocationPermissionGranted = false;
 
-    int imgData;
     Trail trail;
     Gson g;
 
@@ -89,7 +88,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             @Override
             public void onClick(View v) {
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_Full_Screen_Trail.class);
-                myIntent.putExtra("trail", String.valueOf(mMap));
+                myIntent.putExtra("trail", g.toJson(trail));
                 startActivityForResult(myIntent, 0);
             }
         });
@@ -178,7 +177,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         BitmapDrawable bitmapdraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
         Bitmap b = bitmapdraw.getBitmap();
         Bitmap smallMarker = Bitmap.createScaledBitmap(b, 75, 75, false);
-
 
         for (Marker i : trail.getRiskZones()) {
             mMap.addMarker(new MarkerOptions()
