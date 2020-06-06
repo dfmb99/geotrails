@@ -25,6 +25,7 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     callback: any
     dangerMarkers: Point[]
     dangerCallback: any
+    editPath:boolean
 
 }
 
@@ -79,6 +80,7 @@ const Map : FC<IProps> = (props) => {
     useEffect(()=>{
         setDangerPoints(props.dangerMarkers)
     },[props.dangerMarkers])
+
 
     const clicked=(index:number)=>{
         setOpen({i:index, open:true})
@@ -168,8 +170,13 @@ const Map : FC<IProps> = (props) => {
                                         <span className='info-title-wrapper'>{p.title}</span>
                                         <span className='text-wrapper' >{p.text}</span>
                                         <div className='button-wrapper' >
-                                            <Button className='button' onClick={addInfo}>Editar</Button><br/>
-                                        </div>
+                                            {props.editPath ?
+                                                <>
+                                                     <Button className='button' onClick={addInfo}>Editar</Button><br/>
+                                                </>
+                                            :null}
+
+                                            </div>
                                     </>
                                     :
                                     <>
@@ -198,16 +205,20 @@ const Map : FC<IProps> = (props) => {
             {dangerPoints.map((p:Point, index) => (
 
                 <Marker onRightClick={() => props.dangerMarkerHandler(index)} position={p.point}
-                        onClick={() => dangerClicked(index)} icon = {warning}>
+                        onClick={() => dangerClicked(index)} icon={warning}>
             {openDanger.openDanger && openDanger.i === index ?
-                <InfoWindow onCloseClick={() => setOpen({i:index, open:false})}>
+                <InfoWindow onCloseClick={() => setOpenDanger({i:index, open:false})}>
                 <div className='info-wrapper'>
                 { !editDanger ?
                     <>
                         <span className='info-title-wrapper'>{p.title}</span>
                         <span className='text-wrapper' >{p.text}</span>
                         <div className='button-wrapper' >
-                            <Button className='button' onClick={addInfoDanger}>Editar</Button><br/>
+                            {props.editPath ?
+                                <>
+                                    <Button className='button' onClick={addInfoDanger}>Editar</Button><br/>
+                                </>
+                            : null}
                         </div>
                     </>
                     :

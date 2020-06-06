@@ -115,9 +115,10 @@
     background-color: red;
 }
 
-.add-path-wrapper .debugme .image-wrapper >* {
-        max-height: 60vh;
-        max-width: 60vw;
+.add-path-wrapper .carousel-wrapper .image-wrapper >* {
+    margin-top: 3vh;
+    max-height: 60vh;
+    max-width: 60vw;
 }
 
 .weather-icon{

@@ -53,10 +53,8 @@ const AddPath: FC<IProps> = (props) => {
 
     const id = props.match.params.id
 
-    const [path, setPath] = useState<Path>({
-        id: 0, owner: props.user, title: "", topics: [],
-        points: [], diff: 0, euclidean: 0, messages: [], riskZones: []
-    })
+   const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [],
+             points: [], diff: 0, euclidean: 0, messages: [], riskZones: []})
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp: 0, humidity: 0, uvi: 0, wind: 0});
     const [slides, setSlides] = useState<ISlides>({
@@ -70,6 +68,8 @@ const AddPath: FC<IProps> = (props) => {
     const [forecast, setForecast] = useState<any>([])
     const [forecastIcon, setForecastIcon] = useState<any>([])
     const [openWeather, setOpenWeather] = useState<boolean>(false)
+
+    const [editPath,setEditPath] = useState<boolean>(false)
     const [danger, setDanger] = useState<boolean>(false);
 
     const today = new Date()
@@ -85,10 +85,15 @@ const AddPath: FC<IProps> = (props) => {
         }
     }, [props.token])
 
+    useEffect( () => {
+        if(id === undefined)
+            setEditPath(true)
+    })
+
 
     const handleClick = (event: any) => {
         let distance = 0;
-        if (id === undefined) {
+        if (id === undefined || editPath) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (!danger) {
                 if (path.points.length < 51) {
@@ -203,6 +208,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const cancel = () => {
         props.history.push(GeneralServices.paths.paths)
+        setEditPath(false)
     }
 
     const handleTopic = (event: any) => {
@@ -278,7 +284,7 @@ const AddPath: FC<IProps> = (props) => {
         let date = new Date()
         if (weather === 800) {
             if (date.getHours() > 7 && date.getHours() < 20) {
-                return <TiWeatherSunny style={{color: "yellow"}} className='weather-icon'/>
+                return <TiWeatherSunny style={{color: "#fdcc42"}} className='weather-icon'/>
             } else {
                 return <TiWeatherNight style={{color: "midnightblue"}} className='weather-icon'/>
             }
@@ -306,14 +312,35 @@ const AddPath: FC<IProps> = (props) => {
         setDanger(!danger)
     }
 
+    const editable = () => {
+        if(path.owner === props.user || props.role > 2)
+        setEditPath(true)
+        else
+            setEditPath(false)
+    }
+
+    const update = () =>{
+        //updatePath
+        setEditPath(false)
+    }
+
     return (
         <div className="add-path-wrapper">
             <Form>
                 {id !== undefined ?
                     <div className='path-header'>
-                        <h4 className='title-wrapper'>{path.title}</h4>
-                        <Button className='weather-button' variant='light'
-                                onClick={weatherHandler}>{props.idiom.weather.getWeather}</Button><p/>
+                    <h4 className='title-wrapper'>{path.title}</h4>
+                    <Button className='weather-button' variant='light'
+                            onClick={weatherHandler}>{openWeather ? "Esconder"
+                                                        :
+                                                    props.idiom.weather.getWeather}</Button>
+
+                    {path.owner === props.user || props.role > 2 ?
+                            <Button className='weather-button' variant='light'
+                            onClick={editable}>Editar</Button>
+                            :
+                        null}
+
                     </div>
                     :
                     <Form.Group controlId={TITLE}>
@@ -324,47 +351,45 @@ const AddPath: FC<IProps> = (props) => {
                         />
                     </Form.Group>
                 }
-                <div className='weather-wrapper'>
-                    {(forecast !== 0 && openWeather) ?
-                        <>
-                            <h5>{props.idiom.weather.now}</h5>
-                            <p className='row'>
-                                <div className='weather-extra-one'>
-                                    <p/><br/>
-                                    <span> {forecastIcon[0]} </span><p/>
-                                    <p> {temp.temp}º </p>
 
-                                </div>
+                <div className='weather-wrapper' >
+                    {(forecast !== []  && openWeather) ?
+                    <>
+                       <h5>{props.idiom.weather.now}</h5>
+                        <p className='row'>
+                        <div className='weather-extra-one'>
+                            <p/><br/>
+                            <span> {forecastIcon[0]} </span><p/>
+                            <p> {temp.temp}º </p>
 
-                                <div className='weather-extra-two'>
-                                    <br/>
-                                    <b>{props.idiom.weather.humidity}: </b>{temp.humidity}%<br/>
-                                    <b>{props.idiom.weather.uvi}: </b>{temp.uvi}<br/>
-                                    <b>{props.idiom.weather.wind}: </b>{temp.wind} Km/h<p/>
+                        </div>
 
-                                </div>
-                            </p>
+                        <div className='weather-extra-two' >
                             <br/>
-                            <b>{props.idiom.weather.forecast}: </b><p/>
-                            <div className='week-weather-wrapper'>
-                                {forecast.map((i: string, index: number) => (
-                                    <div className='week-weather'>
-                                        <Moment add={{days: index}} format="DD-MM-YYYY">{today}</Moment><p/>
-                                        <span> {forecastIcon[index]} </span><p/>
-                                        <span className='min-temp'
-                                              style={{"color": "dodgerblue"}}> {i.split(' ')[0] + ' '} </span>
-                                        <span style={{"color": "white"}}>-</span>
-                                        <b className='max-temp'
-                                           style={{"color": "firebrick"}}> {' ' + i.split(' ')[1]} </b>
+                            <b>{props.idiom.weather.humidity}: </b>{temp.humidity}%<br/>
+                            <b>{props.idiom.weather.uvi}: </b>{temp.uvi}<br/>
+                            <b>{props.idiom.weather.wind}: </b>{temp.wind} Km/h<p/>
 
-                                    </div>
-                                ))}
-                            </div>
-                        </>
-                        : null}
+                        </div>
+                        </p><br/>
+                        <b>{props.idiom.weather.forecast}: </b><p/>
+                        <div className='week-weather-wrapper'>
+                            {forecast.map((i: string, index: number) => (
+                                <div className='week-weather'>
+                                    <Moment  add={ {days:index} } format="DD-MM-YYYY">{today}</Moment><p/>
+                                    <span > {forecastIcon[index]} </span><p/>
+                                    <span className='min-temp' style={{"color": "dodgerblue"}}> {i.split(' ')[0]+' '} </span>
+                                    <span style={{"color": "white"}}>-</span>
+                                    <b className='max-temp' style={{"color": "firebrick"}}> {' '+i.split(' ')[1]} </b>
 
+                                </div>
+                            ))}
+                        </div>
+                    </>
+                    : null}
 
                 </div>
+
                 {id !== undefined ?
                     <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>
 
@@ -385,7 +410,8 @@ const AddPath: FC<IProps> = (props) => {
                          style={{height: `80vh`, width: '100%', margin: '0 auto', border: '1.5vh solid #3e8e41'}}/>}
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
-                     callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}/>
+                     callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}
+                        editPath={editPath}/>
 
                 <b>{props.idiom.path.distance}: </b>
                 {path.euclidean !== 0 ?
@@ -403,10 +429,11 @@ const AddPath: FC<IProps> = (props) => {
                         </Reorder>
                     </div>
                     : null}
+
                 <Form.Group controlId={TOPICS}>
                     <Form.Label>{props.idiom.path.topics}</Form.Label>
                     <Form.Control style={{resize: 'none'}} placeholder={props.idiom.path.topicsBar}
-                                  disabled={id !== undefined}
+                                  disabled={!editPath}
                                   onKeyPress={(event: any) => handleTopic(event)}
                                   onChange={(event: any) => checkValidity(event)}/>
                     <div>
@@ -426,15 +453,16 @@ const AddPath: FC<IProps> = (props) => {
                     <Form.Control as="textarea" rows={3} maxLength={500} style={{resize: 'none'}}
                                   placeholder={props.idiom.path.descBar}
                                   onChange={(event: any) => checkValidity(event)}
-                                  disabled={id !== undefined}
-                                  value={id !== undefined ? path.description : undefined}>
+                                  disabled={!editPath}
+                                  value={path.id !== undefined ? path.description : undefined}>
                     </Form.Control>
                 </Form.Group>
                 <Form.Row>
                     <Form.Group controlId={DIFFICULTY} style={{"width": "15%"}}>
                         <Form.Label>{props.idiom.path.difficulty}</Form.Label>
-                        <Form.Control as="select" value={id !== undefined ? path.diff : undefined}
-                                      disabled={id !== undefined} onChange={(event: any) => checkValidity(event)}>
+                        <Form.Control as="select" value={path.id !== undefined ? path.diff : undefined}
+                                      disabled={!editPath}
+                                      onChange={(event: any) => checkValidity(event)}>
                             <option disabled selected hidden value={0}>{props.idiom.path.diffEmpty}</option>
                             <option value={1}>{props.idiom.path.diffEasy}</option>
                             <option value={2}>{props.idiom.path.diffMedium}</option>
@@ -446,16 +474,20 @@ const AddPath: FC<IProps> = (props) => {
                 </Form.Row>
             </Form>
             <div className='add-path-buttons-wrapper'>
-                <Button className='add-path-confirm-button' onClick={submit} hidden={id !== undefined}>
-                    {props.idiom.path.submit}
+                <Button className='add-path-confirm-button' onClick={update}
+                        hidden={id === undefined || !editPath}>
+                    Guardar Alterações
                 </Button>
-                <Button className='add-path-cancel-button' onClick={cancel} hidden={id !== undefined}>
+                <Button className='add-path-confirm-button' onClick={submit} hidden={id !== undefined}>
+                    {props.idiom.path.submit }
+                </Button>
+                <Button className='add-path-cancel-button' onClick={cancel}
+                        hidden={ id !== undefined && !editPath}>
                     {props.idiom.path.cancel}
                 </Button>
             </div>
 
-
-            <div className="debugme">
+            <div className="carousel-wrapper">
                 {(path.photos !== undefined) ?
                     <Carousel indicators={slides.indicator} interval={slides.interval}
                               controls={slides.controls} fade={slides.fade} wrap={slides.loop}>
