@@ -13,9 +13,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
-import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,12 +26,13 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
+import com.example.geotrails.Network.FetchURL;
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
+import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Marker;
 import com.example.geotrails.Utils.Trail;
-import com.example.geotrails.Utils.TrailComment;
 import com.example.geotrails.Utils.TrailRating;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -43,6 +43,7 @@ import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -55,9 +56,10 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.util.Base64;
 import java.util.Collections;
 
-public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnMapReadyCallback {
+public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnMapReadyCallback, TaskLoadedCallback {
 
     private static final int DEFAULT_ZOOM = 10;
     private static final int ZOOM_IN = 15;
@@ -67,6 +69,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
     AlertDialog.Builder dialog;
+    Polyline currentPolyline;
 
     Trail trail;
     Gson g;
@@ -86,6 +89,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
         if (getIntent().hasExtra("trail"))
             trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
+        else
+            Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView2);
         mapFragment.getMapAsync(this);
@@ -107,8 +112,19 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                         endCoord.lng,
                         distanceToEnd);
                 if (distanceToEnd[0] <= MAX_DISTANCE) {
-                    //finish trail set ranking
-                    setTrailRating();
+                    final RatingBar bar = findViewById(R.id.ratingBar);
+                    dialog.setTitle("Finished with success, rate the trail");
+                    View mView = getLayoutInflater().inflate(R.layout.dialog_rating, null);
+                    dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                        @RequiresApi(api = Build.VERSION_CODES.O)
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            //finish trail set ranking
+                            setTrailRating(bar.getNumStars());
+                        }
+                    });
+                    dialog.setView(mView);
+                    dialog.show();
                 } else {
                     dialog.setTitle("Cannot finish trail");
                     View mView = getLayoutInflater().inflate(R.layout.dialog_end_trail_err, null);
@@ -123,7 +139,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         });
     }
 
-    public void setTrailRating() {
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public void setTrailRating(int numStars) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -133,10 +150,10 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 "GeoTrails", Context.MODE_PRIVATE);
         String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
         String username = sharedPref.getString("USER", "");
-
+        String usernameEncoded = Base64.getUrlEncoder().encodeToString(username.getBytes());
         headers.add("Authorization", retrievedToken);
 
-        TrailRating rating = new TrailRating(null, null, null, 0);
+        TrailRating rating = new TrailRating(-1L, trail.getId(), username, numStars);
 
         MyTaskParams params = new MyTaskParams("/rest/path/rating", HttpMethod.POST, "", rating, headers, Void.class);
 
@@ -171,15 +188,20 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         Double avgX = 0.0;
         Double avgY = 0.0;
         int ciclo = 0;
-        PolylineOptions polylineOptions = new PolylineOptions();
+        MarkerOptions last = null;
 
         for (Marker i : trail.getPoints()) {
-            mMap.addMarker(new MarkerOptions()
+            MarkerOptions marker = new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
                     .title(i.getTitle())
                     .snippet(i.getText())
-                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)));
-            polylineOptions.add(new LatLng(i.getPoint().lat, i.getPoint().lng));
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN));
+            mMap.addMarker(marker);
+            if (last != null) {
+                String url = getUrl(last.getPosition(), marker.getPosition(), "walking");
+                new FetchURL(this).execute(url, "walking");
+            }
+            last = marker;
 
             avgX += i.getPoint().lat;
             avgY += i.getPoint().lng;
@@ -188,11 +210,6 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
         startCoord = trail.getPoints().get(0).getPoint();
         endCoord = trail.getPoints().get(trail.getPoints().size() - 1).getPoint();
-
-        polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
-                .width(5f)
-                .clickable(true);
-        mMap.addPolyline(polylineOptions);
 
         BitmapDrawable bitmapdraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
         Bitmap b = bitmapdraw.getBitmap();
@@ -323,5 +340,32 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
             }
         }
         updateLocationUI();
+    }
+
+    private String getUrl(LatLng origin, LatLng dest, String directionMode) {
+        // Origin of route
+        String str_origin = "origin=" + origin.latitude + "," + origin.longitude;
+        // Destination of route
+        String str_dest = "destination=" + dest.latitude + "," + dest.longitude;
+        // Mode
+        String mode = "mode=" + directionMode;
+        // Building the parameters to the web service
+        String parameters = str_origin + "&" + str_dest + "&" + mode;
+        // Output format
+        String output = "json";
+        // Building the url to the web service
+        String url = "https://maps.googleapis.com/maps/api/directions/" + output + "?" + parameters + "&key=" + getResources().getText(R.string.map_key);
+        return url;
+    }
+
+    @Override
+    public void onTaskDone(Object... values) {
+        if (currentPolyline != null)
+            currentPolyline.remove();
+        PolylineOptions p = (PolylineOptions) values[0];
+        p.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
+                .width(5f)
+                .clickable(true);
+        currentPolyline = mMap.addPolyline(p);
     }
 }

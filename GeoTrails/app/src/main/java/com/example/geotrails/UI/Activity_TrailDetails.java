@@ -58,7 +58,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
     Location mLastKnownLocation;
-    Polyline currentPolyline;
+    PolylineOptions polylineOptions;
     boolean mLocationPermissionGranted = false;
 
 
@@ -160,9 +160,11 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         Double avgX = 0.0;
         Double avgY = 0.0;
         int ciclo = 0;
-        PolylineOptions polylineOptions = new PolylineOptions();
         MarkerOptions last = null;
-
+        polylineOptions = new PolylineOptions();
+        polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
+                .width(5f)
+                .clickable(true);
         for (Marker i : trail.getPoints()) {
             MarkerOptions marker = new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
@@ -170,7 +172,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                     .snippet(i.getText())
                     .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN));
             mMap.addMarker(marker);
-            // polylineOptions.add(new LatLng(i.getPoint().lat, i.getPoint().lng));
             if (last != null) {
                 String url = getUrl(last.getPosition(), marker.getPosition(), "walking");
                 new FetchURL(this).execute(url, "walking");
@@ -181,11 +182,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             avgY += i.getPoint().lng;
             ciclo++;
         }
-
-        //polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
-         //       .width(5f)
-          //      .clickable(true);
-        //mMap.addPolyline(polylineOptions);
 
         BitmapDrawable bitmapdraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
         Bitmap b = bitmapdraw.getBitmap();
@@ -218,19 +214,17 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         // Output format
         String output = "json";
         // Building the url to the web service
-        String url = "https://maps.googleapis.com/maps/api/directions/" + output + "?" + parameters + "&key=AIzaSyAVyJmQL7vRmXJl4UcJ4zyGqqfk8utSQrc";
+        String url = "https://maps.googleapis.com/maps/api/directions/" + output + "?" + parameters + "&key=" + getResources().getText(R.string.map_key);
         return url;
     }
 
     @Override
     public void onTaskDone(Object... values) {
-        if (currentPolyline != null)
-            currentPolyline.remove();
         PolylineOptions p = (PolylineOptions) values[0];
-        p.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
-                .width(5f)
-                .clickable(true);
-        currentPolyline = mMap.addPolyline(p);
+        for(int i = 0; i < p.getPoints().size(); i++)
+            polylineOptions.add(p.getPoints().get(i));
+        mMap.addPolyline(polylineOptions);
+        Log.d("test", "asd");
     }
 
     private void getLocationPermission() {
