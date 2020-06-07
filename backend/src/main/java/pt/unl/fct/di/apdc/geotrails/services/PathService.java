@@ -2,12 +2,15 @@ package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
 import static java.util.Optional.of;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.CONFIRM;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.missing;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.COMMENT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.PATH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RATING;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
@@ -32,11 +35,14 @@ import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependencyException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequiredException;
 import pt.unl.fct.di.apdc.geotrails.repositories.CommentRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.RatingRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
@@ -52,7 +58,7 @@ public class PathService {
 	private CommentRepository comments;
 
 	@Autowired
-	private UserService users;
+	private UserRepository users;
 
 	@Autowired
 	private RatingRepository ratings;
@@ -92,7 +98,7 @@ public class PathService {
 			log.info(got(PATH, id));
 			return path.get();
 		} else
-			throw new NotFoundException(notFound(PATH, id));
+			throw new FailedDependencyException(missing(PATH, id));
 	}
 
 	@Transactional
@@ -113,11 +119,25 @@ public class PathService {
 
 	// PATH COMMENTS
 
+	private UserDAO getUser(String username) {
+		Optional<UserDAO> user = users.findById(username);
+		if (user.isPresent()) {
+			log.info(got(USER, username));
+			UserDAO u = user.get();
+			if (!u.getConfirmed())
+				throw new LockedException(CONFIRM);
+			if (u.getBlocked())
+				throw new UpdateRequiredException(RESETPWD);
+			return u;
+		} else
+			throw new NotFoundException(notFound(USER, username));
+	}
+	
 	@Transactional
 	public Optional<CommentDAO> addComment(CommentDAO comment) {
 		users.existsById(comment.getOwner());
 		existsById(comment.getPath());
-		UserDAO u = users.getUser(comment.getOwner());
+		UserDAO u = getUser(comment.getOwner());
 		comments.save(comment);
 		u.setPhoto(u.getPhone());
 		log.info(created(COMMENT, comment.getId()));
@@ -129,7 +149,7 @@ public class PathService {
 		if (comment.isPresent()) {
 			log.info(got(COMMENT, id));
 			CommentDAO c = comment.get();
-			UserDAO u = users.getUser(c.getOwner());
+			UserDAO u = getUser(c.getOwner());
 			c.setProfilePic(u.getPhoto());
 			return c;
 		} else

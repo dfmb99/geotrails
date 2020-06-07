@@ -21,21 +21,19 @@ public class Backend {
 			return application.sources(Backend.class);
 		}
 	}
-	
+
 	/*@Component
 	class CMD implements CommandLineRunner {
-		
+
 		@Autowired
-		PathRepository repo;
+		UserRepository repo;
 
 		@Override
 		public void run(String... args) throws Exception {
-			List<PathDAO> users = Lists.newArrayList(repo.findAll());
-			for(PathDAO u : users)
-				u.setTopics(Arrays.asList("ola", "adeus"));
-			repo.saveAll(users);
-			System.exit(0);
-		}	
-		
+			repo.save(new UserDAO("Gonçalo Condeço", "goncalo.acondeco@gmail.com", "Gonçalo Condeço", null, null,
+					DigestUtils.sha512Hex("1234"), null, null, null, null, null, Long.toString(System.currentTimeMillis()),
+					Long.toString(System.currentTimeMillis()), null, 4, new HashSet<>(), new HashSet<>(), true, false));
+		}
+
 	}*/
 }

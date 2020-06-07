@@ -17,6 +17,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.OS;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.PATH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
@@ -63,6 +64,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequiredException;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
@@ -83,11 +85,13 @@ public class UserService {
 	private PathFollowRepository follow;
 
 	@Autowired
-	private PathService paths;
+	private PathRepository paths;
 
 	@Transactional
 	public Optional<Void> register(UserDAO user, HttpServletRequest request) {
-		doRegisterCheck(request, user.getUsername(), user.getEmail());
+		doRegisterCheck(request);
+		if(repository.existsById(user.getUsername()) || repository.existsByEmail(user.getEmail()))
+			throw new ConflictException("");
 		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), request.getHeader(LANG));
 		repository.save(user);
 		log.info(created(USER, user.getUsername()));
@@ -102,7 +106,8 @@ public class UserService {
 		String type = data.get("type");
 		String id = data.get("id");
 		String photo = data.get("photo");
-		doRegisterCheck(request, name, email);
+		doRegisterCheck(request);
+		log.info("with");
 		Optional<UserDAO> user = null;
 		if (type.equals("google"))
 			user = repository.findByGoogle(id);
@@ -139,6 +144,7 @@ public class UserService {
 		UserDAO me = getUser(credentials.getUsername());
 		if (!me.getHashedPassword().equals(DigestUtils.sha512Hex(credentials.getPassword())))
 			throw new ForbiddenException(WRONG_PWD);
+		log.info("normal");
 		String uuid = UUID.randomUUID().toString();
 		String token = buildToken(me, uuid, request);
 		me.addUUID(uuid);
@@ -297,9 +303,18 @@ public class UserService {
 
 	/**/
 	
+	private PathDAO getPath(Long id) {
+		Optional<PathDAO> path = paths.findById(id);
+		if (path.isPresent()) {
+			log.info(got(PATH, id));
+			return path.get();
+		} else
+			throw new FailedDependencyException(missing(PATH, id));
+	}
+	
 	@Transactional
 	public Optional<Void> followPath(String username, Long path) {
-		PathDAO p = paths.getPath(path);
+		PathDAO p = getPath(path);
 		existsById(username);
 		if (follow.findByUsernameAndPath(username, path).isPresent())
 			throw new ConflictException("");
@@ -338,7 +353,7 @@ public class UserService {
 		return null;
 	}
 
-	private void doRegisterCheck(HttpServletRequest request, String name, String email) {
+	private void doRegisterCheck(HttpServletRequest request) {
 		if (request.getHeader(OS) == null)
 			throw new NotAcceptableException(noHeader(OS));
 		if (request.getHeader(LANG) == null)
