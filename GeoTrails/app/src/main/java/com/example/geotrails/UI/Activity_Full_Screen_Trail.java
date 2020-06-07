@@ -1,11 +1,16 @@
 package com.example.geotrails.UI;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.location.Location;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -34,23 +39,28 @@ import com.google.gson.Gson;
 public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnMapReadyCallback {
 
     private static final int DEFAULT_ZOOM = 10;
+    private static final int ZOOM_IN = 15;
+    private static final int MAX_DISTANCE = 200;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
+    AlertDialog.Builder dialog;
 
     Trail trail;
     Gson g;
 
     Location mLastKnownLocation;
     boolean mLocationPermissionGranted = false;
+    com.example.geotrails.Utils.LatLng endCoord = null;
+    com.example.geotrails.Utils.LatLng startCoord = null;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.trail);
         this.g = new Gson();
-
+        dialog = new AlertDialog.Builder(this);
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
         if (getIntent().hasExtra("trail"))
@@ -63,10 +73,11 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
     @Override
     public void onMapReady(GoogleMap googleMap) {
-
+        // Do other setup activities here too, as described elsewhere in this tutorial.
         this.mMap = googleMap;
-
-        getDeviceLocation();
+        // Turn on the My Location layer and the related control on the map.
+        updateLocationUI();
+        // Get the current location of the device and set the position of the map.
         getDeviceLocation();
 
         Double avgX = 0.0;
@@ -86,6 +97,9 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
             avgY += i.getPoint().lng;
             ciclo++;
         }
+
+        startCoord = trail.getPoints().get(0).getPoint();
+        endCoord = trail.getPoints().get(trail.getPoints().size()-1).getPoint();
 
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
@@ -130,6 +144,37 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                             double mLastLatitude = mLastKnownLocation.getLatitude();
                             double mLastLongitude = mLastKnownLocation.getLongitude();
                             LatLng coords = new LatLng(mLastLatitude, mLastLongitude);
+                            float[] distanceToEnd = new float[1];
+                            float[] distanceToStart = new float[1];
+                            TextView distance = findViewById(R.id.distanceEnd);
+                            Location.distanceBetween(
+                                    mLastLatitude,
+                                    mLastLongitude,
+                                    startCoord.lat,
+                                    startCoord.lng,
+                                    distanceToStart);
+                            Location.distanceBetween(
+                                    mLastLatitude,
+                                    mLastLongitude,
+                                    endCoord.lat,
+                                    endCoord.lng,
+                                    distanceToEnd);
+                            distance.setText(String.format("%.1f km", distanceToEnd[0] / 1000));
+                            if(distanceToStart[0] > MAX_DISTANCE)
+                            {
+                                dialog.setTitle("Cannot start trail");
+                                View mView = getLayoutInflater().inflate(R.layout.trail_start_dialog, null);
+                                dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface dialog, int which) {
+                                        Intent myIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_MainPage.class);
+                                        startActivityForResult(myIntent, 0);
+                                    }
+                                });
+                                dialog.setView(mView);
+                                dialog.show();
+                            }
+                            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(coords, ZOOM_IN));
                         } else
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);
                     }

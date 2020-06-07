@@ -1,6 +1,8 @@
 package com.example.geotrails.UI;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -91,13 +93,12 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         ImageView startButton = findViewById(R.id.startButton);
         startButton.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
+            public void onClick(View view) {
                 Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_Full_Screen_Trail.class);
                 myIntent.putExtra("trail", g.toJson(trail));
                 startActivityForResult(myIntent, 0);
             }
         });
-
     }
 
     @Override
@@ -173,11 +174,10 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             avgY += i.getPoint().lng;
             ciclo++;
         }
-        MarkerOptions place1 = new MarkerOptions().position(new LatLng(27.658143, 85.3199503)).title("Location 1");
-        MarkerOptions place2 = new MarkerOptions().position(new LatLng(37.667491, 95.3208583)).title("Location 2");
-        String url = getUrl(place1.getPosition(), place2.getPosition(), "driving");
-        Toast.makeText(this, url, Toast.LENGTH_SHORT).show();
-        new FetchURL(this).execute(url, "driving");
+       // MarkerOptions place1 = new MarkerOptions().position(new LatLng(27.658143, 85.3199503)).title("Location 1");
+        //MarkerOptions place2 = new MarkerOptions().position(new LatLng(37.667491, 95.3208583)).title("Location 2");
+        //String url = getUrl(place1.getPosition(), place2.getPosition(), "driving");
+        //new FetchURL(this).execute(url, "driving");
 
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
@@ -203,6 +203,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     }
 
     private String getUrl(LatLng origin, LatLng dest, String directionMode) {
+
         // Origin of route
         String str_origin = "origin=" + origin.latitude + "," + origin.longitude;
         // Destination of route
