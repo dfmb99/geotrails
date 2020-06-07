@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
@@ -43,9 +44,10 @@ public class UserController extends AbstractController {
 	public ResponseEntity<Void> register(@RequestBody UserDTO user, HttpServletRequest request) {
 		return asResponse(service.register(UserDAO.newInstance(user), request));
 	}
-	
+
 	@PostMapping("/with")
-	public ResponseEntity<String> registerWith(@RequestBody Map<String, String> data, HttpServletRequest request, HttpServletResponse response) {
+	public ResponseEntity<String> registerWith(@RequestBody Map<String, String> data, HttpServletRequest request,
+			HttpServletResponse response) {
 		return asResponse(service.with(data, request, response));
 	}
 
@@ -54,7 +56,7 @@ public class UserController extends AbstractController {
 			HttpServletResponse response) {
 		return asResponse(service.login(credentials, request, response));
 	}
-	
+
 	@DeleteMapping
 	public ResponseEntity<Void> logout(HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -101,7 +103,7 @@ public class UserController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(UserDTO.newInstance(service.updateEmail(change, request).get()));
 	}
-	
+
 	@PutMapping("/email/{username}")
 	public ResponseEntity<Void> resetEmail(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
@@ -141,9 +143,31 @@ public class UserController extends AbstractController {
 		return asResponse(service.profilePic(decode(username), file).get());
 	}
 
+	@PutMapping("/follow/{username}/{path}")
+	public ResponseEntity<Void> followPath(@PathVariable String username, @PathVariable Long path,
+			HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.followPath(decode(username), path));
+	}
+
+	@DeleteMapping("/follow/{username}/{path}")
+	public ResponseEntity<Void> unfollowPath(@PathVariable String username, @PathVariable Long path,
+			HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.unfollowPath(decode(username), path));
+	}
+
+	@GetMapping("/follow/{username}")
+	public ResponseEntity<Page<PathFollowerDAO>> followed(@PathVariable String username,
+			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
+			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(service.followed(username, page, size).get());
+	}
+
 	@GetMapping("/all")
 	public ResponseEntity<Page<UserDTO>> find(@RequestParam(defaultValue = "username") String by,
-			@RequestParam(defaultValue = "") String value, Integer page,
+			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "username") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);

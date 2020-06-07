@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
@@ -57,6 +58,13 @@ public class PathController extends AbstractController {
 		return asResponse(PathDTO.newInstance(service.getPath(id)));
 	}
 
+	@PutMapping
+	public ResponseEntity<PathDAO> editPath(@RequestBody PathDTO path, HttpServletRequest request,
+			HttpServletResponse response){
+		validate(request, response, END_USER);
+		return asResponse(service.editPath(path));
+	}
+	
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> deletePath(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
@@ -99,9 +107,16 @@ public class PathController extends AbstractController {
 		return asResponse(service.deleteRating(id));
 	}
 
+	@GetMapping("/followers/{path}")
+	public ResponseEntity<Page<PathFollowerDAO>> followers(Long path, Integer page, Integer size,
+			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(service.followers(path, page, size).get());
+	}
+	
 	@GetMapping("/all")
 	public ResponseEntity<Page<PathDTO>> findPaths(@RequestParam(defaultValue = "id") String by,
-			@RequestParam(defaultValue = "") String value, Integer page,
+			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
@@ -110,7 +125,7 @@ public class PathController extends AbstractController {
 	
 	@GetMapping("/comment/all")
 	public ResponseEntity<Page<CommentDTO>> findComments(@RequestParam(defaultValue = "id") String by,
-			@RequestParam(defaultValue = "") String value, Integer page,
+			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
@@ -119,7 +134,7 @@ public class PathController extends AbstractController {
 	
 	@GetMapping("/ratings/all")
 	public ResponseEntity<Page<RatingDTO>> findRatings(@RequestParam(defaultValue = "id") String by,
-			@RequestParam(defaultValue = "") String value, Integer page,
+			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);

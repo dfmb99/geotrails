@@ -21,8 +21,6 @@ import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
-import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
-import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @RestController
 @RequestMapping(Constants.Rest.SYSTEM)
@@ -61,6 +59,6 @@ public class SystemController extends AbstractController {
 	
 	@GetMapping("/try")
 	public void trystuff() {
-		Utils.simplePdfResult(true);
+		
 	}
 }

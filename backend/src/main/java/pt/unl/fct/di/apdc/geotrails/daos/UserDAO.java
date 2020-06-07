@@ -36,6 +36,8 @@ public class UserDAO implements DAO {
 
 	private Set<String> uuids;
 	
+	private Set<Long> favPaths;
+	
 	@Unindexed
 	private Boolean confirmed, blocked;
 	
@@ -56,6 +58,7 @@ public class UserDAO implements DAO {
 		this.photo = null;
 		this.confirmed = false;
 		this.blocked = false;
+		this.favPaths = new HashSet<>();
 	}
 	
 	public static UserDAO newInstance(UserDTO dto) {
@@ -102,6 +105,14 @@ public class UserDAO implements DAO {
 		return uuids.remove(uuid);
 	}
 
+	public boolean addPath(Long path) {
+		return favPaths.add(path);
+	}
+	
+	public boolean rmvPath(Long path) {
+		return favPaths.remove(path);
+	}
+	
 	public void merge(UserDTO update) {
 		String param = update.getName();
 		if(param != null)

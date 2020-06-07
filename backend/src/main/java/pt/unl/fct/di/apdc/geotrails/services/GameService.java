@@ -45,33 +45,9 @@ public class GameService {
 
 	@Autowired
 	private GameRepository games;
-	
+
 	@Autowired
 	private GameResultRepository results;
-
-	@Transactional
-	public Optional<Void> addQuestion(QuestionDTO question) {
-		QuestionDAO dao = QuestionDAO.newInstance(question, allocateRandom(question.getDiff()));
-		questions.save(dao);
-		log.info(created(QUESTION, question.getQuestion()));
-		return empty();
-	}
-
-	public Optional<QuestionDAO> getQuestion(Long id) {
-		Optional<QuestionDAO> q = questions.findById(id);
-		if (!q.isPresent())
-			throw new NotFoundException(notFound(QUESTION, id));
-		log.info(got(QUESTION, id));
-		return q;
-	}
-
-	@Transactional
-	public Optional<Void> delete(Long id) {
-		Optional<QuestionDAO> q = getQuestion(id);
-		questions.delete(q.get());
-		log.info(deleted(QUESTION, id));
-		return empty();
-	}
 
 	@Transactional
 	public Optional<Void> createGame(GameDAO game) {
@@ -85,7 +61,7 @@ public class GameService {
 	public Optional<GameDAO> getGame(Long id) {
 		Optional<GameDAO> game = games.findById(id);
 		GameDAO g = game.get();
-		if(g.getGen().equals("diff"))
+		if (g.getGen().equals("diff"))
 			g = withQuestions(g);
 		if (!game.isPresent())
 			throw new NotFoundException(notFound(GAME, id));
@@ -100,44 +76,41 @@ public class GameService {
 		log.info(deleted(GAME, id));
 		return empty();
 	}
-
 	
 	@Transactional
-	public Optional<Void> addResult(GameResultsDAO result) {
-		if(results.existsByOwnerAndGame(result.getOwner(), result.getGame())) 
-			throw new ConflictException(alreadyExists(RESULT, "game + owner", result.getGame()));
-		results.save(result);
-		log.info(created(RESULT, result.getId()));
+	public Optional<Void> addQuestion(QuestionDTO question) {
+		QuestionDAO dao = QuestionDAO.newInstance(question, allocateRandom(question.getDiff()));
+		questions.save(dao);
+		log.info(created(QUESTION, question.getQuestion()));
 		return empty();
 	}
-		
-	@Async
-	public Future<Page<QuestionDAO>> findQuestions(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.questionPage(page, by, size, order);
-		switch (by) {
-		case "id":
-			return new AsyncResult<Page<QuestionDAO>>(questions.findAll(pageable));
-		case "diff":
-			return new AsyncResult<Page<QuestionDAO>>(questions.findByDiff(Integer.parseInt(value), pageable));
-		case "random":
-			return new AsyncResult<Page<QuestionDAO>>(questions.findByRandom(Integer.parseInt(value), pageable));
-		}
-		return null;
+	
+	public Optional<QuestionDAO> getQuestion(Long id) {
+		Optional<QuestionDAO> q = questions.findById(id);
+		if (!q.isPresent())
+			throw new NotFoundException(notFound(QUESTION, id));
+		log.info(got(QUESTION, id));
+		return q;
+	}
+
+	@Transactional
+	public Optional<Void> deleteQuestion(Long id) {
+		Optional<QuestionDAO> q = getQuestion(id);
+		questions.delete(q.get());
+		log.info(deleted(QUESTION, id));
+		return empty();
 	}
 	
-	@Async
-	public Future<Page<GameDAO>> findGames(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.gamesPage(page, by, size, order);
-		switch(by) {
-		case "id": 
-			return new AsyncResult<Page<GameDAO>>(games.findAll(pageable));
-		case "owner":
-			return new AsyncResult<Page<GameDAO>>(games.findByOwner(value, pageable));
-		case "name":
-			return new AsyncResult<Page<GameDAO>>(games.findByName(value, pageable));
-		}
-		return null;
+	
+	
+	
+	public Optional<Void> addResult(GameResultsDAO result) {
+		
+		return empty();
 	}
+	
+	
+	
 
 	private GameDAO withQuestions(GameDAO game) {
 		int number = (int) Math.ceil(game.getQuestions() / 4.0);
@@ -164,19 +137,19 @@ public class GameService {
 
 	private static List<Long> getRandoms(int ceil, int floor, int quantity) {
 		List<Long> list = new ArrayList<>(quantity);
-		for (int i = 0; i < quantity; i++)
-			list.add((long) getRandom(ceil, floor));
+		Random r = new Random();
+		for (int i = 0; i < quantity; i++) {
+			long j = r.nextInt((ceil - floor) + 1) + floor;
+			if (list.contains((long) j))
+				list.add((long) j);
+		}
 		return list;
-	}
-
-	private static int getRandom(int ceil, int floor) {
-		return new Random().nextInt((ceil - floor) + 1) + floor;
 	}
 
 	/**
 	 * 0 - 500 000 000 
 	 * 500 000 000 - 1 000 000 000 
-	 * 1 000 000 000 - 1 500 000 000
+	 * 1 000 000 000 - 1 500 000 000 
 	 * 1 500 000 000 - 2 000 000 000
 	 */
 	private int allocateRandom(int diff) {

@@ -7,7 +7,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.missing;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.COMMENT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.PATH;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RATING;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
@@ -27,16 +26,17 @@ import org.springframework.web.multipart.MultipartFile;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependencyException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.repositories.CommentRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.RatingRepository;
-import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
@@ -47,23 +47,27 @@ public class PathService {
 
 	@Autowired
 	private PathRepository paths;
-	
+
 	@Autowired
 	private CommentRepository comments;
 
 	@Autowired
-	private UserRepository users;
-	
+	private UserService users;
+
 	@Autowired
 	private RatingRepository ratings;
 
+	@Autowired
+	private PathFollowRepository follow;
+
 	// PATHS
-	
+
 	@Transactional
 	public Optional<PathDAO> addPath(PathDAO path) {
 		if (paths.existsByTitleAndOwner(path.getTitle(), path.getOwner()))
-			throw new ConflictException(alreadyExists(PATH, "title and owner", path.getTitle() + " " + path.getOwner()));
-		existsOrThrow(path.getOwner());
+			throw new ConflictException(
+					alreadyExists(PATH, "title and owner", path.getTitle() + " " + path.getOwner()));
+		users.existsById(path.getOwner());
 		paths.save(path);
 		log.info(created(PATH, path.getTitle()));
 		return of(path);
@@ -75,8 +79,8 @@ public class PathService {
 		List<String> urls = new ArrayList<>(files.length);
 		log.info(files.length + "");
 		for (MultipartFile file : files)
-			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS, Long.toString(id),
-					file));
+			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS,
+					Long.toString(id), file));
 		path.setPhotos(urls);
 		paths.save(path);
 		return empty();
@@ -92,20 +96,28 @@ public class PathService {
 	}
 
 	@Transactional
+	public Optional<PathDAO> editPath(PathDTO path) {
+		PathDAO p = getPath(path.getId());
+		p.merge(path);
+		paths.save(p);
+		return of(p);
+	}
+
+	@Transactional
 	public Optional<Void> deletePath(Long id) {
 		PathDAO path = getPath(id);
 		paths.delete(path);
 		log.info(deleted(PATH, id));
 		return empty();
 	}
-	
+
 	// PATH COMMENTS
-	
+
 	@Transactional
 	public Optional<CommentDAO> addComment(CommentDAO comment) {
-		existsOrThrow(comment.getOwner());
-		existsOrThrow(comment.getPath());
-		UserDAO u = users.findById(comment.getOwner()).get();
+		users.existsById(comment.getOwner());
+		existsById(comment.getPath());
+		UserDAO u = users.getUser(comment.getOwner());
 		comments.save(comment);
 		u.setPhoto(u.getPhone());
 		log.info(created(COMMENT, comment.getId()));
@@ -117,10 +129,8 @@ public class PathService {
 		if (comment.isPresent()) {
 			log.info(got(COMMENT, id));
 			CommentDAO c = comment.get();
-			Optional<UserDAO> u = users.findById(c.getOwner());
-			if(!u.isPresent())
-				throw new InternalServerException("");
-			c.setProfilePic(u.get().getPhoto());
+			UserDAO u = users.getUser(c.getOwner());
+			c.setProfilePic(u.getPhoto());
 			return c;
 		} else
 			throw new NotFoundException(notFound(COMMENT, id));
@@ -133,13 +143,13 @@ public class PathService {
 		log.info(deleted(COMMENT, id));
 		return empty();
 	}
-	
+
 	// PATH RATINGS
-	
+
 	@Transactional
 	public Optional<Void> addRating(RatingDAO rating) {
-		existsOrThrow(rating.getPath());
-		existsOrThrow(rating.getOwner());
+		existsById(rating.getPath());
+		users.existsById(rating.getOwner());
 		PathDAO path = getPath(rating.getPath());
 		int count = ratings.countByPath(rating.getPath());
 		path.setRating((path.getRating() * count + rating.getRating()) / count + 1);
@@ -148,11 +158,11 @@ public class PathService {
 		log.info(created(RATING, rating.getId()));
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<Void> deleteRating(Long id) {
 		Optional<RatingDAO> rating = ratings.findById(id);
-		if (!rating.isPresent()) 
+		if (!rating.isPresent())
 			throw new NotFoundException(notFound(RATING, id));
 		RatingDAO rat = rating.get();
 		PathDAO path = getPath(rat.getPath());
@@ -163,9 +173,15 @@ public class PathService {
 		log.info(deleted(RATING, id));
 		return empty();
 	}
-	
+
 	// BULK
-	
+
+	@Async
+	public Future<Page<PathFollowerDAO>> followers(Long path, Integer page, Integer size) {
+		return new AsyncResult<Page<PathFollowerDAO>>(
+				follow.findByPath(path, Utils.followsPage(page, "path", size, "username")));
+	}
+
 	@Async
 	public Future<Page<PathDAO>> findPaths(String by, String value, Integer page, Integer size, String order) {
 		Pageable pageable = Utils.pathsPage(by, page, size, order);
@@ -183,7 +199,7 @@ public class PathService {
 		}
 		return null;
 	}
-	
+
 	@Async
 	public Future<Page<CommentDAO>> findComments(String by, String value, Integer page, Integer size, String order) {
 		Pageable pageable = Utils.commentsPage(by, page, size, order);
@@ -199,7 +215,7 @@ public class PathService {
 		}
 		return null;
 	}
-	
+
 	@Async
 	public Future<Page<RatingDAO>> findRatings(String by, String value, Integer page, Integer size, String order) {
 		Pageable pageable = Utils.ratingsPage(page, by, size, order);
@@ -214,13 +230,8 @@ public class PathService {
 		return null;
 	}
 
-	private void existsOrThrow(String owner) {
-		if (!users.existsById(owner))
-			throw new FailedDependencyException(missing(USER, owner));
-	}
-
-	private void existsOrThrow(Long path) {
-		if(!paths.existsById(path))
+	void existsById(Long path) {
+		if (!paths.existsById(path))
 			throw new FailedDependencyException(missing(PATH, path));
 	}
 }

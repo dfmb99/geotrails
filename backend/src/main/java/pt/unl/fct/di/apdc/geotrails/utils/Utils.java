@@ -32,7 +32,6 @@ import java.util.List;
 import java.util.function.Function;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -42,7 +41,6 @@ import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
-import be.quodlibet.boxable.VerticalAlignment;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -82,7 +80,8 @@ public class Utils {
 	private static final List<String> questions = Arrays.asList("id", "diff", "random");
 	private static final List<String> games = Arrays.asList("id", "owner", "name");
 	private static final List<String> ratings = Arrays.asList("id", "owner", "path");
-
+	private static final List<String> follow = Arrays.asList("title", "username", "path");
+	
 	/**
 	 * Base64 stuff
 	 */
@@ -238,6 +237,10 @@ public class Utils {
 		return verifyPage(ratings, by, page, size, order);
 	}
 
+	public static Pageable followsPage(Integer page, String by, Integer size, String order) {
+		return verifyPage(follow, by, page, size, order);
+	}
+	
 	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order) {
 		if (!collection.contains(by))
 			throw new BadRequestException(String.format("Can only find by %s", collection.toString()));
@@ -299,6 +302,7 @@ public class Utils {
 				.withText().withTitle("This report was auto generated.").withFont(TIMES_ROMAN, 16)
 				.withColor(BLACK).withAlign(Align.CENTER).create().newPage();
 			}
+			
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

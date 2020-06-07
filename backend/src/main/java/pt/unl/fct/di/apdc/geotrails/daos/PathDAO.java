@@ -82,4 +82,22 @@ public class PathDAO implements DAO {
 		evaluate(description);
 		evaluate(title);
 	}
+
+	public void merge(PathDTO path) {
+		String param = path.getTitle();
+		if(param != null)
+			setTitle(evaluate(param));
+		param = path.getDescription();
+		if(param != null)
+			setDescription(evaluate(param));
+		Double d = path.getEuclidean();
+		if(d != null)
+			setEuclidean(d);
+		d = path.getRating();
+		if(d != null)
+			setRating(d);
+		Integer diff = path.getDiff();
+		if(diff != null)
+			setDiff(diff);
+	}
 }

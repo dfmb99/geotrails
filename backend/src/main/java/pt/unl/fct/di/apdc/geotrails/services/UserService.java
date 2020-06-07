@@ -8,6 +8,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.WRONG_PWD;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.missing;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
@@ -44,12 +45,16 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PasswordChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependencyException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
@@ -57,6 +62,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequiredException;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
@@ -72,6 +78,12 @@ public class UserService {
 
 	@Autowired
 	private LogRepository logs;
+
+	@Autowired
+	private PathFollowRepository follow;
+
+	@Autowired
+	private PathService paths;
 
 	@Transactional
 	public Optional<Void> register(UserDAO user, HttpServletRequest request) {
@@ -92,22 +104,22 @@ public class UserService {
 		String photo = data.get("photo");
 		doRegisterCheck(request, name, email);
 		Optional<UserDAO> user = null;
-		if(type.equals("google"))
+		if (type.equals("google"))
 			user = repository.findByGoogle(id);
 		else
 			user = repository.findByFacebook(id);
-		if (!user.isPresent()) 
+		if (!user.isPresent())
 			user = repository.findByEmail(email);
 		UserDAO me = null;
 		if (!user.isPresent())
 			me = UserDAO.newInstance(username, name, email, photo, type, id);
 		else
 			me = user.get();
-		if(type.equals("google"))
+		if (type.equals("google"))
 			me.setGoogle(id);
 		else
 			me.setFacebook(id);
-		if(me.getPhoto() == null)
+		if (me.getPhoto() == null)
 			me.setPhoto(photo);
 		String uuid = UUID.randomUUID().toString();
 		me.addUUID(uuid);
@@ -115,10 +127,11 @@ public class UserService {
 		handleHeaders("Bearer: " + token, response);
 		repository.save(me);
 		return me.getPhoto() == null ? empty() : of(me.getPhoto());
-	}	
-	
+	}
+
 	@Transactional
-	public Optional<String> login(CredentialsDTO credentials, HttpServletRequest request, HttpServletResponse response) {
+	public Optional<String> login(CredentialsDTO credentials, HttpServletRequest request,
+			HttpServletResponse response) {
 		if (credentials == null || credentials.getPassword() == null || credentials.getUsername() == null)
 			throw new BadRequestException(BAD_REQUEST);
 		if (request.getHeader(OS) == null)
@@ -217,7 +230,7 @@ public class UserService {
 		repository.save(user);
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<UserDAO> updateEmail(EmailChangeDTO change, HttpServletRequest request) {
 		UserDAO user = doGet(change.getUsername()).get();
@@ -264,8 +277,11 @@ public class UserService {
 		return empty();
 	}
 
+	@Transactional
 	public Optional<Void> deletePic(String username) {
-		getUser(username);
+		UserDAO user = getUser(username);
+		user.setPhoto(null);
+		repository.save(user);
 		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS, null);
 		return empty();
 	}
@@ -278,6 +294,35 @@ public class UserService {
 		repository.save(user);
 		return of(url);
 	}
+
+	/**/
+	
+	@Transactional
+	public Optional<Void> followPath(String username, Long path) {
+		PathDAO p = paths.getPath(path);
+		existsById(username);
+		if (follow.findByUsernameAndPath(username, path).isPresent())
+			throw new ConflictException("");
+		follow.save(PathFollowerDAO.newInstance(path, username, p.getTitle()));
+		return empty();
+	}
+
+	@Transactional
+	public Optional<Void> unfollowPath(String username, Long path) {
+		Optional<PathFollowerDAO> opt = follow.findByUsernameAndPath(username, path);
+		if (!opt.isPresent())
+			throw new NotFoundException("");
+		follow.delete(opt.get());
+		return empty();
+	}
+
+	@Async
+	public Future<Page<PathFollowerDAO>> followed(String username, Integer page, Integer size) {
+		return new AsyncResult<Page<PathFollowerDAO>>(
+				follow.findByUsername(username, Utils.followsPage(page, "username", size, "title")));
+	}
+	
+	/**/
 
 	@Async
 	public Future<Page<UserDAO>> find(String by, String value, Integer page, Integer size, String order) {
@@ -302,5 +347,10 @@ public class UserService {
 
 	private Optional<UserDAO> doGet(String username) {
 		return repository.findById(username);
+	}
+
+	void existsById(String owner) {
+		if (!repository.existsById(owner))
+			throw new FailedDependencyException(missing(USER, owner));
 	}
 }
