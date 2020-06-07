@@ -68,7 +68,6 @@ const AddPath: FC<IProps> = (props) => {
     const [forecast, setForecast] = useState<any>([])
     const [forecastIcon, setForecastIcon] = useState<any>([])
     const [openWeather, setOpenWeather] = useState<boolean>(false)
-
     const [editPath,setEditPath] = useState<boolean>(false)
     const [danger, setDanger] = useState<boolean>(false);
 
@@ -123,14 +122,11 @@ const AddPath: FC<IProps> = (props) => {
 
     const handleMarker = (index: number) => {
         if (id === undefined) {
-
-            path.points.splice(index, 1);
-            setPath({...path, points: path.points})
+            setPath({...path, points:  path.points.splice(index, 1)})
             getDistance()
         }
-
-
     }
+
     const handleDangerMarker = (index: number) => {
         if (id === undefined) {
             path.riskZones.splice(index, 1);

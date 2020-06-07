@@ -84,11 +84,9 @@ const Map : FC<IProps> = (props) => {
 
     const clicked=(index:number)=>{
         setOpen({i:index, open:true})
-        console.log("click")
     }
     const dangerClicked=(index:number)=>{
         setOpenDanger({i:index, openDanger:true})
-        console.log("click")
     }
 
     const addInfo=()=>{
