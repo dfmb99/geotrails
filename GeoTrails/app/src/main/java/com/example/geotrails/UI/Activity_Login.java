@@ -95,7 +95,6 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 .build();
 
         callbackManager = CallbackManager.Factory.create();
-
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
         eventListeners();

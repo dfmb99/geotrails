@@ -1,27 +1,39 @@
 package com.example.geotrails.UI;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.location.Location;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Marker;
 import com.example.geotrails.Utils.Trail;
+import com.example.geotrails.Utils.TrailComment;
+import com.example.geotrails.Utils.TrailRating;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdateFactory;
@@ -35,6 +47,15 @@ import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.util.Collections;
 
 public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnMapReadyCallback {
 
@@ -69,7 +90,74 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView2);
         mapFragment.getMapAsync(this);
 
+        eventListeners();
     }
+
+    private void eventListeners() {
+        ImageView finishFlag = findViewById(R.id.imageView8);
+        finishFlag.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                double mLastLatitude = mLastKnownLocation.getLatitude();
+                double mLastLongitude = mLastKnownLocation.getLongitude();
+                float[] distanceToEnd = new float[1];
+                Location.distanceBetween(
+                        mLastLatitude,
+                        mLastLongitude,
+                        endCoord.lat,
+                        endCoord.lng,
+                        distanceToEnd);
+                if (distanceToEnd[0] <= MAX_DISTANCE) {
+                    //finish trail set ranking
+                    setTrailRating();
+                } else {
+                    dialog.setTitle("Cannot finish trail");
+                    View mView = getLayoutInflater().inflate(R.layout.dialog_end_trail_err, null);
+                    dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) { }
+                    });
+                    dialog.setView(mView);
+                    dialog.show();
+                }
+            }
+        });
+    }
+
+    public void setTrailRating() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+
+        SharedPreferences sharedPref = this.getSharedPreferences(
+                "GeoTrails", Context.MODE_PRIVATE);
+        String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
+        String username = sharedPref.getString("USER", "");
+
+        headers.add("Authorization", retrievedToken);
+
+        TrailRating rating = new TrailRating(null, null, null, 0);
+
+        MyTaskParams params = new MyTaskParams("/rest/path/rating", HttpMethod.POST, "", rating, headers, Void.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+                Toast.makeText(this, "Trail rating added with success!", Toast.LENGTH_SHORT).show();
+                Intent myIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_MainPage.class);
+                startActivityForResult(myIntent, 0);
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                if (!obj.isJsonNull())
+                    Toast.makeText(this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+            System.exit(1);
+        }
+    }
+
 
     @Override
     public void onMapReady(GoogleMap googleMap) {
@@ -99,7 +187,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         }
 
         startCoord = trail.getPoints().get(0).getPoint();
-        endCoord = trail.getPoints().get(trail.getPoints().size()-1).getPoint();
+        endCoord = trail.getPoints().get(trail.getPoints().size() - 1).getPoint();
 
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
@@ -160,10 +248,9 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                     endCoord.lng,
                                     distanceToEnd);
                             distance.setText(String.format("%.1f km", distanceToEnd[0] / 1000));
-                            if(distanceToStart[0] > MAX_DISTANCE)
-                            {
+                            if (distanceToStart[0] > MAX_DISTANCE) {
                                 dialog.setTitle("Cannot start trail");
-                                View mView = getLayoutInflater().inflate(R.layout.trail_start_dialog, null);
+                                View mView = getLayoutInflater().inflate(R.layout.dialog_start_trail_err, null);
                                 dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
