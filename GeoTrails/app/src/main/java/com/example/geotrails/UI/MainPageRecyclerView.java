@@ -21,6 +21,9 @@ import java.util.List;
 
 public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerView.MyViewHolder> {
 
+    private static final String DOWNLOAD_APP = "Vem conhecer este trail fantástico que encontrei na nova app GeoTrails! " +
+            "Chama-se %s.\nDescarrega já a app em https://geotrails.oa.r.appspot.com";
+
     Trail[] trails;
     Context context;
     Gson g;
@@ -73,10 +76,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
             public void onClick(View v) {
                 Intent myIntent = new Intent(Intent.ACTION_SEND);
                 myIntent.setType("text/plain");
-                String shareBody =
-                        "Vem conhecer este trail fantástico que encontrei na nova app GeoTrails! Chama-se "
-                                + trails[position].getTitle() + "\n"
-                        + "Descarrega já a app em https://geotrails.oa.r.appspot.com";
+                String shareBody = String.format(DOWNLOAD_APP, trails[position].getTitle());
                 myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
                 v.getContext().startActivity(myIntent);
             }
