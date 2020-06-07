@@ -62,13 +62,15 @@
                 android:id="@+id/main_view"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
+                android:layout_marginTop="4dp"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_baseline_not_interested_24" />
 
             <ImageView
-                android:id="@+id/imageView"
+                android:id="@+id/sharebutton"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginTop="5dp"

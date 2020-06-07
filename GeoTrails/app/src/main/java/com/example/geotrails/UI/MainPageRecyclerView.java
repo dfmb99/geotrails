@@ -67,6 +67,20 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
                 context.startActivity(intent);
             }
         });
+
+        holder.shareButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent myIntent = new Intent(Intent.ACTION_SEND);
+                myIntent.setType("text/plain");
+                String shareBody =
+                        "Vem conhecer este trail fantástico que encontrei na nova app GeoTrails! Chama-se "
+                                + trails[position].getTitle() + "\n"
+                        + "Descarrega já a app em https://geotrails.oa.r.appspot.com";
+                myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
+                v.getContext().startActivity(myIntent);
+            }
+        });
     }
 
     @Override
@@ -77,7 +91,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
         TextView title, desc, owner;
-        ImageView img;
+        ImageView img, shareButton;
         ConstraintLayout mainlayout;
 
         public MyViewHolder(@NonNull View itemView) {
@@ -86,6 +100,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
             owner = itemView.findViewById(R.id.main_owner);
             desc = itemView.findViewById(R.id.main_description);
             img = itemView.findViewById(R.id.main_view);
+            shareButton = itemView.findViewById(R.id.sharebutton);
             mainlayout = itemView.findViewById(R.id.mainPageLayout);
         }
     }
