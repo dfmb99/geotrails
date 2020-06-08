@@ -89,24 +89,21 @@ const AddPath: FC<IProps> = (props) => {
             setEditPath(true)
     })
 
+    useEffect( () =>{
+        getDistance()
+    },[path.points])
 
     const handleClick = (event: any) => {
         let distance = 0;
+        let euclidean = path.euclidean
         if (id === undefined || editPath) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (!danger) {
                 if (path.points.length < 51) {
-
-                    if (path.points.length > 0) {
-                        distance = window.google.maps.geometry.spherical.computeDistanceBetween(
-                            path.points[path.points.length - 1].point,
-                            newPoint
-                        )
-                    }
                     setPath({
                         ...path,
                         points: [...path.points, {title: "", text: "", point: newPoint}],
-                        euclidean: (path.euclidean + distance) * 0.001
+                        euclidean: (distance) * 0.001
                     });
                 } else
                     props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
@@ -178,7 +175,6 @@ const AddPath: FC<IProps> = (props) => {
             props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
             getDistance()
-            console.log(path)
             postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
@@ -237,10 +233,12 @@ const AddPath: FC<IProps> = (props) => {
         let distance = 0;
         let i;
         for (i = 0; i < path.points.length - 1; i++) {
+            console.log(distance)
             distance = distance + window.google.maps.geometry.spherical.computeDistanceBetween(
                 path.points[i].point,
                 path.points[i + 1].point
             )
+            console.log(distance)
         }
         setPath({...path, euclidean: distance * 0.001})
     }
@@ -410,11 +408,9 @@ const AddPath: FC<IProps> = (props) => {
                         editPath={editPath}/>
 
                 <b>{props.idiom.path.distance}: </b>
-                {path.euclidean !== 0 ?
-                    <>
+
                         <b>{path.euclidean.toFixed(2)} km</b>
-                    </>
-                    : null}
+
                 {id === undefined && path.points.length > 0 ?
                     <div className='point-reorder'>
                         <p>{props.idiom.path.reorder}</p>
