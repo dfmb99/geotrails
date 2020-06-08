@@ -224,7 +224,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         for(int i = 0; i < p.getPoints().size(); i++)
             polylineOptions.add(p.getPoints().get(i));
         mMap.addPolyline(polylineOptions);
-        Log.d("test", "asd");
     }
 
     private void getLocationPermission() {

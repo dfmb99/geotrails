@@ -147,6 +147,7 @@ public class Fragment_Comments extends Fragment {
                                 getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, pageNum)).commit();
                             } else {
                                 Toast.makeText(getActivity(), "All comments loaded", Toast.LENGTH_LONG).show();
+                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, 0)).commit();
                             }
                         }
                     }

@@ -86,9 +86,10 @@ public class Fragment_MainPage extends Fragment {
                             if (pageNum + 1 < trails.getTotalPages()) {
                                 pageNum++;
                                 Toast.makeText(getActivity(), String.format("Loading more trails Page %d/%d", pageNum, (int) trails.getTotalPages() - 1), Toast.LENGTH_LONG).show();
-                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_MainPage(pageNum)).commit();
+                                getFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(pageNum)).commit();
                             } else {
                                 Toast.makeText(getActivity(), "All trails loaded", Toast.LENGTH_LONG).show();
+                                getFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
                             }
                         }
                     }

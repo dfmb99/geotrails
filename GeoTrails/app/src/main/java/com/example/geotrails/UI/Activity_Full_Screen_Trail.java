@@ -69,7 +69,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
     AlertDialog.Builder dialog;
-    Polyline currentPolyline;
+    PolylineOptions polylineOptions;
 
     Trail trail;
     Gson g;
@@ -190,7 +190,10 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         Double avgY = 0.0;
         int ciclo = 0;
         MarkerOptions last = null;
-
+        polylineOptions = new PolylineOptions();
+        polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
+                .width(5f)
+                .clickable(true);
         for (Marker i : trail.getPoints()) {
             MarkerOptions marker = new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
@@ -368,12 +371,9 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
     @Override
     public void onTaskDone(Object... values) {
-        if (currentPolyline != null)
-            currentPolyline.remove();
         PolylineOptions p = (PolylineOptions) values[0];
-        p.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
-                .width(5f)
-                .clickable(true);
-        currentPolyline = mMap.addPolyline(p);
+        for(int i = 0; i < p.getPoints().size(); i++)
+            polylineOptions.add(p.getPoints().get(i));
+        mMap.addPolyline(polylineOptions);
     }
 }
