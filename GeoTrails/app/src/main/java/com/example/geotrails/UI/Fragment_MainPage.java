@@ -89,7 +89,7 @@ public class Fragment_MainPage extends Fragment {
                                 getFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(pageNum)).commit();
                             } else {
                                 Toast.makeText(getActivity(), "All trails loaded", Toast.LENGTH_LONG).show();
-                                getFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
+                                //getFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
                             }
                         }
                     }

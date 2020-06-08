@@ -100,6 +100,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
     private void eventListeners() {
         ImageView finishFlag = findViewById(R.id.imageView8);
+        //Toast.makeText(this, String.valueOf( (int) bar.getRating()), Toast.LENGTH_SHORT).show();
         finishFlag.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 double mLastLatitude = mLastKnownLocation.getLatitude();
@@ -112,15 +113,14 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                         endCoord.lng,
                         distanceToEnd);
                 if (distanceToEnd[0] <= MAX_DISTANCE) {
-                    final RatingBar bar = findViewById(R.id.ratingBar);
                     dialog.setTitle("Finished with success, rate the trail");
                     View mView = getLayoutInflater().inflate(R.layout.dialog_rating, null);
+                    final RatingBar bar = mView.findViewById(R.id.ratingBar);
                     dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                         @RequiresApi(api = Build.VERSION_CODES.O)
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            //finish trail set ranking
-                            setTrailRating(bar.getNumStars());
+                            setTrailRating((int) bar.getRating());
                         }
                     });
                     dialog.setView(mView);
