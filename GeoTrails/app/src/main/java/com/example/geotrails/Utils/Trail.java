@@ -1,5 +1,7 @@
 package com.example.geotrails.Utils;
 
+import android.util.Log;
+
 import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
@@ -56,8 +58,11 @@ public class Trail implements Serializable {
     public double getDistance() {
         double dist = 0;
         for (int i = 0; i < points.size() - 1; i++) {
+            Log.d("CENAS", String.valueOf(points.get(i).getPoint()));
+
             Marker p1 = points.get(i);
             Marker p2 = points.get(i + 1);
+
             dist += distance(p1.getPoint().lat,
                     p1.getPoint().lng,
                     p2.getPoint().lat,
