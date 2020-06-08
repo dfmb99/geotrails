@@ -130,7 +130,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     View mView = getLayoutInflater().inflate(R.layout.dialog_end_trail_err, null);
                     dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                         @Override
-                        public void onClick(DialogInterface dialog, int which) { }
+                        public void onClick(DialogInterface dialog, int which) {
+                        }
                     });
                     dialog.setView(mView);
                     dialog.show();
@@ -271,6 +272,13 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                 dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
+                                        Intent myIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_MainPage.class);
+                                        startActivityForResult(myIntent, 0);
+                                    }
+                                });
+                                dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                                    @Override
+                                    public void onDismiss(DialogInterface dialog) {
                                         Intent myIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_MainPage.class);
                                         startActivityForResult(myIntent, 0);
                                     }
