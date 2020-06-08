@@ -303,7 +303,10 @@
         "forecast":"Próximos Dias"
     },
     "game": {
-        "title": "Quem Quer Ser Geólogo",
-        "play": "Jogar"
+        "title": "Quem Quer Ser Geólogo?",
+        "play": "Jogar",
+        "random": "Perguntas aleatórias",
+        "daily": "Quiz diário",
+        "exame": "Perguntas de Exame"
     }
 }

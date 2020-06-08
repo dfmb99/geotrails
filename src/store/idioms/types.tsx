@@ -286,6 +286,9 @@ export interface Idiom {
     game: {
         title: string
         play: string
+        daily:string
+        random:string
+        exam: string
     }
 
 }

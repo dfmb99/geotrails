@@ -4,6 +4,7 @@ import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import "./Game.css"
 import {Button} from "@material-ui/core";
+import {Form} from "react-bootstrap";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
@@ -25,8 +26,12 @@ const Game: FC<IProps> = (props) => {
             <Button className='play-button' onClick={handlePlay} hidden={play}>{props.idiom.game.play}</Button>
 
              {play ?
-                <> <b>Do You Want to Play a Game?</b>
-                 <p>Não implementado</p> </>
+                <> <b>Escolhe o tipo de jogo</b>
+                    <p></p>
+                    <p><Button className='gameOption-button'>{props.idiom.game.daily}</Button></p>
+                    <p><Button className='gameOption-button'>{props.idiom.game.random}</Button></p>
+                    <p><Button className='gameOption-button'>{props.idiom.game.exam}</Button></p>
+                </>
              : null}
 
         </div>
