@@ -89,25 +89,19 @@ const AddPath: FC<IProps> = (props) => {
             setEditPath(true)
     })
 
+    useEffect( () =>{
+        if(id === undefined)
+            getDistance()
+    },[path.points])
 
     const handleClick = (event: any) => {
-        let distance = 0;
         if (id === undefined || editPath) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (!danger) {
-                if (path.points.length < 51) {
-
-                    if (path.points.length > 0) {
-                        distance = window.google.maps.geometry.spherical.computeDistanceBetween(
-                            path.points[path.points.length - 1].point,
-                            newPoint
-                        )
-                    }
+                if (path.points.length < 26) {
                     setPath({
                         ...path,
-                        points: [...path.points, {title: "", text: "", point: newPoint}],
-                        euclidean: (path.euclidean + distance) * 0.001
-                    });
+                        points: [...path.points, {title: "", text: "", point: newPoint}] });
                 } else
                     props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
             } else {
@@ -177,8 +171,6 @@ const AddPath: FC<IProps> = (props) => {
         } else if (path.topics.length === 0) {
             props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
-            getDistance()
-            console.log(path)
             postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
@@ -409,12 +401,8 @@ const AddPath: FC<IProps> = (props) => {
                      callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}
                         editPath={editPath}/>
 
-                <b>{props.idiom.path.distance}: </b>
-                {path.euclidean !== 0 ?
-                    <>
-                        <b>{path.euclidean.toFixed(2)} km</b>
-                    </>
-                    : null}
+                <b>{props.idiom.path.distance}: {path.euclidean.toFixed(2)} km</b>
+
                 {id === undefined && path.points.length > 0 ?
                     <div className='point-reorder'>
                         <p>{props.idiom.path.reorder}</p>

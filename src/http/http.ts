@@ -269,7 +269,6 @@ export async function getPaths(auth: string, by: string | null, value: string, o
             query = query + '&by=' + by + '&value=' + base64url.encode(value)
         else if (order !== null)
             query += '&order=' + order
-        console.log(query)
         const result = axios.get(server + 'path/all' + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {

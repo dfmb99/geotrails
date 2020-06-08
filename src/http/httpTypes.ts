@@ -47,6 +47,7 @@ export interface Path {
     riskZones : Point[]
     photos?: string[]
     messages : Message[]
+    rating?:number
 }
 
 

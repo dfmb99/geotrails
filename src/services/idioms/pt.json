@@ -159,7 +159,8 @@
         "edit": "Editar",
         "save": "Guardar Alterações",
         "mapText": "Clique nos pontos para ver informação sobre o local",
-        "dangerPoint": "Ponto de Perigo"
+        "dangerPoint": "Ponto de Perigo",
+        "rating": "Classificação"
 
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
