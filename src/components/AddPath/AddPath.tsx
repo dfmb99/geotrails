@@ -90,21 +90,18 @@ const AddPath: FC<IProps> = (props) => {
     })
 
     useEffect( () =>{
-        getDistance()
+        if(id===undefined)
+          getDistance()
     },[path.points])
 
     const handleClick = (event: any) => {
-        let distance = 0;
-        let euclidean = path.euclidean
         if (id === undefined || editPath) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (!danger) {
                 if (path.points.length < 51) {
                     setPath({
                         ...path,
-                        points: [...path.points, {title: "", text: "", point: newPoint}],
-                        euclidean: (distance) * 0.001
-                    });
+                        points: [...path.points, {title: "", text: "", point: newPoint}] });
                 } else
                     props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
             } else {
@@ -174,7 +171,6 @@ const AddPath: FC<IProps> = (props) => {
         } else if (path.topics.length === 0) {
             props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.topicsEmpty})
         } else {
-            getDistance()
             postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
@@ -233,12 +229,10 @@ const AddPath: FC<IProps> = (props) => {
         let distance = 0;
         let i;
         for (i = 0; i < path.points.length - 1; i++) {
-            console.log(distance)
             distance = distance + window.google.maps.geometry.spherical.computeDistanceBetween(
                 path.points[i].point,
                 path.points[i + 1].point
             )
-            console.log(distance)
         }
         setPath({...path, euclidean: distance * 0.001})
     }
