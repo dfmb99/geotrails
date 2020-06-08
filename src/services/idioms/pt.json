@@ -308,6 +308,7 @@
         "play": "Jogar",
         "random": "Perguntas aleatórias",
         "daily": "Quiz diário",
-        "exame": "Perguntas de Exame"
+        "exam": "Perguntas de Exame",
+        "type": "Escolher o tipo de Quiz"
     }
 }
