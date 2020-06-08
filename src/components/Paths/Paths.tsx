@@ -19,7 +19,10 @@ import {
     TextField
 } from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
-import {MdArrowBack, MdArrowForward, MdDelete, MdExpandLess, MdExpandMore, MdExplore, MdFavorite} from "react-icons/md";
+import {MdArrowBack, MdArrowForward,
+        MdDelete, MdExplore,
+        MdExpandMore,MdExpandLess,
+        MdFavorite} from "react-icons/md";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
 }
@@ -103,6 +106,7 @@ const Paths: FC<IProps> = (props) => {
                     setPaths(response.data.content)
                     setTotal(response.data.total)
                     setPage(p)
+                    console.log(response.data.content)
                 }
             )
     }
@@ -170,6 +174,7 @@ const Paths: FC<IProps> = (props) => {
                                     </>
                                     : null}<p/>
                                 <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/>
+                                <b>{props.idiom.path.rating}: </b> {p.rating} <p/>
                                 <div className='card-topics-wrapper'>
                                     <b>{props.idiom.path.topics}: </b>
                                     {asString(p.topics)}<p/>
