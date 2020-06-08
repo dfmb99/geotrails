@@ -5,12 +5,12 @@ import java.util.Set;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import pt.unl.fct.di.apdc.geotrails.daos.GameDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 
 @Getter
 @Setter
 @NoArgsConstructor
-public class GameDTO {
+public class QuizzDTO {
 
 	private Long id;
 
@@ -20,7 +20,7 @@ public class GameDTO {
 
 	private Set<String> users;
 	
-	protected GameDTO(GameDAO game) {
+	protected QuizzDTO(QuizzDAO game) {
 		this.id = game.getId();
 		this.name = game.getName();
 		this.gen = game.getGen();
@@ -32,7 +32,7 @@ public class GameDTO {
 		this.users = game.getUsers();
 	}
 	
-	public static GameDTO newInstance(GameDAO dao) {
-		return new GameDTO(dao);
+	public static QuizzDTO newInstance(QuizzDAO dao) {
+		return new QuizzDTO(dao);
 	}
 }

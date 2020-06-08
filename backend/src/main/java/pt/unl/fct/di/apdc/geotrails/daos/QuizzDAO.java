@@ -15,13 +15,13 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
-import pt.unl.fct.di.apdc.geotrails.dtos.GameDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
 
 @Setter
 @Getter
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity(name = "game")
-public class GameDAO implements DAO {
+public class QuizzDAO implements DAO {
 
 	private static final long serialVersionUID = 7563728976015719982L;
 
@@ -42,7 +42,7 @@ public class GameDAO implements DAO {
 	@Unindexed
 	private Set<String> users;
 
-	protected GameDAO(GameDTO dto) {
+	protected QuizzDAO(QuizzDTO dto) {
 		this.id = dto.getId();
 		this.name = dto.getName();
 		this.owner = dto.getOwner();
@@ -55,8 +55,8 @@ public class GameDAO implements DAO {
 		this.questions = 0;
 	}
 	
-	public static GameDAO newInstance(GameDTO dto) {
-		GameDAO dao = new GameDAO(dto);
+	public static QuizzDAO newInstance(QuizzDTO dto) {
+		QuizzDAO dao = new QuizzDAO(dto);
 		if(dao.questions1 == null)
 			dao.questions += dao.questions1.size();
 		if(dao.questions2 == null)

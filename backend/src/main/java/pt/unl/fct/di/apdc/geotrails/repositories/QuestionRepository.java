@@ -14,4 +14,6 @@ public interface QuestionRepository extends DatastoreRepository<QuestionDAO, Lon
 	Page<QuestionDAO> findByDiff(int diff, Pageable page);
 	
 	Page<QuestionDAO> findByRandom(int random, Pageable page);
+	
+	Page<QuestionDAO> findByVerified(Pageable page);
 }

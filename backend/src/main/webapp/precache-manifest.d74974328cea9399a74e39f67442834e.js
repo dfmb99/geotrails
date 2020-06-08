@@ -1,23 +1,23 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "fafd1dd5c938b991b2e556dc325219d5",
+    "revision": "aff49c13558987e3f7bfeea57a30ee7c",
     "url": "/index.html"
   },
   {
-    "revision": "3a2130af9834a1bcb31d",
-    "url": "/static/css/main.bafb8c39.chunk.css"
+    "revision": "68c51f55cf8a798da6c3",
+    "url": "/static/css/main.45f77dbc.chunk.css"
   },
   {
-    "revision": "091cf8580d3ca0ea92f2",
-    "url": "/static/js/2.1cc29db4.chunk.js"
+    "revision": "22b57dd244a870098f4a",
+    "url": "/static/js/2.7229f4bb.chunk.js"
   },
   {
-    "revision": "c8fb8a70aba6083b2ca7d0cc74af2c94",
-    "url": "/static/js/2.1cc29db4.chunk.js.LICENSE.txt"
+    "revision": "cb2f28c88b36cee430a97664b1c5f39c",
+    "url": "/static/js/2.7229f4bb.chunk.js.LICENSE.txt"
   },
   {
-    "revision": "3a2130af9834a1bcb31d",
-    "url": "/static/js/main.9ea9f149.chunk.js"
+    "revision": "68c51f55cf8a798da6c3",
+    "url": "/static/js/main.7e7e6c0c.chunk.js"
   },
   {
     "revision": "fc97a924597c54612e71",
@@ -50,5 +50,9 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
     "revision": "369a663f71e1624831566ce3c09fac95",
     "url": "/static/media/pegadasEspichel.369a663f.jpg"
+  },
+  {
+    "revision": "6c0e4e58c02d804f35d702cfee0ca722",
+    "url": "/static/media/warning.6c0e4e58.svg"
   }
 ]);

@@ -2,10 +2,8 @@ package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
 import static java.util.Optional.of;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUESTION;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RESULT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.GAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
@@ -24,43 +22,42 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
-import pt.unl.fct.di.apdc.geotrails.daos.GameDAO;
-import pt.unl.fct.di.apdc.geotrails.daos.GameResultsDAO;
-import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
-import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
-import pt.unl.fct.di.apdc.geotrails.repositories.GameRepository;
-import pt.unl.fct.di.apdc.geotrails.repositories.GameResultRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.QuizzRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.QuizzResultRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
 @Slf4j
-public class GameService {
+public class QuizzService {
 
 	@Autowired
 	private QuestionRepository questions;
 
 	@Autowired
-	private GameRepository games;
+	private QuizzRepository games;
 
 	@Autowired
-	private GameResultRepository results;
+	private QuizzResultRepository results;
 
 	@Transactional
-	public Optional<Void> createGame(GameDAO game) {
+	public Optional<Void> createQuizz(QuizzDAO game) {
 		if (game.getGen().equals("random"))
 			game = withQuestions(game);
+		if (games.existsByOwnerAndName(game.getOwner(), game.getName()))
+			throw new ConflictException(alreadyExists(GAME, "ID", game.getId()));
 		games.save(game);
 		log.info(created(GAME, game.getId()));
 		return empty();
 	}
 
-	public Optional<GameDAO> getGame(Long id) {
-		Optional<GameDAO> game = games.findById(id);
-		GameDAO g = game.get();
+	public Optional<QuizzDAO> getQuizz(Long id) {
+		Optional<QuizzDAO> game = games.findById(id);
+		QuizzDAO g = game.get();
 		if (g.getGen().equals("diff"))
 			g = withQuestions(g);
 		if (!game.isPresent())
@@ -70,49 +67,65 @@ public class GameService {
 	}
 
 	@Transactional
-	public Optional<Void> deleteGame(Long id) {
-		Optional<GameDAO> game = getGame(id);
+	public Optional<Void> deleteQuizz(Long id) {
+		Optional<QuizzDAO> game = getQuizz(id);
 		games.delete(game.get());
 		log.info(deleted(GAME, id));
 		return empty();
 	}
-	
+
 	@Transactional
-	public Optional<Void> addQuestion(QuestionDTO question) {
-		QuestionDAO dao = QuestionDAO.newInstance(question, allocateRandom(question.getDiff()));
-		questions.save(dao);
-		log.info(created(QUESTION, question.getQuestion()));
+	public Optional<Void> addResult(QuizzResultsDAO result) {
+		results.save(result);
+		log.info(created(RESULT, result.getId()));
 		return empty();
 	}
-	
-	public Optional<QuestionDAO> getQuestion(Long id) {
-		Optional<QuestionDAO> q = questions.findById(id);
-		if (!q.isPresent())
-			throw new NotFoundException(notFound(QUESTION, id));
-		log.info(got(QUESTION, id));
-		return q;
+
+	public Optional<QuizzResultsDAO> getResult(Long id) {
+		Optional<QuizzResultsDAO> res = results.findById(id);
+		if (!res.isPresent())
+			throw new NotFoundException(notFound(RESULT, id));
+		return res;
 	}
 
 	@Transactional
-	public Optional<Void> deleteQuestion(Long id) {
-		Optional<QuestionDAO> q = getQuestion(id);
-		questions.delete(q.get());
-		log.info(deleted(QUESTION, id));
+	public Optional<Void> rmvResult(Long id) {
+		QuizzResultsDAO g = getResult(id).get();
+		results.delete(g);
 		return empty();
 	}
 	
 	
 	
-	
-	public Optional<Void> addResult(GameResultsDAO result) {
-		
-		return empty();
+	@Async
+	public Future<Page<QuizzDAO>> findGames(String by, String value, Integer page, Integer size, String order) {
+		Pageable pageable = Utils.gamesPage(page, by, size, order);
+		switch(by) {
+		case "id": 
+			return new AsyncResult<Page<QuizzDAO>>(games.findAll(pageable));
+		case "owner":
+			return new AsyncResult<Page<QuizzDAO>>(games.findByOwner(value, pageable));
+		case "name":
+			return new AsyncResult<Page<QuizzDAO>>(games.findByName(value, pageable));
+		}
+		return null;
 	}
 	
-	
-	
+	@Async
+	public Future<Page<QuizzResultsDAO>> findResults(String by, String value, Integer page, Integer size, String order) {
+		Pageable pageable = Utils.resultsPage(page, by, size, order);
+		switch(by) {
+		case "id":
+			return new AsyncResult<Page<QuizzResultsDAO>>(results.findAll(pageable));
+		case "owner":
+			return new AsyncResult<Page<QuizzResultsDAO>>(results.findByOwner(value, pageable));
+		case "quizz":
+			return new AsyncResult<Page<QuizzResultsDAO>>(results.findByQuizz(value, pageable));
+		}
+		return null;
+	}
 
-	private GameDAO withQuestions(GameDAO game) {
+	private QuizzDAO withQuestions(QuizzDAO game) {
 		int number = (int) Math.ceil(game.getQuestions() / 4.0);
 		List<Long> q1 = getRandoms(questions.countByDiff(1), 0, number);
 		List<Long> q2 = getRandoms(questions.countByDiff(2) + 500000000, 1000000000, number);
@@ -144,25 +157,5 @@ public class GameService {
 				list.add((long) j);
 		}
 		return list;
-	}
-
-	/**
-	 * 0 - 500 000 000 
-	 * 500 000 000 - 1 000 000 000 
-	 * 1 000 000 000 - 1 500 000 000 
-	 * 1 500 000 000 - 2 000 000 000
-	 */
-	private int allocateRandom(int diff) {
-		switch (diff) {
-		case 1:
-			return questions.countByDiff(1);
-		case 2:
-			return questions.countByDiff(2) + 500000000;
-		case 3:
-			return questions.countByDiff(3) + 1000000000;
-		case 4:
-			return questions.countByDiff(4) + 1500000000;
-		}
-		throw new BadRequestException(BAD_REQUEST);
 	}
 }

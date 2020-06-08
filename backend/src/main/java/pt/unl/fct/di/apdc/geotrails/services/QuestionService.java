@@ -1,0 +1,91 @@
+package pt.unl.fct.di.apdc.geotrails.services;
+
+import static java.util.Optional.empty;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUESTION;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+import java.util.Optional;
+import java.util.concurrent.Future;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.AsyncResult;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import lombok.extern.slf4j.Slf4j;
+import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
+import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+
+@Slf4j
+@Service
+public class QuestionService {
+
+	@Autowired
+	private QuestionRepository repository;
+	
+	@Transactional
+	public Optional<Void> addQuestion(QuestionDTO question, int role) {
+		QuestionDAO dao = QuestionDAO.newInstance(question, allocateRandom(question.getDiff()), role > 2);
+		repository.save(dao);
+		log.info(created(QUESTION, question.getQuestion()));
+		return empty();
+	}
+
+	public Optional<QuestionDAO> getQuestion(Long id) {
+		Optional<QuestionDAO> q = repository.findById(id);
+		if (!q.isPresent())
+			throw new NotFoundException(notFound(QUESTION, id));
+		log.info(got(QUESTION, id));
+		return q;
+	}
+
+	@Transactional
+	public Optional<Void> deleteQuestion(Long id) {
+		Optional<QuestionDAO> q = getQuestion(id);
+		repository.delete(q.get());
+		log.info(deleted(QUESTION, id));
+		return empty();
+	}
+	
+	@Async
+	public Future<Page<QuestionDAO>> findQuestions(String by, String value, Integer page, Integer size, String order) {
+		Pageable pageable = Utils.questionPage(page, by, size, order);
+		switch (by) {
+		case "id":
+			return new AsyncResult<Page<QuestionDAO>>(repository.findAll(pageable));
+		case "diff":
+			return new AsyncResult<Page<QuestionDAO>>(repository.findByDiff(Integer.parseInt(value), pageable));
+		case "random":
+			return new AsyncResult<Page<QuestionDAO>>(repository.findByRandom(Integer.parseInt(value), pageable));
+		case "verified":
+			return new AsyncResult<Page<QuestionDAO>>(repository.findByVerified(pageable));
+		}
+		return null;
+	}
+	
+	/**
+	 * 0 - 500 000 000 500 000 000 - 1 000 000 000 1 000 000 000 - 1 500 000 000 1
+	 * 500 000 000 - 2 000 000 000
+	 */
+	private int allocateRandom(int diff) {
+		switch (diff) {
+		case 1:
+			return repository.countByDiff(1);
+		case 2:
+			return repository.countByDiff(2) + 500000000;
+		case 3:
+			return repository.countByDiff(3) + 1000000000;
+		case 4:
+			return repository.countByDiff(4) + 1500000000;
+		}
+		throw new BadRequestException(BAD_REQUEST);
+	}
+}

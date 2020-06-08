@@ -126,7 +126,7 @@ public class UserController extends AbstractController {
 	@PutMapping("/promote/{username}/{role}")
 	public ResponseEntity<Void> promote(@PathVariable String username, @PathVariable Integer role,
 			HttpServletRequest request, HttpServletResponse response) {
-		return asResponse(service.promote(validate(request, response, BACK_OFFICE), decode(username), role));
+		return asResponse(service.promote((String) validate(request, response, BACK_OFFICE)[0], decode(username), role));
 	}
 
 	@DeleteMapping("/pic/{username}")

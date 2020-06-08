@@ -1,5 +1,11 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
+import static be.quodlibet.boxable.HorizontalAlignment.CENTER;
+import static be.quodlibet.boxable.VerticalAlignment.MIDDLE;
+import static java.awt.Color.BLACK;
+import static java.awt.Color.WHITE;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNAUTHORIZED;
@@ -11,12 +17,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
-import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
-import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
-import static be.quodlibet.boxable.HorizontalAlignment.CENTER;
-import static be.quodlibet.boxable.VerticalAlignment.MIDDLE;
-import static java.awt.Color.BLACK;
-import static java.awt.Color.WHITE;
+
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -30,27 +31,33 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 import java.util.function.Function;
+
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
@@ -77,10 +84,11 @@ public class Utils {
 	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
 	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean", "rating");
 	private static final List<String> risk = Arrays.asList("id", "location");
-	private static final List<String> questions = Arrays.asList("id", "diff", "random");
+	private static final List<String> questions = Arrays.asList("id", "diff", "random", "verified");
 	private static final List<String> games = Arrays.asList("id", "owner", "name");
 	private static final List<String> ratings = Arrays.asList("id", "owner", "path");
 	private static final List<String> follow = Arrays.asList("title", "username", "path");
+	private static final List<String> results = Arrays.asList("id", "owner", "quizz");
 	
 	/**
 	 * Base64 stuff
@@ -123,7 +131,7 @@ public class Utils {
 			response.addHeader(AUTH, token);
 	}
 
-	public static String validate(HttpServletRequest request, HttpServletResponse response, int role) {
+	public static Object[] validate(HttpServletRequest request, HttpServletResponse response, int role) {
 		String auth = request.getHeader(AUTH);
 		if (auth == null)
 			throw new NotAcceptableException(noHeader(AUTH));
@@ -141,7 +149,7 @@ public class Utils {
 		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
 		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip).compact();
 		handleHeaders("Bearer: " + auth, response);
-		return (String) claims.get(NAME);
+		return new Object[] {claims.get(NAME), theRole};
 	}
 
 	public static byte[] mix(String ip) {
@@ -179,6 +187,12 @@ public class Utils {
 	public static Page<RatingDTO> toRatingDTO(Page<RatingDAO> page) {
 		List<RatingDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(RatingDTO.newInstance(obj)));
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
+	public static Page<QuestionDTO> toQuestionDTO(Page<QuestionDAO> page) {
+		List<QuestionDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(QuestionDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
@@ -239,6 +253,10 @@ public class Utils {
 
 	public static Pageable followsPage(Integer page, String by, Integer size, String order) {
 		return verifyPage(follow, by, page, size, order);
+	}
+	
+	public static Pageable resultsPage(Integer page, String by, Integer size, String order) {
+		return verifyPage(results, by, page, size, order);
 	}
 	
 	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order) {

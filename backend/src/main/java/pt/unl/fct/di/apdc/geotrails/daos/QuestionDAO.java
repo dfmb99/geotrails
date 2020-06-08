@@ -32,10 +32,12 @@ public class QuestionDAO implements DAO {
 	@Unindexed
 	private String question;
 	
+	private boolean verified;
+	
 	@Unindexed
 	private List<String> answers;
 	
-	protected QuestionDAO(QuestionDTO dto, int random) {
+	protected QuestionDAO(QuestionDTO dto, int random, boolean verified) {
 		this.id = dto.getId();
 		this.random = random;
 		this.diff = dto.getDiff();
@@ -43,8 +45,8 @@ public class QuestionDAO implements DAO {
 		this.answers = dto.getAnswers();
 	}
 	
-	public static QuestionDAO newInstance(QuestionDTO dto, int random) {
-		QuestionDAO dao = new QuestionDAO(dto, random);
+	public static QuestionDAO newInstance(QuestionDTO dto, int random, boolean verified) {
+		QuestionDAO dao = new QuestionDAO(dto, random, verified);
 		dao.validOrThrow();
 		return dao;
 	}

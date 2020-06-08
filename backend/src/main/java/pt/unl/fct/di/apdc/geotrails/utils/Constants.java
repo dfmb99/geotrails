@@ -49,8 +49,8 @@ public class Constants {
 		public static final String USERS = "rest/user";
 		public static final String SYSTEM = "rest/system";
 		public static final String PATH = "rest/path";
-		public static final String COMMENT = "rest/comment";
-		public static final String RISK = "rest/risk";
+		public static final String QUESTIONS = "rest/question";
+		public static final String QUIZZ = "rest/quizz";
 	}
 
 	public static class Success {
