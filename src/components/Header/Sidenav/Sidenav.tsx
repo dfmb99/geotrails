@@ -69,9 +69,9 @@ const Sidenav: FC<IProps> = (props) => {
                         {props.role <=2 ?
                             <>
                                 <div className='menu-navlink'>
-                                    <ListItem button onClick={() => goto('/')}>
+                                    <ListItem button onClick={() => goto(GeneralServices.paths.game)}>
                                         <ListItemIcon className='menu-link-icon'><FaGamepad/></ListItemIcon>
-                                        <span className='menu-link-text'>Quem Quer Ser Geólogo</span>
+                                        <span className='menu-link-text'>{props.idiom.sidenav.game}</span>
                                     </ListItem>
                                 </div><p/>
                             </>

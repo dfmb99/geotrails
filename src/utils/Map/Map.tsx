@@ -12,10 +12,11 @@ import "./Map.css"
 import {Form} from "react-bootstrap";
 import {Point} from "../../http/httpTypes";
 import {connect} from "react-redux";
-import {idiomToProps} from "../../store/appStore";
+import {idiomToProps, StateProps, stateToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
 import warning from "../../assets/warning.svg";
 import markerImg from "../../assets/markerImg.png";
+import {RouteComponentProps} from "react-router";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: Point[]
@@ -28,6 +29,7 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     editPath:boolean
 
 }
+
 
 const Map : FC<IProps> = (props) => {
 
@@ -190,7 +192,7 @@ const Map : FC<IProps> = (props) => {
                                             />
                                         </Form.Group>
                                         <div className='button-wrapper' >
-                                            <Button className='button' onClick={submit}>Guardar</Button><br/>
+                                            <Button className='button' onClick={submit}>Editar</Button><br/>
                                         </div>
                                     </>
                                 }

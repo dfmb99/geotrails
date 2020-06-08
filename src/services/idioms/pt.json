@@ -79,7 +79,8 @@
         "profile" : "Meu Perfil",
         "backoffice" : "Gestão de Sistema",
         "paths" : "Os Meus Percursos",
-        "admin": "Administração"
+        "admin": "Administração",
+        "game": "Quem Quer Ser Geólogo"
     },
     "profile": {
         "username": "Nome de Utilizador",
@@ -154,7 +155,11 @@
         "distance": "Distância",
         "open":"Ver Trilho",
         "comments": "Comentários",
-        "insertComment": "Adicione comentário"
+        "insertComment": "Adicione comentário",
+        "edit": "Editar",
+        "save": "Guardar Alterações",
+        "mapText": "Clique nos pontos para ver informação sobre o local",
+        "dangerPoint": "Ponto de Perigo"
 
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",

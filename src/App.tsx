@@ -19,6 +19,7 @@ import Admin from "./components/Admin/Admin";
 import Paths from "./components/Paths/Paths";
 import Expired from "./components/Expired/Expired";
 import {getUser} from "./http/http";
+import Game from "./components/Game/Game";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -108,6 +109,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.backoffice} render={(props) => <Backoffice {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>
                     <Route exact path={GeneralServices.paths.paths} render={(props) => <Paths {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.game} render={(props) => <Game {...props}/>}/>
                     <Route exact path={GeneralServices.paths.expired + '/:type/:id'} render={(props) => <Expired {...props}/>}/>
                     <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>

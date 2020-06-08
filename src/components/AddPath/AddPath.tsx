@@ -333,7 +333,7 @@ const AddPath: FC<IProps> = (props) => {
 
                     {path.owner === props.user || props.role > 2 ?
                             <Button className='weather-button' variant='light'
-                            onClick={editable}>Editar</Button>
+                            onClick={editable}>{props.idiom.path.edit}</Button>
                             :
                         null}
 
@@ -387,13 +387,13 @@ const AddPath: FC<IProps> = (props) => {
                 </div>
 
                 {id !== undefined ?
-                    <p className='intro-text-wrapper'>Clique nos pontos para ver informação sobre o local</p>
+                    <p className='intro-text-wrapper'>{props.idiom.path.mapText}</p>
 
                     :
                     <>
                         <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
                         <Form.Group>
-                            <Form.Label>Ponto de Perigo</Form.Label>
+                            <Form.Label>{props.idiom.path.dangerPoint}</Form.Label>
                             <Switch onChange={dangerPoint}></Switch>
                         </Form.Group>
                     </>
@@ -472,7 +472,7 @@ const AddPath: FC<IProps> = (props) => {
             <div className='add-path-buttons-wrapper'>
                 <Button className='add-path-confirm-button' onClick={update}
                         hidden={id === undefined || !editPath}>
-                    Guardar Alterações
+                    {props.idiom.path.save}
                 </Button>
                 <Button className='add-path-confirm-button' onClick={submit} hidden={id !== undefined}>
                     {props.idiom.path.submit }

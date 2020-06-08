@@ -19,6 +19,7 @@
     "reset": "/reset",
     "backoffice": "/backoffice",
     "paths" : "/paths",
-    "expired": "/expired"
+    "expired": "/expired",
+    "game": "/game"
   }
 }

@@ -143,7 +143,10 @@ export interface Idiom {
         pathCreated: string
         distance:string
         open:string
-
+        edit: string
+        save: string
+        mapText:string
+        dangerPoint: string
     }
     forgot: string
     sidenav: {
@@ -152,6 +155,7 @@ export interface Idiom {
         backoffice : string,
         paths : string
         admin: string
+        game:string
     },
     profile: {
         username: string
@@ -278,5 +282,5 @@ export interface Idiom {
         forecast: string
     },
         stats: string
-    
+
 }

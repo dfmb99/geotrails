@@ -78,7 +78,8 @@
         "profile": "My Profile",
         "backoffice": "System Management",
         "paths": "My Trails",
-        "admin": "Administration"
+        "admin": "Administration",
+        "game": "Who Wants to Be a Geologist"
     },
     "profile": {
         "username": "Username",
@@ -147,7 +148,11 @@
         "reorder": "Drag the values in order to reorder the markers in the trail!",
         "pathCreated": "The trail was created!",
         "distance": "Distance",
-        "open":"Open Trail"
+        "open":"Open Trail",
+        "edit": "Edit",
+        "save": "Save Changes",
+        "mapText": "Click the markers to read about the location",
+        "dangerPoint": "Danger Marker"
     },
     "confirm": "Thank you for confirming your email! Now you can Log In ",
     "passEval": [
