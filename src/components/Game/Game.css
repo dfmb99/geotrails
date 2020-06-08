@@ -1,0 +1,22 @@
+ .game-page-wrapper {
+     margin: 5vh auto;
+     text-align: center;
+}
+
+ .game-page-wrapper .game-page-header{
+
+    color: #3e8e41;
+}
+
+ .game-page-wrapper .play-button{
+     background-color: #3e8e41;
+     color: white;
+     font-size: 22px;
+     width: 25%;
+ }
+
+ .game-page-wrapper .play-button:hover{
+     background-color: #3e8e41;
+     color: white;
+     border: black;
+ }

@@ -294,5 +294,9 @@
         "uvi": "UV Index",
         "wind":"Wind",
         "forecast":"Next Days"
+    },
+    "game": {
+        "title": "Who Wants to Be a Geologist",
+        "play": "Play"
     }
 }

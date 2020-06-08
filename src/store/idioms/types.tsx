@@ -283,4 +283,9 @@ export interface Idiom {
     },
         stats: string
 
+    game: {
+        title: string
+        play: string
+    }
+
 }

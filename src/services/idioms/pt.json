@@ -301,5 +301,9 @@
         "uvi": "Índice UV",
         "wind":"Vento",
         "forecast":"Próximos Dias"
+    },
+    "game": {
+        "title": "Quem Quer Ser Geólogo",
+        "play": "Jogar"
     }
 }
