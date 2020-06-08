@@ -20,6 +20,7 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.TrailList;
+import com.example.geotrails.Utils.Weather.Sys;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -31,6 +32,7 @@ import org.springframework.http.ResponseEntity;
 import java.util.Collections;
 
 public class Fragment_MainPage extends Fragment {
+    long initStamp;
     View mView;
     RecyclerView recyclerView;
     Trail trails[];
@@ -44,7 +46,7 @@ public class Fragment_MainPage extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mView = inflater.inflate(R.layout.main_page, container, false);
         recyclerView = mView.findViewById(R.id.main_page_recyclerView);
-
+        initStamp = System.currentTimeMillis();
         getTrailsList();
         return mView;
     }
@@ -82,14 +84,15 @@ public class Fragment_MainPage extends Fragment {
                     public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
                         super.onScrollStateChanged(recyclerView, newState);
                         if (!recyclerView.canScrollVertically(1)) {
-                            recyclerView.clearOnScrollListeners();
                             if (pageNum + 1 < trails.getTotalPages()) {
+                                recyclerView.clearOnScrollListeners();
                                 pageNum++;
                                 Toast.makeText(getActivity(), String.format("Loading more trails Page %d/%d", pageNum, (int) trails.getTotalPages() - 1), Toast.LENGTH_LONG).show();
                                 getFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(pageNum)).commit();
-                            } else {
-                                Toast.makeText(getActivity(), "All trails loaded", Toast.LENGTH_LONG).show();
-                                //getFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
+                            } else if (System.currentTimeMillis() > initStamp + 1000L) {
+                                recyclerView.clearOnScrollListeners();
+                                Toast.makeText(getActivity(),  "All trails loaded", Toast.LENGTH_LONG).show();
+                                getFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
                             }
                         }
                     }

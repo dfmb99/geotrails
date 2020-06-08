@@ -37,6 +37,7 @@ import java.util.Base64;
 import java.util.Collections;
 
 public class Fragment_Comments extends Fragment {
+    long initStamp;
     private View mView;
     private RecyclerView recyclerView;
     private TrailComment comments[];
@@ -52,7 +53,7 @@ public class Fragment_Comments extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mView = inflater.inflate(R.layout.trail_comment_section, container, false);
         recyclerView = mView.findViewById(R.id.trail_comments_recyclerView);
-
+        initStamp = System.currentTimeMillis();
         getCommentsList();
         postComment();
         return mView;
@@ -145,9 +146,9 @@ public class Fragment_Comments extends Fragment {
                                 pageNum++;
                                 Toast.makeText(getActivity(), String.format("Loading more comments Page %d/%d", pageNum , (int) comments.getTotalPages() - 1), Toast.LENGTH_LONG).show();
                                 getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, pageNum)).commit();
-                            } else {
+                            } else if (System.currentTimeMillis() > initStamp + 1000L){
                                 Toast.makeText(getActivity(), "All comments loaded", Toast.LENGTH_LONG).show();
-                                //getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, 0)).commit();
+                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, 0)).commit();
                             }
                         }
                     }
