@@ -63,8 +63,8 @@ public class SystemService {
 	private DatastoreService datastore = DatastoreServiceFactory.getDatastoreService();
 
 	@Async
-	public Future<Page<LogDAO>> findLogs(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.logsPage(page, by, size, order);
+	public Future<Page<LogDAO>> findLogs(String by, String value, Integer page, Integer size, String order, String orderDir) {
+		Pageable pageable = Utils.logsPage(page, by, size, order, orderDir);
 		switch (by) {
 		case "key":
 			return new AsyncResult<Page<LogDAO>>(logs.findAll(pageable));

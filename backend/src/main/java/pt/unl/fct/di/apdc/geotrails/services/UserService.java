@@ -334,14 +334,14 @@ public class UserService {
 	@Async
 	public Future<Page<PathFollowerDAO>> followed(String username, Integer page, Integer size) {
 		return new AsyncResult<Page<PathFollowerDAO>>(
-				follow.findByUsername(username, Utils.followsPage(page, "username", size, "title")));
+				follow.findByUsername(username, Utils.followsPage(page, "username", size, "title", "ASC")));
 	}
 	
 	/**/
 
 	@Async
-	public Future<Page<UserDAO>> find(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.usersPage(by, page, size, order);
+	public Future<Page<UserDAO>> find(String by, String value, Integer page, Integer size, String order, String orderDir) {
+		Pageable pageable = Utils.usersPage(by, page, size, order, orderDir);
 		switch (by) {
 		case "username":
 			return new AsyncResult<Page<UserDAO>>(repository.findAll(pageable));

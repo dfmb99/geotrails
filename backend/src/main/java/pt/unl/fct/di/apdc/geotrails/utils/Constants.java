@@ -22,6 +22,8 @@ public class Constants {
 		public static final String QUESTION = "question";
 		public static final String GAME = "game";
 		public static final String RESULT = "result";
+		public static final String FOLLOW = "path follow";
+		public static final String RESULTS = "quizz results";
 		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, GAME, RESULT);
 	}
 	
@@ -51,6 +53,7 @@ public class Constants {
 		public static final String PATH = "rest/path";
 		public static final String QUESTIONS = "rest/question";
 		public static final String QUIZZ = "rest/quizz";
+		public static final String COMMENT = "rest/comment";
 	}
 
 	public static class Success {

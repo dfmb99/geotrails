@@ -30,7 +30,7 @@ public class QuestionService {
 
 	@Autowired
 	private QuestionRepository repository;
-	
+
 	@Transactional
 	public Optional<Void> addQuestion(QuestionDTO question, int role) {
 		QuestionDAO dao = QuestionDAO.newInstance(question, allocateRandom(question.getDiff()), role > 2);
@@ -54,10 +54,11 @@ public class QuestionService {
 		log.info(deleted(QUESTION, id));
 		return empty();
 	}
-	
+
 	@Async
-	public Future<Page<QuestionDAO>> findQuestions(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.questionPage(page, by, size, order);
+	public Future<Page<QuestionDAO>> findQuestions(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
+		Pageable pageable = Utils.questionPage(page, by, size, order, orderDir);
 		switch (by) {
 		case "id":
 			return new AsyncResult<Page<QuestionDAO>>(repository.findAll(pageable));
@@ -70,7 +71,7 @@ public class QuestionService {
 		}
 		return null;
 	}
-	
+
 	/**
 	 * 0 - 500 000 000 500 000 000 - 1 000 000 000 1 000 000 000 - 1 500 000 000 1
 	 * 500 000 000 - 2 000 000 000

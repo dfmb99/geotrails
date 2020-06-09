@@ -126,7 +126,8 @@ public class UserController extends AbstractController {
 	@PutMapping("/promote/{username}/{role}")
 	public ResponseEntity<Void> promote(@PathVariable String username, @PathVariable Integer role,
 			HttpServletRequest request, HttpServletResponse response) {
-		return asResponse(service.promote((String) validate(request, response, BACK_OFFICE)[0], decode(username), role));
+		return asResponse(
+				service.promote((String) validate(request, response, BACK_OFFICE)[0], decode(username), role));
 	}
 
 	@DeleteMapping("/pic/{username}")
@@ -169,8 +170,9 @@ public class UserController extends AbstractController {
 	public ResponseEntity<Page<UserDTO>> find(@RequestParam(defaultValue = "username") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "username") String order,
-			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(Utils.toUserDTO(service.find(by, decode(value), page, size, order).get()));
+		return asResponse(Utils.toUserDTO(service.find(by, decode(value), page, size, order, orderDir).get()));
 	}
 }

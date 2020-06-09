@@ -12,6 +12,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.PATH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RATING;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import java.util.ArrayList;
@@ -132,7 +133,7 @@ public class PathService {
 		} else
 			throw new NotFoundException(notFound(USER, username));
 	}
-	
+
 	@Transactional
 	public Optional<CommentDAO> addComment(CommentDAO comment) {
 		users.existsById(comment.getOwner());
@@ -172,10 +173,24 @@ public class PathService {
 		users.existsById(rating.getOwner());
 		PathDAO path = getPath(rating.getPath());
 		int count = ratings.countByPath(rating.getPath());
-		path.setRating((path.getRating() * count + rating.getRating()) / count + 1);
+		Optional<RatingDAO> prev = ratings.findByOwnerAndPath(rating.getOwner(), rating.getPath());
+		if (!prev.isPresent()) {
+			if (path.getRating() == null)
+				path.setRating((double) rating.getRating());
+			else
+				path.setRating(((path.getRating() * count) + rating.getRating()) / (count + 1));
+			ratings.save(rating);
+			log.info(created(RATING, rating.getId()));
+		} else {
+			RatingDAO rat = prev.get();
+			double removed = (path.getRating() * count) - rat.getRating();
+			double New = (removed + rating.getRating()) / count;
+			rat.setRating(rating.getRating());
+			path.setRating(New);
+			ratings.save(rat);
+			log.info(modified(RATING, rat.getId()));
+		}
 		paths.save(path);
-		ratings.save(rating);
-		log.info(created(RATING, rating.getId()));
 		return empty();
 	}
 
@@ -199,12 +214,13 @@ public class PathService {
 	@Async
 	public Future<Page<PathFollowerDAO>> followers(Long path, Integer page, Integer size) {
 		return new AsyncResult<Page<PathFollowerDAO>>(
-				follow.findByPath(path, Utils.followsPage(page, "path", size, "username")));
+				follow.findByPath(path, Utils.followsPage(page, "path", size, "username", "ASC")));
 	}
 
 	@Async
-	public Future<Page<PathDAO>> findPaths(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.pathsPage(by, page, size, order);
+	public Future<Page<PathDAO>> findPaths(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
+		Pageable pageable = Utils.pathsPage(by, page, size, order, orderDir);
 		switch (by) {
 		case "id":
 			return new AsyncResult<Page<PathDAO>>(paths.findAll(pageable));
@@ -216,13 +232,15 @@ public class PathService {
 			return new AsyncResult<Page<PathDAO>>(paths.findByDiff(Integer.parseInt(value), pageable));
 		case "euclidean":
 			return new AsyncResult<Page<PathDAO>>(paths.findByEuclidean(Double.parseDouble(value), pageable));
+
 		}
 		return null;
 	}
 
 	@Async
-	public Future<Page<CommentDAO>> findComments(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.commentsPage(by, page, size, order);
+	public Future<Page<CommentDAO>> findComments(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
+		Pageable pageable = Utils.commentsPage(by, page, size, order, orderDir);
 		switch (by) {
 		case "id":
 			return new AsyncResult<Page<CommentDAO>>(comments.findAll(pageable));
@@ -237,8 +255,9 @@ public class PathService {
 	}
 
 	@Async
-	public Future<Page<RatingDAO>> findRatings(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.ratingsPage(page, by, size, order);
+	public Future<Page<RatingDAO>> findRatings(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
+		Pageable pageable = Utils.ratingsPage(page, by, size, order, orderDir);
 		switch (by) {
 		case "id":
 			return new AsyncResult<Page<RatingDAO>>(ratings.findAll(pageable));

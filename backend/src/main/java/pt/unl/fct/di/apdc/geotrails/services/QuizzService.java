@@ -26,6 +26,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzResultRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
@@ -94,14 +95,29 @@ public class QuizzService {
 		results.delete(g);
 		return empty();
 	}
-	
-	
-	
+
 	@Async
-	public Future<Page<QuizzDAO>> findGames(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.gamesPage(page, by, size, order);
-		switch(by) {
-		case "id": 
+	public Future<byte[]> pdfReport(Long id, String username, boolean detailed, boolean frontPage) {
+		QuizzDAO quizz = getQuizz(id).get();
+		if (!username.equals(quizz.getOwner()))
+			throw new UnauthorizedException("");
+		return new AsyncResult<>(detailed ? Utils.detailedPdfResult(frontPage, results.findByQuizz(id))
+				: Utils.simplePdfResult(frontPage, quizz.getQuestions(), results.findByQuizz(id)));
+	}
+	
+	public Future<byte[]> excelReport(Long id, String username) {
+		QuizzDAO quizz = getQuizz(id).get();
+		if (!username.equals(quizz.getOwner()))
+			throw new UnauthorizedException("");
+		return null;
+	}
+
+	@Async
+	public Future<Page<QuizzDAO>> findGames(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
+		Pageable pageable = Utils.gamesPage(page, by, size, order, orderDir);
+		switch (by) {
+		case "id":
 			return new AsyncResult<Page<QuizzDAO>>(games.findAll(pageable));
 		case "owner":
 			return new AsyncResult<Page<QuizzDAO>>(games.findByOwner(value, pageable));
@@ -110,17 +126,18 @@ public class QuizzService {
 		}
 		return null;
 	}
-	
+
 	@Async
-	public Future<Page<QuizzResultsDAO>> findResults(String by, String value, Integer page, Integer size, String order) {
-		Pageable pageable = Utils.resultsPage(page, by, size, order);
-		switch(by) {
+	public Future<Page<QuizzResultsDAO>> findResults(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
+		Pageable pageable = Utils.resultsPage(page, by, size, order, orderDir);
+		switch (by) {
 		case "id":
 			return new AsyncResult<Page<QuizzResultsDAO>>(results.findAll(pageable));
 		case "owner":
 			return new AsyncResult<Page<QuizzResultsDAO>>(results.findByOwner(value, pageable));
 		case "quizz":
-			return new AsyncResult<Page<QuizzResultsDAO>>(results.findByQuizz(value, pageable));
+			return new AsyncResult<Page<QuizzResultsDAO>>(results.findByQuizz(Long.parseLong(value), pageable));
 		}
 		return null;
 	}

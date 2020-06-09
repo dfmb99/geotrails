@@ -10,9 +10,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
-@Entity(name = Constants.Sterotype.LOG)
-@NoArgsConstructor
 @Getter
+@NoArgsConstructor
+@Entity(name = Constants.Sterotype.LOG)
 public class LogDAO implements Serializable {
 
 	private static final long serialVersionUID = 548367636100980555L;

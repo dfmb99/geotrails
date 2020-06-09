@@ -6,13 +6,16 @@ import org.springframework.data.annotation.Id;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Setter
 @Getter
+@NoArgsConstructor
+@Entity(name = Constants.Sterotype.RATING)
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
-@Entity(name = "rating")
 public class RatingDAO implements Serializable {
 
 	private static final long serialVersionUID = 1005668565361785191L;
@@ -27,6 +30,6 @@ public class RatingDAO implements Serializable {
 	private int rating;
 	
 	public static RatingDAO newInstance(RatingDTO dto) {
-		return new RatingDAO(dto.getId(), dto.getOwner(), dto.getPath(), dto.getRating());
+		return new RatingDAO(null, dto.getOwner(), dto.getPath(), dto.getRating());
 	}
 }

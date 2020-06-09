@@ -19,9 +19,9 @@ import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @Entity(name = Constants.Sterotype.USER)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class UserDAO implements DAO {
 
 	private static final long serialVersionUID = -1588872382483177082L;

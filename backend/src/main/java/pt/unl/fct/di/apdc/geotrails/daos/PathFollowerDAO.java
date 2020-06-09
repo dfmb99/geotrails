@@ -5,11 +5,14 @@ import org.springframework.data.annotation.Id;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Setter
 @Getter
-@Entity(name = "path follow")
+@NoArgsConstructor
+@Entity(name = Constants.Sterotype.FOLLOW)
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
 public class PathFollowerDAO {
 

@@ -34,7 +34,7 @@ public class QuestionController extends AbstractController {
 	public ResponseEntity<Void> addQuestion(@RequestBody QuestionDTO question, HttpServletRequest request,
 			HttpServletResponse response) {
 		Object[] res = validate(request, response, END_USER);
-		return asResponse(service.addQuestion(question, (int)res[1]));
+		return asResponse(service.addQuestion(question, (int) res[1]));
 	}
 
 	@GetMapping("/{id}")
@@ -55,8 +55,9 @@ public class QuestionController extends AbstractController {
 	public ResponseEntity<Page<QuestionDTO>> find(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
-			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(Utils.toQuestionDTO(service.findQuestions(by, value, page, size, order).get()));
+		return asResponse(Utils.toQuestionDTO(service.findQuestions(by, value, page, size, order, orderDir).get()));
 	}
 }

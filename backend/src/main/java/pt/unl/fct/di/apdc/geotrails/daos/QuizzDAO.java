@@ -1,26 +1,25 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
-
 import java.util.List;
 import java.util.Set;
-
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
-
-import com.google.appengine.tools.cloudstorage.BadRangeException;
-
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Setter
 @Getter
+@NoArgsConstructor
+@Entity(name = Constants.Sterotype.GAME)
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
-@Entity(name = "game")
 public class QuizzDAO implements DAO {
 
 	private static final long serialVersionUID = 7563728976015719982L;
@@ -74,6 +73,6 @@ public class QuizzDAO implements DAO {
 		if (name == null || (!gen.equals("send")
 				&& (questions1 == null || questions1.size() < 4 || questions2 == null || questions2.size() < 4
 						|| questions3 == null || questions3.size() < 4 || questions4 == null || questions4.size() < 4)))
-			throw new BadRangeException(BAD_REQUEST);
+			throw new BadRequestException(BAD_REQUEST);
 	}
 }

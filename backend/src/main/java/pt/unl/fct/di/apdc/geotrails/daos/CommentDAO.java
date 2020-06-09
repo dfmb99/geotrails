@@ -10,11 +10,12 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity(name = "comment")
+@Entity(name = Constants.Sterotype.COMMENT)
 public class CommentDAO implements DAO {
 
 	private static final long serialVersionUID = -4751543191297017356L;

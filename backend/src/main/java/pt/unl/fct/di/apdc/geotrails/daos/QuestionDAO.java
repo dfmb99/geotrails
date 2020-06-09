@@ -12,13 +12,15 @@ import com.google.appengine.tools.cloudstorage.BadRangeException;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
-@Entity(name = Constants.Sterotype.QUESTION)
 @Getter
 @Setter
+@NoArgsConstructor
+@Entity(name = Constants.Sterotype.QUESTION)
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
 public class QuestionDAO implements DAO {
 	

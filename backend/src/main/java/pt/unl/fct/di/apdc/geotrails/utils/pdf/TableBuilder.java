@@ -2,8 +2,11 @@ package pt.unl.fct.di.apdc.geotrails.utils.pdf;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
+
 import org.apache.pdfbox.pdmodel.PDPage;
+
 import be.quodlibet.boxable.BaseTable;
 import be.quodlibet.boxable.Cell;
 import be.quodlibet.boxable.Row;
@@ -19,7 +22,19 @@ public class TableBuilder {
 			float h = builder.page.getMediaBox().getHeight();
 			float w = builder.page.getMediaBox().getWidth();
 			float y = builder.page.getMediaBox().getUpperRightY() - 40;
-			table = new BaseTable(y, h - 60, 70, w - 60, 30, builder.document, builder.page, true, true);
+			System.out.println(y);
+			table = new BaseTable(y, h - 60, 70, w - 80, 40, builder.document, builder.page, true, true);
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
+	}
+	
+	TableBuilder(PDFBuilder builder, float y) {
+		try {
+			this.builder = builder;
+			float h = builder.page.getMediaBox().getHeight();
+			float w = builder.page.getMediaBox().getWidth();
+			table = new BaseTable(y, h - 60, 70, w - 80, 40, builder.document, builder.page, true, true);
 		} catch (IOException e) {
 			throw new RuntimeException(e);
 		}
@@ -112,12 +127,28 @@ public class TableBuilder {
 		return this;
 	}
 	
+	public TableBuilder withConditionalAndLastStyelRow(List<String> data, BiFunction<String, Boolean, TableCellStyle> condition) {
+		Row<PDPage> row = table.createRow(15f);
+		for(int i = 0; i < data.size(); i++)
+			style(row.createCell(data.get(i)), condition.apply(data.get(i), i < data.size()-1));
+		return this;
+	}
+	
 	public TableBuilder withConditionalStyleRows(List<List<String>> data, Function<String, TableCellStyle> condition) {
 		data.forEach(row -> {
 			Row<PDPage> r = table.createRow(15f);
 			row.forEach(cell -> {
 				style(r.createCell(cell), condition.apply(cell));
 			});
+		});
+		return this;
+	}
+	
+	public TableBuilder withConditionalAndLastStyelRows(List<List<String>> data, BiFunction<String, Boolean, TableCellStyle> condition) {
+		data.forEach(row -> {
+			Row<PDPage> r = table.createRow(15f);
+			for(int i = 0; i < row.size(); i++)
+				style(r.createCell(row.get(i)), condition.apply(row.get(i), i < row.size()-1));
 		});
 		return this;
 	}

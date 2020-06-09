@@ -44,6 +44,10 @@ public class PDFBuilder {
 	public TableBuilder withTable() {
 		return new TableBuilder(this);
 	}
+	
+	public TableBuilder withTable(float y) {
+		return new TableBuilder(this, y);
+	}
 
 	public PDFBuilder withYPadding(float y) {
 		this.sy -= y;
@@ -78,7 +82,7 @@ public class PDFBuilder {
 			document.save(stream);
 			document.close();
 		} catch (IOException e) {
-			e.printStackTrace();
+			throw new RuntimeException(e);
 		}
 	}
 
