@@ -69,6 +69,7 @@ import java.util.concurrent.ExecutionException;
 public class Activity_Login extends AppCompatActivity implements GoogleApiClient.OnConnectionFailedListener {
 
     private static final int GOOGLE_SIGN_IN = 1;
+    private static final int FACEBOOK_SIGN_IN = 2;
 
     String emailValue;
     private GoogleApiClient googleApiClient;
@@ -95,6 +96,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 .build();
 
         callbackManager = CallbackManager.Factory.create();
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
         eventListeners();
@@ -260,7 +262,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                                     Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", facebookSignIn.get("username")), Toast.LENGTH_SHORT).show();
 
                                     Intent myIntent = new Intent(Activity_Login.this, Activity_MainPage.class);
-                                    startActivityForResult(myIntent, 0);
+                                    startActivityForResult(myIntent, FACEBOOK_SIGN_IN);
                                 } else {
                                     Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
                                 }
@@ -336,7 +338,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
         if (requestCode == GOOGLE_SIGN_IN) {
             GoogleSignInResult result = Auth.GoogleSignInApi.getSignInResultFromIntent(data);
             handleSignInResult(result);
-        } else
+        } else if (requestCode == FACEBOOK_SIGN_IN)
             callbackManager.onActivityResult(requestCode, resultCode, data);
     }
 

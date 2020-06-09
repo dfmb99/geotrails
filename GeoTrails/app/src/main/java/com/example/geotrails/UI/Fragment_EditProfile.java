@@ -1,13 +1,18 @@
 package com.example.geotrails.UI;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.StrictMode;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -32,6 +37,7 @@ import com.example.geotrails.R;
 import com.example.geotrails.Utils.ChangePwd;
 import com.example.geotrails.Utils.UserUtil;
 import com.example.geotrails.Network.PhotoRequest;
+import com.google.common.io.ByteStreams;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
@@ -48,10 +54,17 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.concurrent.ExecutionException;
 
 public class Fragment_EditProfile extends Fragment {
     Menu action;
@@ -383,53 +396,66 @@ public class Fragment_EditProfile extends Fragment {
 
     /**********************************************************************************************/
 
+    @SuppressLint("ResourceType")
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == RESULT_LOAD_IMAGE && resultCode == getActivity().RESULT_OK && data != null) {
-            Uri avatarUri = data.getData();
+            Uri avatarUri = Uri.parse(data.getDataString());
+
+            StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
+            StrictMode.setThreadPolicy(policy);
 
             if (avatarUri != null) {
+
+                //*****************Set image locally*****************
 
                 MultipartEntityBuilder builder = MultipartEntityBuilder.create();
                 builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
 
-                FileBody fileBody = new FileBody(new File(avatarUri.toString())); //image should be a String
+                File f = new File(avatarUri.getPath());
+                FileBody fileBody = new FileBody(f); //image should be a String
                 builder.addPart("my_file", fileBody);
 
                 avatar.setImageURI(avatarUri);
+
+                //***************Send image to server***************
 
                 SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 String actualUser = sharedPref.getString("USER", "");
                 String retrievedToken = sharedPref.getString("TOKEN", "");
 
                 HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.MULTIPART_FORM_DATA);
                 headers.add("User-Agent", "android");
                 headers.add("Authorization", retrievedToken);
 
                 String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-                MultiValueMap<String, Object> map = new LinkedMultiValueMap<String, Object>();
-                map.add("file", new FileSystemResource(fileBody.getFile()));
-
-                MyTaskParams params = new MyTaskParams("/rest/user/pic/" + userEncoded, HttpMethod.POST, "", map, headers, String.class);
-
                 try {
+                    InputStream inputStream = getActivity().getContentResolver().openInputStream(avatarUri);
+
+                    MyTaskParams params = new MyTaskParams("/rest/user/picraw/" + userEncoded, HttpMethod.POST, "", ByteStreams.toByteArray(inputStream), headers, String.class);
+
                     ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
-                    Log.d("CENAS", String.valueOf(r.getStatusCode().value()));
 
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
                         showUserDetails();
-                    } /*else {
-                    JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-                }*/
-                } catch (Exception e) {
-                    Log.e("ERROR", e.toString());
+                    } else {
+                        JsonObject obj = JsonParser.parseString(r.getBody()).getAsJsonObject();
+                        Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    }
+
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                } catch (ExecutionException e) {
+                    e.printStackTrace();
                 }
             }
         }

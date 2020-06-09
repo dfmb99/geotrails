@@ -40,7 +40,7 @@ public class PhotoRequest<T> extends AsyncTask<MyTaskParams, Void, ResponseEntit
         }
 
         try {
-            return restTemplate.postForEntity(Constants.URL + endpoint + query, requestEntity, params.getKlass());
+            return restTemplate.exchange(Constants.URL + endpoint + query, method, requestEntity, params.getKlass());
         } catch (HttpClientErrorException | HttpServerErrorException e) {
             return new ResponseEntity<T>(e.getStatusCode());
         } catch (Exception e) {
