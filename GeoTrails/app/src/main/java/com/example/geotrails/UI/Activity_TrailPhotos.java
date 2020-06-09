@@ -108,7 +108,8 @@ public class Activity_TrailPhotos extends AppCompatActivity {
 
                     if (r.getStatusCode().value() == 200) {
                         Toast.makeText(this, "Photo uploaded!", Toast.LENGTH_SHORT).show();
-                        Intent intent = new Intent();
+                        Intent myIntent = new Intent(this, Activity_MainPage.class);
+                        startActivity(myIntent);
                     } else
                         Toast.makeText(this, String.format("Error: Photo not uploaded"), Toast.LENGTH_SHORT).show();
 

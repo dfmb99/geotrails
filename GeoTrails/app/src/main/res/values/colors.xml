@@ -12,6 +12,6 @@
     <color name="yellow">#F1C40F</color>
     <color name="yellow_fluorescent">#FBFF72</color>
     <color name="grey">#666666</color>
-    <color name="lightGrey">#CECECE</color>
+    <color name="transparentLightGrey">#75CECECE</color>
     <color name="black">#000000</color>
 </resources>
