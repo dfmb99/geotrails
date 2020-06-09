@@ -456,7 +456,7 @@ const Register: FC<IProps> = (props) => {
                         <Form.Group as={Form.Row}>
                             <Col>
                                 <Form.Group controlId={USERNAME}>
-                                    <Form.Text>{props.idiom.register.username}</Form.Text>
+                                    <Form.Text>{props.idiom.register.username}*</Form.Text>
                                     <Form.Control type="text" placeholder={props.idiom.register.username}
                                                   onChange={(event: any) => changeInputHandler(event)}
                                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -468,7 +468,7 @@ const Register: FC<IProps> = (props) => {
                             </Col>
                             <Col>
                                 <Form.Group controlId={NAME}>
-                                    <Form.Text>{props.idiom.register.name}</Form.Text>
+                                    <Form.Text>{props.idiom.register.name}*</Form.Text>
                                     <Form.Control type="text" placeholder={props.idiom.register.name}
                                                   onChange={(event: any) => changeInputHandler(event)}
                                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -480,7 +480,7 @@ const Register: FC<IProps> = (props) => {
                             </Col>
                         </Form.Group>
                         <Form.Group controlId={EMAIL}>
-                            <Form.Text>{props.idiom.register.email}</Form.Text>
+                            <Form.Text>{props.idiom.register.email}*</Form.Text>
                             <Form.Control type="text" placeholder={props.idiom.register.email}
                                           onChange={(event: any) => changeInputHandler(event)}
                                           onFocus={(event: any) => validateFocusFields(event)}
@@ -492,7 +492,7 @@ const Register: FC<IProps> = (props) => {
                         <Form.Group as={Form.Row}>
                             <Col style={{maxWidth: '90vh'}}>
                                 <Form.Group controlId={PASSWORD} style={{maxWidth: '90vh'}}>
-                                    <Form.Text>{props.idiom.register.password}</Form.Text>
+                                    <Form.Text>{props.idiom.register.password}*</Form.Text>
                                     <Form.Control style={{maxWidth: '85vh'}} type={showPassword.type}
                                                   placeholder={props.idiom.register.password}
                                                   onChange={(event: any) => changeInputHandler(event)}
@@ -509,18 +509,16 @@ const Register: FC<IProps> = (props) => {
                                     onClick={showPasswordHandler}> {showPassword.icon}</InputGroup.Text>
                             </Col>
                         </Form.Group>
-
                         <Form.Group as={Form.Row}>
                             <Col style={{maxWidth: '90vh'}}>
                                 <Form.Group controlId={PASSWORD_CHECK}>
-                                    <Form.Text>{props.idiom.register.confirmation}</Form.Text>
+                                    <Form.Text>{props.idiom.register.confirmation}*</Form.Text>
                                     <Form.Control style={{maxWidth: '85vh'}} type={showPassword.type}
                                                   placeholder={props.idiom.register.confirmation}
                                                   onChange={(event: any) => changeInputHandler(event)}
                                                   onFocus={(event: any) => validateFocusFields(event)}
                                                   isValid={formValid.confirmationValid}
                                                   isInvalid={formFocus.confirmationFocus && !formValid.confirmationValid}/>
-
                                     <Form.Control.Feedback
                                         type="invalid">{formError.confirmation}</Form.Control.Feedback>
                                     <Form.Control.Feedback type="valid">{formError.confirmation}</Form.Control.Feedback>
@@ -580,9 +578,8 @@ const Register: FC<IProps> = (props) => {
                                           onChange={(event: any) => changeInputHandler(event)}
                                           onFocus={(event: any) => validateFocusFields(event)}/>
                         </Form.Group>
-
+                        <Form.Text style={{color: "#3e8e41"}}>* Campos de preenchimento obrigatório</Form.Text>
                     </Form>
-
                 </div>
             </Modal.Body>
             <Modal.Footer>

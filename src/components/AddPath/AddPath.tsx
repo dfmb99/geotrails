@@ -53,7 +53,7 @@ const AddPath: FC<IProps> = (props) => {
 
     const id = props.match.params.id
 
-   const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [],
+    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [],
              points: [], diff: 0, euclidean: 0, messages: [], riskZones: []})
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp: 0, humidity: 0, uvi: 0, wind: 0});
@@ -84,15 +84,18 @@ const AddPath: FC<IProps> = (props) => {
         }
     }, [props.token])
 
+
     useEffect( () => {
         if(id === undefined)
             setEditPath(true)
     })
 
+
     useEffect( () =>{
         if(id === undefined)
             getDistance()
     },[path.points])
+
 
     const handleClick = (event: any) => {
         if (id === undefined || editPath) {
@@ -121,12 +124,14 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
+
     const handleDangerMarker = (index: number) => {
         if (id === undefined) {
             path.riskZones.splice(index, 1);
             setPath({...path, riskZones: path.riskZones})
         }
     }
+
 
     const markerCallbackFunction = useCallback(
         (callbackInfo: any) => {
@@ -135,6 +140,8 @@ const AddPath: FC<IProps> = (props) => {
             }
         }, [path]
     )
+
+
     const dangerMarkerCallbackFunction = useCallback(
         (callbackInfo : any)=>{
             if(callbackInfo !== path.riskZones){
@@ -142,6 +149,7 @@ const AddPath: FC<IProps> = (props) => {
             }
         }, [path]
     )
+
 
     const checkValidity = (event: any) => {
         event.preventDefault()
@@ -162,6 +170,7 @@ const AddPath: FC<IProps> = (props) => {
                 break;
         }
     }
+
 
     const submit = () => {
         if (path.title === '') {
@@ -194,10 +203,12 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
+
     const cancel = () => {
         props.history.push(GeneralServices.paths.paths)
         setEditPath(false)
     }
+
 
     const handleTopic = (event: any) => {
         if (event.key === 'Enter') {
@@ -209,6 +220,7 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
+
     const deleteTopic = (index: number) => {
         if (id === undefined) {
             path.topics.splice(index, 1)
@@ -216,14 +228,17 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
+
     const addPic = (event: any) => {
         setPics(event.target.files);
     }
+
 
     const reorderHandler = (event: any, previousIndex: number, nextIndex: number, fromId: number, toId: number) => {
         setPath({...path, points: reorder(path.points, previousIndex, nextIndex)})
         getDistance()
     }
+
 
     const getDistance = () => {
         let distance = 0;
@@ -237,11 +252,13 @@ const AddPath: FC<IProps> = (props) => {
         setPath({...path, euclidean: distance * 0.001})
     }
 
+
     const weatherHandler = () => {
         if (!openWeather)
             getWeather()
         setOpenWeather(!openWeather)
     }
+
 
     const getWeather = () => {
         if (id !== undefined && props.token !== '') {
@@ -268,6 +285,7 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
+
     const getWeatherIcon = (weather: number) => {
         let date = new Date()
         if (weather === 800) {
@@ -288,6 +306,7 @@ const AddPath: FC<IProps> = (props) => {
             return <TiWeatherStormy className='weather-icon'/>
     }
 
+
     const callbackComments = useCallback(
         (callbackInfo: Message[]) => {
             setPath({
@@ -296,9 +315,11 @@ const AddPath: FC<IProps> = (props) => {
             })
         }, [path])
 
+
     const dangerPoint = () => {
         setDanger(!danger)
     }
+
 
     const editable = () => {
         if(path.owner === props.user || props.role > 2)
@@ -307,10 +328,12 @@ const AddPath: FC<IProps> = (props) => {
             setEditPath(false)
     }
 
+
     const update = () =>{
         //updatePath
         setEditPath(false)
     }
+
 
     return (
         <div className="add-path-wrapper">
@@ -327,7 +350,7 @@ const AddPath: FC<IProps> = (props) => {
                             <Button className='weather-button' variant='light'
                             onClick={editable}>{props.idiom.path.edit}</Button>
                             :
-                        null}
+                            null}
 
                     </div>
                     :
@@ -349,15 +372,12 @@ const AddPath: FC<IProps> = (props) => {
                             <p/><br/>
                             <span> {forecastIcon[0]} </span><p/>
                             <p> {temp.temp}º </p>
-
                         </div>
-
                         <div className='weather-extra-two' >
                             <br/>
                             <b>{props.idiom.weather.humidity}: </b>{temp.humidity}%<br/>
                             <b>{props.idiom.weather.uvi}: </b>{temp.uvi}<br/>
                             <b>{props.idiom.weather.wind}: </b>{temp.wind} Km/h<p/>
-
                         </div>
                         </p><br/>
                         <b>{props.idiom.weather.forecast}: </b><p/>
@@ -369,18 +389,15 @@ const AddPath: FC<IProps> = (props) => {
                                     <span className='min-temp' style={{"color": "dodgerblue"}}> {i.split(' ')[0]+' '} </span>
                                     <span style={{"color": "white"}}>-</span>
                                     <b className='max-temp' style={{"color": "firebrick"}}> {' '+i.split(' ')[1]} </b>
-
                                 </div>
                             ))}
                         </div>
                     </>
                     : null}
-
                 </div>
 
                 {id !== undefined ?
                     <p className='intro-text-wrapper'>{props.idiom.path.mapText}</p>
-
                     :
                     <>
                         <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
@@ -390,7 +407,6 @@ const AddPath: FC<IProps> = (props) => {
                         </Form.Group>
                     </>
                 }
-
 
                 <Map markers={path.points} dangerMarkers={path.riskZones} dangerMarkerHandler={handleDangerMarker}
                      googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}

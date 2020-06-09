@@ -153,7 +153,9 @@
         "save": "Save Changes",
         "mapText": "Click the markers to read about the location",
         "dangerPoint": "Danger Marker",
-        "rating": "Rating"
+        "rating": "Rating",
+        "back": "Back ",
+        "more": "See More "
     },
     "confirm": "Thank you for confirming your email! Now you can Log In ",
     "passEval": [

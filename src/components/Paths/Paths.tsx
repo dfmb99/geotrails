@@ -63,6 +63,7 @@ const Paths: FC<IProps> = (props) => {
         setSearch(event.target.value)
     }
 
+
     const handleSearch = () => {
         if (search !== '' && search !== undefined)
             getPaths(props.token, 'title', search, 'owner', page, elements, props.idiom.idiom).then(
@@ -72,9 +73,12 @@ const Paths: FC<IProps> = (props) => {
             )
         else seeAll(0)
     }
+
+
     const handleButton = (id: number) => {
         props.history.push(GeneralServices.paths.map + "/" + id)
     }
+
 
     const createNew = () => {
         props.history.push(GeneralServices.paths.map)
@@ -93,6 +97,7 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
+
     useEffect(() => {
         paths.splice(deleted, 1)
         setDeleted(-1)
@@ -106,10 +111,21 @@ const Paths: FC<IProps> = (props) => {
                     setPaths(response.data.content)
                     setTotal(response.data.total)
                     setPage(p)
-                    console.log(response.data.content)
                 }
             )
     }
+
+    const seeTop = (p: number) => {
+        if (p >= 0)
+            getPaths(props.token, null, '', 'rating', p, elements, props.idiom.idiom).then(
+                response => {
+                    setPaths(response.data.content)
+                    setTotal(response.data.total)
+                    setPage(p)
+                }
+            )
+    }
+
 
     const handleExpandClick = (t: string) => {
         setExpanded({expand: !expanded.expand, title: t});
@@ -128,6 +144,7 @@ const Paths: FC<IProps> = (props) => {
         }
     }
 
+
     const asString = (array: string[]) : string => {
         let result : string = ''
         array.forEach( (s) => {
@@ -137,6 +154,7 @@ const Paths: FC<IProps> = (props) => {
         return result
     }
 
+
     return (
         <div className="paths-wrapper">
             <p className='welcome-wrapper'>{props.idiom.paths.welcome}</p>
@@ -145,6 +163,7 @@ const Paths: FC<IProps> = (props) => {
                            label={props.idiom.paths.search}/>
                 <Button onClick={handleSearch} className='button-input-wrapper'>{props.idiom.paths.doSearch}</Button>
                 <Button onClick={() => seeAll(0)} className='button-input-wrapper'>{props.idiom.paths.seeAll}</Button>
+                {/*   <Button onClick={() => seeTop(0)} className='button-input-wrapper'>Top</Button> */}
                 <Button onClick={createNew} className='button-input-wrapper'>{props.idiom.paths.create}</Button>
             </div>
             <div className='cards-wrapper'>
@@ -172,7 +191,8 @@ const Paths: FC<IProps> = (props) => {
                                     <>
                                         {p.euclidean.toFixed(2)} km
                                     </>
-                                    : null}<p/>
+                                    :
+                                    null}<p/>
                                 <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/>
                                 <b>{props.idiom.path.rating}: </b> {p.rating} <p/>
                                 <div className='card-topics-wrapper'>
@@ -211,15 +231,15 @@ const Paths: FC<IProps> = (props) => {
                     <>
                         {total <= (page + 1) * elements ?
                             <Button className='page-wrapper' onClick={() => seeAll(page - 1)}>
-                                <MdArrowBack className='icon-button'/> Voltar </Button>
+                                <MdArrowBack className='icon-button'/> {props.idiom.path.back} </Button>
                             : null}
 
                         {total > (page + 1) * elements ?
                             <>
                                 <Button className='page-wrapper' onClick={() => seeAll(page - 1)}>
-                                    <MdArrowBack className='icon-button'/> Voltar </Button>
+                                    <MdArrowBack className='icon-button'/> {props.idiom.path.back} </Button>
                                 <Button className='page-wrapper' onClick={() => seeAll(page + 1)}>
-                                    Ver Mais <MdArrowForward className='icon-button'/></Button>
+                                    {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
                             </>
                             : null}
                     </>

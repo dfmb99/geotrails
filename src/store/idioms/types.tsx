@@ -148,6 +148,8 @@ export interface Idiom {
         mapText:string
         dangerPoint: string
         rating:string
+        back:string
+        more:string
     }
     forgot: string
     sidenav: {

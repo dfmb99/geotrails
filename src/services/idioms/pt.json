@@ -160,7 +160,9 @@
         "save": "Guardar Alterações",
         "mapText": "Clique nos pontos para ver informação sobre o local",
         "dangerPoint": "Ponto de Perigo",
-        "rating": "Classificação"
+        "rating": "Classificação",
+        "back": "Voltar ",
+        "more": "Ver Mais "
 
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
