@@ -41,6 +41,26 @@
     user-select: none;
     outline: none;
 }
+.paths-wrapper .paths-input-wrapper .drop-menu-wrapper {
+    background-color: #3e8e41;
+    text-align:center;
+    color: white;
+    user-select: none;
+    outline: none;
+}
+
+.paths-wrapper .paths-input-wrapper .drop-menu-wrapper:hover {
+    background-color: #58c85b;
+}
+
+.paths-wrapper .paths-input-wrapper .drop-menu-wrapper. drop-menu-buttons {
+    background-color: #dddddd;
+    text-align:center;
+    color: black;
+    user-select: none;
+    outline: none;
+}
+
 
 .paths-wrapper .paths-input-wrapper .button-input-wrapper:hover {
     background-color: #58c85b;

@@ -4,7 +4,7 @@ import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appS
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import {Path} from "../../http/httpTypes";
-import {delPath, getPaths} from "../../http/http";
+import {addFav, delPath, getFavs, getPaths, removeFav} from "../../http/http";
 import Logotipo from "../../assets/Logotipo.svg"
 import {
     Avatar,
@@ -23,6 +23,8 @@ import {MdArrowBack, MdArrowForward,
         MdDelete, MdExplore,
         MdExpandMore,MdExpandLess,
         MdFavorite} from "react-icons/md";
+import { DropdownButton, Dropdown } from 'react-bootstrap';
+import ButtonGroup from "@material-ui/core/ButtonGroup";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
 }
@@ -39,21 +41,25 @@ export interface IDiff {
 
 const Paths: FC<IProps> = (props) => {
 
+    const MINE = props.idiom.paths.mine
+    const ALL = props.idiom.paths.all
+    const FAVS = props.idiom.paths.favs
+    const TOP = props.idiom.paths.top
+
     const [paths, setPaths] = useState<Path[]>([])
     const [search, setSearch] = useState<string>('')
     const [deleted, setDeleted] = useState<number>(-1)
     const [expanded, setExpanded] = useState<ICard>({expand: false, title: ''});
     const [page, setPage] = useState<number>(0)
     const [total, setTotal] = useState<number>(0)
+    const [get, setGet] = useState<string>(MINE)
     const [elements, setElements] = useState<number>(9)
 
     useEffect(() => {
         if (props.token !== '')
-            getPaths(props.token, 'owner', props.user, 'title', page, elements, props.idiom.idiom).then(
+            getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
-                    console.log(response.data.content)
-
                 }
             )
     }, [props.token])
@@ -66,7 +72,7 @@ const Paths: FC<IProps> = (props) => {
 
     const handleSearch = () => {
         if (search !== '' && search !== undefined)
-            getPaths(props.token, 'title', search, 'owner', page, elements, props.idiom.idiom).then(
+            getPaths(props.token, 'title', search, 'owner', null, page, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
                 }
@@ -103,10 +109,41 @@ const Paths: FC<IProps> = (props) => {
         setDeleted(-1)
     }, [deleted])
 
+    const addFavorite = (id: number) => {
+        if (props.token !== '')
+            addFav(props.token, props.user, id, props.idiom.idiom).then(
+                response => {
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.addFav})
+                },
+                err => {
+                }
+            )
+    }
 
-    const seeAll = (p: number) => {
+    const delFavorite = (id: number) => {
+        if (props.token !== '')
+            removeFav(props.token, props.user, id, props.idiom.idiom).then(
+                response => {
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.delFav})
+                },
+                err => {
+                }
+            )
+    }
+
+    const seeMine = (p: number) => {
+        setGet(MINE)
         if (p >= 0)
-            getPaths(props.token, null, '', 'owner', p, elements, props.idiom.idiom).then(
+        getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
+            response => {
+                setPaths(response.data.content)
+            }
+        )
+    }
+    const seeAll = (p: number) => {
+        setGet(ALL)
+        if (p >= 0)
+            getPaths(props.token, null, '', 'owner',null, p, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
                     setTotal(response.data.total)
@@ -116,8 +153,21 @@ const Paths: FC<IProps> = (props) => {
     }
 
     const seeTop = (p: number) => {
+        setGet(TOP)
         if (p >= 0)
-            getPaths(props.token, null, '', 'rating', p, elements, props.idiom.idiom).then(
+            getPaths(props.token, null, '', 'rating','DESC', p, elements, props.idiom.idiom).then(
+                response => {
+                    setPaths(response.data.content)
+                    setTotal(response.data.total)
+                    setPage(p)
+                }
+            )
+    }
+
+    const seeFavs = (p: number) => {
+        setGet(FAVS)
+        if (p >= 0)
+            getFavs(props.token, props.user, p, elements,props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
                     setTotal(response.data.total)
@@ -154,6 +204,24 @@ const Paths: FC<IProps> = (props) => {
         return result
     }
 
+    const changePage = (p:number) => {
+        switch(get){
+            case MINE:
+                seeMine(p)
+                break;
+            case ALL:
+                seeAll(p)
+                break;
+            case TOP:
+                seeTop(p)
+                break;
+            case FAVS:
+                seeFavs(p)
+                break;
+        }
+    }
+
+
 
     return (
         <div className="paths-wrapper">
@@ -162,8 +230,18 @@ const Paths: FC<IProps> = (props) => {
                 <TextField onChange={handleTextfield} className='textfield-input-wrapper'
                            label={props.idiom.paths.search}/>
                 <Button onClick={handleSearch} className='button-input-wrapper'>{props.idiom.paths.doSearch}</Button>
-                <Button onClick={() => seeAll(0)} className='button-input-wrapper'>{props.idiom.paths.seeAll}</Button>
-                {/*   <Button onClick={() => seeTop(0)} className='button-input-wrapper'>Top</Button> */}
+
+
+                <Dropdown as={ButtonGroup}>
+                    <Dropdown.Toggle id="dropdown-item-button"  className='drop-menu-wrapper'>{get}</Dropdown.Toggle>
+                    <Dropdown.Menu className='drop-menu-buttons'>
+                        <Dropdown.Item as="button" onClick={() => seeMine(0)}>{props.idiom.paths.mine}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeAll(0)}>{props.idiom.paths.all}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeTop(0)}>{props.idiom.paths.top}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeFavs(0)}>{props.idiom.paths.favs}</Dropdown.Item>
+                    </Dropdown.Menu>
+                </Dropdown>
+
                 <Button onClick={createNew} className='button-input-wrapper'>{props.idiom.paths.create}</Button>
             </div>
             <div className='cards-wrapper'>
@@ -221,7 +299,7 @@ const Paths: FC<IProps> = (props) => {
                                             onClick={() => deletePath(p.id, index)}><MdDelete className='icon-button'/>
                                         {props.idiom.path.delete}</Button>
                                     :
-                                    <Button><MdFavorite className='icon-button'/></Button>}
+                                    <Button><MdFavorite className='icon-button' onClick={() => addFavorite(p.id)}/></Button>}
                         </CardActions>
                     </Card>
                 ))}
@@ -230,18 +308,24 @@ const Paths: FC<IProps> = (props) => {
                 {total > elements ?
                     <>
                         {total <= (page + 1) * elements ?
-                            <Button className='page-wrapper' onClick={() => seeAll(page - 1)}>
+                            <Button className='page-wrapper' onClick={() => changePage(page - 1)}>
                                 <MdArrowBack className='icon-button'/> {props.idiom.path.back} </Button>
                             : null}
 
-                        {total > (page + 1) * elements ?
+                        {total > (page + 1) * elements && page !== 0?
                             <>
-                                <Button className='page-wrapper' onClick={() => seeAll(page - 1)}>
+                                <Button className='page-wrapper' onClick={() => changePage(page - 1)}>
                                     <MdArrowBack className='icon-button'/> {props.idiom.path.back} </Button>
-                                <Button className='page-wrapper' onClick={() => seeAll(page + 1)}>
+                                <Button className='page-wrapper' onClick={() => changePage(page + 1)}>
                                     {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
                             </>
-                            : null}
+                            : total > (page + 1) * elements && page === 0 ?
+                            <>
+                                <Button className='page-wrapper' onClick={() => changePage(page + 1)}>
+                                    {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
+                            </>
+                            :
+                            null}
                     </>
                     : null}
             </div>

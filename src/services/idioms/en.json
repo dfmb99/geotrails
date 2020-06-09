@@ -155,7 +155,9 @@
         "dangerPoint": "Danger Marker",
         "rating": "Rating",
         "back": "Back ",
-        "more": "See More "
+        "more": "See More ",
+        "addFav": "Added to Favorites!",
+        "delFav": "Removed from Favorites!"
     },
     "confirm": "Thank you for confirming your email! Now you can Log In ",
     "passEval": [
@@ -233,7 +235,12 @@
         "title": "Trail Title: ",
         "description": "Description: ",
         "seeAll": "See All",
-        "deleted": "Trail deleted!"
+        "deleted": "Trail deleted!",
+        "updated": "Trail updated!",
+        "mine": "My Trails",
+        "all": "All Trails",
+        "favs": "My Favorites",
+        "top": "Best Classified"
     },
     "homepage": {
         "slide1": "Serra da Arrábida",

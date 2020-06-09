@@ -162,8 +162,9 @@
         "dangerPoint": "Ponto de Perigo",
         "rating": "Classificação",
         "back": "Voltar ",
-        "more": "Ver Mais "
-
+        "more": "Ver Mais ",
+        "addFav": "Adicionado aos Favoritos!",
+        "delFav": "Removido dos Favoritos"
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
@@ -241,7 +242,12 @@
         "title": "Título do Trilho: ",
         "description": "Descrição: ",
         "seeAll": "Ver Todos",
-        "deleted": "Trilho apagado!"
+        "deleted": "Trilho apagado!",
+        "updated": "Trilho atualizado!",
+        "mine": "Os meus Trilhos",
+        "all": "Todos os Trilhos",
+        "favs": "Os Meus Favoritos",
+        "top": "Melhor Classificados"
     },
     "homepage" : {
         "slide1": "Serra da Arrábida",

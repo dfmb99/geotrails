@@ -262,17 +262,29 @@ export async function addPathPic(auth: string, id: number, pic: FormData, idioms
     }
 }
 
-export async function getPaths(auth: string, by: string | null, value: string, order: string | null, page:number,size:number, idioms: string) {
+export async function getPaths(auth: string, by: string | null, value: string, order: string | null, orderDir: string | null, page:number,size:number, idioms: string) {
     try {
         let query = '?page=' + page + '&size='+size;
         if(by !== null)
             query = query + '&by=' + by + '&value=' + base64url.encode(value)
         else if (order !== null)
             query += '&order=' + order
+        if (orderDir !== null)
+            query += '&orderDir=' + orderDir
+
         const result = axios.get(server + 'path/all' + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
+    }
+}
+
+export async function updatePath(auth: string, data: Path, idioms: string) {
+    try {
+        const result = axios.put(server + 'path/', data, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
     }
 }
 
@@ -322,6 +334,40 @@ export async function getComments(auth: string, by: string | null, value: string
         throw err.response;
     }
 }
+
+export async function addFav(auth: string, user: string, id: number, idioms: string) {
+    const user64 = base64url.encode(user)
+    try {
+        const result = axios.put(server + 'user/follow/'+user64+'/'+id, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
+export async function removeFav(auth: string, user: string, id: number, idioms: string) {
+    try {
+        const user64 = base64url.encode(user)
+        const result = axios.delete(server + 'user/follow/'+user64+"/"+id, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function getFavs(auth: string, user: string, page:number,size:number, idioms: string) {
+    const user64 = base64url.encode(user)
+    try {
+        let query = '?page=' + page + '&size='+ size;
+
+        const result = axios.get(server + 'user/follow/'+ user64 + query, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+
 
 export async function weather(p:google.maps.LatLng) {
    try{

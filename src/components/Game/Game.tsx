@@ -41,7 +41,7 @@ const Game: FC<IProps> = (props) => {
              : null}
             {type === "daily" ?
                 <>
-                <h3 className="game-page-header">{props.idiom.game.daily}</h3>
+                     <h3 className="game-page-header">{props.idiom.game.daily}</h3>
                 </>
                 :type === "random"?
                     <>

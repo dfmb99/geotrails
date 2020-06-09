@@ -182,12 +182,14 @@ const Map : FC<IProps> = (props) => {
                                     <>
                                         <Form.Group controlId={TITLE}>
                                             <Form.Control size="sm" className='input-title-wrapper'
-                                                          placeholder={p.title !== "" ? p.title : "Local" }
+                                                          placeholder= "Local"
+                                                          value={p.title !== '' ? p.title : undefined}
                                                           onChange={(event: any) => handleDesc(event, index)}/>
                                         </Form.Group>
                                         <Form.Group controlId={DESCRIPTION}>
                                             <Form.Control size="sm" className='input-text-wrapper' as="textarea" maxLength={500}
-                                                          placeholder={p.text !== "" ? p.text : 'Escreva algo sobre este local' }
+                                                          placeholder='Escreva algo sobre este local'
+                                                          value={p.text !== '' ? p.text : undefined}
                                                           onChange={(event: any) => handleDesc(event, index)}
                                             />
                                         </Form.Group>
@@ -225,12 +227,14 @@ const Map : FC<IProps> = (props) => {
                     <>
                         <Form.Group controlId={TITLE}>
                             <Form.Control size="sm" className='input-title-wrapper'
-                                          placeholder={p.title !== "" ? p.title : "Local" }
+                                          placeholder= "Local de Perigo"
+                                          value={p.title !== '' ? p.title : undefined}
                                           onChange={(event: any) => handleDangerDesc(event, index)}/>
                         </Form.Group>
                         <Form.Group controlId={DESCRIPTION}>
                             <Form.Control size="sm" className='input-text-wrapper' as="textarea" maxLength={500}
-                                          placeholder={p.text !== "" ? p.text : 'Escreva algo sobre este local' }
+                                          placeholder='Escreva algo sobre o perigo deste local'
+                                          value={p.text !== '' ? p.text : undefined}
                                           onChange={(event: any) => handleDangerDesc(event, index)}
                             />
                         </Form.Group>

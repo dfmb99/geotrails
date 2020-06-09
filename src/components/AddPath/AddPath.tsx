@@ -4,7 +4,7 @@ import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path, Message} from "../../http/httpTypes";
 import "./AddPath.css";
-import {addComment, addPathPic, getComments, getPath, postPath, weather} from "../../http/http";
+import {addComment, addPathPic, getComments, getPath, postPath, updatePath, weather} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from '../../utils/Map/Map'
@@ -92,13 +92,13 @@ const AddPath: FC<IProps> = (props) => {
 
 
     useEffect( () =>{
-        if(id === undefined)
+        if(id === undefined )
             getDistance()
     },[path.points])
 
 
     const handleClick = (event: any) => {
-        if (id === undefined || editPath) {
+        if (id === undefined ) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (!danger) {
                 if (path.points.length < 26) {
@@ -118,7 +118,7 @@ const AddPath: FC<IProps> = (props) => {
 
 
     const handleMarker = (index: number) => {
-        if (id === undefined) {
+        if (id === undefined || editPath) {
             setPath({...path, points:  path.points.splice(index, 1)})
             getDistance()
         }
@@ -330,7 +330,12 @@ const AddPath: FC<IProps> = (props) => {
 
 
     const update = () =>{
-        //updatePath
+        if(props.token !== '' && id !== undefined)
+            updatePath(props.token, path, props.idiom.idiom).then(
+                response => {
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.paths.updated })
+                }
+            );
         setEditPath(false)
     }
 

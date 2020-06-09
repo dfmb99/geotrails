@@ -108,6 +108,11 @@ export interface Idiom {
         description: string
         seeAll: string
         deleted: string
+        updated: string
+        mine:string
+        all: string
+        favs: string
+        top: string
     },
     path: {
         title: string
@@ -150,6 +155,9 @@ export interface Idiom {
         rating:string
         back:string
         more:string
+        addFav: string
+        delFav: string
+
     }
     forgot: string
     sidenav: {
