@@ -18,10 +18,15 @@ public class Trail implements Serializable {
     private List<Marker> riskZones;
     private List<String> photos;
     private List<String> followers;
+    private boolean favourite;
 
     public Trail() {
         points = new LinkedList<>();
         riskZones = new LinkedList<>();
+    }
+
+    public boolean isFavourite() {
+        return favourite;
     }
 
     public Integer getDiff() {

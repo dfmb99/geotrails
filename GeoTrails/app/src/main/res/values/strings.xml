@@ -15,6 +15,11 @@
 
     <string name="trail_not_rated">Percurso ainda nao avaliado</string>
 
+    <string name="trail_added_to_favorites">Percurso adicionado aos favoritos</string>
+    <string name="failed_to_add_to_favorites">Percurso não adicionado aos favoritos</string>
+    <string name="trail_removed_from_favorites">Percurso removido dos favoritos</string>
+    <string name="failed_to_remove_to_favorites">Percurso não removido aos favoritos</string>
+
     <string-array name="trails_title">
         <item>Trail 1</item>
         <item>Trail 2</item>
