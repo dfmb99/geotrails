@@ -335,10 +335,10 @@ export async function getComments(auth: string, by: string | null, value: string
     }
 }
 
-export async function addFav(auth: string, user: string, id: number, idioms: string) {
+export async function addFav(auth: string, user: string, id: number, path:Path, idioms: string) {
     const user64 = base64url.encode(user)
     try {
-        const result = axios.put(server + 'user/follow/'+user64+'/'+id, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/follow/'+user64+'/'+id,path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response

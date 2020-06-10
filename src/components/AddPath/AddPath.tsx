@@ -54,7 +54,7 @@ const AddPath: FC<IProps> = (props) => {
     const id = props.match.params.id
 
     const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [],
-             points: [], diff: 0, euclidean: 0, messages: [], riskZones: []})
+             points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favorite:false})
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp: 0, humidity: 0, uvi: 0, wind: 0});
     const [slides, setSlides] = useState<ISlides>({

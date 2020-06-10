@@ -6,7 +6,6 @@
     place-content: center;
 }
 
-
 .paths-wrapper .welcome-wrapper {
     margin: 5vh 0;
     font-size: larger;
@@ -41,6 +40,7 @@
     user-select: none;
     outline: none;
 }
+
 .paths-wrapper .paths-input-wrapper .drop-menu-wrapper {
     background-color: #3e8e41;
     text-align:center;
@@ -94,6 +94,18 @@
     font-weight: bold;
 }
 
+.paths-wrapper .cards-wrapper .card-wrapper .fav-button {
+    margin-top: 12px;
+}
+
+.paths-wrapper .cards-wrapper .card-wrapper .fav-button >*{
+    transform: scale(1.7);
+}
+
+.paths-wrapper .cards-wrapper .card-wrapper .fav-button>*:hover{
+    transform: scale(2);
+}
+
 .paths-wrapper .cards-wrapper .card-wrapper .card-media {
     padding-top: 60%;
 }
@@ -135,4 +147,9 @@
 .paths-wrapper .cards-wrapper .card-wrapper .card-actions-wrapper > * {
     width: 40%;
     outline: none;
+}
+
+.paths-wrapper .cards-wrapper .card-wrapper .card-actions-wrapper .icon-button {
+    transform: scale(1.3);
+    margin-right: 5px;
 }
