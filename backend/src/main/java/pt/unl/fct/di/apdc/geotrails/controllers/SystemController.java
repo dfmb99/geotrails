@@ -63,10 +63,10 @@ public class SystemController extends AbstractController {
 		return asResponse(service.simpleStats());
 	}
 	
-	@GetMapping(path = "/try", produces = MediaType.APPLICATION_PDF_VALUE)
-	public void trystuff() throws InterruptedException, ExecutionException {
-		byte[] res = quizzes.pdfReport(4793875000459264L, "Gonçalo Condeço", false, true).get();
+	@GetMapping(path = "/try", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+	public ResponseEntity<byte[]> trystuff() throws InterruptedException, ExecutionException {
+		byte[] res = quizzes.excelReport(4793875000459264L, "Gonçalo Condeço").get();
 		System.out.println(res.length);
-		//return ResponseEntity.ok(res);
+		return ResponseEntity.ok(res);
 	}
 }

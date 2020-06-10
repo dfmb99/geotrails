@@ -96,5 +96,9 @@ public class PathDAO implements DAO {
 		Integer diff = path.getDiff();
 		if(diff != null)
 			setDiff(diff);
+		if(path.getPoints() != null)
+			setPoints(path.getPoints());
+		if(path.getRiskZones() != null)
+			setRiskZones(path.getRiskZones());
 	}
 }

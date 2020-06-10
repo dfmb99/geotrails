@@ -3,3 +3,7 @@ indexes:
     properties:
     - name: path
     - name: instant
+  - kind: path follow
+    properties:
+    - name: username
+    - name: title

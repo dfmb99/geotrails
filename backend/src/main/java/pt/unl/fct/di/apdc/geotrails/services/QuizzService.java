@@ -109,11 +109,11 @@ public class QuizzService {
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
 			throw new UnauthorizedException("");
-		return null;
+		return new AsyncResult<byte[]>(Utils.excelReport(quizz, results.findByQuizz(id)));
 	}
 
 	@Async
-	public Future<Page<QuizzDAO>> findGames(String by, String value, Integer page, Integer size, String order,
+	public Future<Page<QuizzDAO>> findQuizzes(String by, String value, Integer page, Integer size, String order,
 			String orderDir) {
 		Pageable pageable = Utils.gamesPage(page, by, size, order, orderDir);
 		switch (by) {

@@ -68,6 +68,8 @@ import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.QuizzResultsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
@@ -203,6 +205,18 @@ public class Utils {
 	public static Page<QuestionDTO> toQuestionDTO(Page<QuestionDAO> page) {
 		List<QuestionDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(QuestionDTO.newInstance(obj)));
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
+	public static Page<QuizzDTO> toQuizzDTO(Page<QuizzDAO> page) {
+		List<QuizzDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(QuizzDTO.newInstance(obj)));
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
+	public static Page<QuizzResultsDTO> toQuizzResultsDTO(Page<QuizzResultsDAO> page) {
+		List<QuizzResultsDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(QuizzResultsDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
@@ -413,17 +427,43 @@ public class Utils {
 		}
 	}
 	
-	public static byte[] excelReport(QuizzDAO quizz) {
+	public static final byte[] geotrailsLight = new byte[] {(byte)134, (byte)216, (byte)131};
+	
+	public static byte[] excelReport(QuizzDAO quizz, List<QuizzResultsDAO> results) {
 		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
-			ExcelBuilder.newInstance("Report").withFont("Arial", IndexedColors.GREEN.index, (short)14, false, true)
-			.withStyle(HorizontalAlignment.CENTER, VerticalAlignment.CENTER, IndexedColors.WHITE.index, IndexedColors.BLACK.index, (short)0)
-			.withHeader(Arrays.asList("ola", "adeus", "cucu"))
-			.withStyle(HorizontalAlignment.CENTER, VerticalAlignment.CENTER, IndexedColors.BLACK.index, IndexedColors.CORAL.index, (short) 0)
-			.withData(Arrays.asList())
-			.create();
+			List<Object> header = Stream.iterate(1, n -> n + 1)
+					.limit(results.get(0).getResults().size()).collect(Collectors.toList());
+			header.add(0, "Alunos");
+			header.add("Total");
+			List<List<Object>> data = new LinkedList<>();
+			for(QuizzResultsDAO q : results) {
+				List<Object> result = new LinkedList<>();
+				result.add(q.getOwner());
+				double res = 0;
+				for(Result r : q.getResults()) {
+					if(r.getGiven() == null)
+						result.add(0);
+					else if(r.getGiven().equals(r.getExpected())) {
+						result.add(1);
+						res++;
+					} else {
+						res--;
+						result.add(-1);
+					}
+				}
+				result.add(res);
+				data.add(result);
+			}
+			ExcelBuilder.newInstance("Report").withFont("Arial", IndexedColors.WHITE.index, (short)14, false, true)
+			.withStyle(HorizontalAlignment.CENTER, VerticalAlignment.CENTER, IndexedColors.BLACK.index, IndexedColors.BLACK.index, (short)0)
+			.withHeader(header)
+			.withFont("Arial", IndexedColors.BLACK.index, (short)11, false, false)
+			.withStyle(HorizontalAlignment.CENTER, VerticalAlignment.CENTER, geotrailsLight, geotrailsLight, (short) 0)
+			.withRows(data)
+			.create(stream);
 			return stream.toByteArray();
 		} catch (IOException e) {
-			throw new InternalServerException("PDF Error");
+			throw new InternalServerException("Excel Error");
 		}
 	}
 }

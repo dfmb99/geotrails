@@ -64,6 +64,11 @@ public class CloudStorage {
 		return doUpload(base64, folder, subfolder, bytes(file), PredefinedAcl.PUBLIC_READ);
 	}
 
+	public static String uploadPublic(String name, CloudStorageFolder folder, String subfolder, byte[] file) {
+		String base64 = encode(name);
+		return doUpload(base64, folder, subfolder, file, PredefinedAcl.PUBLIC_READ);
+	}
+	
 	public static String getPublic(String name, CloudStorageFolder folder, String subfolder) {
 		String base64 = encode(name);
 		Blob blob = storage.get(id(withSubfolder(folder, subfolder) + base64));

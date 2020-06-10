@@ -50,6 +50,13 @@ public class PathController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(service.setPathPics(id, files));
 	}
+	
+	@PutMapping("/picraw/{id}")
+	public ResponseEntity<Void> setPathPics(@PathVariable Long id, @RequestBody byte[] file,
+			HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.setPathPicsRaw(id, file));
+	}
 
 	@GetMapping("/{id}")
 	public ResponseEntity<PathDTO> getPath(@PathVariable Long id, HttpServletRequest request,

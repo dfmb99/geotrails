@@ -143,6 +143,13 @@ public class UserController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(service.profilePic(decode(username), file).get());
 	}
+	
+	@PostMapping("/picraw/{username}")
+	public ResponseEntity<String> profilePicRaw(@PathVariable String username, @RequestBody byte[] photo,
+			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(service.profilePicRaw(decode(username), photo).get());
+	}
 
 	@PutMapping("/follow/{username}/{path}")
 	public ResponseEntity<Void> followPath(@PathVariable String username, @PathVariable Long path,
@@ -163,7 +170,7 @@ public class UserController extends AbstractController {
 			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(service.followed(username, page, size).get());
+		return asResponse(service.followed(decode(username), page, size).get());
 	}
 
 	@GetMapping("/all")

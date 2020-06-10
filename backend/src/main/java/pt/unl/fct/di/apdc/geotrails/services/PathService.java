@@ -18,6 +18,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.Future;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -83,10 +84,24 @@ public class PathService {
 	@Transactional
 	public Optional<Void> setPathPics(Long id, MultipartFile[] files) {
 		PathDAO path = getPath(id);
-		List<String> urls = new ArrayList<>(files.length);
-		log.info(files.length + "");
+		List<String> urls = path.getPhotos();
+		if(path.getPhotos() == null)
+			urls = new ArrayList<>(files.length);
 		for (MultipartFile file : files)
 			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS,
+					Long.toString(id), file));
+		path.setPhotos(urls);
+		paths.save(path);
+		return empty();
+	}
+	
+	@Transactional
+	public Optional<Void> setPathPicsRaw(Long id, byte[] file) {
+		PathDAO path = getPath(id);
+		List<String> urls = path.getPhotos();
+		if(path.getPhotos() == null)
+			urls = new ArrayList<>();
+		urls.add(CloudStorage.uploadPublic(id + UUID.randomUUID().toString(), CloudStorageFolder.PATH_PICS,
 					Long.toString(id), file));
 		path.setPhotos(urls);
 		paths.save(path);

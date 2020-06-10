@@ -301,6 +301,15 @@ public class UserService {
 		return of(url);
 	}
 
+	@Transactional
+	public Optional<String> profilePicRaw(String username, byte[] photo) {
+		UserDAO user = getUser(username);
+		String url = CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, null, photo);
+		user.setPhoto(url);
+		repository.save(user);
+		return of(url);
+	}
+	
 	/**/
 	
 	private PathDAO getPath(Long id) {

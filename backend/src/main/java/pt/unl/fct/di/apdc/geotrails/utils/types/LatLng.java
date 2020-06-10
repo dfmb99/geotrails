@@ -1,7 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.utils.types;
 
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,5 +12,14 @@ import lombok.NoArgsConstructor;
 public class LatLng {
 
 	private Double lat, lng;
-	
+
+	@Override
+	public boolean equals(Object obj) {
+		if (obj == null)
+			return false;
+		if (obj == this)
+			return true;
+		LatLng p = (LatLng) obj;
+		return lat == p.lat && lng == p.lng;
+	}
 }
