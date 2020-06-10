@@ -91,6 +91,11 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             case R.id.nav_directions:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MyTrails(0)).commit();
                 break;
+            case R.id.favorite_trails:
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Favourites_Trails()).commit();
+                break;
+            case R.id.quizz:
+                break;
             case R.id.game_button:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Game()).commit();
                 break;

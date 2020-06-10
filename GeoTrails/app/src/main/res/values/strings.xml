@@ -6,6 +6,7 @@
     <string name="daily_trail">Percurso do Dia</string>
     <string name="metereologia">Metereologia</string>
     <string name="my_trails">Meus percursos</string>
+    <string name="quizz">Quizz</string>
     <string name="game_title">Quem quer ser Geólogo?</string>
     <string name="emergency">Emergência</string>
     <string name="logout">Logout</string>
@@ -42,4 +43,6 @@
     </string-array>
 
     <string name="facebook_app_id">273837627136329</string>
-    <string name="fb_login_protocol_scheme">fb273837627136329</string></resources>
+    <string name="fb_login_protocol_scheme">fb273837627136329</string>
+    <string name="favouriteTrails">Percursos favoritos</string>
+</resources>

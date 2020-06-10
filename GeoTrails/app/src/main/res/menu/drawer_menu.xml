@@ -29,6 +29,16 @@
             android:title="@string/my_trails" />
 
         <item
+            android:id="@+id/favorite_trails"
+            android:icon="@drawable/ic_coracao_filled"
+            android:title="@string/favouriteTrails" />
+
+        <item
+            android:id="@+id/quizz"
+            android:icon="@drawable/ic_coracao_filled"
+            android:title="@string/favouriteTrails" />
+
+        <item
             android:id="@+id/game_button"
             android:icon="@drawable/ic_videogame_asset_black_24dp"
             android:title="@string/game_title" />
