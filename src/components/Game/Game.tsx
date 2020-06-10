@@ -34,22 +34,17 @@ const Game: FC<IProps> = (props) => {
              {play ?
                 <span hidden={type !== ""}> <b>{props.idiom.game.type}</b>
                     <p></p>
-                    <p><Button className='gameOption-button' onClick ={()=>handleType("daily")}>{props.idiom.game.daily}</Button></p>
-                    <p><Button className='gameOption-button' onClick={()=>handleType("random")}>{props.idiom.game.random}</Button></p>
-                    <p><Button className='gameOption-button' onClick ={()=>handleType("exam")}>{props.idiom.game.exam}</Button></p>
+                    <p><Button className='gameOption-button' onClick ={()=>handleType("random")}>{props.idiom.game.random}</Button></p>
+                    <p><Button className='gameOption-button' onClick={()=>handleType("custom")}>{props.idiom.game.custom}</Button></p>
                 </span>
              : null}
-            {type === "daily" ?
-                <>
-                     <h3 className="game-page-header">{props.idiom.game.daily}</h3>
-                </>
-                :type === "random"?
+            {type === "random"?
                     <>
                         <h3 className="game-page-header">{props.idiom.game.random}</h3>
                     </>
-                    :type === "exam"?
+                    :type === "custom"?
                         <>
-                            <h3 className="game-page-header">{props.idiom.game.exam}</h3>
+                            <h3 className="game-page-header">{props.idiom.game.custom}</h3>
                         </>
                 :null}
 
