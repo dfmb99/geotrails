@@ -28,11 +28,12 @@ import com.google.gson.reflect.TypeToken;
 import com.squareup.picasso.Picasso;
 
 import java.lang.reflect.Type;
+import java.util.Calendar;
 
 public class Activity_Meteorology extends AppCompatActivity implements LocationListener {
 
     TextView location, description, tempVal, humVal, uvVal, windVal;
-    ImageView weatherImage;
+    ImageView weatherImage, backgroud;
 
     LocationManager locationManager;
     String provider;
@@ -52,6 +53,36 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
         humVal = findViewById(R.id.humidadeValue);
         windVal = findViewById(R.id.ventoValue);
         weatherImage = findViewById(R.id.weather_image);
+        backgroud = findViewById(R.id.backgroud);
+
+        Calendar c = Calendar.getInstance();
+        int timeOfDay = c.get(Calendar.HOUR_OF_DAY);
+
+        if (timeOfDay >= 0 && timeOfDay < 12)  //morning
+            Picasso.get()
+                    .load("https://i.ibb.co/TM5yFTb/U-60-351897432330-EC-0654-Venetian-Causeway-FL.jpg")
+                    .fit()
+                    .centerCrop()
+                    .into(backgroud);
+        else if (timeOfDay >= 12 && timeOfDay < 16)  //afternoon
+            Picasso.get()
+                    .load("https://i.ibb.co/HD89f7G/nc8WgYs.jpg")
+                    .fit()
+                    .centerCrop()
+                    .into(backgroud);
+        else if (timeOfDay >= 16 && timeOfDay < 21)  //evening
+            Picasso.get()
+                    .load("https://i.ibb.co/d6Wj4P8/unnamed.jpg")
+                    .fit()
+                    .centerCrop()
+                    .into(backgroud);
+        else if (timeOfDay >= 21 && timeOfDay < 24)  //night
+            Picasso.get()
+                    .load("https://i.ibb.co/hX5xJNR/4b15899f40161f78d27d52619911a631.jpg")
+                    .fit()
+                    .centerCrop()
+                    .into(backgroud);
+
 
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         provider = locationManager.getBestProvider(new Criteria(), false);

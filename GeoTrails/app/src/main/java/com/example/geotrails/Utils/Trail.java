@@ -24,6 +24,10 @@ public class Trail implements Serializable {
         riskZones = new LinkedList<>();
     }
 
+    public Integer getDiff() {
+        return diff;
+    }
+
     public Long getId() {
         return id;
     }

@@ -61,7 +61,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     PolylineOptions polylineOptions;
     boolean mLocationPermissionGranted = false;
 
-
     Trail trail;
     Gson g;
 
@@ -78,6 +77,19 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
         else
             Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
+
+        ImageView backgroud = findViewById(R.id.backgroud);
+        switch (trail.getDiff()) {
+            case 0:
+                backgroud.setImageResource(R.drawable.background_trail_easy);
+                break;
+            case 2:
+                backgroud.setImageResource(R.drawable.background_trail_medium);
+                break;
+            case 3:
+                backgroud.setImageResource(R.drawable.background_trail_hard);
+                break;
+        }
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
         mapFragment.getMapAsync(this);
