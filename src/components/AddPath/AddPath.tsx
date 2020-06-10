@@ -119,7 +119,8 @@ const AddPath: FC<IProps> = (props) => {
 
     const handleMarker = (index: number) => {
         if (id === undefined || editPath) {
-            setPath({...path, points:  path.points.splice(index, 1)})
+            path.points.splice(index, 1)
+            setPath({...path, points:  path.points})
             getDistance()
         }
     }
