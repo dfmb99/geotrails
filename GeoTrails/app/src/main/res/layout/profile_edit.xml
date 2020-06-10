@@ -7,10 +7,10 @@
     android:background="@drawable/background_profile"
     tools:context=".UI.Fragment_EditProfile">
 
-    <ImageView
+    <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/userAvatar"
-        android:layout_width="123dp"
-        android:layout_height="112dp"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
         android:layout_marginStart="144dp"
         android:layout_marginTop="40dp"
         android:layout_marginEnd="144dp"
@@ -227,10 +227,10 @@
         android:layout_marginStart="148dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="103dp"
-        android:layout_marginBottom="159dp"
+        android:layout_marginBottom="78dp"
         android:textColorHint="@color/grey"
         android:textSize="14sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/deleteAccountButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
