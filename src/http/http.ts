@@ -47,7 +47,6 @@ export async function loginUser(data: LoginForm, idioms: string) {
 
 export async function getUser(auth: string, user: string, idioms: string) {
     try {
-        console.log(auth)
         const user64 = base64url.encode(user)
         const result = await axios.get(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result

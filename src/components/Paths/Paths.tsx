@@ -163,7 +163,6 @@ const Paths: FC<IProps> = (props) => {
             getPaths(props.token, null, '', 'owner', null, p, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
-                    console.log(response.data.content)
                     setTotal(response.data.total)
                     setPage(p)
                 }
@@ -188,9 +187,7 @@ const Paths: FC<IProps> = (props) => {
         if (p >= 0)
             getFavs(props.token, props.user, p, elements, props.idiom.idiom).then(
                 response => {
-                    console.log(response.data)
                     setPaths(response.data.content)
-
                     setTotal(response.data.total)
                     setPage(p)
                 }
