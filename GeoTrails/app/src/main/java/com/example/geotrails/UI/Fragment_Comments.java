@@ -119,7 +119,7 @@ public class Fragment_Comments extends Fragment {
         headers.add("Authorization", retrievedToken);
         String pathEncoded = Base64.getUrlEncoder().encodeToString(pathID.toString().getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/path/comment/all", HttpMethod.GET, String.format("?by=path&value=%s&page=%d", pathEncoded, pageNum), headers, TrailCommentList.class);
+        MyTaskParams params = new MyTaskParams("/rest/path/comment/all", HttpMethod.GET, String.format("?by=path&value=%s&page=%d&order=instant", pathEncoded, pageNum), headers, TrailCommentList.class);
         try {
             ResponseEntity<TrailCommentList> r = new RestTask<TrailCommentList>().execute(params).get();
 
