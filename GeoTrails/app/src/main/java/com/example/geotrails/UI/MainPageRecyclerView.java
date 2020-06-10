@@ -18,6 +18,7 @@ import com.google.gson.Gson;
 import com.squareup.picasso.Picasso;
 
 import java.util.List;
+import java.util.Objects;
 
 public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerView.MyViewHolder> {
 
@@ -43,7 +44,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
     }
 
     @Override
-    public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+    public void onBindViewHolder(@NonNull final MyViewHolder holder, final int position) {
 
         List<String> trailPhotos = trails[position].getPhotos();
 
@@ -81,6 +82,13 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
                 v.getContext().startActivity(myIntent);
             }
         });
+
+        holder.coracao.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                holder.coracao.setImageResource(R.drawable.ic_coracao_filled);
+            }
+        });
     }
 
     @Override
@@ -91,7 +99,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
         TextView title, desc, owner;
-        ImageView img, shareButton;
+        ImageView img, shareButton, coracao;
         ConstraintLayout mainlayout;
 
         public MyViewHolder(@NonNull View itemView) {
@@ -100,6 +108,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
             owner = itemView.findViewById(R.id.main_owner);
             desc = itemView.findViewById(R.id.main_description);
             img = itemView.findViewById(R.id.main_view);
+            coracao = itemView.findViewById(R.id.coracao);
             shareButton = itemView.findViewById(R.id.sharebutton);
             mainlayout = itemView.findViewById(R.id.mainPageLayout);
         }
