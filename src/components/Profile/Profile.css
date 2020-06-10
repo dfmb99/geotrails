@@ -29,9 +29,11 @@
 }
 
 .profile-icon {
-    transform: scale(10);
+    transform: scale(4.5);
     color: #3e8e41;
+    margin-left: 22.5vh;
     margin-top: 10vh ;
+    border: 0.1vh solid #3e8e41;
 }
 
 .profile-pic {

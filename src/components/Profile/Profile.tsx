@@ -16,6 +16,7 @@ import {
     updateEmail
 } from "../../http/http";
 import {
+    Avatar,
     Button,
     Dialog,
     DialogActions,
@@ -364,12 +365,7 @@ const Profile: FC<IProps> = (props) => {
                 <div className="profile-menu-wrapper">
                     <div className='welcome-text'>{user.username} </div>
 
-                    { (user.photo === '' || user.photo === undefined) ?
-                        <> <MdAccountBox className='profile-icon'/> </>
-                        :
-                        <> <img className='profile-pic' src={user.photo} alt="Profile picture"/> </>
-
-                    }
+                    <Avatar className='profile-icon' src={user.photo}></Avatar>
 
                     <List className='profile-menu'>
                         <div className='buttons-wrapper'>

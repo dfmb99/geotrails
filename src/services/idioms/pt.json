@@ -317,6 +317,7 @@
         "random": "Perguntas aleatórias",
         "daily": "Quiz diário",
         "exam": "Perguntas de Exame",
-        "type": "Escolher o tipo de Quiz"
+        "type": "Escolher o tipo de Quiz",
+        "custom": "Quiz personalizado"
     }
 }

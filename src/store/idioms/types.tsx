@@ -300,6 +300,7 @@ export interface Idiom {
         daily:string
         random:string
         exam: string
+        custom:string
         type:string
     }
 
