@@ -130,7 +130,7 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
-    
+
     const delFavorite = (id: number, i: number) => {
         if (props.token !== '')
             removeFav(props.token, props.user, id, props.idiom.idiom).then(
@@ -138,6 +138,8 @@ const Paths: FC<IProps> = (props) => {
                     let p = [...paths]
                     p[i].favourite = false
                     setPaths(p)
+                    if(get===FAVS)
+                        setDeleted(i)
                     props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.delFav})
                 },
                 err => {
@@ -186,7 +188,9 @@ const Paths: FC<IProps> = (props) => {
         if (p >= 0)
             getFavs(props.token, props.user, p, elements, props.idiom.idiom).then(
                 response => {
-                    setFavorites(response.data.content)
+                    console.log(response.data)
+                    setPaths(response.data.content)
+
                     setTotal(response.data.total)
                     setPage(p)
                 }
@@ -256,7 +260,7 @@ const Paths: FC<IProps> = (props) => {
 
                 <Button onClick={createNew} className='button-input-wrapper'>{props.idiom.paths.create}</Button>
             </div>
-            {get !== FAVS ?
+
             <div className='cards-wrapper'>
                 {paths.map((p: Path, index: number) => (
                     <Card className='card-wrapper'>
@@ -330,16 +334,7 @@ const Paths: FC<IProps> = (props) => {
                     </Card>
                 ))}
             </div>
-                :
-                <>
-                {favorites.map((f: IFollow, index: number) => (
 
-                   <p><Button onClick={() => handleButton(f.path) }>{f.title}</Button>
-                   </p>
-
-                    ))}
-                    </>
-            }
             <div className='paging-wrapper'>
                 {total > elements ?
                     <>
