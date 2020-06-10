@@ -365,7 +365,7 @@ const Profile: FC<IProps> = (props) => {
                 <div className="profile-menu-wrapper">
                     <div className='welcome-text'>{user.username} </div>
 
-                    <Avatar className='profile-icon' src={user.photo}></Avatar>
+                    <Avatar  className='profile-icon' src={user.photo}/>
 
                     <List className='profile-menu'>
                         <div className='buttons-wrapper'>

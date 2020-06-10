@@ -48,7 +48,7 @@ export interface Path {
     photos?: string[]
     messages : Message[]
     rating?: number
-    favorite: boolean
+    favourite: boolean
 }
 
 
