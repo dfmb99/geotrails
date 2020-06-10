@@ -146,7 +146,7 @@ public class Fragment_Comments extends Fragment {
                                 pageNum++;
                                 Toast.makeText(getActivity(), String.format("Loading more comments Page %d/%d", pageNum , (int) comments.getTotalPages() - 1), Toast.LENGTH_LONG).show();
                                 getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, pageNum)).commit();
-                            } else if (System.currentTimeMillis() > initStamp + 1000L){
+                            } else if (comments.getTotalPages() > 1 && System.currentTimeMillis() > initStamp + 2000L){
                                 recyclerView.clearOnScrollListeners();
                                 Toast.makeText(getActivity(), "All comments loaded", Toast.LENGTH_LONG).show();
                                 getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, 0)).commit();
