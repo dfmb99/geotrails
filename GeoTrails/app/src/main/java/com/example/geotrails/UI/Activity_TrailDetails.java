@@ -151,11 +151,16 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         TextView title = findViewById(R.id.trailTitle);
         TextView followers = findViewById(R.id.followersValue);
         TextView distance = findViewById(R.id.distanceValue);
+        TextView rating = findViewById(R.id.ratingValue);
 
         title.setText(trail.getTitle());
         // followers.setText(String.format("%d", trail.getFollowers()));
         followers.setText(String.format("%d", 0));
         distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
+        if (trail.getRating() != null)
+            rating.setText(trail.getRating().toString());
+        else
+            rating.setText(R.string.trail_not_rated);
 
         Double avgX = 0.0;
         Double avgY = 0.0;
@@ -221,7 +226,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     @Override
     public void onTaskDone(Object... values) {
         PolylineOptions p = (PolylineOptions) values[0];
-        for(int i = 0; i < p.getPoints().size(); i++)
+        for (int i = 0; i < p.getPoints().size(); i++)
             polylineOptions.add(p.getPoints().get(i));
         mMap.addPolyline(polylineOptions);
     }

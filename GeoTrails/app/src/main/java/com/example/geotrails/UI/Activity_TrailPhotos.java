@@ -21,6 +21,9 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.PhotoRequest;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.ViewPagerAdapter;
+import com.google.common.io.ByteStreams;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import org.apache.http.entity.mime.HttpMultipartMode;
 import org.apache.http.entity.mime.MultipartEntityBuilder;
@@ -34,9 +37,15 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public class Activity_TrailPhotos extends AppCompatActivity {
+
+    private static final int PHOTO_REQUEST = 1;
 
     List<String> imageUrls;
     long trailID;
@@ -57,52 +66,63 @@ public class Activity_TrailPhotos extends AppCompatActivity {
         addButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-                startActivityForResult(intent, 0);
+                Intent intent = new Intent();
+                intent.setType("image/*");
+                intent.setAction(Intent.ACTION_GET_CONTENT);
+                startActivityForResult(intent, PHOTO_REQUEST);
             }
         });
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        Uri newPicture = data.getData();
+        if (requestCode == PHOTO_REQUEST) {
 
-        if (newPicture != null) {
+            Uri newPictureUri = data.getData();
 
-            MultipartEntityBuilder builder = MultipartEntityBuilder.create();
-            builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
+            if (newPictureUri != null) {
 
-            FileBody fileBody = new FileBody(new File(newPicture.toString())); //image should be a String
-            builder.addPart("my_file", fileBody);
+                MultipartEntityBuilder builder = MultipartEntityBuilder.create();
+                builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
 
-            SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-            String retrievedToken = sharedPref.getString("TOKEN", "");
+                File f = new File(newPictureUri.getPath());
+                FileBody fileBody = new FileBody(f); //image should be a String
+                builder.addPart("my_file", fileBody);
 
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-            headers.add("User-Agent", "android");
-            headers.add("Authorization", retrievedToken);
+                SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                String retrievedToken = sharedPref.getString("TOKEN", "");
 
-            MultiValueMap<String, Object> map = new LinkedMultiValueMap<String, Object>();
-            map.add("file", new FileSystemResource(fileBody.getFile()));
+                HttpHeaders headers = new HttpHeaders();
+                headers.add("User-Agent", "android");
+                headers.add("Authorization", retrievedToken);
 
-            MyTaskParams params = new MyTaskParams("/rest/path/pic/" + trailID, HttpMethod.POST, "", map, headers, String.class);
+                try {
+                    InputStream inputStream = getContentResolver().openInputStream(newPictureUri);
 
-            try {
-                ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
+                    MyTaskParams params = new MyTaskParams("/rest/path/picraw/" + trailID, HttpMethod.PUT, "", ByteStreams.toByteArray(inputStream), headers, Void.class);
 
-                if (r.getStatusCode().value() == 200) {
-                    Toast.makeText(this, "Fotografia carregada!", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(this, "Falha ao carregar a fotografia", Toast.LENGTH_SHORT).show();
+                    ResponseEntity<Void> r = new PhotoRequest<Void>().execute(params).get();
+
+                    if (r.getStatusCode().value() == 200) {
+                        Toast.makeText(this, "Photo uploaded!", Toast.LENGTH_SHORT).show();
+                        Intent myIntent = new Intent(this, Activity_MainPage.class);
+                        startActivity(myIntent);
+                    } else
+                        Toast.makeText(this, String.format("Error: Photo not uploaded"), Toast.LENGTH_SHORT).show();
+
+                } catch (FileNotFoundException e) {
+                    e.printStackTrace();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                } catch (ExecutionException e) {
+                    e.printStackTrace();
                 }
-            } catch (Exception e) {
-                Log.e("ERROR", e.toString());
             }
-
         }
     }
 }

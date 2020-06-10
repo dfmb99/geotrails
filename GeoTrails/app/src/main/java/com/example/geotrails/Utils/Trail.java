@@ -12,6 +12,7 @@ public class Trail implements Serializable {
     private String owner, title, description;
     private Double euclidean;
     private Integer diff;
+    private Double rating;
     private List<String> topics;
     private List<Marker> points;
     private List<Marker> riskZones;
@@ -37,6 +38,10 @@ public class Trail implements Serializable {
 
     public String getDescription() {
         return this.description;
+    }
+
+    public Double getRating() {
+        return rating;
     }
 
     public List<Marker> getPoints() {
