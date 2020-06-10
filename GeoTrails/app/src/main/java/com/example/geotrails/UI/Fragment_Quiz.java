@@ -1,9 +1,11 @@
 package com.example.geotrails.UI;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,24 +33,37 @@ public class Fragment_Quiz extends Fragment {
         eventListeners();
         return mView;
     }
+
     private void initDialog() {
         AlertDialog.Builder dialog = new AlertDialog.Builder(getActivity());
         dialog.setTitle("Enter the code to the quiz:");
 
         View mView = getLayoutInflater().inflate(R.layout.dialog_quiz, null);
 
+        final EditText quizzCode = mView.findViewById(R.id.quiz_code);
+
         dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+            @SuppressLint("StringFormatMatches")
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                // Init quizz if code is correct
+                int code = Integer.parseInt(quizzCode.getText().toString());
+
+                if (code == 1) {
+
+                } else {
+                    Toast.makeText(getContext(), getResources().getString(R.string.NoQuizzCode, code), Toast.LENGTH_LONG).show();
+                    startActivity(new Intent(getActivity(), Activity_MainPage.class));
+                }
             }
         });
         dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.cancel();
+                startActivity(new Intent(getActivity(), Activity_MainPage.class));
             }
         });
+
         dialog.setView(mView);
         dialog.show();
     }
