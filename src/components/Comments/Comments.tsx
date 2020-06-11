@@ -107,7 +107,7 @@ const Comments: FC<IProps> = (props: IProps) => {
                                     </div>
                                     <span className='comment-text-wrapper'>{m.text}</span>
                                 </div>
-                                <footer>Página: {(index/25 +1).toFixed(0)}/{(messages.length/25 +1).toFixed(0)}</footer>
+
 
                             </>
                         ))

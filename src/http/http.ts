@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quizz
+    Quiz
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -376,6 +376,25 @@ export async function getFavs(auth: string, user: string, page:number,size:numbe
     }
 }
 
+export async function createQuiz(auth : string, idioms: string, quiz : Quiz){
+    try {
+        const result = axios.post(server + 'quiz', quiz, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function getQuiz(auth: string, id: number, idioms: string) {
+
+    try {
+
+        const result = axios.get(server + 'quiz/' + id, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
 
 
 export async function weather(p:google.maps.LatLng) {
@@ -387,13 +406,4 @@ export async function weather(p:google.maps.LatLng) {
 }
 }
 
-
-export async function postQuiz(auth: string, quizz: Quizz, idioms: string) {
-    try{
-        const result = axios.post(server + 'quizz', quizz,  requestHeaders(auth, idioms))
-        return result
-    } catch (err) {
-        throw err.response;
-    }
-}
 

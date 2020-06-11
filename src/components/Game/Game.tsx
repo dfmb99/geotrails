@@ -8,6 +8,9 @@ import {Button} from "@material-ui/core";
 import Stepper from '@material-ui/core/Stepper';
 import Step from '@material-ui/core/Step';
 import StepLabel from '@material-ui/core/StepLabel';
+import {Form} from "react-bootstrap";
+import {Question, Quiz} from "../../http/httpTypes";
+import { getQuiz} from "../../http/http";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
@@ -20,6 +23,8 @@ const Game: FC<IProps> = (props) => {
     const [type, setType] = useState<string>("");
     const [steps, setStep] = useState<any>(['Escolher tipo', 'Escolher perguntas', 'Escolher vitimas'])
     const [activeStep, setActiveStep] = useState<number>(0)
+    const [quiz, setQuiz] = useState<Quiz>({id :-1, owner : "", questions : []});
+    const [id, setId] = useState<number>(-1)
 
     const handlePlay = () =>{
         setPlay(true)
@@ -33,16 +38,35 @@ const Game: FC<IProps> = (props) => {
         setMakeQuizz(true)
     }
 
+    const handleQuizId = (event : any) =>{
+        if (event.key === 'Enter') {
+            getProfessorQuiz();
+            event.target.value="";
+        }
+    }
+
+    const changeId = (event : any) =>{
+        setId(event.target.value)
+    }
+
+    const getProfessorQuiz =()=>{
+        getQuiz(props.token,id, props.idiom.idiom).then(
+            response =>{
+                setQuiz(response.data)
+            }
+        )
+    }
+
     const handleNext = () => {
         if(activeStep === steps.length-1)
             setMakeQuizz(false)
         else
         setActiveStep((prevActiveStep) => prevActiveStep + 1);
-    };
+    }
 
     const handleBack = () => {
         setActiveStep((prevActiveStep) => prevActiveStep - 1);
-    };
+    }
 
 
 
@@ -56,6 +80,7 @@ const Game: FC<IProps> = (props) => {
              {play ?
                 <span hidden={type !== ""}> <b>{props.idiom.game.type}</b>
                     <p></p>
+                    <p><Button className='gameOption-button' onClick ={()=>handleType("professor")}>{props.idiom.game.professor}</Button></p>
                     <p><Button className='gameOption-button' onClick ={()=>handleType("random")}>{props.idiom.game.random}</Button></p>
                     <p><Button className='gameOption-button' onClick={()=>handleType("custom")}>{props.idiom.game.custom}</Button></p>
                 </span>
@@ -67,6 +92,15 @@ const Game: FC<IProps> = (props) => {
                     :type === "custom"?
                         <>
                             <h3 className="game-page-header">{props.idiom.game.custom}</h3>
+                        </>
+                    :type === "professor"?
+                        <>
+                            <h3 className="game-page-header">{props.idiom.game.professor}</h3>
+                            <p/>
+                            <Form hidden = {quiz.id !== -1}>
+                                <Form.Label>{props.idiom.game.insert}</Form.Label><p/>
+                                <Form.Control type ="id" style = {{width :"25%"}} onChange ={changeId} onKeyPress = {handleQuizId}></Form.Control>
+                            </Form>
                         </>
                 :null}
                 <p/>
