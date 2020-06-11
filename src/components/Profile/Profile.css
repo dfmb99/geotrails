@@ -28,15 +28,17 @@
     margin-top: 5%;
 }
 
-.profile-icon {
+.profile-menu-wrapper .profile-icon {
     transform: scale(4.5);
     color: #3e8e41;
-    margin-left: 22.5vh;
-    margin-top: 10vh ;
+    align-content: center;
+    margin-left: 10vw;
+    margin-top: 15vh ;
     border: 0.1vh solid #3e8e41;
 }
 
-.profile-pic {
+
+.profile-menu-wrapper .profile-pic {
     margin-left: 1vw;
     margin-top: 10vh ;
     max-height: 20vh;

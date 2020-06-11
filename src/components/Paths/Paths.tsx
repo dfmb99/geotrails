@@ -22,8 +22,8 @@ import GeneralServices from './../../services/GeneralServices.json'
 import {MdArrowBack, MdArrowForward,
         MdDelete, MdExplore,
         MdExpandMore,MdExpandLess,
-        MdFavorite} from "react-icons/md";
-import { DropdownButton, Dropdown } from 'react-bootstrap';
+        MdFavorite,MdFavoriteBorder} from "react-icons/md";
+import {  Dropdown } from 'react-bootstrap';
 import ButtonGroup from "@material-ui/core/ButtonGroup";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
@@ -39,12 +39,18 @@ export interface IDiff {
     title: string
 }
 
+export interface IFollow {
+    id: number
+    path: number
+    title: string
+}
+
 const Paths: FC<IProps> = (props) => {
 
     const MINE = props.idiom.paths.mine
     const ALL = props.idiom.paths.all
-    const FAVS = props.idiom.paths.favs
     const TOP = props.idiom.paths.top
+    const FAVS = props.idiom.paths.favs
 
     const [paths, setPaths] = useState<Path[]>([])
     const [search, setSearch] = useState<string>('')
@@ -54,6 +60,7 @@ const Paths: FC<IProps> = (props) => {
     const [total, setTotal] = useState<number>(0)
     const [get, setGet] = useState<string>(MINE)
     const [elements, setElements] = useState<number>(9)
+    const [favorites, setFavorites] =useState<any>([])
 
     useEffect(() => {
         if (props.token !== '')
@@ -103,16 +110,19 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
-
     useEffect(() => {
         paths.splice(deleted, 1)
         setDeleted(-1)
     }, [deleted])
 
-    const addFavorite = (id: number) => {
+
+    const addFavorite = (id: number, i: number) => {
         if (props.token !== '')
             addFav(props.token, props.user, id, props.idiom.idiom).then(
                 response => {
+                    let p = [...paths]
+                    p[i].favourite = true
+                    setPaths(p)
                     props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.addFav})
                 },
                 err => {
@@ -120,10 +130,16 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
-    const delFavorite = (id: number) => {
+
+    const delFavorite = (id: number, i: number) => {
         if (props.token !== '')
             removeFav(props.token, props.user, id, props.idiom.idiom).then(
                 response => {
+                    let p = [...paths]
+                    p[i].favourite = false
+                    setPaths(p)
+                    if(get===FAVS)
+                        setDeleted(i)
                     props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.delFav})
                 },
                 err => {
@@ -140,16 +156,18 @@ const Paths: FC<IProps> = (props) => {
             }
         )
     }
+
     const seeAll = (p: number) => {
         setGet(ALL)
-        if (p >= 0)
-            getPaths(props.token, null, '', 'owner',null, p, elements, props.idiom.idiom).then(
+        if (p >= 0) {
+            getPaths(props.token, null, '', 'owner', null, p, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
                     setTotal(response.data.total)
                     setPage(p)
                 }
             )
+        }
     }
 
     const seeTop = (p: number) => {
@@ -164,10 +182,10 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
-    const seeFavs = (p: number) => {
+    const seeFav = (p: number) => {
         setGet(FAVS)
         if (p >= 0)
-            getFavs(props.token, props.user, p, elements,props.idiom.idiom).then(
+            getFavs(props.token, props.user, p, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
                     setTotal(response.data.total)
@@ -194,7 +212,6 @@ const Paths: FC<IProps> = (props) => {
         }
     }
 
-
     const asString = (array: string[]) : string => {
         let result : string = ''
         array.forEach( (s) => {
@@ -215,12 +232,8 @@ const Paths: FC<IProps> = (props) => {
             case TOP:
                 seeTop(p)
                 break;
-            case FAVS:
-                seeFavs(p)
-                break;
         }
     }
-
 
 
     return (
@@ -238,18 +251,20 @@ const Paths: FC<IProps> = (props) => {
                         <Dropdown.Item as="button" onClick={() => seeMine(0)}>{props.idiom.paths.mine}</Dropdown.Item>
                         <Dropdown.Item as="button" onClick={() => seeAll(0)}>{props.idiom.paths.all}</Dropdown.Item>
                         <Dropdown.Item as="button" onClick={() => seeTop(0)}>{props.idiom.paths.top}</Dropdown.Item>
-                        <Dropdown.Item as="button" onClick={() => seeFavs(0)}>{props.idiom.paths.favs}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeFav(0)}>{props.idiom.paths.favs}</Dropdown.Item>
                     </Dropdown.Menu>
                 </Dropdown>
 
                 <Button onClick={createNew} className='button-input-wrapper'>{props.idiom.paths.create}</Button>
             </div>
+
             <div className='cards-wrapper'>
                 {paths.map((p: Path, index: number) => (
                     <Card className='card-wrapper'>
+
                         <CardHeader
                             avatar={
-                                <Avatar aria-label="recipe" className='card-header-avatar-wrapper'>
+                                <Avatar aria-label="recipe" className='card-header-avatar-wrapper' style={{backgroundColor: "#3e8e41"}}>
                                     {p.owner.charAt(0)}
                                 </Avatar>
                             }
@@ -259,6 +274,18 @@ const Paths: FC<IProps> = (props) => {
                                 </h6>
                             }
                             subheader={p.owner}
+
+                                    action ={
+                                             <Button className='fav-button'>
+                                                 { !p.favourite ?
+                                                <MdFavoriteBorder className='icon-button' onClick={() => addFavorite(p.id, index)}/>
+                                                :
+                                                <MdFavorite className='icon-button' style={{color: "red"}}
+                                                            onClick={() => delFavorite(p.id, index)}/>
+                                                 }
+                                                 </Button>
+
+                                    }
                         >
                         </CardHeader>
                         <CardMedia className='card-media' title={p.title}
@@ -298,12 +325,13 @@ const Paths: FC<IProps> = (props) => {
                                     <Button className='go-button-wrapper'
                                             onClick={() => deletePath(p.id, index)}><MdDelete className='icon-button'/>
                                         {props.idiom.path.delete}</Button>
-                                    :
-                                    <Button><MdFavorite className='icon-button' onClick={() => addFavorite(p.id)}/></Button>}
+                                    :null}
+
                         </CardActions>
                     </Card>
                 ))}
             </div>
+
             <div className='paging-wrapper'>
                 {total > elements ?
                     <>

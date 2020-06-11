@@ -57,7 +57,6 @@ export async function loginUser(data: LoginForm, idioms: string) {
 
 export async function getUser(auth: string, user: string, idioms: string) {
     try {
-        console.log(auth)
         const user64 = base64url.encode(user)
         const result = await axios.get(server + 'user/' + user64, requestHeaders(auth, idioms))
         return result
@@ -348,7 +347,7 @@ export async function getComments(auth: string, by: string | null, value: string
 export async function addFav(auth: string, user: string, id: number, idioms: string) {
     const user64 = base64url.encode(user)
     try {
-        const result = axios.put(server + 'user/follow/'+user64+'/'+id, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/follow/'+user64+'/'+id,id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
