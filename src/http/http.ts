@@ -1,4 +1,14 @@
-import {AllUsersOrder, Message, LoginForm, MailUpdate, PasswordChanger, Path, RegisterForm, User} from "./httpTypes";
+import {
+    AllUsersOrder,
+    Message,
+    LoginForm,
+    MailUpdate,
+    PasswordChanger,
+    Path,
+    RegisterForm,
+    User,
+    Quizz
+} from "./httpTypes";
 
 import axios from 'axios';
 import base64url from "base64url";
@@ -376,3 +386,14 @@ export async function weather(p:google.maps.LatLng) {
     throw err.response;
 }
 }
+
+
+export async function postQuiz(auth: string, quizz: Quizz, idioms: string) {
+    try{
+        const result = axios.post(server + 'quizz', quizz,  requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
