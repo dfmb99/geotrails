@@ -1,4 +1,14 @@
-import {AllUsersOrder, Message, LoginForm, MailUpdate, PasswordChanger, Path, RegisterForm, User} from "./httpTypes";
+import {
+    AllUsersOrder,
+    Message,
+    LoginForm,
+    MailUpdate,
+    PasswordChanger,
+    Path,
+    RegisterForm,
+    User,
+    Quiz
+} from "./httpTypes";
 
 import axios from 'axios';
 import base64url from "base64url";
@@ -361,6 +371,25 @@ export async function getFavs(auth: string, user: string, page:number,size:numbe
         let query = '?page=' + page + '&size='+ size;
 
         const result = axios.get(server + 'user/follow/'+ user64 + query, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function createQuiz(auth : string, idioms: string, quiz : Quiz){
+    try {
+        const result = axios.post(server + 'quiz', quiz, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function getQuiz(auth: string, id: number, idioms: string) {
+
+    try {
+
+        const result = axios.get(server + 'quiz/' + id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;

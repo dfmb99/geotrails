@@ -318,6 +318,8 @@
         "daily": "Quiz diário",
         "exam": "Perguntas de Exame",
         "type": "Escolher o tipo de Quiz",
-        "custom": "Quiz personalizado"
+        "custom": "Quiz personalizado",
+        "professor" : "Quiz privado",
+        "insert" : "Insira o código do Quiz"
     }
 }

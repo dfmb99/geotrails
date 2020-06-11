@@ -115,3 +115,17 @@ export interface Point {
     text: string
     point: google.maps.LatLng
 }
+export interface Question{
+    id : number
+    diff:number
+    question :string
+    answers : string[]
+
+}
+export interface Quiz{
+    id : number
+    gen ?: string
+    owner ?: string
+    questions : number[]
+    users ?: string[]
+}
