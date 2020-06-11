@@ -80,14 +80,14 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         ImageView backgroud = findViewById(R.id.backgroud);
         switch (trail.getDiff()) {
-            case 0:
-                backgroud.setImageResource(R.drawable.background_trail_easy);
-                break;
             case 2:
                 backgroud.setImageResource(R.drawable.background_trail_medium);
                 break;
             case 3:
                 backgroud.setImageResource(R.drawable.background_trail_hard);
+                break;
+            default:
+                backgroud.setImageResource(R.drawable.background_trail_easy);
                 break;
         }
 

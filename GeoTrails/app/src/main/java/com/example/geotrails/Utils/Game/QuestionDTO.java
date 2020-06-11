@@ -2,14 +2,14 @@ package com.example.geotrails.Utils.Game;
 
 import java.util.List;
 
-public class QuestionDAO {
+public class QuestionDTO {
 
     private Long id;
-    private int diff, random;
+    private int diff, right;
     private String question;
     private List<String> answers;
 
-    public QuestionDAO() {
+    public QuestionDTO() {
     }
 
     public Long getId() {
@@ -20,8 +20,8 @@ public class QuestionDAO {
         return diff;
     }
 
-    public int getRandom() {
-        return random;
+    public int getRight() {
+        return right;
     }
 
     public String getQuestion() {
