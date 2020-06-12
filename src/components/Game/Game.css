@@ -47,7 +47,7 @@
      margin-bottom: 1px;
  }
 
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .checkbox-wrapper {
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .type-checkbox-wrapper {
      margin-top: 5vh;
      width: 60%;
      text-align: left;
@@ -61,8 +61,16 @@
 
  .game-page-wrapper .game-wrapper .create-quiz-wrapper .stepper-wrapper:root {
     color: #3e8e41;
- }
+    }
 
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .stepper-wrapper:active {
-     background-color: red;
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .question-checkbox-wrapper {
+    max-height: 500px;
+    width: 60vw;
+    margin-left: 10vw;
+    overflow-y: scroll;
+}
+
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .quiz-number-question-input{
+     width: 20vw;
+     margin-left: 30vw;
  }

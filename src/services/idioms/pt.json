@@ -320,6 +320,24 @@
         "type": "Escolher o tipo de Quiz",
         "custom": "Quiz personalizado",
         "professor" : "Quiz privado",
-        "insert" : "Insira o código do Quiz"
+        "insert" : "Insira o código do Quiz",
+        "new": "Criar Quiz",
+        "quizTitle": "Título do Quiz",
+        "titleEx": "ex. Quiz sobre Rochas Sedimentares",
+        "quizType": "Tipo de Quiz",
+        "createRandom":"Aleatório único",
+        "randomText": "Perguntas escolhidas aleatoriamente. Forma quizzes iguais para todos que os realizam",
+        "createDiff": "Aleatório distinto",
+        "diffText": "Perguntas escolhidas aleatoriamente. Forma quizzes diferentes para todos que os realizam",
+        "createPersonal":"Personalizado",
+        "personalText": "Perguntas escolhidas por si. Forma quizzes iguais para todos que os realizam",
+        "selectQuestion": "Selecione as perguntas que quer incorporar no quiz",
+        "more": "Ver Mais...",
+        "nQuestions": "Número de perguntas",
+        "finishText": "Para terminar a criação do Quiz, clique em terminar. De seguida, aparecerá o código de acesso a este quiz. Apenas com esse código será possivel de o realizar!",
+        "back": "Voltar",
+        "next": "Próximo",
+        "finish": "Terminar",
+        "code": "Código de acesso ao Quiz: "
     }
 }

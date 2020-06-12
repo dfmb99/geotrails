@@ -129,5 +129,6 @@ export interface Quiz{
     name: string
     gen ?: string
     owner ?: string
-    questions : number[]
+    questions: number[]
+    total?:number
 }

@@ -307,6 +307,31 @@
     },
     "game": {
         "title": "Who Wants to Be a Geologist",
-        "play": "Play"
+        "play": "Play",
+        "random": "Random Questions",
+        "daily": "Daily Quiz",
+        "exam": "Exam Questions",
+        "type": "Choose Quiz type",
+        "custom": "Personalized Quiz",
+        "professor" : "Private Quiz",
+        "insert" : "Insert Quiz Code",
+        "new": "Create Quiz",
+        "quizTitle": "Quiz Title",
+        "titleEx": "ex. Quiz about sedimentary rocks",
+        "quizType": "Quiz Type",
+        "createRandom":"Unique Random",
+        "randomText": "Randomly chosen questions. Forms the same quiz for everyone who answers it ",
+        "createDiff": "Distinct Random",
+        "diffText": "Randomly chosen questions. Forms different quizzes for everyone who answers it ",
+        "createPersonal":"Personalized",
+        "personalText": "Questions chosen by you. Forms the same quiz for everyone who answers it ",
+        "selectQuestion": "Select the questions witch form the Quiz",
+        "more": "More...",
+        "nQuestions": "Number of Questions",
+        "finishText": "To finish the creation of this Quiz, click Finish. Next, we'll give you the quiz's access code. Only with this code will it be possible to answer the Quiz!",
+        "back": "Back",
+        "next": "Next",
+        "finish": "Finish",
+        "code": "Quiz Access Code: "
     }
 }
