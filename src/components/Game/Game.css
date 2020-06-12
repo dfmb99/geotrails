@@ -29,3 +29,40 @@
      color: white;
      border: black;
  }
+
+
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper {
+     width: 80vw;
+     margin-left: 10vw;
+     text-align: center;
+ }
+
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .quiz-title-input {
+     width: 60%;
+     margin-left: 20%;
+     text-align: left;
+ }
+
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .quiz-title-input >*{
+     margin-bottom: 1px;
+ }
+
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .checkbox-wrapper {
+     margin-top: 5vh;
+     width: 60%;
+     text-align: left;
+     margin-left: 20%;
+ }
+
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .stepper-wrapper{
+     margin-top: 5vh;
+     color: #3e8e41;
+ }
+
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .stepper-wrapper:root {
+    color: #3e8e41;
+ }
+
+ .game-page-wrapper .game-wrapper .create-quiz-wrapper .stepper-wrapper:active {
+     background-color: red;
+ }

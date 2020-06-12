@@ -157,8 +157,8 @@ export interface Idiom {
         more:string
         addFav: string
         delFav: string
-
     }
+
     forgot: string
     sidenav: {
         home: string,

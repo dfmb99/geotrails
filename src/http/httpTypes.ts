@@ -126,6 +126,7 @@ export interface Question{
 }
 export interface Quiz{
     id : number
+    name: string
     gen ?: string
     owner ?: string
     questions : number[]
