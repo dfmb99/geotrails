@@ -183,3 +183,17 @@
 .add-path-wrapper.comments-wrapper{
 
 }
+
+.add-path-wrapper .path-header .fav-button{
+    background-color: transparent;
+    height: 42px;
+    margin-left: 2vh;
+}
+
+.add-path-wrapper .path-header .fav-button .icon-button {
+    transform: scale(1.5);
+}
+
+.add-path-wrapper .path-header .fav-button .icon-button:hover {
+    transform: scale(2);
+}

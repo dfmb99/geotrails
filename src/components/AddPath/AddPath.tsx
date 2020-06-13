@@ -4,7 +4,17 @@ import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path, Message} from "../../http/httpTypes";
 import "./AddPath.css";
-import {addComment, addPathPic, getComments, getPath, postPath, updatePath, weather} from "../../http/http";
+import {
+    addComment,
+    addFav,
+    addPathPic,
+    getComments,
+    getPath,
+    postPath,
+    removeFav,
+    updatePath,
+    weather
+} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from '../../utils/Map/Map'
@@ -24,6 +34,7 @@ import {
 
 import Comments from "../Comments/Comments";
 import {pathToFileURL} from "url";
+import {MdFavorite, MdFavoriteBorder} from "react-icons/md";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -79,6 +90,7 @@ const AddPath: FC<IProps> = (props) => {
                 response => {
                     let p: Path = response.data
                     setPath({...path, ...p})
+                    console.log(response.data)
                 }
             );
         }
@@ -341,6 +353,33 @@ const AddPath: FC<IProps> = (props) => {
     }
 
 
+    const addFavorite = (id: number) => {
+        if (props.token !== '')
+            addFav(props.token, props.user, id, props.idiom.idiom).then(
+                response => {
+                    setPath({...path, favourite:true})
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.addFav})
+                },
+                err => {
+                }
+            )
+    }
+
+
+    const delFavorite = (id: number) => {
+        if (props.token !== '')
+            removeFav(props.token, props.user, id, props.idiom.idiom).then(
+                response => {
+                    setPath({...path, favourite:false})
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.delFav})
+                },
+                err => {
+                }
+            )
+    }
+
+
+
     return (
         <div className="add-path-wrapper">
             <Form>
@@ -357,6 +396,15 @@ const AddPath: FC<IProps> = (props) => {
                             onClick={editable}>{props.idiom.path.edit}</Button>
                             :
                             null}
+                        <Button className='fav-button' variant='light'>
+                            { !path.favourite ?
+                                <MdFavoriteBorder className='icon-button' style={{color: "black"}}
+                                                  onClick={() => addFavorite(path.id)}/>
+                                :
+                                <MdFavorite className='icon-button' style={{color: "red"}}
+                                            onClick={() => delFavorite(path.id)}/>
+                            }
+                        </Button>
 
                     </div>
                     :
