@@ -22,8 +22,8 @@ import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
@@ -45,7 +45,7 @@ public class QuestionService {
 	public Optional<QuestionDAO> getQuestion(Long id) {
 		Optional<QuestionDAO> q = repository.findById(id);
 		if (!q.isPresent())
-			throw new NotFoundException(notFound(QUESTION, id));
+			throw new NotFound404Exception(notFound(QUESTION, id));
 		log.info(got(QUESTION, id));
 		return q;
 	}
@@ -98,6 +98,6 @@ public class QuestionService {
 		case 4:
 			return repository.countByDiff(4) + 1500000000;
 		}
-		throw new BadRequestException(BAD_REQUEST);
+		throw new BadRequest400Exception(BAD_REQUEST);
 	}
 }

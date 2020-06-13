@@ -18,16 +18,16 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.SignatureException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependencyException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequiredException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Forbidden403Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 
 @ControllerAdvice
 public class ExceptionHandlers extends ResponseEntityExceptionHandler {
@@ -51,8 +51,8 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 		return handleException(ex, new HttpHeaders(), HttpStatus.UNAUTHORIZED, request);
 	}
 	
-	@ExceptionHandler(UpdateRequiredException.class)
-	public ResponseEntity<Object> handleUpdateRequiredException(UpdateRequiredException ex, WebRequest request) {
+	@ExceptionHandler(UpdateRequired426Exception.class)
+	public ResponseEntity<Object> handleUpdateRequiredException(UpdateRequired426Exception ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.UPGRADE_REQUIRED, request);
 	}
 
@@ -63,51 +63,51 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 
 	@ExceptionHandler(SignatureException.class)
 	public ResponseEntity<Object> handleSignatureException(SignatureException ex, WebRequest request) {
-		return handleException(ex, new HttpHeaders(), HttpStatus.PRECONDITION_FAILED, request);
-	}
-
-	@ExceptionHandler(BadRequestException.class)
-	public ResponseEntity<Object> handleBadRequestException(BadRequestException ex, WebRequest request) {
-		return handleException(ex, new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
-	}
-
-	@ExceptionHandler(ConflictException.class)
-	public ResponseEntity<Object> handleConflictException(ConflictException ex, WebRequest request) {
-		return handleException(ex, new HttpHeaders(), HttpStatus.CONFLICT, request);
-	}
-
-	@ExceptionHandler(FailedDependencyException.class)
-	public ResponseEntity<Object> handleFailedDependencyException(FailedDependencyException ex, WebRequest request) {
-		return handleException(ex, new HttpHeaders(), HttpStatus.FAILED_DEPENDENCY, request);
-	}
-
-	@ExceptionHandler(ForbiddenException.class)
-	public ResponseEntity<Object> handleForbiddenException(ForbiddenException ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.FORBIDDEN, request);
 	}
 
-	@ExceptionHandler(InternalServerException.class)
-	public ResponseEntity<Object> handleInternalServerException(InternalServerException ex, WebRequest request) {
+	@ExceptionHandler(BadRequest400Exception.class)
+	public ResponseEntity<Object> handleBadRequestException(BadRequest400Exception ex, WebRequest request) {
+		return handleException(ex, new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
+	}
+
+	@ExceptionHandler(Conflict409Exception.class)
+	public ResponseEntity<Object> handleConflictException(Conflict409Exception ex, WebRequest request) {
+		return handleException(ex, new HttpHeaders(), HttpStatus.CONFLICT, request);
+	}
+
+	@ExceptionHandler(FailedDependency424Exception.class)
+	public ResponseEntity<Object> handleFailedDependencyException(FailedDependency424Exception ex, WebRequest request) {
+		return handleException(ex, new HttpHeaders(), HttpStatus.FAILED_DEPENDENCY, request);
+	}
+
+	@ExceptionHandler(Forbidden403Exception.class)
+	public ResponseEntity<Object> handleForbiddenException(Forbidden403Exception ex, WebRequest request) {
+		return handleException(ex, new HttpHeaders(), HttpStatus.FORBIDDEN, request);
+	}
+
+	@ExceptionHandler(InternalServer500Exception.class)
+	public ResponseEntity<Object> handleInternalServerException(InternalServer500Exception ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.INTERNAL_SERVER_ERROR, request);
 	}
 
-	@ExceptionHandler(LockedException.class)
-	public ResponseEntity<Object> handleLockedException(LockedException ex, WebRequest request) {
+	@ExceptionHandler(Locked423Exception.class)
+	public ResponseEntity<Object> handleLockedException(Locked423Exception ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.LOCKED, request);
 	}
 
-	@ExceptionHandler(NotAcceptableException.class)
-	public ResponseEntity<Object> handleNotAcceptableException(NotAcceptableException ex, WebRequest request) {
+	@ExceptionHandler(NotAcceptable406Exception.class)
+	public ResponseEntity<Object> handleNotAcceptableException(NotAcceptable406Exception ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.NOT_ACCEPTABLE, request);
 	}
 
-	@ExceptionHandler(NotFoundException.class)
-	public ResponseEntity<Object> handleNotFoundException(NotFoundException ex, WebRequest request) {
+	@ExceptionHandler(NotFound404Exception.class)
+	public ResponseEntity<Object> handleNotFoundException(NotFound404Exception ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.NOT_FOUND, request);
 	}
 
-	@ExceptionHandler(UnauthorizedException.class)
-	public ResponseEntity<Object> handleUnauthorizedException(UnauthorizedException ex, WebRequest request) {
+	@ExceptionHandler(Unauthorized401Exception.class)
+	public ResponseEntity<Object> handleUnauthorizedException(Unauthorized401Exception ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.UNAUTHORIZED, request);
 	}
 

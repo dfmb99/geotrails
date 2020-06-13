@@ -1,8 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -18,6 +18,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
@@ -28,12 +32,19 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @RestController
 @RequestMapping(Constants.Rest.QUIZZ)
+@Api(description = "Pedidos Rest relacionados com quizes.")
 public class QuizzController extends AbstractController {
 
 	@Autowired
 	private QuizzService service;
 
 	@PostMapping
+	@ApiOperation(value = "Adiciona um quiz ao sistema.", response = Long.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "O quiz foi adicionado."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 406, message = "Faltou o auth header."),
+            @ApiResponse(code = 424, message = "As dependências não foram cumpridas.")})
 	public ResponseEntity<Long> createQuizz(@RequestBody QuizzDTO game, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -41,6 +52,12 @@ public class QuizzController extends AbstractController {
 	}
 
 	@GetMapping("/{id}")
+	@ApiOperation(value = "Vai buscar o quiz.", response = QuizzDTO.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "O quiz foi retornado."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<QuizzDTO> getQuizz(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -48,6 +65,12 @@ public class QuizzController extends AbstractController {
 	}
 
 	@DeleteMapping("/{id}")
+	@ApiOperation(value = "Apaga um quiz.", response = Void.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "O quiz foi apagado."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<Void> deleteQuizz(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -55,6 +78,13 @@ public class QuizzController extends AbstractController {
 	}
 
 	@PostMapping("/result")
+	@ApiOperation(value = "Adiciona um result.", response = Void.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "O result foi adicionado."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header."),
+            @ApiResponse(code = 424, message = "As dependências não foram cumpridas.")})
 	public ResponseEntity<Void> addResult(@RequestBody QuizzResultsDTO game, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -62,6 +92,12 @@ public class QuizzController extends AbstractController {
 	}
 
 	@GetMapping("/result/{id}")
+	@ApiOperation(value = "Retorna um result.", response = QuizzResultsDTO.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "O result foi retornado."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<QuizzResultsDTO> getResult(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -69,6 +105,12 @@ public class QuizzController extends AbstractController {
 	}
 
 	@DeleteMapping("/result/{id}")
+	@ApiOperation(value = "Remove um result.", response = Void.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "O result foi removido."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<Void> rmvResult(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -76,6 +118,12 @@ public class QuizzController extends AbstractController {
 	}
 
 	@GetMapping(path = "/pdf/{id}", produces = MediaType.APPLICATION_PDF_VALUE)
+	@ApiOperation(value = "Retorna um pdf com resultados.", response = byte[].class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "O pdf foi retornado."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<byte[]> pdfReport(@PathVariable Long id,
 			@RequestParam(defaultValue = "true") boolean detailed,
 			@RequestParam(defaultValue = "true") boolean frontPage, HttpServletRequest request,
@@ -85,6 +133,12 @@ public class QuizzController extends AbstractController {
 	}
 	
 	@GetMapping(path = "/excel/{id}", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+	@ApiOperation(value = "Retorna um excel com resultados.", response = byte[].class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "O excel foi retornado."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<byte[]> excelReport(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		Object[] args = validate(request, response, END_USER);
@@ -92,6 +146,12 @@ public class QuizzController extends AbstractController {
 	}
 	
 	@GetMapping("/all")
+	@ApiOperation(value = "Retorna os quizzes.", response = Page.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os quizzes foram retornados."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<Page<QuizzDTO>> findQuizzes(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
@@ -102,6 +162,12 @@ public class QuizzController extends AbstractController {
 	}
 	
 	@GetMapping("/result/all")
+	@ApiOperation(value = "Retorna os results.", response = Page.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os results foram retornados."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 404, message = "O quiz não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<Page<QuizzResultsDTO>> findResults(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,

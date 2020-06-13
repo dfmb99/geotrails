@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 import pt.unl.fct.di.apdc.geotrails.utils.types.Marker;
@@ -71,7 +71,7 @@ public class PathDAO implements DAO {
 	public void validOrThrow() {
 		if (owner == null || title == null || topics == null || topics.size() == 0 || points == null
 				|| points.size() < 2)
-			throw new BadRequestException(BAD_REQUEST);
+			throw new BadRequest400Exception(BAD_REQUEST);
 		topics.forEach(Utils::evaluate);
 		points.forEach(p -> {
 			evaluate(p.getText());

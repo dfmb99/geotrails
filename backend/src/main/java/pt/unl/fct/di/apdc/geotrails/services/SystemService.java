@@ -35,7 +35,7 @@ import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetricsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
@@ -107,7 +107,7 @@ public class SystemService {
 			ListTimeSeriesPagedResponse response = client.listTimeSeries(request);
 			return new GCPMetricsDTO(Lists.newArrayList(response.iterateAll()));
 		} catch (IOException e) {
-			throw new InternalServerException("");
+			throw new InternalServer500Exception("");
 		}
 	}
 

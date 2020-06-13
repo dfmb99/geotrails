@@ -11,7 +11,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Setter
@@ -57,6 +57,6 @@ public class QuizzDAO implements DAO {
 	@Override
 	public void validOrThrow() {
 		if (name == null || (gen == null && (questions == null || questions.size() == 0)))
-			throw new BadRequestException(BAD_REQUEST);
+			throw new BadRequest400Exception(BAD_REQUEST);
 	}
 }

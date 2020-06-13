@@ -60,15 +60,15 @@ import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PasswordChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependencyException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequiredException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Forbidden403Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
@@ -98,7 +98,7 @@ public class UserService {
 	public Optional<Void> register(UserDAO user, HttpServletRequest request) {
 		doRegisterCheck(request);
 		if(repository.existsById(user.getUsername()) || repository.existsByEmail(user.getEmail()))
-			throw new ConflictException("");
+			throw new Conflict409Exception("");
 		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), request.getHeader(LANG));
 		repository.save(user);
 		log.info(created(USER, user.getUsername()));
@@ -114,7 +114,6 @@ public class UserService {
 		String id = data.get("id");
 		String photo = data.get("photo");
 		doRegisterCheck(request);
-		log.info("with");
 		Optional<UserDAO> user = null;
 		if (type.equals("google"))
 			user = repository.findByGoogle(id);
@@ -146,13 +145,12 @@ public class UserService {
 	public Optional<String> login(CredentialsDTO credentials, HttpServletRequest request,
 			HttpServletResponse response) {
 		if (credentials == null || credentials.getPassword() == null || credentials.getUsername() == null)
-			throw new BadRequestException(BAD_REQUEST);
+			throw new BadRequest400Exception(BAD_REQUEST);
 		if (request.getHeader(OS) == null)
-			throw new NotAcceptableException(noHeader(OS));
+			throw new NotAcceptable406Exception(noHeader(OS));
 		UserDAO me = getUser(credentials.getUsername());
 		if (!me.getHashedPassword().equals(DigestUtils.sha512Hex(credentials.getPassword())))
-			throw new ForbiddenException(WRONG_PWD);
-		log.info("normal");
+			throw new Forbidden403Exception(WRONG_PWD);
 		String uuid = UUID.randomUUID().toString();
 		String token = buildToken(me, uuid, request);
 		me.addUUID(uuid);
@@ -167,7 +165,7 @@ public class UserService {
 	public Optional<Void> logout(HttpServletRequest request, HttpServletResponse response) {
 		String auth = request.getHeader(AUTH);
 		if (auth == null)
-			throw new NotAcceptableException(noHeader(AUTH));
+			throw new NotAcceptable406Exception(noHeader(AUTH));
 		auth = auth.substring(7);
 		String ip = Base64.getEncoder().encodeToString(Utils.mix(request.getRemoteAddr()));
 		Claims claims = Jwts.parser().setSigningKey(ip).parseClaimsJws(auth).getBody();
@@ -175,9 +173,9 @@ public class UserService {
 		String uuid = (String) claims.get(ID);
 		me.removeUUID(uuid);
 		if (claims.getExpiration().getTime() < System.currentTimeMillis())
-			throw new UnauthorizedException(EXPIRED);
+			throw new Unauthorized401Exception(EXPIRED);
 		if (!((String) claims.get(TYPE)).equals(request.getHeader(OS)))
-			throw new ForbiddenException(JWT_TYPE);
+			throw new Forbidden403Exception(JWT_TYPE);
 		repository.save(me);
 		log.info(logged(me.getUsername(), "out"));
 		handleHeaders(null, response);
@@ -190,12 +188,12 @@ public class UserService {
 			log.info(got(USER, username));
 			UserDAO u = user.get();
 			if (!u.getConfirmed())
-				throw new LockedException(CONFIRM);
+				throw new Locked423Exception(CONFIRM);
 			if (u.getBlocked())
-				throw new UpdateRequiredException(RESETPWD);
+				throw new UpdateRequired426Exception(RESETPWD);
 			return u;
 		} else
-			throw new NotFoundException(notFound(USER, username));
+			throw new NotFound404Exception(notFound(USER, username));
 	}
 
 	@Transactional
@@ -211,7 +209,7 @@ public class UserService {
 	public Optional<UserDAO> updatePassword(PasswordChangeDTO change) {
 		UserDAO user = getUser(change.getUsername());
 		if (!user.getHashedPassword().equals(DigestUtils.sha512Hex(change.getOld())))
-			throw new ForbiddenException(WRONG_PWD);
+			throw new Forbidden403Exception(WRONG_PWD);
 		user.setHashedPassword(DigestUtils.sha512Hex(change.getPwd()));
 		log.info(modified(USER, change.getUsername()));
 		repository.save(user);
@@ -238,7 +236,7 @@ public class UserService {
 		String username = Utils.decode(tokenizer[1].trim());
 		UserDAO user = doGet(username).get();
 		if (!user.getUuids().contains(uuid))
-			throw new ForbiddenException("UUID not found.");
+			throw new Forbidden403Exception("UUID not found.");
 		user.setHashedPassword(DigestUtils.sha512Hex(pwd));
 		user.setBlocked(false);
 		repository.save(user);
@@ -284,7 +282,7 @@ public class UserService {
 		UserDAO promoter = doGet(promotee).get();
 		UserDAO promoted = getUser(username);
 		if (promoter.getRole() <= role)
-			throw new UnauthorizedException(
+			throw new Unauthorized401Exception(
 					String.format("The user %s doesn't have credentials enough to do that.", username));
 		promoted.setRole(role);
 		repository.save(promoted);
@@ -326,7 +324,7 @@ public class UserService {
 			log.info(got(PATH, id));
 			return path.get();
 		} else
-			throw new FailedDependencyException(missing(PATH, id));
+			throw new FailedDependency424Exception(missing(PATH, id));
 	}
 	
 	@Transactional
@@ -334,7 +332,7 @@ public class UserService {
 		PathDAO p = getPath(path);
 		existsById(username);
 		if (follow.findByUsernameAndPath(username, path).isPresent())
-			throw new ConflictException("");
+			throw new Conflict409Exception("");
 		follow.save(PathFollowerDAO.newInstance(path, username, p.getTitle()));
 		return empty();
 	}
@@ -343,7 +341,7 @@ public class UserService {
 	public Optional<Void> unfollowPath(String username, Long path) {
 		Optional<PathFollowerDAO> opt = follow.findByUsernameAndPath(username, path);
 		if (!opt.isPresent())
-			throw new NotFoundException("");
+			throw new NotFound404Exception("");
 		follow.delete(opt.get());
 		return empty();
 	}
@@ -378,9 +376,9 @@ public class UserService {
 
 	private void doRegisterCheck(HttpServletRequest request) {
 		if (request.getHeader(OS) == null)
-			throw new NotAcceptableException(noHeader(OS));
+			throw new NotAcceptable406Exception(noHeader(OS));
 		if (request.getHeader(LANG) == null)
-			throw new NotAcceptableException(noHeader(LANG));
+			throw new NotAcceptable406Exception(noHeader(LANG));
 	}
 
 	private Optional<UserDAO> doGet(String username) {
@@ -389,6 +387,6 @@ public class UserService {
 
 	void existsById(String owner) {
 		if (!repository.existsById(owner))
-			throw new FailedDependencyException(missing(USER, owner));
+			throw new FailedDependency424Exception(missing(USER, owner));
 	}
 }

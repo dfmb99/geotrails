@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.data.domain.Page;
 import org.springframework.http.converter.json.GsonHttpMessageConverter;
 import com.google.cloud.datastore.Key;
+import com.google.common.reflect.TypeResolver;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -28,6 +29,11 @@ import springfox.documentation.spring.web.json.Json;
 @ConditionalOnClass(Gson.class)
 public class GsonConfig {
 
+	@Bean
+	public TypeResolver resolver() {
+		return new TypeResolver();
+	}
+	
 	@Bean
 	public GsonHttpMessageConverter getGson() {
 		return new GsonHttpMessageConverter(new GsonBuilder().setPrettyPrinting()

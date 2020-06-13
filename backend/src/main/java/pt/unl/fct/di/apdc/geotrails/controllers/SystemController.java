@@ -3,7 +3,6 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
-import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -15,21 +14,30 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
-import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
-import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @RestController
 @RequestMapping(Constants.Rest.SYSTEM)
+@Api(description = "Pedidos Rest relacionados com o sistema.")
 public class SystemController extends AbstractController {
 
 	@Autowired
 	private SystemService service;
 	
 	@GetMapping("/logs")
+	@ApiOperation(value = "Retorna os logs.", response = PathDTO.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os logs foram retornados."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<Page<LogDAO>> findLogs(@RequestParam(defaultValue = "key") String by,
 			@RequestParam(defaultValue = "") String value, Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "key") String order,
@@ -39,13 +47,12 @@ public class SystemController extends AbstractController {
 		return asResponse(service.findLogs(by, decode(value), page, size, order, orderDir).get());
 	}
 
-	@GetMapping("/docs/{type}")
-	public ResponseEntity<String> docs(@PathVariable String type) {
-		return asResponse(new String(CloudStorage.getPrivate(type + ".json", CloudStorageFolder.SYSTEM_DOCS),
-				StandardCharsets.UTF_8));
-	}
-
 	@GetMapping("/metrics/{filter}")
+	@ApiOperation(value = "Vai buscar métricas do sistema", response = PathDTO.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "Métricas retornadas."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<Object> getMetrics(@PathVariable String filter, @RequestParam(defaultValue = "10") Long start,
 			@RequestParam(defaultValue = "1") Long merge, HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, BACK_OFFICE);
@@ -53,6 +60,11 @@ public class SystemController extends AbstractController {
 	}
 
 	@GetMapping("/metrics")
+	@ApiOperation(value = "Vai buscar métricas do sistema", response = PathDTO.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "Métricas retornadas."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<StatsDTO> getMetrics(HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(service.simpleStats());

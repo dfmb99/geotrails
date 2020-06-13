@@ -3,7 +3,7 @@ package pt.unl.fct.di.apdc.geotrails.utils;
 import static java.lang.String.format;
 import java.util.Arrays;
 import java.util.List;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 
 public class Constants {
 
@@ -69,7 +69,7 @@ public class Constants {
 		public static final String PATH = "rest/path";
 		public static final String QUESTIONS = "rest/question";
 		public static final String QUIZZ = "rest/quizz";
-		public static final String CRON = "rest/cron";
+		public static final String CRON = "cron";
 	}
 
 	public static class Success {
@@ -181,7 +181,7 @@ public class Constants {
 			try {
 				return valueOf(name.toUpperCase());
 			} catch (IllegalArgumentException e) {
-				throw new BadRequestException("");
+				throw new BadRequest400Exception("");
 			}
 		}
 		

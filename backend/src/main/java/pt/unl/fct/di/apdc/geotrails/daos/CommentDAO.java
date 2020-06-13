@@ -9,7 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Getter
@@ -50,7 +50,7 @@ public class CommentDAO implements DAO {
 	@Override
 	public void validOrThrow() {
 		if(text == null || owner == null || path == null)
-			throw new BadRequestException(BAD_REQUEST);
+			throw new BadRequest400Exception(BAD_REQUEST);
 		evaluate(text);
 	}
 

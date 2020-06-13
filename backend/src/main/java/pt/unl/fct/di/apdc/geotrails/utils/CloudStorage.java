@@ -19,8 +19,8 @@ import com.google.cloud.storage.Storage.BlobTargetOption;
 import com.google.cloud.storage.Storage.PredefinedAcl;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.configuration.BeanUtils;
-import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 
 @Slf4j
 public class CloudStorage {
@@ -93,7 +93,7 @@ public class CloudStorage {
 	public static void delete(String name, CloudStorageFolder folder, String subfolder) {
 		String base64 = encode(name);
 		if (!storage.delete(id(withSubfolder(folder, subfolder) + base64))) {
-			throw new NotFoundException(notFound(FILE, name));
+			throw new NotFound404Exception(notFound(FILE, name));
 		}
 		log.info(deleted(FILE, name));
 	}
@@ -102,7 +102,7 @@ public class CloudStorage {
 		try {
 			return file.getBytes();
 		} catch (IOException e) {
-			throw new InternalServerException(UNKNOWN);
+			throw new InternalServer500Exception(UNKNOWN);
 		}
 	}
 

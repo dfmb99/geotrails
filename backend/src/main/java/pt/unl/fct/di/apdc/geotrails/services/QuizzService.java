@@ -30,10 +30,10 @@ import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzResultRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
@@ -58,7 +58,7 @@ public class QuizzService {
 			game = withQuestions(game);
 
 		if (games.existsByOwnerAndName(game.getOwner(), game.getName()))
-			throw new ConflictException(alreadyExists(QUIZZ, "name", game.getName()));
+			throw new Conflict409Exception(alreadyExists(QUIZZ, "name", game.getName()));
 		games.save(game);
 		log.info(created(QUIZZ, game.getId()));
 		return of(game.getId());
@@ -67,7 +67,7 @@ public class QuizzService {
 	public Optional<QuizzDAO> getQuizz(Long id) {
 		Optional<QuizzDAO> game = games.findById(id);
 		if (!game.isPresent())
-			throw new NotFoundException(notFound(QUIZZ, id));
+			throw new NotFound404Exception(notFound(QUIZZ, id));
 		QuizzDAO g = game.get();
 		if (g.getGen() != null && g.getGen().equals("diff"))
 			g = withQuestions(g);
@@ -93,7 +93,7 @@ public class QuizzService {
 	public Optional<QuizzResultsDAO> getResult(Long id) {
 		Optional<QuizzResultsDAO> res = results.findById(id);
 		if (!res.isPresent())
-			throw new NotFoundException(notFound(RESULT, id));
+			throw new NotFound404Exception(notFound(RESULT, id));
 		return res;
 	}
 
@@ -109,10 +109,10 @@ public class QuizzService {
 			HttpServletRequest request) {
 		String lang = request.getHeader(LANG);
 		if (lang == null)
-			throw new NotAcceptableException(noHeader(LANG));
+			throw new NotAcceptable406Exception(noHeader(LANG));
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
-			throw new UnauthorizedException("");
+			throw new Unauthorized401Exception("");
 		return new AsyncResult<>(detailed ? Utils.detailedPdfResult(frontPage, results.findByQuizz(id), lang)
 				: Utils.simplePdfResult(frontPage, quizz.getNumQuestion(), results.findByQuizz(id), lang));
 	}
@@ -120,10 +120,10 @@ public class QuizzService {
 	public Future<byte[]> excelReport(Long id, String username, HttpServletRequest request) {
 		String lang = request.getHeader(LANG);
 		if (lang == null)
-			throw new NotAcceptableException(noHeader(LANG));
+			throw new NotAcceptable406Exception(noHeader(LANG));
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
-			throw new UnauthorizedException("");
+			throw new Unauthorized401Exception("");
 		return new AsyncResult<byte[]>(Utils.excelReport(quizz, results.findByQuizz(id), lang));
 	}
 

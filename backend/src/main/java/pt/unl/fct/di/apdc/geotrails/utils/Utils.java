@@ -65,12 +65,12 @@ import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzResultsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ForbiddenException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapotException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServerException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Forbidden403Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapot418Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.Align;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFBuilder;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.TableCellStyle;
@@ -139,18 +139,18 @@ public class Utils {
 	public static Object[] validate(HttpServletRequest request, HttpServletResponse response, int role) {
 		String auth = request.getHeader(AUTH);
 		if (auth == null)
-			throw new NotAcceptableException(noHeader(AUTH));
+			throw new NotAcceptable406Exception(noHeader(AUTH));
 		auth = auth.substring(7);
 		String ip = Base64.getEncoder().encodeToString(mix(request.getRemoteAddr()));
 		Claims claims = Jwts.parser().setSigningKey(ip).parseClaimsJws(auth).getBody();
 		int theRole = (int) claims.get(ROLE);
 		if (theRole < role)
-			throw new UnauthorizedException(UNAUTHORIZED);
+			throw new Unauthorized401Exception(UNAUTHORIZED);
 		if (claims.getExpiration().getTime() < System.currentTimeMillis())
-			throw new UnauthorizedException(EXPIRED);
+			throw new Unauthorized401Exception(EXPIRED);
 		String type = (String) claims.get(TYPE);
 		if (!type.equals(request.getHeader(OS)))
-			throw new ForbiddenException(JWT_TYPE);
+			throw new Forbidden403Exception(JWT_TYPE);
 		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
 		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip).compact();
 		handleHeaders("Bearer: " + auth, response);
@@ -230,11 +230,11 @@ public class Utils {
 			Document document = Document.newBuilder().setContent(text).setType(Type.PLAIN_TEXT).build();
 			Sentiment sentiment = client.analyzeSentiment(document).getDocumentSentiment();
 			if (sentiment.getScore() < -0.5f) {
-				throw new ImATeapotException("That is offensive!!");
+				throw new ImATeapot418Exception("That is offensive!!");
 			}
 			return text;
 		} catch (IOException e) {
-			throw new InternalServerException(UNKNOWN);
+			throw new InternalServer500Exception(UNKNOWN);
 		}
 	}
 
@@ -284,13 +284,13 @@ public class Utils {
 	
 	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order, String orderDir) {
 		if (!collection.contains(by))
-			throw new BadRequestException(String.format("Can only find by %s", collection.toString()));
+			throw new BadRequest400Exception(String.format("Can only find by %s", collection.toString()));
 		if (!collection.contains(order))
-			throw new BadRequestException(String.format("The order should be one of %s.", collection.toString()));
+			throw new BadRequest400Exception(String.format("The order should be one of %s.", collection.toString()));
 		if (size < 5 || size > 25)
-			throw new BadRequestException("The size should be beetween 5 and 25.");
+			throw new BadRequest400Exception("The size should be beetween 5 and 25.");
 		if (!orderDir.equalsIgnoreCase("ASC") && !orderDir.equalsIgnoreCase("DESC"))
-			throw new BadRequestException("OrderDir must be ASC or DESC only.");
+			throw new BadRequest400Exception("OrderDir must be ASC or DESC only.");
 		return PageRequest.of(page, size, Sort.by(Direction.valueOf(orderDir.toUpperCase()), order));
 	}
 
@@ -376,7 +376,7 @@ public class Utils {
 			stream.close();
 			return stream.toByteArray();
 		} catch (IOException e) {
-			throw new InternalServerException("PDF Error");
+			throw new InternalServer500Exception("PDF Error");
 		}
 	}
 
@@ -422,7 +422,7 @@ public class Utils {
 			stream.close();
 			return stream.toByteArray();
 		} catch (IOException e) {
-			throw new InternalServerException("PDF Error");
+			throw new InternalServer500Exception("PDF Error");
 		}
 	}
 	
@@ -462,7 +462,7 @@ public class Utils {
 			.create(stream);
 			return stream.toByteArray();
 		} catch (IOException e) {
-			throw new InternalServerException("Excel Error");
+			throw new InternalServer500Exception("Excel Error");
 		}
 	}
 }

@@ -1,7 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import java.util.Optional;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 

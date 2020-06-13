@@ -36,11 +36,11 @@ import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependencyException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.LockedException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequiredException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.CommentRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
@@ -74,7 +74,7 @@ public class PathService {
 	@Transactional
 	public Optional<PathDAO> addPath(PathDAO path) {
 		if (paths.existsByTitleAndOwner(path.getTitle(), path.getOwner()))
-			throw new ConflictException(
+			throw new Conflict409Exception(
 					alreadyExists(PATH, "title and owner", path.getTitle() + " " + path.getOwner()));
 		users.existsById(path.getOwner());
 		paths.save(path);
@@ -130,7 +130,7 @@ public class PathService {
 	private PathDAO doGet(Long id) {
 		Optional<PathDAO> path = paths.findById(id);
 		if (!path.isPresent())
-			throw new FailedDependencyException(missing(PATH, id));
+			throw new FailedDependency424Exception(missing(PATH, id));
 		return path.get();
 	}
 
@@ -150,12 +150,12 @@ public class PathService {
 			log.info(got(USER, username));
 			UserDAO u = user.get();
 			if (!u.getConfirmed())
-				throw new LockedException(CONFIRM);
+				throw new Locked423Exception(CONFIRM);
 			if (u.getBlocked())
-				throw new UpdateRequiredException(RESETPWD);
+				throw new UpdateRequired426Exception(RESETPWD);
 			return u;
 		} else
-			throw new NotFoundException(notFound(USER, username));
+			throw new NotFound404Exception(notFound(USER, username));
 	}
 
 	@Transactional
@@ -178,7 +178,7 @@ public class PathService {
 			c.setProfilePic(u.getPhoto());
 			return c;
 		} else
-			throw new NotFoundException(notFound(COMMENT, id));
+			throw new NotFound404Exception(notFound(COMMENT, id));
 	}
 
 	@Transactional
@@ -222,7 +222,7 @@ public class PathService {
 	public Optional<Void> deleteRating(Long id) {
 		Optional<RatingDAO> rating = ratings.findById(id);
 		if (!rating.isPresent())
-			throw new NotFoundException(notFound(RATING, id));
+			throw new NotFound404Exception(notFound(RATING, id));
 		RatingDAO rat = rating.get();
 		PathDAO path = doGet(rat.getPath());
 		int count = ratings.countByPath(rat.getPath());
@@ -311,6 +311,6 @@ public class PathService {
 
 	void existsById(Long path) {
 		if (!paths.existsById(path))
-			throw new FailedDependencyException(missing(PATH, path));
+			throw new FailedDependency424Exception(missing(PATH, path));
 	}
 }
