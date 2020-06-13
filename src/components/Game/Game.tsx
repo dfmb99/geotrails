@@ -166,13 +166,11 @@ const Game: FC<IProps> = (props) => {
 
     const addToQuiz = (id: number) =>{
         let q = checkedQuestions
-
         if (q.indexOf(id) === -1) {
             q.push(id);
         } else {
             q.splice(q.indexOf(id), 1);
         }
-
         setCheckedQuestions(q)
         setQuiz({...quiz, questions: q})
     }
