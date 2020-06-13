@@ -389,7 +389,7 @@ export async function getQuiz(auth: string, id: number, idioms: string) {
 
     try {
 
-        const result = axios.get(server + 'quiz/' + id, requestHeaders(auth, idioms))
+        const result = axios.get(server + 'quizz/' + id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;

@@ -3,7 +3,7 @@ import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import "./Game.css"
-import {Button, Divider} from "@material-ui/core";
+import {Button, Divider, TextField} from "@material-ui/core";
 import {Stepper,
     Step,
     StepLabel,
@@ -45,20 +45,27 @@ const Game: FC<IProps> = (props) => {
     }
 
     const handleQuizId = (event : any) =>{
+
         if (event.key === 'Enter') {
             getProfessorQuiz();
-            event.target.value="";
+
         }
     }
 
     const changeId = (event : any) =>{
         setId(event.target.value)
+
     }
 
     const getProfessorQuiz =()=>{
+
         getQuiz(props.token,id, props.idiom.idiom).then(
             response =>{
+                console.log(response.data)
                 setQuiz(response.data)
+            },
+            err=>{
+
             }
         )
     }
@@ -116,10 +123,8 @@ const Game: FC<IProps> = (props) => {
                         <>
                             <h3 className="game-page-header">{props.idiom.game.professor}</h3>
                             <p/>
-                            <Form hidden = {quiz.id !== -1}>
-                                <Form.Label>{props.idiom.game.insert}</Form.Label><p/>
-                                <Form.Control type ="id" style = {{width :"25%"}} onChange ={changeId} onKeyPress = {handleQuizId}></Form.Control>
-                            </Form>
+                            <p className='game-insert-code'>{props.idiom.game.insert}</p>
+                            <TextField onChange = {changeId} onKeyPress = {handleQuizId}/>
                         </>
                 :null}
                 <p/>
