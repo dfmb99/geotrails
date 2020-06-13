@@ -46,6 +46,12 @@
     <string name="question">Questão</string>
     <string name="answer">Resposta</string>
 
+    <string name="rightAnswer">Resposta Correta!</string>
+    <string name="wrongAnswer">Resposta incorreta :(</string>
+
+    <string name="quizzFinalDialog">Terminou o quizz</string>
+    <string name="quizzfinalResults">%s respostas corretas\n%s respostas erradas</string>
+
     <string name="facebook_app_id">273837627136329</string>
     <string name="fb_login_protocol_scheme">fb273837627136329</string>
 

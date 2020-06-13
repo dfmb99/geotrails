@@ -1,6 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="nav_message" type="id" />
-    <item name="rightAnswer" type="id">Resposta Correta!</item>
-    <item name="wrongAnswer" type="id">Resposta incorreta :(</item>
 </resources>
