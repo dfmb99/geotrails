@@ -19,8 +19,19 @@
     text-align: center;
 }
 
+.admin-wrapper .center-container .center-button {
+    width: 30%;
+    color: white;
+    background-color: #3e8e41;
+    user-select: none;
+    outline: none;
+}
+
+.admin-wrapper .center-container .center-button:hover {
+    background-color: #58c85b;
+}
+
 .admin-wrapper .center-container .welcome-container {
-    font-size: larger;
     font-weight: bold;
 }
 

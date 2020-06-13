@@ -2,13 +2,12 @@ import React, {CSSProperties, FC, useState} from 'react';
 import {RouteComponentProps} from "react-router";
 import {dispatchToProps, StoreProps, stateToProps} from "../../store/appStore";
 import {connect} from "react-redux";
-import {Tab, Tabs, Typography} from "@material-ui/core";
+import {Button, Tab, Tabs, Typography} from "@material-ui/core";
 import GeneralStats from "./GeneralStats/GeneralStats";
 import {IoMdStats, TiDocument, FaUsersCog, AiFillProfile} from "react-icons/all";
 import './Admin.css'
 import AllLogs from "./AllLogs/AllLogs";
 import AllUsers from "./AllUsers/AllUsers";
-import Docs from "./Docs/Docs";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -48,15 +47,19 @@ const Admin: FC<IProps> = (props) => {
                 {index === 0 ? <GeneralStats {...props}/> : null}
                 {index === 1 ? <AllUsers {...props}/> : null}
                 {index === 2 ? <AllLogs {...props}/> : null}
-                {index === 3 ? <Docs {...props}/> : null}
             </Typography>
         )
+    }
+
+    const openDocs = () => {
+        window.open("https://geotrails.oa.r.appspot.com/swagger-ui.html","_blank")
     }
 
     return (
         <div className='admin-wrapper'>
             <div className='center-container'>
-                <span className='welcome-container'>{props.idiom.admin.welcome}</span>
+                <h2 className='welcome-container'>{props.idiom.admin.welcome}</h2>
+                <Button onClick={openDocs} className='center-button'>{props.idiom.admin.documentation}</Button>
                 <Tabs value={tab} onChange={changeTab} variant='fullWidth' indicatorColor='primary'
                       TabIndicatorProps={{style: {backgroundColor: "black"}}}
                       textColor='primary' className='tabs-wrapper'>
@@ -66,13 +69,10 @@ const Admin: FC<IProps> = (props) => {
                          icon={<FaUsersCog style={{transform: 'scale(1.6)'}}/>} {...tabProps(1)}/>
                     <Tab style={TabStyle} label={props.idiom.admin.logs}
                          icon={<AiFillProfile style={{transform: 'scale(1.6)'}}/>} {...tabProps(2)}/>
-                    <Tab style={TabStyle} label={props.idiom.admin.documentation}
-                         icon={<TiDocument style={{transform: 'scale(1.6)'}}/>} {...tabProps(3)}/>
                 </Tabs>
                 {tabPanel({index: 0, value: tab})}
                 {tabPanel({index: 1, value: tab})}
                 {tabPanel({index: 2, value: tab})}
-                {tabPanel({index: 3, value: tab})}
             </div>
         </div>
     );

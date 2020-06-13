@@ -203,7 +203,7 @@
     "admin": {
         "welcome": "Bem vindo à Administração",
         "genStats": "Estatísticas",
-        "documentation": "Documentação",
+        "documentation": "Abrir Documentação",
         "users": "Utilizadores",
         "logs": "Histórico de Logins"
     },

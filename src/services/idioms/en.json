@@ -196,7 +196,7 @@
     "admin": {
         "welcome": "Welcome to Administration",
         "genStats": "Stats",
-        "documentation": "Documentation",
+        "documentation": "Open Documentation",
         "users": "Users",
         "logs": "Logs History"
     },
