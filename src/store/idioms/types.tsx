@@ -323,6 +323,7 @@ export interface Idiom {
         next: string
         finish: string
         code: string
+        submit:string
 
 
     }
