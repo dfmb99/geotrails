@@ -117,7 +117,6 @@ const Game: FC<IProps> = (props) => {
         const input = event.currentTarget
         const value = input.value
         const id = input.id
-        console.log(value)
         switch(id){
             case TITLE:
                 setQuiz({...quiz, name: value as string})
@@ -133,19 +132,16 @@ const Game: FC<IProps> = (props) => {
         if(props.token !== undefined)
         getQuestions(props.token, page, 10, props.idiom.idiom).then(
             response =>{
-                console.log(response.data)
                 let q = questions
                 let newQ = response.data.content
                 for(let i = 0; i< newQ.length; i++){
                     q[q.length] = newQ[i]
                 }
-
                 setQuestions(q)
                 setPage(page+1)
                 setTotal(response.data.total)
             }
         )
-
     }
 
     const addToQuiz = (id: number) =>{
@@ -159,7 +155,6 @@ const Game: FC<IProps> = (props) => {
 
         setCheckedQuestions(q)
         setQuiz({...quiz, questions: q})
-        console.log(quiz)
     }
 
     const getColor = (dif: number) =>{
@@ -224,7 +219,6 @@ const Game: FC<IProps> = (props) => {
                         <Form.Control type ="text" placeholder={props.idiom.game.titleEx}
                                        onChange={(event:any) => quizHandler(event)}/>
                     </Form.Group>
-
 
                     <List component="nav" className='type-checkbox-wrapper'>
                         <p>{props.idiom.game.type}</p>
@@ -295,11 +289,12 @@ const Game: FC<IProps> = (props) => {
                      ))}
                 </Stepper>
 
-                <Button disabled={activeStep === 0} onClick={handleBack}>{props.idiom.game.back}</Button>
+                <Button disabled={activeStep === 0 }
+                        onClick={handleBack}>{props.idiom.game.back}</Button>
                  <Button
                     variant="contained"
                     onClick={handleNext}
-                    disabled={checked===-1}
+                    disabled={checked===-1 || (activeStep === 1 && checked === 3 && checkedQuestions.length === 0)}
                     color="default"
                 >
                 {activeStep === steps.length - 1 ? props.idiom.game.finish : props.idiom.game.next}
