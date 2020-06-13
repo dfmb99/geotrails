@@ -14,8 +14,8 @@ import {Stepper,
     ListItemIcon}
     from '@material-ui/core';
 import {Form} from "react-bootstrap";
-import {Question, Quiz} from "../../http/httpTypes";
-import { getQuiz} from "../../http/http";
+import {Path, Question, Quiz} from "../../http/httpTypes";
+import {createQuiz, getQuestions, getQuiz} from "../../http/http";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
@@ -23,14 +23,22 @@ interface IProps extends StateProps, RouteComponentProps<any> {
 
 const Game: FC<IProps> = (props) => {
 
+    const TITLE = 'quizTitle'
+    const NUM_QUESTIONS = 'nQuestions'
+
     const [play, setPlay] = useState<boolean>(false);
     const [makeQuiz, setMakeQuiz] = useState<boolean>(false);
     const [type, setType] = useState<string>("");
-    const [steps, setStep] = useState<any>(['Escolher tipo', 'Escolher perguntas', 'Aviso/Confirmação'])
+    const [steps, setStep] = useState<any>(['Escolher tipo', 'Escolher perguntas', 'Terminar'])
     const [activeStep, setActiveStep] = useState<number>(0)
-    const [quiz, setQuiz] = useState<Quiz>({id :-1, owner : "",name: "", questions : []});
+    const [quiz, setQuiz] = useState<Quiz>({id :0, owner : '' ,name: "", questions : [], gen: "", total:0});
     const [id, setId] = useState<number>(-1)
     const [checked, setChecked] = useState<number>(-1)
+    const [questions, setQuestions] = useState<any>([])
+    const [page, setPage] = useState<number>(0)
+    const [checkedQuestions, setCheckedQuestions] = useState<any>([])
+    const [code, setCode] = useState<number>(0)
+    const [total, setTotal] = useState<number>(0)
 
     const handlePlay = () =>{
         setPlay(true)
@@ -42,6 +50,9 @@ const Game: FC<IProps> = (props) => {
 
     const handleMakeQuizz = () =>{
         setMakeQuiz(true)
+        setQuiz({...quiz, owner: props.user})
+        showQuestions()
+
     }
 
     const handleQuizId = (event : any) =>{
@@ -72,29 +83,99 @@ const Game: FC<IProps> = (props) => {
 
     const handleNext = () => {
         if(activeStep === steps.length-1) {
-            setMakeQuiz(false)
-            setActiveStep(0)
-        } else if (checked === 3)
+            createQuiz(props.token, quiz , props.idiom.idiom).then(
+                response => {
+                    setCode(response.data)
+                    setQuiz({id :0, owner : '' ,name: "", questions:[], gen: "", total:0})
+                    setMakeQuiz(false)
+                    setActiveStep(0)
+                    setCheckedQuestions([])
+                    setChecked(-1)
+                    setQuestions([])
+                    setPage(0)
+                }
+            )
+        } else
             setActiveStep((prevActiveStep) => prevActiveStep + 1);
-        else
-            setActiveStep(2);
     }
+
 
     const handleBack = () => {
         setActiveStep((prevActiveStep) => prevActiveStep - 1);
     }
 
+
     const handleChecked = (value: number) =>{
         setChecked(value)
+        switch(value){
+            case 1:
+                setQuiz({...quiz, gen:"random"})
+                break
+            case 2:
+                setQuiz({...quiz, gen:"diff"})
+                break
+            case 3:
+                setQuiz({...quiz, gen: undefined})
+                break
+        }
     }
 
     const quizHandler = (event: any) =>{
         const input = event.currentTarget
         const value = input.value
         const id = input.id
-        setQuiz({...quiz, name: value as string})
+        switch(id){
+            case TITLE:
+                setQuiz({...quiz, name: value as string})
+                break
+            case NUM_QUESTIONS:
+                setQuiz({...quiz, total: value as number})
+                break
+        }
     }
 
+
+    const showQuestions= () =>{
+        if(props.token !== undefined)
+        getQuestions(props.token, page, 10, props.idiom.idiom).then(
+            response =>{
+                let q = questions
+                let newQ = response.data.content
+                for(let i = 0; i< newQ.length; i++){
+                    q[q.length] = newQ[i]
+                }
+                setQuestions(q)
+                setPage(page+1)
+                setTotal(response.data.total)
+            }
+        )
+    }
+
+    const addToQuiz = (id: number) =>{
+        let q = checkedQuestions
+
+        if (q.indexOf(id) === -1) {
+            q.push(id);
+        } else {
+            q.splice(q.indexOf(id), 1);
+        }
+
+        setCheckedQuestions(q)
+        setQuiz({...quiz, questions: q})
+    }
+
+    const getColor = (dif: number) =>{
+        switch(dif) {
+            case 1:
+                return {backgroundColor:" rgba(0, 128, 0, 0.2)"}
+            case 2:
+                return {backgroundColor:" rgba(255, 255, 0, 0.2)"}
+            case 3:
+                return {backgroundColor:" rgba(255, 165, 0, 0.2)"}
+            case 4:
+                return {backgroundColor:" rgba(204, 0, 0, 0.2)"}
+        }
+    }
 
     return (
     <div className="game-page-wrapper">
@@ -123,13 +204,15 @@ const Game: FC<IProps> = (props) => {
                         <>
                             <h3 className="game-page-header">{props.idiom.game.professor}</h3>
                             <p/>
+
                             <p className='game-insert-code'>{props.idiom.game.insert}</p>
                             <TextField onChange = {changeId} onKeyPress = {handleQuizId}/>
+
                         </>
                 :null}
                 <p/>
-            {props.role === 2 ?
-                <Button className='play-button' onClick={handleMakeQuizz} hidden={play || makeQuiz}>Criar Quiz</Button>
+            {props.role >1 ?
+                <Button className='play-button' onClick={handleMakeQuizz} hidden={play || makeQuiz}>{props.idiom.game.new}</Button>
                 :
                 null}
 
@@ -138,39 +221,70 @@ const Game: FC<IProps> = (props) => {
             <div className='create-quiz-wrapper'>
             {activeStep === 0 ?
                 <>
-                    <Form className='quiz-title-input'>
-                        <Form.Label>Título do Quizz</Form.Label><p/>
-                        <Form.Control placeholder='ex. Quiz sobre Rochas Sedimentares' type ="text" onChange={changeId} onKeyPress={handleQuizId}/>
-                    </Form>
+                    <Form.Group className='quiz-title-input' controlId={TITLE}>
+                        <Form.Label>{props.idiom.game.quizTitle}</Form.Label><p/>
+                        <Form.Control type ="text" placeholder={props.idiom.game.titleEx}
+                                       onChange={(event:any) => quizHandler(event)}/>
+                    </Form.Group>
 
-
-                    <List component="nav" className='checkbox-wrapper'>
-                        <p>Tipo de Quizz</p>
+                    <List component="nav" className='type-checkbox-wrapper'>
+                        <p>{props.idiom.game.type}</p>
                         <Divider/>
                         <ListItem key={1} role={undefined} dense button onClick={() => handleChecked(1)}>
                             <ListItemIcon>
                                 <Checkbox edge="start" checked={checked === 1} tabIndex={-1} disableRipple  color="default"/>
                             </ListItemIcon>
-                            <ListItemText  primary='Aleatório único' secondary='Perguntas aleatórias iguais para todos os que realizam os quizes'/>
+                            <ListItemText  primary={props.idiom.game.createRandom} secondary={props.idiom.game.randomText}/>
                         </ListItem>
                         <ListItem key={2} role={undefined} dense button onClick={() => handleChecked(2)}>
                             <ListItemIcon>
                                 <Checkbox edge="start" checked={checked === 2} tabIndex={-1} disableRipple  color="default"/>
                             </ListItemIcon>
-                            <ListItemText  primary='Aleatório distinto' secondary='Perguntas aleatórias diferentes para todos os que relizam os quizes'/>
+                            <ListItemText  primary={props.idiom.game.createDiff} secondary={props.idiom.game.diffText}/>
                         </ListItem>
                         <ListItem key={3} role={undefined} dense button onClick={() => handleChecked(3)}>
                             <ListItemIcon>
                                 <Checkbox edge="start" checked={checked === 3} tabIndex={-1} disableRipple  color="default"/>
                             </ListItemIcon>
-                            <ListItemText  primary='Personalizado'  secondary='Pode escolher perguntas por dificuldade ou inserir as suas perguntas'/>
+                            <ListItemText  primary={props.idiom.game.createPersonal}  secondary={props.idiom.game.personalText}/>
                         </ListItem>
                     </List>
                 </>
                  : activeStep === 1 ?
-                    <b>Inserir Perguntas</b>
+                    <> {checked === 3 ?
+                        <div >
+                            <b>{props.idiom.game.selectQuestion}</b>
+                            <List className='question-checkbox-wrapper'  >
+                                {questions.map((q: Question, index: number) => (
+                                    <>
+                                        <Divider />
+                                        <ListItem onClick={() => addToQuiz(q.id)} style={getColor(q.diff)}>
+                                            <ListItemIcon>
+                                                <Checkbox edge="start" checked={checkedQuestions.indexOf(q.id) !== -1}
+                                                          tabIndex={-1} disableRipple color="default"/>
+                                            </ListItemIcon>
+                                            <ListItemText primary={q.question}
+                                                          secondary={q.answers.map((a: string, i: number) => <>{i+1 +'. '+ a}<br/></>)}/>
+                                        </ListItem>
+                                        <Divider />
+                                    </>
+                                ))}
+                                <Button onClick={showQuestions} hidden={total === questions.length}>{props.idiom.game.more}</Button>
+                            </List>
+                        </div>
+                        :
+                        <>
+                            <Form.Group className='quiz-number-question-input' controlId={NUM_QUESTIONS}>
+                                <Form.Label>{props.idiom.game.nQuestions}</Form.Label><p/>
+                                <Form.Control type ="number"  min="1"
+                                              onChange={(event:any) => quizHandler(event)}/>
+                            </Form.Group>
+                        </>
+                    }
+
+                    </>
                     : activeStep === 2 ?
-                        <b>WARNING</b>
+                        <b>{props.idiom.game.finishText}</b>
              : null}
 
             <div className='stepper-wrapper'>
@@ -182,19 +296,27 @@ const Game: FC<IProps> = (props) => {
                      ))}
                 </Stepper>
 
-                <Button disabled={activeStep === 0} onClick={handleBack}>Back</Button>
+                <Button disabled={activeStep === 0 }
+                        onClick={handleBack}>{props.idiom.game.back}</Button>
                  <Button
                     variant="contained"
                     onClick={handleNext}
-                    disabled={checked===-1}
+                    disabled={checked===-1 || (activeStep === 1 && checked === 3 && checkedQuestions.length === 0)}
                     color="default"
                 >
-                {activeStep === steps.length - 1 ? 'Finish' : 'Next'}
+                {activeStep === steps.length - 1 ? props.idiom.game.finish : props.idiom.game.next}
                 </Button>
             </div>
             </div>
 
             :null}
+
+            {code !== 0 ?
+            <>
+            <p/>
+            <h4>{props.idiom.game.code}{code}</h4>
+            </>
+            : null}
 
         </div>
     </div>

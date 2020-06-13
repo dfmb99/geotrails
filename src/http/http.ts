@@ -376,9 +376,9 @@ export async function getFavs(auth: string, user: string, page:number,size:numbe
     }
 }
 
-export async function createQuiz(auth : string, idioms: string, quiz : Quiz){
+export async function createQuiz(auth : string, quiz : Quiz, idioms: string){
     try {
-        const result = axios.post(server + 'quiz', quiz, requestHeaders(auth, idioms))
+        const result = axios.post(server + 'quizz', quiz, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
@@ -388,13 +388,26 @@ export async function createQuiz(auth : string, idioms: string, quiz : Quiz){
 export async function getQuiz(auth: string, id: number, idioms: string) {
 
     try {
-
         const result = axios.get(server + 'quizz/' + id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
+
+
+export async function getQuestions(auth: string, page:number,size:number, idioms: string) {
+
+    try {
+        let query = '?page=' + page + '&size='+ size;
+
+        const result = axios.get(server + 'question' + query, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
 
 
 export async function weather(p:google.maps.LatLng) {

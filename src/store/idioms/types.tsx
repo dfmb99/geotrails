@@ -297,11 +297,33 @@ export interface Idiom {
     game: {
         title: string
         play: string
-        daily:string
-        random:string
+        daily: string
+        random: string
         exam: string
-        custom:string
-        type:string
+        custom: string
+        type: string
+        professor: string
+        insert: string
+        new: string
+        quizTitle: string
+        titleEx: string
+        quizType: string
+        createRandom:string
+        randomText: string
+        createDiff:string
+        diffText: string
+        createPersonal:string
+        personalText: string
+        selectQuestion: string
+        more: string
+        nQuestions:string
+        finishText: string
+        back: string
+        next: string
+        finish: string
+        code: string
+
+
     }
 
 }
