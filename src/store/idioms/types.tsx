@@ -304,7 +304,8 @@ export interface Idiom {
         type: string
         professor: string
         insert: string
-        new: string
+        newQuestion: string
+        newQuiz: string
         quizTitle: string
         titleEx: string
         quizType: string

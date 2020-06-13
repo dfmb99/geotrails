@@ -1,4 +1,4 @@
-import React, {FC, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
@@ -13,9 +13,11 @@ import {Stepper,
     Checkbox,
     ListItemIcon}
     from '@material-ui/core';
-import {Form} from "react-bootstrap";
+import {Form, Col} from "react-bootstrap";
 import {Path, Question, Quiz} from "../../http/httpTypes";
 import {createQuiz, getQuestions, getQuiz} from "../../http/http";
+import {MdAddCircleOutline, TiDelete} from "react-icons/all";
+import {setFeedback} from "../../store/feedback/actions";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
@@ -25,9 +27,12 @@ const Game: FC<IProps> = (props) => {
 
     const TITLE = 'quizTitle'
     const NUM_QUESTIONS = 'nQuestions'
+    const QUESTION = 'question'
+    const ANSWER = 'answer'
 
     const [play, setPlay] = useState<boolean>(false);
     const [makeQuiz, setMakeQuiz] = useState<boolean>(false);
+    const [makeQuestion, setMakeQuestion] = useState<boolean>(false);
     const [type, setType] = useState<string>("");
     const [steps, setStep] = useState<any>(['Escolher tipo', 'Escolher perguntas', 'Terminar'])
     const [activeStep, setActiveStep] = useState<number>(0)
@@ -39,6 +44,7 @@ const Game: FC<IProps> = (props) => {
     const [checkedQuestions, setCheckedQuestions] = useState<any>([])
     const [code, setCode] = useState<number>(0)
     const [total, setTotal] = useState<number>(0)
+    const [question, setQuestion] = useState<Question>({ id :0, diff:-1, question:"", answers : ['','']})
 
     const handlePlay = () =>{
         setPlay(true)
@@ -56,7 +62,6 @@ const Game: FC<IProps> = (props) => {
     }
 
     const handleQuizId = (event : any) =>{
-
         if (event.key === 'Enter') {
             getProfessorQuiz();
 
@@ -69,7 +74,6 @@ const Game: FC<IProps> = (props) => {
     }
 
     const getProfessorQuiz =()=>{
-
         getQuiz(props.token,id, props.idiom.idiom).then(
             response =>{
                 console.log(response.data)
@@ -175,12 +179,53 @@ const Game: FC<IProps> = (props) => {
         }
     }
 
+    const handleAddQuestion = () =>{
+        setMakeQuestion(true)
+    }
+
+
+    const addForm = () =>{
+        setQuestion({...question, answers:[...question.answers, " "]})
+    }
+
+    const deleteForm = (i:number) =>{
+        let q = question.answers
+        q.splice(i,1)
+        setQuestion({...question, answers:q})
+    }
+
+
+    const answerHandler = (event: any, index: number) =>{
+        const input = event.currentTarget
+        const value = input.value
+        let a = question.answers
+        a[index] = value as string
+        setQuestion({...question, answers:a})
+    }
+
+  const verifyQuestion = () => {
+        if(question.question === '') {
+            props.setFeedback({isOpen: true, type: "warning", message: 'preencha a pergunta'})
+        }
+        else if(question.diff === -1) {
+            props.setFeedback({isOpen: true, type: "warning", message: 'insira dificuldade'})
+        }
+        else{
+            for(let i =0; i<question.answers.length; i++){
+            if(question.answers[i] === '') {
+                props.setFeedback({isOpen: true, type: "warning", message: 'preencha todas as respostas'})
+            }
+        }
+      }
+    }
+
+
     return (
     <div className="game-page-wrapper">
         <h3 className="game-page-header" hidden = {type !== ""}>{props.idiom.game.title}</h3>
 
         <div className="game-wrapper">
-            <Button className='play-button' onClick={handlePlay} hidden={play || makeQuiz}>{props.idiom.game.play}</Button>
+            <Button className='play-button' onClick={handlePlay} hidden={play || makeQuiz || makeQuestion}>{props.idiom.game.play}</Button>
 
              {play ?
                 <span hidden={type !== ""}> <b>{props.idiom.game.type}</b>
@@ -205,15 +250,44 @@ const Game: FC<IProps> = (props) => {
 
                             <p className='game-insert-code'>{props.idiom.game.insert}</p>
                             <TextField onChange = {changeId} onKeyPress = {handleQuizId}/>
-
                         </>
                 :null}
                 <p/>
             {props.role >1 ?
-                <Button className='play-button' onClick={handleMakeQuizz} hidden={play || makeQuiz}>{props.idiom.game.new}</Button>
+                <>
+                <Button className='play-button' onClick={handleAddQuestion} hidden={play || makeQuiz || makeQuestion}>{props.idiom.game.newQuestion}</Button><p/>
+                <Button className='play-button' onClick={handleMakeQuizz} hidden={play || makeQuiz || makeQuestion}>{props.idiom.game.newQuiz}</Button>
+                </>
                 :
                 null}
 
+            {makeQuestion ?
+                <div className='add-question-wrapper'>
+                    <Form.Group className='question-input' controlId={QUESTION}>
+                       <Form.Label column >Pergunta:</Form.Label>
+                        <Form.Control type ="text" placeholder='Pergunta'
+                                      onChange={(event:any) => quizHandler(event)}/>
+                    </Form.Group>
+
+                    {question.answers.map((a:string|undefined, index:number) =>
+                        <>
+                        <Form.Group as={Form.Row}>
+                            <Col style={{maxWidth: '10%'}}>
+                                <Button onClick={() => deleteForm(index)}><TiDelete/></Button>
+                            </Col>
+                            <Col style={{maxWidth: '90%'}}>
+                                 <Form.Group key={index} className='question-input' controlId={QUESTION}>
+                                      <Form.Control type ="text" placeholder={index+1 +'.'}
+                                                    onChange={(event:any) => answerHandler(event, index)}/>
+                                 </Form.Group>
+                            </Col>
+                        </Form.Group>
+                        </>
+                    )}
+                    <Button onClick={addForm}><MdAddCircleOutline/></Button>
+                </div>
+            :
+             null}
 
             {makeQuiz ?
             <div className='create-quiz-wrapper'>
@@ -279,7 +353,6 @@ const Game: FC<IProps> = (props) => {
                             </Form.Group>
                         </>
                     }
-
                     </>
                     : activeStep === 2 ?
                         <b>{props.idiom.game.finishText}</b>
@@ -306,7 +379,6 @@ const Game: FC<IProps> = (props) => {
                 </Button>
             </div>
             </div>
-
             :null}
 
             {code !== 0 ?

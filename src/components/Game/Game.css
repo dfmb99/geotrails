@@ -84,3 +84,9 @@
  .game-page-wrapper .game-wrapper .create-quiz-wrapper .quiz-number-question-input >*{
      margin-bottom: 2px;
  }
+
+ .game-page-wrapper .game-wrapper .add-question-wrapper {
+     width: 80vw;
+     margin-left: 10vw;
+     text-align: center;
+ }
