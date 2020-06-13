@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz
+    Quiz, Answer
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -394,6 +394,31 @@ export async function getQuiz(auth: string, id: number, idioms: string) {
         throw err.response;
     }
 }
+export async function getQuestion(auth: string, id: number, idioms: string) {
+
+    try {
+        const result = axios.get(server + 'question/' + id, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function getQuestionsById(auth: string, idList: number[], idioms: string) {
+
+    try {
+        let str = "ids="
+        for(let i = 0; i < idList.length; i++){
+            str += idList[i];
+            if(idList.length -1 !== i){
+                str+=","
+            }
+        }
+        const result = axios.get(server + 'question/all/id?'+str, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
 
 
 export async function getQuestions(auth: string, page:number,size:number, idioms: string) {
@@ -410,6 +435,8 @@ export async function getQuestions(auth: string, page:number,size:number, idioms
 
 
 
+
+
 export async function weather(p:google.maps.LatLng) {
    try{
     const result = axios.get('http://api.openweathermap.org/data/2.5/onecall?lat='+p.lat.toString()+'&lon='+p.lng.toString()+'&units=metric&exclude=hourly,minutely&appid=db6598650db1ba9ff1f688fcf7213911')
@@ -417,6 +444,14 @@ export async function weather(p:google.maps.LatLng) {
     } catch (err) {
     throw err.response;
 }
+}
+export async function sendAnswers(auth : string, answers : Answer[], idioms: string){
+    try {
+        const result = axios.post(server + 'quizz/result/', answers, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
 }
 
 

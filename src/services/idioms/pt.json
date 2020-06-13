@@ -338,6 +338,7 @@
         "back": "Voltar",
         "next": "Próximo",
         "finish": "Terminar",
-        "code": "Código de acesso ao Quiz: "
+        "code": "Código de acesso ao Quiz: ",
+        "submit": "Submeter"
     }
 }

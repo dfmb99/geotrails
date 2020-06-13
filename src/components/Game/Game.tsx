@@ -1,4 +1,4 @@
-import React, {FC, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
@@ -15,7 +15,7 @@ import {Stepper,
     from '@material-ui/core';
 import {Form} from "react-bootstrap";
 import {Path, Question, Quiz} from "../../http/httpTypes";
-import {createQuiz, getQuestions, getQuiz} from "../../http/http";
+import {createQuiz, getQuestion, getQuestions, getQuestionsById, getQuiz} from "../../http/http";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
@@ -34,11 +34,13 @@ const Game: FC<IProps> = (props) => {
     const [quiz, setQuiz] = useState<Quiz>({id :0, owner : '' ,name: "", questions : [], gen: "", total:0});
     const [id, setId] = useState<number>(-1)
     const [checked, setChecked] = useState<number>(-1)
-    const [questions, setQuestions] = useState<any>([])
+    const [questions, setQuestions] = useState<Question[]>([])
     const [page, setPage] = useState<number>(0)
     const [checkedQuestions, setCheckedQuestions] = useState<any>([])
     const [code, setCode] = useState<number>(0)
     const [total, setTotal] = useState<number>(0)
+
+    
 
     const handlePlay = () =>{
         setPlay(true)
@@ -67,13 +69,24 @@ const Game: FC<IProps> = (props) => {
         setId(event.target.value)
 
     }
+    useEffect(()=> {
+        if (quiz.id !== 0) {
+        getQuestionsById(props.token,quiz.questions, props.idiom.idiom).then(
+            response=>{
+                setQuestions(response.data);
+            }
+        )
+
+
+    }
+    },[quiz])
 
     const getProfessorQuiz =()=>{
 
         getQuiz(props.token,id, props.idiom.idiom).then(
             response =>{
-                console.log(response.data)
                 setQuiz(response.data)
+
             },
             err=>{
 
@@ -176,6 +189,10 @@ const Game: FC<IProps> = (props) => {
                 return {backgroundColor:" rgba(204, 0, 0, 0.2)"}
         }
     }
+    const submitAnswers = () =>{
+
+    }
+
 
     return (
     <div className="game-page-wrapper">
@@ -205,11 +222,15 @@ const Game: FC<IProps> = (props) => {
                             <h3 className="game-page-header">{props.idiom.game.professor}</h3>
                             <p/>
 
-                            <p className='game-insert-code'>{props.idiom.game.insert}</p>
-                            <TextField onChange = {changeId} onKeyPress = {handleQuizId}/>
-
+                            <p className='game-insert-code' hidden ={quiz.id !== 0}>{props.idiom.game.insert}</p>
+                            <TextField hidden = {quiz.id !== 0} onChange = {changeId} onKeyPress = {handleQuizId}/>
                         </>
+
                 :null}
+
+
+
+
                 <p/>
             {props.role >1 ?
                 <Button className='play-button' onClick={handleMakeQuizz} hidden={play || makeQuiz}>{props.idiom.game.new}</Button>
@@ -319,7 +340,33 @@ const Game: FC<IProps> = (props) => {
             : null}
 
         </div>
+        <div>
+        {questions.map((q,index)=>(
+
+            <>
+            <div className="questions-wrapper">
+                <p/>
+                <span style={{fontWeight : "bold"}}>{index+1}. </span>
+                <span>{q.question}</span>
+            </div>
+                {q.answers.map((a:string,index:number)=>(
+
+                    <div className = "answers-wrapper">
+                        <p/>
+                        <input type="radio" name={"answer_"+q.question} id = {"option_"+String.fromCharCode(97 + index)} value ={String.fromCharCode(97 + index)}/>
+                        <span style={{fontWeight : "bold"}}>  {String.fromCharCode(97 + index)}. </span>
+                        <span>{a}</span>
+                    </div>
+
+                ))}
+                <p/>
+            </>
+        ))}
+
+        <Button hidden = {quiz.id === 0} className="submit-answers-buttons-wrapper"> onClick = {submitAnswers}{props.idiom.game.submit}</Button>
+        </div>
     </div>
+
   );
 }
 

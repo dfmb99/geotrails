@@ -132,3 +132,13 @@ export interface Quiz{
     questions: number[]
     total?:number
 }
+export interface Answer{
+    id:number
+    quizz: number
+    owner: string
+    result: Result[]
+}
+export interface Result{
+    given:string
+    expected:string
+}
