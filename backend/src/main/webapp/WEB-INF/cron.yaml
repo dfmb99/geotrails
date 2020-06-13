@@ -1,0 +1,4 @@
+cron:
+- description: "montly log cleanup"
+  url: /rest/cron/cleanup/log
+  schedule: 1 of month 00:00

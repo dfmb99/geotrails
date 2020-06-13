@@ -7,9 +7,11 @@ import java.util.List;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequestException;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
@@ -20,6 +22,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.types.Marker;
 @Setter
 @NoArgsConstructor
 @Entity(name = Constants.Sterotype.PATH)
+@ToString
 public class PathDAO implements DAO {
 
 	private static final long serialVersionUID = -5130568959390110367L;
@@ -35,6 +38,9 @@ public class PathDAO implements DAO {
 	private Double euclidean, rating;
 
 	private Integer diff;
+	
+	@Transient
+	private boolean favourite;
 
 	@Unindexed
 	private List<String> topics, followers, photos;

@@ -9,7 +9,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,7 +17,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
-import pt.unl.fct.di.apdc.geotrails.services.QuizzService;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
@@ -30,9 +28,6 @@ public class SystemController extends AbstractController {
 
 	@Autowired
 	private SystemService service;
-	
-	@Autowired
-	private QuizzService quizzes;
 	
 	@GetMapping("/logs")
 	public ResponseEntity<Page<LogDAO>> findLogs(@RequestParam(defaultValue = "key") String by,
@@ -64,9 +59,7 @@ public class SystemController extends AbstractController {
 	}
 	
 	@GetMapping(path = "/try", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-	public ResponseEntity<byte[]> trystuff() throws InterruptedException, ExecutionException {
-		byte[] res = quizzes.excelReport(4793875000459264L, "Gonçalo Condeço").get();
-		System.out.println(res.length);
-		return ResponseEntity.ok(res);
+	public void trystuff() throws InterruptedException, ExecutionException {
+		
 	}
 }

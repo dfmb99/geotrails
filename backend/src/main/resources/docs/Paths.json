@@ -109,6 +109,62 @@
         ]
     },
     {
+        "name": "Set Path Pics",
+        "return": "ResponseEntity\u003cVoid\u003e",
+        "async": false,
+        "description": "Usado para adicionar uma foto a um path (android).",
+        "method": "PUT",
+        "path": "/rest/path/picraw/{id}",
+        "params": [
+            {
+                "name": "id",
+                "type": "Long",
+                "context": "Id do path.",
+                "stereotype": "PathVariable",
+                "required": true
+            },
+            {
+                "name": "files",
+                "type": "byte[]",
+                "context": "Array de fotografias",
+                "required": true,
+                "stereotype": "RequestParam"
+            },
+            {
+                "name": "request",
+                "type": "HttpServletRequest",
+                "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+            },
+            {
+                "name": "response",
+                "type": "HttpServletResponse",
+                "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+            }
+        ],
+        "errors": [
+            {
+                "code": 401,
+                "message": "O user não tem permissões para fazer a operação."
+            },
+            {
+                "code": 403,
+                "message": "User-Agent não deu match."
+            },
+            {
+                "code": 404,
+                "message": "O path não existe."
+            },
+            {
+                "code": 406,
+                "message": "Faltou o header de Auth."
+            },
+            {
+                "code": 412,
+                "message": "A assinatura JWT não deu match."
+            }
+        ]
+    },
+    {
         "name": "Get Path",
         "return": "ResponseEntity\u003cPath\u003e",
         "async": false,
@@ -120,6 +176,55 @@
                 "name": "id",
                 "type": "Long",
                 "context": "Id do path.",
+                "stereotype": "PathVariable",
+                "required": true
+            },
+            {
+                "name": "request",
+                "type": "HttpServletRequest",
+                "context": "Dados do pedido http, injetado pelo Spring. Aqui vão os headers."
+            },
+            {
+                "name": "response",
+                "type": "HttpServletResponse",
+                "context": "Dados da resposta http, injetado pelo Spring. Aqui se encontram os headers por onde vem o token jwt."
+            }
+        ],
+        "errors": [
+            {
+                "code": 401,
+                "message": "O user não tem permissões para fazer a operação."
+            },
+            {
+                "code": 403,
+                "message": "User-Agent não deu match."
+            },
+            {
+                "code": 404,
+                "message": "O path não existe."
+            },
+            {
+                "code": 406,
+                "message": "Faltou o header de Auth."
+            },
+            {
+                "code": 412,
+                "message": "A assinatura JWT não deu match."
+            }
+        ]
+    },
+    {
+        "name": "Edit Path",
+        "return": "ResponseEntity\u003cPath\u003e",
+        "async": false,
+        "description": "Edita o path em questao.",
+        "method": "PUT",
+        "path": "/rest/path",
+        "params": [
+            {
+                "name": "path",
+                "type": "Path",
+                "context": "Parametros para dar override.",
                 "stereotype": "PathVariable",
                 "required": true
             },

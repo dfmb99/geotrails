@@ -8,7 +8,7 @@ import org.springframework.boot.web.servlet.support.SpringBootServletInitializer
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication(exclude = { JacksonAutoConfiguration.class })
-@EnableScheduling
+@EnableScheduling  
 public class Backend {
 
 	public static void main(String[] args) {

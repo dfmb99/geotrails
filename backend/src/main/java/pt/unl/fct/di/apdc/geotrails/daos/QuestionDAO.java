@@ -29,7 +29,7 @@ public class QuestionDAO implements DAO {
 	@Id
 	private Long id;
 	
-	private int diff, random;
+	private int diff, random, right;
 	
 	@Unindexed
 	private String question;
@@ -43,6 +43,7 @@ public class QuestionDAO implements DAO {
 		this.id = dto.getId();
 		this.random = random;
 		this.diff = dto.getDiff();
+		this.right = dto.getRight();
 		this.question = dto.getQuestion();
 		this.answers = dto.getAnswers();
 	}

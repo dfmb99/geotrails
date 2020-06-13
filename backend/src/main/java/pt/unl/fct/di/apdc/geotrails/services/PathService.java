@@ -22,6 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.Future;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
@@ -83,9 +84,9 @@ public class PathService {
 
 	@Transactional
 	public Optional<Void> setPathPics(Long id, MultipartFile[] files) {
-		PathDAO path = getPath(id);
+		PathDAO path = doGet(id);
 		List<String> urls = path.getPhotos();
-		if(path.getPhotos() == null)
+		if (path.getPhotos() == null)
 			urls = new ArrayList<>(files.length);
 		for (MultipartFile file : files)
 			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS,
@@ -94,40 +95,48 @@ public class PathService {
 		paths.save(path);
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<Void> setPathPicsRaw(Long id, byte[] file) {
-		PathDAO path = getPath(id);
+		PathDAO path = doGet(id);
 		List<String> urls = path.getPhotos();
-		if(path.getPhotos() == null)
+		if (path.getPhotos() == null)
 			urls = new ArrayList<>();
 		urls.add(CloudStorage.uploadPublic(id + UUID.randomUUID().toString(), CloudStorageFolder.PATH_PICS,
-					Long.toString(id), file));
+				Long.toString(id), file));
 		path.setPhotos(urls);
 		paths.save(path);
 		return empty();
 	}
 
-	public PathDAO getPath(Long id) {
-		Optional<PathDAO> path = paths.findById(id);
-		if (path.isPresent()) {
-			log.info(got(PATH, id));
-			return path.get();
-		} else
-			throw new FailedDependencyException(missing(PATH, id));
+	public PathDAO getPath(Long id, String username) {
+		PathDAO p = doGet(id);
+		List<PathFollowerDAO> followed = follow.findByUsername(username);
+		for (PathFollowerDAO f : followed)
+			if (f.getPath().equals(p.getId()))
+				p.setFavourite(true);
+		log.info(got(PATH, id));
+		return p;
 	}
 
 	@Transactional
 	public Optional<PathDAO> editPath(PathDTO path) {
-		PathDAO p = getPath(path.getId());
+		PathDAO p = doGet(path.getId());
 		p.merge(path);
 		paths.save(p);
 		return of(p);
 	}
 
+	private PathDAO doGet(Long id) {
+		Optional<PathDAO> path = paths.findById(id);
+		if (!path.isPresent())
+			throw new FailedDependencyException(missing(PATH, id));
+		return path.get();
+	}
+
 	@Transactional
 	public Optional<Void> deletePath(Long id) {
-		PathDAO path = getPath(id);
+		PathDAO path = doGet(id);
 		paths.delete(path);
 		log.info(deleted(PATH, id));
 		return empty();
@@ -186,7 +195,7 @@ public class PathService {
 	public Optional<Void> addRating(RatingDAO rating) {
 		existsById(rating.getPath());
 		users.existsById(rating.getOwner());
-		PathDAO path = getPath(rating.getPath());
+		PathDAO path = doGet(rating.getPath());
 		int count = ratings.countByPath(rating.getPath());
 		Optional<RatingDAO> prev = ratings.findByOwnerAndPath(rating.getOwner(), rating.getPath());
 		if (!prev.isPresent()) {
@@ -215,7 +224,7 @@ public class PathService {
 		if (!rating.isPresent())
 			throw new NotFoundException(notFound(RATING, id));
 		RatingDAO rat = rating.get();
-		PathDAO path = getPath(rat.getPath());
+		PathDAO path = doGet(rat.getPath());
 		int count = ratings.countByPath(rat.getPath());
 		path.setRating((path.getRating() * count - rat.getRating()) / count - 1);
 		paths.save(path);
@@ -227,26 +236,30 @@ public class PathService {
 	// BULK
 
 	@Async
-	public Future<Page<PathFollowerDAO>> followers(Long path, Integer page, Integer size) {
-		return new AsyncResult<Page<PathFollowerDAO>>(
-				follow.findByPath(path, Utils.followsPage(page, "path", size, "username", "ASC")));
+	public Future<Page<UserDAO>> followers(Long path, Integer page, Integer size) {
+		Page<PathFollowerDAO> pa = follow.findByPath(path, Utils.followsPage(page, "path", size, "username", "ASC"));
+		List<UserDAO> users = new ArrayList<>(pa.getNumberOfElements());
+		pa.forEach(p -> users.add(this.users.findById(p.getUsername()).get()));
+		return new AsyncResult<Page<UserDAO>>(new PageImpl<>(users, pa.getPageable(), pa.getTotalElements()));
 	}
 
 	@Async
 	public Future<Page<PathDAO>> findPaths(String by, String value, Integer page, Integer size, String order,
-			String orderDir) {
+			String orderDir, String username) {
 		Pageable pageable = Utils.pathsPage(by, page, size, order, orderDir);
 		switch (by) {
 		case "id":
-			return new AsyncResult<Page<PathDAO>>(paths.findAll(pageable));
+			return new AsyncResult<Page<PathDAO>>(withFavourites(paths.findAll(pageable), username));
 		case "owner":
-			return new AsyncResult<Page<PathDAO>>(paths.findByOwner(value, pageable));
+			return new AsyncResult<Page<PathDAO>>(withFavourites(paths.findByOwner(value, pageable), username));
 		case "title":
-			return new AsyncResult<Page<PathDAO>>(paths.findByTitle(value, pageable));
+			return new AsyncResult<Page<PathDAO>>(withFavourites(paths.findByTitle(value, pageable), username));
 		case "diff":
-			return new AsyncResult<Page<PathDAO>>(paths.findByDiff(Integer.parseInt(value), pageable));
+			return new AsyncResult<Page<PathDAO>>(
+					withFavourites(paths.findByDiff(Integer.parseInt(value), pageable), username));
 		case "euclidean":
-			return new AsyncResult<Page<PathDAO>>(paths.findByEuclidean(Double.parseDouble(value), pageable));
+			return new AsyncResult<Page<PathDAO>>(
+					withFavourites(paths.findByEuclidean(Double.parseDouble(value), pageable), username));
 
 		}
 		return null;
@@ -282,6 +295,18 @@ public class PathService {
 			return new AsyncResult<Page<RatingDAO>>(ratings.findByPath(Long.parseLong(value), pageable));
 		}
 		return null;
+	}
+
+	private Page<PathDAO> withFavourites(Page<PathDAO> page, String username) {
+		List<PathDAO> paths = page.getContent();
+		List<PathFollowerDAO> followers = follow.findByUsername(username);
+		for (PathDAO path : paths) {
+			for (PathFollowerDAO p : followers) {
+				if (path.getId().equals(p.getPath()))
+					path.setFavourite(true);
+			}
+		}
+		return page;
 	}
 
 	void existsById(Long path) {

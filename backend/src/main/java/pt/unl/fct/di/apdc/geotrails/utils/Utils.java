@@ -13,11 +13,8 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.OS;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
-
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.*;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -35,10 +32,8 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
@@ -48,12 +43,10 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
-
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
-
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -208,6 +201,12 @@ public class Utils {
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 	
+	public static List<QuestionDTO> toQuestionDTO(List<QuestionDAO> daos) {
+		List<QuestionDTO> dtos = new ArrayList<>(daos.size());
+		daos.forEach((obj) -> dtos.add(QuestionDTO.newInstance(obj)));
+		return dtos;
+	}
+	
 	public static Page<QuizzDTO> toQuizzDTO(Page<QuizzDAO> page) {
 		List<QuizzDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(QuizzDTO.newInstance(obj)));
@@ -355,7 +354,7 @@ public class Utils {
 	private static final TableCellStyle headers = new TableCellStyle(null, geotrails, WHITE, 15f, null, CENTER, MIDDLE,
 			TIMES_BOLD);
 
-	public static byte[] simplePdfResult(boolean frontPage, Integer hSize, List<QuizzResultsDAO> list) {
+	public static byte[] simplePdfResult(boolean frontPage, Integer hSize, List<QuizzResultsDAO> list, String pt) {
 		log.info(list.toString());
 		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			PDFBuilder builder = PDFBuilder.newInstance();
@@ -381,7 +380,7 @@ public class Utils {
 		}
 	}
 
-	public static byte[] detailedPdfResult(boolean frontPage, List<QuizzResultsDAO> list) {
+	public static byte[] detailedPdfResult(boolean frontPage, List<QuizzResultsDAO> list, String pt) {
 		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			PDFBuilder builder = PDFBuilder.newInstance();
 			if(frontPage) {
@@ -414,7 +413,7 @@ public class Utils {
 				builder.withText().withColor(BLACK).withFont(TIMES_ROMAN, 16).withParagraph("Aluno: " + res.getOwner()).create()
 					.withTable(750).withStyledHeaders(header, 1f, headers)
 					.withConditionalStyleRows(data, evaluator)
-					.withConditionalAndLastStyelRow(Arrays.asList("", "", "Total:  " + Double.toString(grade)), footer)
+					.withConditionalAndLastStyelRow(Arrays.asList("", "", TOTAL + Double.toString(grade)), footer)
 					.create();
 				if(i != list.size()-1)
 					builder.newPage();
@@ -429,7 +428,7 @@ public class Utils {
 	
 	public static final byte[] geotrailsLight = new byte[] {(byte)134, (byte)216, (byte)131};
 	
-	public static byte[] excelReport(QuizzDAO quizz, List<QuizzResultsDAO> results) {
+	public static byte[] excelReport(QuizzDAO quizz, List<QuizzResultsDAO> results, String pt) {
 		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			List<Object> header = Stream.iterate(1, n -> n + 1)
 					.limit(results.get(0).getResults().size()).collect(Collectors.toList());

@@ -3,17 +3,23 @@ package pt.unl.fct.di.apdc.geotrails.services;
 import static java.util.Optional.empty;
 import static java.util.Optional.of;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RESULT;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.GAME;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUIZZ;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import java.util.concurrent.Future;
+
+import javax.servlet.http.HttpServletRequest;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -25,6 +31,7 @@ import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.ConflictException;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFoundException;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UnauthorizedException;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzRepository;
@@ -46,24 +53,25 @@ public class QuizzService {
 	private QuizzResultRepository results;
 
 	@Transactional
-	public Optional<Void> createQuizz(QuizzDAO game) {
-		if (game.getGen().equals("random"))
+	public Optional<Long> createQuizz(QuizzDAO game) {
+		if (game.getGen() != null && game.getGen().equals("random"))
 			game = withQuestions(game);
+
 		if (games.existsByOwnerAndName(game.getOwner(), game.getName()))
-			throw new ConflictException(alreadyExists(GAME, "ID", game.getId()));
+			throw new ConflictException(alreadyExists(QUIZZ, "name", game.getName()));
 		games.save(game);
-		log.info(created(GAME, game.getId()));
-		return empty();
+		log.info(created(QUIZZ, game.getId()));
+		return of(game.getId());
 	}
 
 	public Optional<QuizzDAO> getQuizz(Long id) {
 		Optional<QuizzDAO> game = games.findById(id);
-		QuizzDAO g = game.get();
-		if (g.getGen().equals("diff"))
-			g = withQuestions(g);
 		if (!game.isPresent())
-			throw new NotFoundException(notFound(GAME, id));
-		log.info(got(GAME, id));
+			throw new NotFoundException(notFound(QUIZZ, id));
+		QuizzDAO g = game.get();
+		if (g.getGen() != null && g.getGen().equals("diff"))
+			g = withQuestions(g);
+		log.info(got(QUIZZ, id));
 		return of(g);
 	}
 
@@ -71,7 +79,7 @@ public class QuizzService {
 	public Optional<Void> deleteQuizz(Long id) {
 		Optional<QuizzDAO> game = getQuizz(id);
 		games.delete(game.get());
-		log.info(deleted(GAME, id));
+		log.info(deleted(QUIZZ, id));
 		return empty();
 	}
 
@@ -97,19 +105,26 @@ public class QuizzService {
 	}
 
 	@Async
-	public Future<byte[]> pdfReport(Long id, String username, boolean detailed, boolean frontPage) {
+	public Future<byte[]> pdfReport(Long id, String username, boolean detailed, boolean frontPage,
+			HttpServletRequest request) {
+		String lang = request.getHeader(LANG);
+		if (lang == null)
+			throw new NotAcceptableException(noHeader(LANG));
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
 			throw new UnauthorizedException("");
-		return new AsyncResult<>(detailed ? Utils.detailedPdfResult(frontPage, results.findByQuizz(id))
-				: Utils.simplePdfResult(frontPage, quizz.getQuestions(), results.findByQuizz(id)));
+		return new AsyncResult<>(detailed ? Utils.detailedPdfResult(frontPage, results.findByQuizz(id), lang)
+				: Utils.simplePdfResult(frontPage, quizz.getNumQuestion(), results.findByQuizz(id), lang));
 	}
-	
-	public Future<byte[]> excelReport(Long id, String username) {
+
+	public Future<byte[]> excelReport(Long id, String username, HttpServletRequest request) {
+		String lang = request.getHeader(LANG);
+		if (lang == null)
+			throw new NotAcceptableException(noHeader(LANG));
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
 			throw new UnauthorizedException("");
-		return new AsyncResult<byte[]>(Utils.excelReport(quizz, results.findByQuizz(id)));
+		return new AsyncResult<byte[]>(Utils.excelReport(quizz, results.findByQuizz(id), lang));
 	}
 
 	@Async
@@ -143,13 +158,13 @@ public class QuizzService {
 	}
 
 	private QuizzDAO withQuestions(QuizzDAO game) {
-		int number = (int) Math.ceil(game.getQuestions() / 4.0);
-		List<Long> q1 = getRandoms(questions.countByDiff(1), 0, number);
-		List<Long> q2 = getRandoms(questions.countByDiff(2) + 500000000, 1000000000, number);
-		List<Long> q3 = getRandoms(questions.countByDiff(2) + 1000000000, 1500000000, number);
-		List<Long> q4 = getRandoms(questions.countByDiff(2) + 1500000000, 2000000000, number);
+		int number = (int) Math.ceil(game.getNumQuestion() / 4.0);
+		List<Long> q1 = getRandoms(0, 0 + questions.countByDiff(1) - 1, number);
+		List<Long> q2 = getRandoms(500000000, 500000000 + questions.countByDiff(2) - 1, number);
+		List<Long> q3 = getRandoms(1000000000, 1000000000 + questions.countByDiff(3) - 1, number);
+		List<Long> q4 = getRandoms(1500000000, 1500000000 + questions.countByDiff(4) - 1, number);
 		int size = q1.size() + q2.size() + q3.size() + q4.size();
-		for (int i = 0; size > game.getQuestions(); size--, i++)
+		for (int i = 0; size > game.getNumQuestion(); size--, i++)
 			if (i == 0)
 				q4.remove(0);
 			else if (i == 1)
@@ -158,19 +173,21 @@ public class QuizzService {
 				q2.remove(0);
 			else
 				q1.remove(0);
-		game.setQuestions1(q1);
-		game.setQuestions2(q2);
-		game.setQuestions3(q3);
-		game.setQuestions4(q4);
+		List<Long> all = new LinkedList<>();
+		q1.forEach(q -> all.add(questions.findByRandom(q).get().getId()));
+		q2.forEach(q -> all.add(questions.findByRandom(q).get().getId()));
+		q3.forEach(q -> all.add(questions.findByRandom(q).get().getId()));
+		q4.forEach(q -> all.add(questions.findByRandom(q).get().getId()));
+		game.setQuestions(all);
 		return game;
 	}
 
-	private static List<Long> getRandoms(int ceil, int floor, int quantity) {
+	private static List<Long> getRandoms(int floor, int ceil, int quantity) {
 		List<Long> list = new ArrayList<>(quantity);
 		Random r = new Random();
 		for (int i = 0; i < quantity; i++) {
 			long j = r.nextInt((ceil - floor) + 1) + floor;
-			if (list.contains((long) j))
+			if (!list.contains((long) j))
 				list.add((long) j);
 		}
 		return list;

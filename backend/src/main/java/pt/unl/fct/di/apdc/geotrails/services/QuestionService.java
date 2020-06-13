@@ -7,6 +7,9 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUESTION;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Future;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,6 +48,14 @@ public class QuestionService {
 			throw new NotFoundException(notFound(QUESTION, id));
 		log.info(got(QUESTION, id));
 		return q;
+	}
+	
+	@Async
+	public Future<List<QuestionDAO>> findAllById(Long[] ids) {
+		List<QuestionDAO> ret = new LinkedList<>();
+		for(Long id : ids)
+			ret.add(getQuestion(id).get());
+		return new AsyncResult<List<QuestionDAO>>(ret);
 	}
 
 	@Transactional

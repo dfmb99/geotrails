@@ -1,7 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.repositories;
 
+import java.util.List;
 import java.util.Optional;
-
 import org.springframework.cloud.gcp.data.datastore.repository.DatastoreRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,4 +16,6 @@ public interface PathFollowRepository extends DatastoreRepository<PathFollowerDA
 	Page<PathFollowerDAO> findByUsername(String username, Pageable page);
 	
 	Page<PathFollowerDAO> findByPath(Long path, Pageable page);
+	
+	List<PathFollowerDAO> findByUsername(String username);
 }

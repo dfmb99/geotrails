@@ -25,8 +25,7 @@ public class LogDAO implements Serializable {
 	@Unindexed
 	private String ip, host, loginLatLon, city, country, type;
 	
-	@Unindexed
-	private long loginInstant;
+	private Long loginInstant;
 	
 	public LogDAO(String username, HttpServletRequest request) {
 		this.username = username;

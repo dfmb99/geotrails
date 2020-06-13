@@ -13,6 +13,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
@@ -21,6 +22,7 @@ import com.google.monitoring.v3.TimeSeries;
 import com.google.monitoring.v3.TypedValue;
 import com.google.monitoring.v3.TypedValue.ValueCase;
 import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetricsDTO;
+import springfox.documentation.spring.web.json.Json;
 
 @Configuration
 @ConditionalOnClass(Gson.class)
@@ -29,7 +31,9 @@ public class GsonConfig {
 	@Bean
 	public GsonHttpMessageConverter getGson() {
 		return new GsonHttpMessageConverter(new GsonBuilder().setPrettyPrinting()
-				.registerTypeAdapter(Page.class, new PageAdapter<>()).registerTypeAdapter(Key.class, new KeyAdapter())
+				.registerTypeAdapter(Page.class, new PageAdapter<>())
+				.registerTypeAdapter(Key.class, new KeyAdapter())
+				.registerTypeAdapter(Json.class, new SpringfoxJsonToGsonAdapter())
 				.registerTypeAdapter(GCPMetricsDTO.class, new TimeSeriesAdapter()).create());
 	}
 
@@ -88,4 +92,12 @@ public class GsonConfig {
 			return array;
 		}
 	}
+	
+	static class SpringfoxJsonToGsonAdapter implements JsonSerializer<Json> {
+
+	    @Override
+	    public JsonElement serialize(Json json, Type type, JsonSerializationContext context) {
+	        return JsonParser.parseString(json.value());
+	    }
+	} 
 }

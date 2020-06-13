@@ -9,22 +9,39 @@ public class Constants {
 
 	public static final String APP = "geotrails";
 
+	public static class Reports {
+		public static final String TOTAL = "TOTAL:  ";
+		public static final String STUDENT_PT = "Aluno: ";
+		public static final String STUDENT_EN = "Student:";
+		public static final String STUDENTS_PT = "Alunos: ";
+		public static final String STUDENTS_EN = "Students:";
+		public static final String TITLE_PT = "Classificações Geotrails";
+		public static final String TITLE_EN = "Geotrails Score Report";
+		
+		public static String title(String lang) {
+			switch(lang.toUpperCase()) {
+			case Languages.EN: return TITLE_EN;
+			case Languages.PT: return TITLE_PT;
+			}
+			return null;
+		}
+	}
+	
 	public static class Sterotype {
 		public static final String USER = "user";
 		public static final String FILE = "file";
 		public static final String LOG = "log";
 		public static final String EMAIL = "email";
-		public static final String PREFERENCES = "preferences";
 		public static final String PATH = "path";
 		public static final String COMMENT = "comment";
 		public static final String RATING = "rating";
 		public static final String RISK = "riskzone";
 		public static final String QUESTION = "question";
-		public static final String GAME = "game";
+		public static final String QUIZZ = "quizz";
 		public static final String RESULT = "result";
 		public static final String FOLLOW = "path follow";
 		public static final String RESULTS = "quizz results";
-		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, GAME, RESULT);
+		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT);
 	}
 	
 	public static class Languages {
@@ -33,7 +50,6 @@ public class Constants {
 	}
 	
 	public static class Email {
-
 		private static final String APPSPOT = "appspotmail.com";
 		public static final String CONFIRMATION_PT = "Confirmação de email.";
 		public static final String CONFIRMATION_EN = "Email confirmation";
@@ -53,7 +69,7 @@ public class Constants {
 		public static final String PATH = "rest/path";
 		public static final String QUESTIONS = "rest/question";
 		public static final String QUIZZ = "rest/quizz";
-		public static final String COMMENT = "rest/comment";
+		public static final String CRON = "rest/cron";
 	}
 
 	public static class Success {

@@ -3,6 +3,7 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import javax.servlet.http.HttpServletRequest;
@@ -51,6 +52,13 @@ public class QuestionController extends AbstractController {
 		return asResponse(service.deleteQuestion(id));
 	}
 
+	@GetMapping("/all/id")
+	public ResponseEntity<List<QuestionDTO>> allById(@RequestParam Long[] ids, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(Utils.toQuestionDTO(service.findAllById(ids).get()));
+	}
+	
 	@GetMapping
 	public ResponseEntity<Page<QuestionDTO>> find(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,

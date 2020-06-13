@@ -1,14 +1,18 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
+
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
+
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -22,11 +26,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
+
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PasswordChangeDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptableException;
 import pt.unl.fct.di.apdc.geotrails.services.UserService;
@@ -35,12 +42,14 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @RestController
 @RequestMapping(Constants.Rest.USERS)
+@Api(value = "Rest operations for Users.")
 public class UserController extends AbstractController {
 
 	@Autowired
 	private UserService service;
 
 	@PostMapping
+	@ApiOperation(value = "Register the given User")
 	public ResponseEntity<Void> register(@RequestBody UserDTO user, HttpServletRequest request) {
 		return asResponse(service.register(UserDAO.newInstance(user), request));
 	}
@@ -166,11 +175,11 @@ public class UserController extends AbstractController {
 	}
 
 	@GetMapping("/follow/{username}")
-	public ResponseEntity<Page<PathFollowerDAO>> followed(@PathVariable String username,
+	public ResponseEntity<Page<PathDTO>> followed(@PathVariable String username,
 			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(service.followed(decode(username), page, size).get());
+		return asResponse(Utils.toPathDTO(service.followed(decode(username), page, size).get()));
 	}
 
 	@GetMapping("/all")

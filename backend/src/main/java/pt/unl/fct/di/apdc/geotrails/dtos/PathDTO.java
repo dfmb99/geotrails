@@ -14,6 +14,7 @@ public class PathDTO {
 	private String owner, title, description;
 	private Double euclidean, rating;
 	private Integer diff;
+	private boolean favourite;
 	private List<String> topics, photos;
 	private List<Marker> points, riskZones;
 	
@@ -21,6 +22,7 @@ public class PathDTO {
 		this.id = path.getId();
 		this.owner = path.getOwner();
 		this.description = path.getDescription();
+		this.favourite = path.isFavourite();
 		this.title = path.getTitle();
 		this.rating = path.getRating();
 		this.photos = path.getPhotos();

@@ -26,22 +26,29 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.logged;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
+
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.Future;
+
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
@@ -128,6 +135,7 @@ public class UserService {
 			me.setPhoto(photo);
 		String uuid = UUID.randomUUID().toString();
 		me.addUUID(uuid);
+		logs.save(new LogDAO(username, request));
 		String token = buildToken(me, uuid, request);
 		handleHeaders("Bearer: " + token, response);
 		repository.save(me);
@@ -341,9 +349,15 @@ public class UserService {
 	}
 
 	@Async
-	public Future<Page<PathFollowerDAO>> followed(String username, Integer page, Integer size) {
-		return new AsyncResult<Page<PathFollowerDAO>>(
-				follow.findByUsername(username, Utils.followsPage(page, "username", size, "title", "ASC")));
+	public Future<Page<PathDAO>> followed(String username, Integer page, Integer size) {
+		Page<PathFollowerDAO> followed = follow.findByUsername(username, Utils.followsPage(page, "username", size, "title", "ASC"));
+		List<PathDAO> paths = new ArrayList<>(followed.getNumberOfElements());
+		for(PathFollowerDAO p : followed) {
+			PathDAO path = this.paths.findById(p.getPath()).get();
+			path.setFavourite(true);
+			paths.add(path);
+		}
+		return new AsyncResult<Page<PathDAO>>(new PageImpl<>(paths, followed.getPageable(), followed.getTotalElements()));
 	}
 	
 	/**/
