@@ -10,6 +10,12 @@
  .game-page-wrapper .game-wrapper{
      margin-top: 10vh;
  }
+ .game-page-wrapper .game-insert-code {
+     text-align: center;
+     margin: 5vh auto;
+     width: 35%;
+
+ }
 
  .game-page-wrapper .game-wrapper .play-button{
      background-color: #3e8e41;

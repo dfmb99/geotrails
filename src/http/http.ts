@@ -395,6 +395,7 @@ export async function getQuiz(auth: string, id: number, idioms: string) {
     }
 }
 
+
 export async function getQuestions(auth: string, page:number,size:number, idioms: string) {
 
     try {
