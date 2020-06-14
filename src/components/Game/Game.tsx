@@ -14,7 +14,8 @@ import {Stepper,
     ListItemIcon}
     from '@material-ui/core';
 import {Form, Col} from "react-bootstrap";
-import {Path, Question, Quiz} from "../../http/httpTypes";
+
+import {Answer, Path, Question, Quiz, Result} from "../../http/httpTypes";
 import {createQuiz, getQuestion, getQuestions, getQuestionsById, getQuiz, postQuestion} from "../../http/http";
 import {MdAddCircleOutline, TiDelete} from "react-icons/all";
 import {setFeedback} from "../../store/feedback/actions";
@@ -47,6 +48,10 @@ const Game: FC<IProps> = (props) => {
     const [total, setTotal] = useState<number>(0)
     const [question, setQuestion] = useState<Question>({ id :0, diff:0, question:"", answers : ['',''], right:-1})
     const [valid, setValid] = useState<boolean>(false)
+    const [answer,setAnswer] = useState<Answer>({id : 0, quizz : 0, owner :props.user, result:[]})
+    const [evaluation, setEval] = useState<number>(-200);
+
+
 
 
     const handlePlay = () =>{
@@ -80,6 +85,7 @@ const Game: FC<IProps> = (props) => {
         getQuestionsById(props.token,quiz.questions, props.idiom.idiom).then(
             response=>{
                 setQuestions(response.data);
+
             }
         )
 
@@ -91,6 +97,7 @@ const Game: FC<IProps> = (props) => {
         getQuiz(props.token,id, props.idiom.idiom).then(
             response =>{
                 setQuiz(response.data)
+                setAnswer({...answer, quizz : id})
 
             },
             err=>{
@@ -193,6 +200,17 @@ const Game: FC<IProps> = (props) => {
         }
     }
     const submitAnswers = () =>{
+        let correctAns = 0;
+        let score = 0;
+        for(let i = 0; i < questions.length; i++){
+            if(answer.result[i] !== undefined && answer.result[i].expected === answer.result[i].given){
+                correctAns++;
+            }else if(answer.result[i] !== undefined && answer.result[i].given !== undefined && answer.result[i].expected !== answer.result[i].given){
+                correctAns -= 0.5;
+            }
+        }
+        score = (correctAns/questions.length)*100
+        setEval(score);
 
     }
 
@@ -296,6 +314,20 @@ const Game: FC<IProps> = (props) => {
              )
     }
 
+    const makeAnswered = (questionNum: number,optionChosen: number) => {
+        let re: Result = {given: optionChosen, expected: questions[questionNum].right}
+        if (answer.result[questionNum] !== undefined && re.given === answer.result[questionNum].given) {
+            answer.result[questionNum].given = undefined;
+            setAnswer({...answer, result: answer.result})
+        } else {
+
+            let aux: Result[] = answer.result;
+            aux[questionNum] = re
+            setAnswer({...answer, result: aux})
+        }
+        console.log(answer.result)
+    }
+
 
     return (
     <div className="game-page-wrapper">
@@ -305,14 +337,14 @@ const Game: FC<IProps> = (props) => {
             <Button className='play-button' onClick={handlePlay} hidden={play || makeQuiz || makeQuestion}>{props.idiom.game.play}</Button>
 
              {play ?
-                <span hidden={type !== ""}> <b>{props.idiom.game.type}</b>
+                <span style={{fontSize : "large"}} hidden={type !== ""}> <b>{props.idiom.game.type}</b>
                     <p></p>
-                    <p><Button className='gameOption-button' onClick ={()=>handleType("professor")}>{props.idiom.game.professor}</Button></p>
-                    <p><Button className='gameOption-button' onClick ={()=>handleType("random")}>{props.idiom.game.random}</Button></p>
-                    <p><Button className='gameOption-button' onClick={()=>handleType("custom")}>{props.idiom.game.custom}</Button></p>
+                    <p><Button className='play-button' onClick ={()=>handleType("professor")}>{props.idiom.game.professor}</Button></p>
+                    <p><Button className='play-button' disabled onClick ={()=>handleType("random")}>{props.idiom.game.random}</Button></p>
+                    <p><Button className='play-button' disabled onClick={()=>handleType("custom")}>{props.idiom.game.custom}</Button></p>
                 </span>
              : null}
-            {type === "random"?
+            {type === "random" ?
                     <>
                         <h3 className="game-page-header">{props.idiom.game.random}</h3>
                     </>
@@ -320,7 +352,7 @@ const Game: FC<IProps> = (props) => {
                         <>
                             <h3 className="game-page-header">{props.idiom.game.custom}</h3>
                         </>
-                    :type === "professor"?
+                    :type === "professor" && evaluation === -200?
                         <>
                             <h3 className="game-page-header">{props.idiom.game.professor}</h3>
                             <p/>
@@ -495,20 +527,22 @@ const Game: FC<IProps> = (props) => {
             : null}
         </div>
 
-        <div hidden={!play}>
-        {questions.map((q,index)=>(
+        <div style={{marginTop: "6vh"}}hidden ={type === "" || evaluation !== -200}>
+        {questions.map((q,index1)=>(
+
             <>
             <div className="questions-wrapper">
                 <p/>
-                <span style={{fontWeight : "bold"}}>{index+1}. </span>
+                <span style={{fontWeight : "bold"}}>{index1+1}. </span>
                 <span>{q.question}</span>
             </div>
-                {q.answers.map((a:string,index:number)=>(
+                {q.answers.map((a:string,index2:number)=>(
 
                     <div className = "answers-wrapper">
                         <p/>
-                        <input type="radio" name={"answer_"+q.question} id = {"option_"+String.fromCharCode(97 + index)} value ={String.fromCharCode(97 + index)}/>
-                        <span style={{fontWeight : "bold"}}>  {String.fromCharCode(97 + index)}. </span>
+                        <input type="radio" name={"answer_"+q.question} id = {"option_"+String.fromCharCode(97 + index2)} value ={String.fromCharCode(97 + index2)}
+                        onClick={() =>makeAnswered(index1,index2)} checked ={answer.result[index1] !== undefined && answer.result[index1].given === index2}/>
+                        <span style={{fontWeight : "bold"}}>  {String.fromCharCode(97 + index2)}. </span>
                         <span>{a}</span>
                     </div>
 
@@ -517,7 +551,12 @@ const Game: FC<IProps> = (props) => {
             </>
         ))}
 
-        <Button hidden = {quiz.id === 0} className="submit-answers-buttons-wrapper" onClick = {submitAnswers}>{props.idiom.game.submit}</Button>
+        {questions.length > 0 ?
+            <Button hidden = {quiz.id === 0 || evaluation !== -200} className="submit-answers-buttons-wrapper" onClick = {submitAnswers}> {props.idiom.game.submit}</Button>
+        :null}
+        </div>
+        <div hidden = {evaluation === -200}>
+            <h3 style={{textAlign : "center", marginTop:"30vh"}}>A sua pontuação neste quiz foi de {evaluation}%</h3>
         </div>
     </div>
 

@@ -139,6 +139,6 @@ export interface Answer{
     result: Result[]
 }
 export interface Result{
-    given:string
-    expected:string
+    given ?:number
+    expected:number
 }
