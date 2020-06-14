@@ -25,15 +25,15 @@
 }
 
 .profile-menu{
-    margin-top: 5%;
+    margin-top: 12vh;
+
 }
 
 .profile-menu-wrapper .profile-icon {
     transform: scale(4.5);
     color: #3e8e41;
     align-content: center;
-    margin-left: 10vw;
-    margin-top: 15vh ;
+    margin: 12vh auto 0 auto;
     border: 0.1vh solid #3e8e41;
 }
 
@@ -46,29 +46,21 @@
     transform: scale(1.8);
 }
 
-.buttons-wrapper {
-    margin-top: 10vh;
-}
 
-.profile-menu-wrapper .profile-menu .buttons-wrapper .custom-file > * {
+
+.profile-menu-wrapper .profile-menu .custom-file > * {
     text-align: left;
     font-size: smaller;
 }
 
 
-
-.buttons-wrapper {
-    text-align: center;
-    width: auto;
-    margin-left:3vw;
-}
-
-
 .buttons-text  {
+
     width: 80%;
     font-weight: bold;
     font-size: medium;
     color: black;
+    margin: 0 auto;
     text-align: center;
 }
 .custom-file{
@@ -119,9 +111,7 @@
     }
 
 }
-.my-profile-wrapper .profile-menu-wrapper .profile-menu .buttons-wrapper >* {
-    text-align: center;
-}
+
 
 .confirm-delete-buttons >*{
     width: 50%;

@@ -549,7 +549,7 @@ const Game: FC<IProps> = (props) => {
         :null}
         </div>
         <div hidden = {evaluation === -200}>
-            <h3 style={{textAlign : "center", marginTop:"30vh"}}>A sua pontuação neste quiz foi de {evaluation}%</h3>
+            <h3 style={{textAlign : "center", marginTop:"30vh"}}>{props.idiom.game.evaluation}{evaluation}%</h3>
         </div>
     </div>
 

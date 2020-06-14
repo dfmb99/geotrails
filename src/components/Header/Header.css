@@ -48,11 +48,14 @@
 }
 
 .header-wrapper .buttons-wrapper > * {
-        width: 50%;
+        width: 80%;
         font-size: large;
         text-align: center;
         cursor: pointer;
         color: black;
+
+
+    margin: 1vh auto;
     }
 
 

@@ -340,6 +340,7 @@
         "next": "Próximo",
         "finish": "Terminar",
         "code": "Código de acesso ao Quiz: ",
-        "submit": "Submeter"
+        "submit": "Submeter",
+        "evaluation": "A sua classificação neste quiz foi de "
     }
 }

@@ -333,6 +333,8 @@
         "back": "Back",
         "next": "Next",
         "finish": "Finish",
-        "code": "Quiz Access Code: "
+        "code": "Quiz Access Code: ",
+        "submit": "Submit",
+        "evaluation": "Your classification on this quiz was "
     }
 }

@@ -179,9 +179,9 @@ const Header: FC<IProps> = (props) => {
 
                 {props.isLogged ?
                     <div className='buttons-wrapper'>
-                      <span onClick={() => home(GeneralServices.paths.profile)}>
+                      <p onClick={() => home(GeneralServices.paths.profile)}>
                           {props.user}
-                      </span>
+                      </p>
                     </div>
                     :
                     <div className='buttons-wrapper'>

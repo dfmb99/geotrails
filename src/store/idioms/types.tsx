@@ -324,6 +324,7 @@ export interface Idiom {
         finish: string
         code: string
         submit:string
+        evaluation:string
 
 
     }

@@ -367,8 +367,8 @@ const Profile: FC<IProps> = (props) => {
 
                     <Avatar  className='profile-icon' src={user.photo}/>
 
-                    <List className='profile-menu'>
-                        <div className='buttons-wrapper'>
+                    <List>
+                        <div className='profile-menu'>
                             <ListItem button onClick={picHandler}>
                                 <span className='buttons-text'>{props.idiom.profile.changePic}</span>
                             </ListItem>
