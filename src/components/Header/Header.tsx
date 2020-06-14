@@ -184,7 +184,7 @@ const Header: FC<IProps> = (props) => {
                       </p>
                     </div>
                     :
-                    <div className='buttons-wrapper'>
+                    <div className='regLog-buttons-wrapper'>
                         <Button style={{outline: 'none'}} onClick={loginHandler}>{props.idiom.header.login}</Button>
                         <Button style={{outline: 'none'}} onClick={registerHandler}>{props.idiom.header.register}</Button>
                     </div>

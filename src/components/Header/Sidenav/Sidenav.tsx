@@ -66,14 +66,16 @@ const Sidenav: FC<IProps> = (props) => {
                             </ListItem>
                         </div><p/>
 
-
-                                <div className='menu-navlink'>
-                                    <ListItem button onClick={() => goto(GeneralServices.paths.game)}>
-                                        <ListItemIcon className='menu-link-icon'><FaGamepad/></ListItemIcon>
-                                        <span className='menu-link-text'>{props.idiom.sidenav.game}</span>
-                                    </ListItem>
-                                </div><p/>
-
+                        {props.role < 4 ?
+                            <>
+                            <div className='menu-navlink'>
+                                <ListItem button onClick={() => goto(GeneralServices.paths.game)}>
+                                    <ListItemIcon className='menu-link-icon'><FaGamepad/></ListItemIcon>
+                                    <span className='menu-link-text'>{props.idiom.sidenav.game}</span>
+                                </ListItem>
+                            </div><p/>
+                            </>
+                        :null}
 
                         {props.role >= 3 ?
                             <>
