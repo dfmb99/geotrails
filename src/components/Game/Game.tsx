@@ -14,7 +14,7 @@ import {Stepper,
     ListItemIcon}
     from '@material-ui/core';
 import {Form, Col} from "react-bootstrap";
-import {Path, Question, Quiz} from "../../http/httpTypes";
+import {Answer, Path, Question, Quiz} from "../../http/httpTypes";
 import {createQuiz, getQuestion, getQuestions, getQuestionsById, getQuiz} from "../../http/http";
 import {MdAddCircleOutline, TiDelete} from "react-icons/all";
 import {setFeedback} from "../../store/feedback/actions";
@@ -45,6 +45,7 @@ const Game: FC<IProps> = (props) => {
     const [code, setCode] = useState<number>(0)
     const [total, setTotal] = useState<number>(0)
     const [question, setQuestion] = useState<Question>({ id :0, diff:-1, question:"", answers : ['','']})
+    const [answered, setAnswered] = useState<Answer[]>([])
 
     
 
@@ -79,6 +80,7 @@ const Game: FC<IProps> = (props) => {
         getQuestionsById(props.token,quiz.questions, props.idiom.idiom).then(
             response=>{
                 setQuestions(response.data);
+
             }
         )
 
@@ -90,6 +92,7 @@ const Game: FC<IProps> = (props) => {
         getQuiz(props.token,id, props.idiom.idiom).then(
             response =>{
                 setQuiz(response.data)
+
 
             },
             err=>{
@@ -192,7 +195,11 @@ const Game: FC<IProps> = (props) => {
         }
     }
     const submitAnswers = () =>{
+        if(answered.length === questions.length){
 
+        }else{
+            props.setFeedback({isOpen: true, type: "warning", message: 'Responda a todas as perguntas'})
+        }
     }
 
 
@@ -234,6 +241,11 @@ const Game: FC<IProps> = (props) => {
             }
         }
       }
+    }
+
+    const makeAnswered = (questionNum: number,optionChosen: number) =>{
+        let ans: Answer = {id : optionChosen, quizz : quiz.id, owner :"", result:[]}
+        answered[questionNum] = ans
     }
 
 
@@ -412,20 +424,21 @@ const Game: FC<IProps> = (props) => {
 
         </div>
         <div>
-        {questions.map((q,index)=>(
+        {questions.map((q,index1)=>(
 
             <>
             <div className="questions-wrapper">
                 <p/>
-                <span style={{fontWeight : "bold"}}>{index+1}. </span>
+                <span style={{fontWeight : "bold"}}>{index1+1}. </span>
                 <span>{q.question}</span>
             </div>
-                {q.answers.map((a:string,index:number)=>(
+                {q.answers.map((a:string,index2:number)=>(
 
                     <div className = "answers-wrapper">
                         <p/>
-                        <input type="radio" name={"answer_"+q.question} id = {"option_"+String.fromCharCode(97 + index)} value ={String.fromCharCode(97 + index)}/>
-                        <span style={{fontWeight : "bold"}}>  {String.fromCharCode(97 + index)}. </span>
+                        <input type="radio" name={"answer_"+q.question} id = {"option_"+String.fromCharCode(97 + index2)} value ={String.fromCharCode(97 + index2)}
+                        onClick={() =>makeAnswered(index1,index2)}/>
+                        <span style={{fontWeight : "bold"}}>  {String.fromCharCode(97 + index2)}. </span>
                         <span>{a}</span>
                     </div>
 
@@ -434,7 +447,7 @@ const Game: FC<IProps> = (props) => {
             </>
         ))}
 
-        <Button hidden = {quiz.id === 0} className="submit-answers-buttons-wrapper"> onClick = {submitAnswers}{props.idiom.game.submit}</Button>
+        <Button hidden = {quiz.id === 0} className="submit-answers-buttons-wrapper" onClick = {submitAnswers}> {props.idiom.game.submit}</Button>
         </div>
     </div>
 
