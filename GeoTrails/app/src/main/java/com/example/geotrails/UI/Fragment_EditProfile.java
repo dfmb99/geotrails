@@ -286,6 +286,8 @@ public class Fragment_EditProfile extends Fragment {
         String actualUser = sharedPref.getString("USER", "");
         String retrievedToken = sharedPref.getString("TOKEN", "");
 
+        Log.d("CENAS", actualUser);
+
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -293,6 +295,7 @@ public class Fragment_EditProfile extends Fragment {
         headers.add("Authorization", retrievedToken);
 
         String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+        Log.d("CENAS", userEncoded);
 
         MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.GET, userEncoded, headers, UserUtil.class);
 
@@ -316,10 +319,12 @@ public class Fragment_EditProfile extends Fragment {
                 String dateStr = sdf.format(timestamp);
 
                 memberSince.setText(dateStr);
-            } else {
+            } else if (r.getBody() != null) {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-            }
+            } else
+                Toast.makeText(getActivity(), String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_SHORT).show();
+
 
         } catch (Exception e) {
             Log.e("ERROR", e.toString());

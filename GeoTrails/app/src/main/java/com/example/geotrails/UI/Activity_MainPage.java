@@ -123,6 +123,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void doLogOut() {
+
         SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
         String retrievedToken = sharedPref.getString("TOKEN", "");

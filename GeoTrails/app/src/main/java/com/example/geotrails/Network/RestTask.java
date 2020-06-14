@@ -1,7 +1,6 @@
 package com.example.geotrails.Network;
 
 import android.os.AsyncTask;
-import android.util.Log;
 
 import com.example.geotrails.Utils.Constants;
 

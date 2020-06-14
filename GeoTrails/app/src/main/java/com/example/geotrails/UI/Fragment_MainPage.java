@@ -20,7 +20,6 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.TrailList;
-import com.example.geotrails.Utils.Weather.Sys;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 

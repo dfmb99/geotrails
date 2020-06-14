@@ -4,15 +4,15 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.IntentSender;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,10 +23,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
-import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.R;
+import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.Utils.TimerTask;
-import com.example.geotrails.Utils.UserUtil;
 import com.facebook.AccessToken;
 import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
@@ -34,21 +33,17 @@ import com.facebook.FacebookException;
 import com.facebook.FacebookSdk;
 import com.facebook.GraphRequest;
 import com.facebook.GraphResponse;
-import com.facebook.appevents.AppEventsLogger;
+import com.facebook.login.LoginBehavior;
 import com.facebook.login.LoginManager;
 import com.facebook.login.LoginResult;
 import com.facebook.login.widget.LoginButton;
 import com.google.android.gms.auth.api.Auth;
-import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.auth.api.signin.GoogleSignInResult;
 import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.google.android.gms.common.SignInButton;
 import com.google.android.gms.common.api.GoogleApiClient;
-import com.google.android.gms.plus.Plus;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -112,9 +107,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
         final LoginButton facebookButton = findViewById(R.id.facebookButton);
 
         facebookButton.setPermissions(Arrays
-                .asList("email", "first_name",
-                        "last_name", "picture", "id"));
-
+                .asList("email", "public_profile"));
 
         registButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -194,13 +187,12 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
                             Intent myIntent = new Intent(view.getContext(), Activity_MainPage.class);
                             startActivityForResult(myIntent, 0);
-                        } else {
-                            if (r.getBody() != null) {
-                                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                                Toast.makeText(Activity_Login.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-                            } else
-                                Toast.makeText(Activity_Login.this, String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_SHORT).show();
-                        }
+                        } else if (r.getBody() != null) {
+                            JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                            Toast.makeText(Activity_Login.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                        } else
+                            Toast.makeText(Activity_Login.this, String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_SHORT).show();
+
                     } catch (ExecutionException | InterruptedException e) {
                         Log.e("Exception", e.toString());
                     }
@@ -225,6 +217,9 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             public void onSuccess(LoginResult loginResult) {
 
                 final AccessToken authToken = loginResult.getAccessToken();
+                Log.d("CENAS", "entrou1");
+                Log.d("CENAS", authToken.toString());
+
                 GraphRequest request = GraphRequest.newMeRequest(authToken, new GraphRequest.GraphJSONObjectCallback() {
                     @Override
                     public void onCompleted(JSONObject object, GraphResponse response) {
@@ -232,15 +227,18 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                         int index = 0;
                         try {
 
+                            String name = object.getString("first_name" + " " + object.getString("last_name"));
                             String email = object.getString("email");
+                            String id = object.getString("id");
                             index = email.indexOf('@');
                             String username = object.getString("email").substring(0, index);
+                            String photo = "https://graph.facebook.com/" + id + "picture?return_ssl_resources=1";
 
+                            facebookSignIn.put("name", name);
                             facebookSignIn.put("username", username);
-                            facebookSignIn.put("name", object.getString("name"));
-                            facebookSignIn.put("email", object.getString("email"));
-                            facebookSignIn.put("photo", "https://graph.facebook.com/" + authToken.getUserId() + "picture?return_ssl_resources=1");
-                            facebookSignIn.put("id", authToken.getUserId());
+                            facebookSignIn.put("email", email);
+                            facebookSignIn.put("photo", photo);
+                            facebookSignIn.put("id", id);
                             facebookSignIn.put("type", "facebook");
 
                             HttpHeaders headers = new HttpHeaders();
@@ -251,47 +249,46 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
                             MyTaskParams params = new MyTaskParams("/rest/user/with", HttpMethod.POST, "", facebookSignIn, headers, Void.class);
 
-                            try {
-                                ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
-                                if (r.getStatusCode().value() == 200) {
-                                    String token = r.getHeaders().get("Authorization").get(0);
 
-                                    SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                                    preferences.edit().putString("TOKEN", token).commit();
-                                    preferences.edit().putString("USER", facebookSignIn.get("username")).commit();
-                                    Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", facebookSignIn.get("username")), Toast.LENGTH_SHORT).show();
+                            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+                            if (r.getStatusCode().value() == 200) {
+                                String token = r.getHeaders().get("Authorization").get(0);
 
-                                    Intent myIntent = new Intent(Activity_Login.this, Activity_MainPage.class);
-                                    startActivityForResult(myIntent, FACEBOOK_SIGN_IN);
-                                } else {
-                                    Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
-                                }
-                            } catch (ExecutionException | InterruptedException e) {
-                                Log.e("Exception", e.toString());
+                                SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                                preferences.edit().putString("TOKEN", token).commit();
+                                preferences.edit().putString("USER", facebookSignIn.get("username")).commit();
+                                Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", facebookSignIn.get("username")), Toast.LENGTH_SHORT).show();
+
+                                Intent myIntent = new Intent(Activity_Login.this, Activity_MainPage.class);
+                                startActivityForResult(myIntent, FACEBOOK_SIGN_IN);
+                            } else {
+                                Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
                             }
-
+                        } catch (ExecutionException | InterruptedException e) {
+                            Log.e("Exception", e.toString());
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
                     }
                 });
                 Bundle parameters = new Bundle();
-                parameters.putString("fields", "id,name,email");
+                parameters.putString("fields", "first_name, last_name, email, id");
                 request.setParameters(parameters);
                 request.executeAsync();
             }
 
             @Override
             public void onCancel() {
+                Log.d("CENAS", "entrou3");
                 Toast.makeText(Activity_Login.this, "Login attempt canceled", Toast.LENGTH_SHORT).show();
             }
 
             @Override
             public void onError(FacebookException error) {
+                Log.d("CENAS", "entrou2");
                 Toast.makeText(Activity_Login.this, "Login attempt failed", Toast.LENGTH_SHORT).show();
             }
         });
-
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -370,6 +367,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             try {
                 ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                 if (r.getStatusCode().value() == 200) {
+
                     String token = r.getHeaders().get("Authorization").get(0);
 
                     SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
@@ -391,5 +389,4 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                     , Toast.LENGTH_LONG).show();
         }
     }
-
 }
