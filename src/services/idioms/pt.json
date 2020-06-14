@@ -341,7 +341,7 @@
         "finish": "Terminar",
         "code": "Código de acesso ao Quiz: ",
         "submit": "Submeter",
-        "evaluation": "A sua classificação neste quiz foi de "
+        "evaluation": "A sua classificação neste quiz foi de ",
         "addQuestion": "Adicionar uma pergunta:",
         "instruction1":"Escreva a pergunta na zona indicada e escreva as opções de resposta nos espaços abaixo.",
         "instruction2":"Para acrescentar mais opções, clique ",
