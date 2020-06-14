@@ -333,6 +333,19 @@
         "back": "Back",
         "next": "Next",
         "finish": "Finish",
-        "code": "Quiz Access Code: "
+        "code": "Quiz Access Code: ",
+        "addQuestion": "Add Question:",
+        "instruction1":"Write the question in the indicated area and write the answer options in the spaces below.",
+        "instruction2":"To add more options, click ",
+        "instruction3":"Select the write answer and choose the difficulty. ",
+        "instruction4":"To finish, click submit.",
+        "question":"Question",
+        "diffEmpty": "Select Difficulty",
+        "diffEasy": "Easy",
+        "diffMedium":"Medium",
+        "diffHard": "Difficult",
+        "diffVeryHard":" Very Difficult",
+        "submitQuestion":"Submit"
+
     }
 }

@@ -432,10 +432,8 @@ export async function postQuestion(auth : string, question : Question, idioms: s
 }
 
 export async function getQuestions(auth: string, page:number,size:number, idioms: string) {
-
     try {
         let query = '?page=' + page + '&size='+ size;
-
         const result = axios.get(server + 'question' + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {
