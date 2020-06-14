@@ -336,5 +336,18 @@
         "code": "Quiz Access Code: ",
         "submit": "Submit",
         "evaluation": "Your classification on this quiz was "
+        "addQuestion": "Add Question:",
+        "instruction1":"Write the question in the indicated area and write the answer options in the spaces below.",
+        "instruction2":"To add more options, click ",
+        "instruction3":"Select the write answer and choose the difficulty. ",
+        "instruction4":"To finish, click submit.",
+        "question":"Question",
+        "diffEmpty": "Select Difficulty",
+        "diffEasy": "Easy",
+        "diffMedium":"Medium",
+        "diffHard": "Difficult",
+        "diffVeryHard":" Very Difficult",
+        "submitQuestion":"Submit"
+
     }
 }

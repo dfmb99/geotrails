@@ -134,3 +134,28 @@
  }
 
 
+ .game-page-wrapper .game-wrapper .add-question-wrapper .instruction-wrapper{
+     text-align: left;
+     margin-bottom: 5vh;
+ }
+
+ .game-page-wrapper .game-wrapper .add-question-wrapper .instruction-wrapper .instruction-icon{
+     transform: scale(1.2);
+     margin-left: 3px;
+ }
+
+ .game-page-wrapper .game-wrapper .add-question-wrapper.delete-icon {
+     transform: scale(1.5);
+ }
+
+ .game-page-wrapper .game-wrapper .add-question-wrapper .add-icon {
+     transform: scale(1.8);
+ }
+
+ .game-page-wrapper .game-wrapper .add-question-wrapper .submit-question-button {
+     background-color: #3e8e41;
+     color: white;
+     font-size: 15px;
+     width: 20%;
+     text-align: center;
+ }

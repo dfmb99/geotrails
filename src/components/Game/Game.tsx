@@ -221,7 +221,9 @@ const Game: FC<IProps> = (props) => {
 
 
     const addForm = () =>{
-        setQuestion({...question, answers:[...question.answers, " "]})
+        let q = question.answers
+        q.push('')
+        setQuestion({...question, answers: q})
     }
 
     const deleteForm = (i:number) =>{
@@ -372,9 +374,16 @@ const Game: FC<IProps> = (props) => {
 
             {makeQuestion ?
                 <div className='add-question-wrapper'>
+                    <div className='instruction-wrapper' >
+                    <h5>{props.idiom.game.addQuestion} </h5>
+
+                        {props.idiom.game.instruction1}<br/>
+                        {props.idiom.game.instruction2} <MdAddCircleOutline className='instruction-icon'/><br/>
+                        {props.idiom.game.instruction3}<br/>
+                        {props.idiom.game.instruction4}<p/>
+                    </div>
                     <Form.Group className='question-input' controlId={QUESTION}>
-                       <Form.Label column >Pergunta:</Form.Label>
-                        <Form.Control type ="text" placeholder='Pergunta'
+                        <Form.Control type ="text" placeholder={props.idiom.game.question}
                                       onChange={(event:any) => questionHandler(event)}/>
                     </Form.Group>
 
@@ -382,7 +391,6 @@ const Game: FC<IProps> = (props) => {
                         <>
                         <Form.Group as={Form.Row} >
                         <Col style={{maxWidth: '5%'}}>
-
                             <Checkbox  checked={question.right === index} tabIndex={-1} disableRipple
                                        onClick={() => addRight(index)} color="default"/>
                         </Col>
@@ -396,26 +404,25 @@ const Game: FC<IProps> = (props) => {
                                  </Form.Group>
                             </Col>
                             <Col style={{maxWidth: '5%', marginRight:'2%'}}>
-                                <Button  onClick={() => deleteForm(index)}><TiDelete/></Button>
+                                <Button  onClick={() => deleteForm(index)}><TiDelete className='delete-icon'/></Button>
                             </Col>
                         </Form.Group>
                         </>
                     )}
-                    <Button onClick={addForm}><MdAddCircleOutline/></Button>
+                    <Button onClick={addForm} style={{marginTop:'-25px'}}  ><MdAddCircleOutline className='add-icon' /></Button>
 
-
-                    <Form.Group controlId={DIFFICULTY} style={{"width": "15%"}} >
+                    <Form.Group controlId={DIFFICULTY} style={{"width": "20%"}} >
                         <Form.Label >{props.idiom.path.difficulty}</Form.Label>
                         <Form.Control as="select" onChange={(event: any) => questionHandler(event)}>
                             <option disabled selected hidden value={0}>{props.idiom.path.diffEmpty}</option>
-                            <option value={1}>{props.idiom.path.diffEasy}</option>
-                            <option value={2}>{props.idiom.path.diffMedium}</option>
-                            <option value={3}>{props.idiom.path.diffHard}</option>
-                            <option value={4}>Bué Bué dificil</option>
+                            <option value={1}>{props.idiom.game.diffEasy}</option>
+                            <option value={2}>{props.idiom.game.diffMedium}</option>
+                            <option value={3}>{props.idiom.game.diffHard}</option>
+                            <option value={4}>{props.idiom.game.diffVeryHard}</option>
                         </Form.Control>
                     </Form.Group>
 
-                    <Button onClick={addQuestion}>Submit</Button>
+                    <p/><Button className='submit-question-button' onClick={addQuestion}>{props.idiom.game.submitQuestion}</Button>
                 </div>
             :
              null}

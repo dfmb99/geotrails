@@ -299,7 +299,7 @@ const Paths: FC<IProps> = (props) => {
                                     :
                                     null}<p/>
                                 <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/>
-                                <b>{props.idiom.path.rating}: </b> {p.rating} <p/>
+                                <b>{props.idiom.path.rating}: </b> {p.rating !== undefined ? p.rating : '-'} <p/>
                                 <div className='card-topics-wrapper'>
                                     <b>{props.idiom.path.topics}: </b>
                                     {asString(p.topics)}<p/>

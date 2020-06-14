@@ -325,7 +325,18 @@ export interface Idiom {
         code: string
         submit:string
         evaluation:string
-
+        addQuestion: string
+        instruction1:string
+        instruction2:string
+        instruction3:string
+        instruction4:string
+        question:string
+        diffEmpty: string
+        diffEasy: string
+        diffMedium: string
+        diffHard: string
+        diffVeryHard:string
+        submitQuestion:string
 
     }
 

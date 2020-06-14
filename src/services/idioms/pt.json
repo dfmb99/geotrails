@@ -342,5 +342,17 @@
         "code": "Código de acesso ao Quiz: ",
         "submit": "Submeter",
         "evaluation": "A sua classificação neste quiz foi de "
+        "addQuestion": "Adicionar uma pergunta:",
+        "instruction1":"Escreva a pergunta na zona indicada e escreva as opções de resposta nos espaços abaixo.",
+        "instruction2":"Para acrescentar mais opções, clique ",
+        "instruction3":"Selecione a resposta certa e escolha um grau de dificuldade da pergunta. ",
+        "instruction4":"Para finalizar, clique em submeter.",
+        "question":"Pergunta",
+        "diffEmpty": "Selecione Dificuldade",
+        "diffEasy": "Fácil",
+        "diffMedium":"Medio",
+        "diffHard": "Difícil",
+        "diffVeryHard":"Muito Díficil",
+        "submitQuestion":"Submeter"
     }
 }
