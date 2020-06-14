@@ -45,11 +45,11 @@ public class PathController extends AbstractController {
 
 	@PostMapping
 	@ApiOperation(value = "Adiciona um trilho ao sistema.", response = PathDTO.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O Path foi adicionado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 406, message = "Faltou o auth header."),
-            @ApiResponse(code = 424, message = "As dependências não foram cumpridas.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O Path foi adicionado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header."),
+			@ApiResponse(code = 424, message = "As dependências não foram cumpridas.") })
 	public ResponseEntity<PathDTO> addPath(@RequestBody PathDTO path, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -58,37 +58,37 @@ public class PathController extends AbstractController {
 
 	@PutMapping("/pic/{id}")
 	@ApiOperation(value = "Adiciona fotos ao trilho.", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "As fotos foram adicionadas."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "As fotos foram adicionadas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> setPathPics(@PathVariable Long id, @RequestParam("files") MultipartFile[] files,
 			HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(service.setPathPics(id, files));
 	}
-	
+
 	@PutMapping("/picraw/{id}")
 	@ApiOperation(value = "Adiciona fotos ao trilho. (android)", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "As fotos foram adicionadas."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
-	public ResponseEntity<Void> setPathPics(@PathVariable Long id, @RequestBody byte[] file,
-			HttpServletRequest request, HttpServletResponse response) {
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "As fotos foram adicionadas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<Void> setPathPics(@PathVariable Long id, @RequestBody byte[] file, HttpServletRequest request,
+			HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(service.setPathPicsRaw(id, file));
 	}
 
 	@GetMapping("/{id}")
 	@ApiOperation(value = "Vai buscar o trilho.", response = PathDTO.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O trilho foi retornado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O trilho foi retornado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<PathDTO> getPath(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		Object[] obj = validate(request, response, END_USER);
@@ -97,11 +97,11 @@ public class PathController extends AbstractController {
 
 	@PutMapping
 	@ApiOperation(value = "Edita o trilho.", response = PathDTO.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O trilho foi editado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O trilho foi editado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<PathDAO> editPath(@RequestBody PathDTO path, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -110,11 +110,11 @@ public class PathController extends AbstractController {
 
 	@DeleteMapping("/{id}")
 	@ApiOperation(value = "Apaga o trilho.", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O trilho foi apagado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O trilho foi apagado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> deletePath(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -123,11 +123,11 @@ public class PathController extends AbstractController {
 
 	@PostMapping("/comment")
 	@ApiOperation(value = "Adiciona um comentário.", response = CommentDTO.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O comentário foi adicionado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O comentário foi adicionado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO comment, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -136,11 +136,11 @@ public class PathController extends AbstractController {
 
 	@GetMapping("/comment/{id}")
 	@ApiOperation(value = "Vai buscar um comentário.", response = CommentDTO.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O comentário foi retornado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O comentário foi retornado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<CommentDTO> getComment(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -149,11 +149,11 @@ public class PathController extends AbstractController {
 
 	@DeleteMapping("/comment/{id}")
 	@ApiOperation(value = "Apaga um comentário.", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O comentário foi apagado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O comentário foi apagado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> deleteComment(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -162,11 +162,11 @@ public class PathController extends AbstractController {
 
 	@PostMapping("/rating")
 	@ApiOperation(value = "Adiciona um rating.", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O rating for adicionado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O rating for adicionado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> addRating(@RequestBody RatingDTO rating, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -175,11 +175,11 @@ public class PathController extends AbstractController {
 
 	@DeleteMapping("/rating/{id}")
 	@ApiOperation(value = "Apaga um rating.", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "O rating for apagado."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O rating for apagado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> deleteRating(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -188,12 +188,13 @@ public class PathController extends AbstractController {
 
 	@GetMapping("/followers/{path}")
 	@ApiOperation(value = "Seguidores dum trilho.", response = Page.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Seguidores dum trilho."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
-	public ResponseEntity<Page<UserDTO>> followers(Long path, Integer page, Integer size,
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Seguidores dum trilho."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<Page<UserDTO>> followers(@PathVariable Long path,
+			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
 		return asResponse(Utils.toUserDTO(service.followers(path, page, size).get()));
@@ -201,27 +202,28 @@ public class PathController extends AbstractController {
 
 	@GetMapping("/all")
 	@ApiOperation(value = "Vai buscar os paths.", response = Page.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Paths retornados."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Paths retornados."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<PathDTO>> findPaths(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		Object[] args = validate(request, response, END_USER);
-		return asResponse(Utils.toPathDTO(service.findPaths(by, decode(value), page, size, order, orderDir, (String) args[0]).get()));
+		return asResponse(Utils
+				.toPathDTO(service.findPaths(by, decode(value), page, size, order, orderDir, (String) args[0]).get()));
 	}
 
 	@GetMapping("/comment/all")
 	@ApiOperation(value = "Vai buscar os comentários.", response = Page.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Comentários retornados."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Comentários retornados."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<CommentDTO>> findComments(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
@@ -234,11 +236,11 @@ public class PathController extends AbstractController {
 
 	@GetMapping("/ratings/all")
 	@ApiOperation(value = "Vai buscar os ratings.", response = Page.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Ratings retornados."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "O trilho não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Ratings retornados."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<RatingDTO>> findRatings(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,

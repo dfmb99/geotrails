@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/static/css/main.45f77dbc.chunk.css",
-    "main.js": "/static/js/main.7e7e6c0c.chunk.js",
-    "main.js.map": "/static/js/main.7e7e6c0c.chunk.js.map",
+    "main.css": "/static/css/main.0f2769a3.chunk.css",
+    "main.js": "/static/js/main.1409908f.chunk.js",
+    "main.js.map": "/static/js/main.1409908f.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.6ff46e2f.js",
     "runtime-main.js.map": "/static/js/runtime-main.6ff46e2f.js.map",
-    "static/js/2.7229f4bb.chunk.js": "/static/js/2.7229f4bb.chunk.js",
-    "static/js/2.7229f4bb.chunk.js.map": "/static/js/2.7229f4bb.chunk.js.map",
+    "static/js/2.c4f119ef.chunk.js": "/static/js/2.c4f119ef.chunk.js",
+    "static/js/2.c4f119ef.chunk.js.map": "/static/js/2.c4f119ef.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.d74974328cea9399a74e39f67442834e.js": "/precache-manifest.d74974328cea9399a74e39f67442834e.js",
+    "precache-manifest.28b595403492d4cc80db74e039d1eb57.js": "/precache-manifest.28b595403492d4cc80db74e039d1eb57.js",
     "service-worker.js": "/service-worker.js",
-    "static/css/main.45f77dbc.chunk.css.map": "/static/css/main.45f77dbc.chunk.css.map",
-    "static/js/2.7229f4bb.chunk.js.LICENSE.txt": "/static/js/2.7229f4bb.chunk.js.LICENSE.txt",
+    "static/css/main.0f2769a3.chunk.css.map": "/static/css/main.0f2769a3.chunk.css.map",
+    "static/js/2.c4f119ef.chunk.js.LICENSE.txt": "/static/js/2.c4f119ef.chunk.js.LICENSE.txt",
     "static/media/CaboSardao.jpg": "/static/media/CaboSardao.2093c79c.jpg",
     "static/media/Logotipo.svg": "/static/media/Logotipo.114b56e6.svg",
     "static/media/arrabida.jpg": "/static/media/arrabida.e7ea44d0.jpg",
@@ -23,8 +23,8 @@
   },
   "entrypoints": [
     "static/js/runtime-main.6ff46e2f.js",
-    "static/js/2.7229f4bb.chunk.js",
-    "static/css/main.45f77dbc.chunk.css",
-    "static/js/main.7e7e6c0c.chunk.js"
+    "static/js/2.c4f119ef.chunk.js",
+    "static/css/main.0f2769a3.chunk.css",
+    "static/js/main.1409908f.chunk.js"
   ]
 }
