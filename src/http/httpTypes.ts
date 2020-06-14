@@ -122,7 +122,7 @@ export interface Question{
     diff:number
     question :string
     answers : string[]
-
+    right: number
 }
 export interface Quiz{
     id : number

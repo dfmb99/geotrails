@@ -14,8 +14,9 @@ import {Stepper,
     ListItemIcon}
     from '@material-ui/core';
 import {Form, Col} from "react-bootstrap";
-import {Answer, Path, Question, Quiz} from "../../http/httpTypes";
-import {createQuiz, getQuestion, getQuestions, getQuestionsById, getQuiz} from "../../http/http";
+
+import {Answer,Path, Question, Quiz} from "../../http/httpTypes";
+import {createQuiz, getQuestion, getQuestions, getQuestionsById, getQuiz, postQuestion} from "../../http/http";
 import {MdAddCircleOutline, TiDelete} from "react-icons/all";
 import {setFeedback} from "../../store/feedback/actions";
 
@@ -29,6 +30,7 @@ const Game: FC<IProps> = (props) => {
     const NUM_QUESTIONS = 'nQuestions'
     const QUESTION = 'question'
     const ANSWER = 'answer'
+    const DIFFICULTY = 'difficulty'
 
     const [play, setPlay] = useState<boolean>(false);
     const [makeQuiz, setMakeQuiz] = useState<boolean>(false);
@@ -44,10 +46,11 @@ const Game: FC<IProps> = (props) => {
     const [checkedQuestions, setCheckedQuestions] = useState<any>([])
     const [code, setCode] = useState<number>(0)
     const [total, setTotal] = useState<number>(0)
-    const [question, setQuestion] = useState<Question>({ id :0, diff:-1, question:"", answers : ['','']})
     const [answered, setAnswered] = useState<Answer[]>([])
+    const [question, setQuestion] = useState<Question>({ id :0, diff:0, question:"", answers : ['',''], right:-1})
+    const [valid, setValid] = useState<boolean>(false)
 
-    
+
 
     const handlePlay = () =>{
         setPlay(true)
@@ -227,20 +230,77 @@ const Game: FC<IProps> = (props) => {
         setQuestion({...question, answers:a})
     }
 
+    const questionHandler = (event:any) =>{
+        const input = event.currentTarget
+        const value = input.value
+        const id = input.id
+        switch(id){
+            case QUESTION:
+                setQuestion({...question, question:value as string})
+                break
+            case DIFFICULTY:
+                setQuestion({...question, diff: value as number})
+                break
+        }
+    }
+
+    const addRight = (index: number) =>{
+        setQuestion({...question, right:index})
+    }
+
+    useEffect(()=>{
+        verifyQuestion()
+    },[question])
+
+
   const verifyQuestion = () => {
-        if(question.question === '') {
-            props.setFeedback({isOpen: true, type: "warning", message: 'preencha a pergunta'})
+        setValid(true)
+        if(question.question === '' || question.right === -1 || question.diff === 0) {
+            setValid(false)
         }
-        else if(question.diff === -1) {
-            props.setFeedback({isOpen: true, type: "warning", message: 'insira dificuldade'})
-        }
-        else{
+        else if(question.question !== '' && question.right !== -1 && question.diff !== 0) {
             for(let i =0; i<question.answers.length; i++){
             if(question.answers[i] === '') {
-                props.setFeedback({isOpen: true, type: "warning", message: 'preencha todas as respostas'})
+                setValid(false)
             }
         }
       }
+    }
+    const errorMessages = () => {
+        if(question.question === '') {
+            props.setFeedback({isOpen: true, type: "warning", message: 'preencha a pergunta'})
+        }
+        else if(question.right === -1) {
+            props.setFeedback({isOpen: true, type: "warning", message: 'insira a resposta correta'})
+        }
+        else if(question.diff === 0) {
+            props.setFeedback({isOpen: true, type: "warning", message: 'insira dificuldade'})
+        }
+        else {
+            for(let i =0; i<question.answers.length; i++){
+                if(question.answers[i] === '') {
+                    props.setFeedback({isOpen: true, type: "warning", message: 'preencha todas as respostas'})
+                }
+            }
+        }
+    }
+
+    const addQuestion = () =>{
+        console.log(props.token)
+        console.log(question)
+        if(!valid)
+            errorMessages()
+        else if(props.token !== '' )
+            postQuestion(props.token, question, props.idiom.idiom).then(
+                 response=>{
+                    props.setFeedback({isOpen: true, type: "success", message: 'A sua pergunta será validada'})
+                    setMakeQuestion(false)
+                    setQuestion({ id :0, diff:-1, question:"", answers : ['',''], right:-1})
+                 },
+                 err => {
+                    props.setFeedback({isOpen: true, type: "error", message: 'something went wrong'})
+                 }
+             )
     }
 
     const makeAnswered = (questionNum: number,optionChosen: number) =>{
@@ -283,9 +343,6 @@ const Game: FC<IProps> = (props) => {
 
                 :null}
 
-
-
-
                 <p/>
             {props.role >1 ?
                 <>
@@ -300,25 +357,47 @@ const Game: FC<IProps> = (props) => {
                     <Form.Group className='question-input' controlId={QUESTION}>
                        <Form.Label column >Pergunta:</Form.Label>
                         <Form.Control type ="text" placeholder='Pergunta'
-                                      onChange={(event:any) => quizHandler(event)}/>
+                                      onChange={(event:any) => questionHandler(event)}/>
                     </Form.Group>
 
                     {question.answers.map((a:string|undefined, index:number) =>
                         <>
-                        <Form.Group as={Form.Row}>
-                            <Col style={{maxWidth: '10%'}}>
-                                <Button onClick={() => deleteForm(index)}><TiDelete/></Button>
-                            </Col>
+                        <Form.Group as={Form.Row} >
+                        <Col style={{maxWidth: '5%'}}>
+
+                            <Checkbox  checked={question.right === index} tabIndex={-1} disableRipple
+                                       onClick={() => addRight(index)} color="default"/>
+                        </Col>
                             <Col style={{maxWidth: '90%'}}>
-                                 <Form.Group key={index} className='question-input' controlId={QUESTION}>
+
+                                 <Form.Group key={index} className='question-input' controlId={ANSWER}>
                                       <Form.Control type ="text" placeholder={index+1 +'.'}
-                                                    onChange={(event:any) => answerHandler(event, index)}/>
+                                                    onChange={(event:any) => answerHandler(event, index)}>
+                                      </Form.Control>
+
                                  </Form.Group>
+                            </Col>
+                            <Col style={{maxWidth: '5%', marginRight:'2%'}}>
+                                <Button  onClick={() => deleteForm(index)}><TiDelete/></Button>
                             </Col>
                         </Form.Group>
                         </>
                     )}
                     <Button onClick={addForm}><MdAddCircleOutline/></Button>
+
+
+                    <Form.Group controlId={DIFFICULTY} style={{"width": "15%"}} >
+                        <Form.Label >{props.idiom.path.difficulty}</Form.Label>
+                        <Form.Control as="select" onChange={(event: any) => questionHandler(event)}>
+                            <option disabled selected hidden value={0}>{props.idiom.path.diffEmpty}</option>
+                            <option value={1}>{props.idiom.path.diffEasy}</option>
+                            <option value={2}>{props.idiom.path.diffMedium}</option>
+                            <option value={3}>{props.idiom.path.diffHard}</option>
+                            <option value={4}>Bué Bué dificil</option>
+                        </Form.Control>
+                    </Form.Group>
+
+                    <Button onClick={addQuestion}>Submit</Button>
                 </div>
             :
              null}
@@ -421,8 +500,8 @@ const Game: FC<IProps> = (props) => {
             <h4>{props.idiom.game.code}{code}</h4>
             </>
             : null}
-
         </div>
+
         <div>
         {questions.map((q,index1)=>(
 
@@ -447,7 +526,9 @@ const Game: FC<IProps> = (props) => {
             </>
         ))}
 
+
         <Button hidden = {quiz.id === 0} className="submit-answers-buttons-wrapper" onClick = {submitAnswers}> {props.idiom.game.submit}</Button>
+
         </div>
     </div>
 

@@ -423,6 +423,7 @@ export async function getQuestionsById(auth: string, idList: number[], idioms: s
 
 export async function postQuestion(auth : string, question : Question, idioms: string){
     try {
+
         const result = axios.post(server + 'question', question, requestHeaders(auth, idioms))
         return result
     } catch (err) {
