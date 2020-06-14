@@ -40,12 +40,12 @@ public class QuestionDAO implements DAO {
 	private List<String> answers;
 	
 	protected QuestionDAO(QuestionDTO dto, int random, boolean verified) {
-		this.id = dto.getId();
 		this.random = random;
 		this.diff = dto.getDiff();
 		this.right = dto.getRight();
 		this.question = dto.getQuestion();
 		this.answers = dto.getAnswers();
+		this.verified = true;
 	}
 	
 	public static QuestionDAO newInstance(QuestionDTO dto, int random, boolean verified) {
@@ -56,7 +56,7 @@ public class QuestionDAO implements DAO {
 
 	@Override
 	public void validOrThrow() {
-		if(question == null || answers == null || answers.size() < 4)
+		if(question == null || answers == null || answers.size() < 2)
 			throw new BadRangeException(BAD_REQUEST);
 	}
 }
