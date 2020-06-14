@@ -80,7 +80,8 @@ public class Fragment_Favourites_Trails extends Fragment {
 
                 this.trails = new Trail[trailsResp.getContents().length];
                 for (Trail trail : trailsResp.getContents())
-                    this.trails[counter++] = trail;
+                    if (trail != null)
+                        this.trails[counter++] = trail;
 
                 MainPageRecyclerView myAdapter = new MainPageRecyclerView(getActivity(), this.trails);
                 recyclerView.setAdapter(myAdapter);
@@ -104,11 +105,11 @@ public class Fragment_Favourites_Trails extends Fragment {
                     }
                 });
 
-            } else {
+            } else if (r.getBody() != null) {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                if (!obj.isJsonNull())
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-            }
+                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            } else
+                Toast.makeText(getActivity(), String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             Log.e("Exception", e.toString());
             System.exit(1);

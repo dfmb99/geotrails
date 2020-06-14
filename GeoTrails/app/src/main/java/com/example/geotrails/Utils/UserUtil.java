@@ -8,7 +8,7 @@ public class UserUtil implements Serializable {
     private String email;
     private String name;
     private String password;
-    private String cellPhone;
+    private String phone;
     private String city;
     private String district;
     private String address;
@@ -42,7 +42,7 @@ public class UserUtil implements Serializable {
     }
 
     public void setCellPhone(String cellPhone) {
-        this.cellPhone = cellPhone;
+        this.phone = cellPhone;
     }
 
     public void setCity(String city) {
@@ -63,7 +63,7 @@ public class UserUtil implements Serializable {
 
 
     public void addOptionalFields(String cellPhone, String city, String district, String address, String birthDate, String photo) {
-        this.cellPhone = cellPhone;
+        this.phone = cellPhone;
         this.city = city;
         this.district = district;
         this.address = address;
@@ -84,7 +84,7 @@ public class UserUtil implements Serializable {
     }
 
     public String getCellPhone() {
-        return this.cellPhone;
+        return this.phone;
     }
 
     public String getCity() {
