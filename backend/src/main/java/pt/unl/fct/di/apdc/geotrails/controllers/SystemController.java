@@ -2,12 +2,14 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.ROOT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -68,6 +70,17 @@ public class SystemController extends AbstractController {
 	public ResponseEntity<StatsDTO> getMetrics(HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(service.simpleStats());
+	}
+	
+	@GetMapping(path = "/oldLogs", produces = MediaType.APPLICATION_PDF_VALUE)
+	@ApiOperation(value = "Retorna os logs.", response = byte.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os logs foram retornados."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	public ResponseEntity<byte[]> oldLogs(HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, ROOT);
+		return asResponse(service.oldLogs(request).get());
 	}
 	
 	@GetMapping(path = "/try", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
