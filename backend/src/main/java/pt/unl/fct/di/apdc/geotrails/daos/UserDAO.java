@@ -34,7 +34,7 @@ public class UserDAO implements DAO {
 	@Unindexed
 	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, photo, lang;
 	
-	private int role, score;
+	private Integer role, score;
 
 	private Set<String> uuids;
 	

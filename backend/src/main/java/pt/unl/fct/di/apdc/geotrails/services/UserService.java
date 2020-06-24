@@ -392,6 +392,7 @@ public class UserService {
 	}
 
 	private Optional<UserDAO> doGet(String username) {
+		log.info(username);
 		return repository.findById(username);
 	}
 
