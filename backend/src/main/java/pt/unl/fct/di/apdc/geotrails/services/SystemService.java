@@ -127,13 +127,13 @@ public class SystemService {
 	
 	@Async
 	@SuppressWarnings("serial")
-	public Future<byte[]> oldLogs(HttpServletRequest request) {
+	public Future<String> oldLogs(HttpServletRequest request) {
 		String lang = request.getHeader(LANG);
 		if (lang == null)
 			throw new NotAcceptable406Exception(noHeader(LANG));
 		byte[] data = CloudStorage.getPrivate("logs.json", CloudStorageFolder.SYSTEM);
 		List<LogDAO> oldLogs = g.fromJson(new String(data, StandardCharsets.UTF_8), new TypeToken<List<LogDAO>>() {}.getType());
-		return new AsyncResult<byte[]>(Utils.logsPdf(oldLogs, lang));
+		return new AsyncResult<String>(Utils.logsPdf(oldLogs, lang));
 	}
 
 	@SuppressWarnings("unchecked")

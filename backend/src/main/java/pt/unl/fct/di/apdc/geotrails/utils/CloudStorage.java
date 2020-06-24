@@ -36,6 +36,7 @@ public class CloudStorage {
 		PATH_PICS("pathpics/"),
 		REPORT_PICS("reports/"),
 		SYSTEM("system/"),
+		SYSTEM_STAGING("system/staging/"),
 		SYSTEM_EMAIL("system/email/"),
 		SYSTEM_DOCS("system/docs/");
 

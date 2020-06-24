@@ -28,6 +28,7 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -73,6 +74,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapot418Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.office.Excel;
 import pt.unl.fct.di.apdc.geotrails.utils.office.ExcelFormula;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.Align;
@@ -427,7 +429,7 @@ public class Utils {
 		}
 	}
 
-	public static byte[] logsPdf(List<LogDAO> logs, String lang) {
+	public static String logsPdf(List<LogDAO> logs, String lang) {
 		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			PDF pdf = PDF.newInstanceHorizontal();
 			addFrontPage(pdf, lang);
@@ -436,7 +438,7 @@ public class Utils {
 			for (LogDAO log : logs) {
 				List<String> list = new ArrayList<>(7);
 				list.add(log.getUsername());
-				list.add(log.getIp().replaceAll("-", "").replaceAll("-", ""));
+				list.add(log.getIp());
 				list.add(log.getLoginLatLon());
 				list.add(log.getCity());
 				list.add(log.getCountry());
@@ -451,7 +453,7 @@ public class Utils {
 			pdf.drawTable(table);
 			pdf.drawPagination();
 			pdf.create(stream);
-			return stream.toByteArray();
+			return CloudStorage.uploadPublic(UUID.randomUUID().toString(), CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception(PDF_ERR);
 		}

@@ -9,7 +9,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -72,14 +71,14 @@ public class SystemController extends AbstractController {
 		return asResponse(service.simpleStats());
 	}
 	
-	@GetMapping(path = "/oldLogs", produces = MediaType.APPLICATION_PDF_VALUE)
+	@GetMapping(path = "/oldLogs")
 	@ApiOperation(value = "Retorna os logs.", response = byte.class)
 	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os logs foram retornados."),
             @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
             @ApiResponse(code = 403, message = "O token não corresponde."),
             @ApiResponse(code = 406, message = "Faltou o auth header.")})
-	public ResponseEntity<byte[]> oldLogs(HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
-		//validate(request, response, ROOT);
+	public ResponseEntity<String> oldLogs(HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, ROOT);
 		return asResponse(service.oldLogs(request).get());
 	}
 	
