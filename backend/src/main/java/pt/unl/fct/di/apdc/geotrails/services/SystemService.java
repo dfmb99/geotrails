@@ -132,7 +132,7 @@ public class SystemService {
 		if (lang == null)
 			throw new NotAcceptable406Exception(noHeader(LANG));
 		byte[] data = CloudStorage.getPrivate("logs.json", CloudStorageFolder.SYSTEM);
-		List<LogDAO> oldLogs = g.fromJson(new String(data), new TypeToken<List<LogDAO>>() {}.getType());
+		List<LogDAO> oldLogs = g.fromJson(new String(data, StandardCharsets.UTF_8), new TypeToken<List<LogDAO>>() {}.getType());
 		return new AsyncResult<byte[]>(Utils.logsPdf(oldLogs, lang));
 	}
 

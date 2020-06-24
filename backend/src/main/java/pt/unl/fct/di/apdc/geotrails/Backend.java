@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,7 +45,7 @@ public class Backend {
 		@SuppressWarnings("serial")
 		public void run(String... args) throws Exception {
 			byte[] bytes = CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM);
-			Map<String, Map<String, String>> data = g.fromJson(new String(bytes),
+			Map<String, Map<String, String>> data = g.fromJson(new String(bytes, StandardCharsets.UTF_8),
 					new TypeToken<Map<String, Map<String, String>>>() {}.getType());
 			Constants.setData(data);
 		}

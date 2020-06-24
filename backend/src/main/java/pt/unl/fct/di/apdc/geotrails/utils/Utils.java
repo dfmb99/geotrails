@@ -219,7 +219,7 @@ public class Utils {
 		page.get().forEach((obj) -> dtos.add(ReportDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	/**
 	 * Google Cloud Natural Language
 	 */
@@ -254,7 +254,7 @@ public class Utils {
 	private static final List<String> follow = Arrays.asList("title", "username", "path");
 	private static final List<String> results = Arrays.asList("id", "owner", "quizz");
 	private static final List<String> reports = Arrays.asList("id", "owner", "status", "type");
-	
+
 	public static Pageable usersPage(String by, Integer page, Integer size, String order, String orderDir) {
 		return verifyPage(users, by, page, size, order, orderDir);
 	}
@@ -294,7 +294,7 @@ public class Utils {
 	public static Pageable resultsPage(Integer page, String by, Integer size, String order, String orderDir) {
 		return verifyPage(results, by, page, size, order, orderDir);
 	}
-	
+
 	public static Pageable reportsPage(Integer page, String by, Integer size, String order, String orderDir) {
 		return verifyPage(reports, by, page, size, order, orderDir);
 	}
@@ -436,7 +436,7 @@ public class Utils {
 			for (LogDAO log : logs) {
 				List<String> list = new ArrayList<>(7);
 				list.add(log.getUsername());
-				list.add(log.getIp());
+				list.add(log.getIp().replaceAll("-", "").replaceAll("-", ""));
 				list.add(log.getLoginLatLon());
 				list.add(log.getCity());
 				list.add(log.getCountry());
@@ -445,7 +445,8 @@ public class Utils {
 				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 				list.add(formatter.format(date));
 				list.add(log.getType().equalsIgnoreCase("android") ? "android" : "web");
-				table.addRow(list);
+				table.addStyledRow(list, new CellStyle(null, new Color(62, 142, 65, 222).brighter().brighter().brighter(),
+						BLACK, 10f, null, CENTER, MIDDLE, TIMES_ROMAN));
 			}
 			pdf.drawTable(table);
 			pdf.drawPagination();
@@ -468,7 +469,8 @@ public class Utils {
 			excel.setFont("Times", WHITE, 11, false, true);
 			excel.setHeader(header);
 			excel.setStyle(org.apache.poi.ss.usermodel.HorizontalAlignment.CENTER,
-					org.apache.poi.ss.usermodel.VerticalAlignment.CENTER, new Color(169, 255, 161), new Color(169, 255, 161), 0);
+					org.apache.poi.ss.usermodel.VerticalAlignment.CENTER, new Color(169, 255, 161),
+					new Color(169, 255, 161), 0);
 			int number = 2;
 			for (QuizzResultsDAO result : results) {
 				List<Object> res = new LinkedList<>();
@@ -481,11 +483,14 @@ public class Utils {
 					else
 						res.add(-1);
 				}
-				String str = String.format("SUM(%s%d:%s%d)", 'B', number, ((char) (65 + result.getResults().size())), number);
+				String str = String.format("SUM(%s%d:%s%d)", 'B', number, ((char) (65 + result.getResults().size())),
+						number);
 				res.add(new ExcelFormula(str));
 				excel.addRow(res);
-				excel.addConditionalFormatting(new String[] {str + "<8", str + ">7"}, new Color[] {Color.RED, Color.GREEN},
-						new String[] {((char) (66 + result.getResults().size())) + "" + number, ((char) (66 + result.getResults().size())) + "" + number++});
+				excel.addConditionalFormatting(new String[] { str + "<8", str + ">7" },
+						new Color[] { Color.RED, Color.GREEN },
+						new String[] { ((char) (66 + result.getResults().size())) + "" + number,
+								((char) (66 + result.getResults().size())) + "" + number++ });
 			}
 			excel.create(stream);
 			return stream.toByteArray();

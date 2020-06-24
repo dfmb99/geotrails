@@ -24,6 +24,7 @@ public class PDF {
 	
 	private PDF(PDRectangle type, boolean horizontal) {
 		try {
+			
 			this.type = type;
 			this.isHorizontal = horizontal;
 			this.document = new PDDocument();

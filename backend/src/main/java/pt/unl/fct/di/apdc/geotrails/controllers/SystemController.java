@@ -79,7 +79,7 @@ public class SystemController extends AbstractController {
             @ApiResponse(code = 403, message = "O token não corresponde."),
             @ApiResponse(code = 406, message = "Faltou o auth header.")})
 	public ResponseEntity<byte[]> oldLogs(HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, ROOT);
+		//validate(request, response, ROOT);
 		return asResponse(service.oldLogs(request).get());
 	}
 	
