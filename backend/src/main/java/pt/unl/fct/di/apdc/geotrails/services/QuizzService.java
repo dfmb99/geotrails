@@ -17,9 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import java.util.concurrent.Future;
-
 import javax.servlet.http.HttpServletRequest;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -56,7 +54,6 @@ public class QuizzService {
 	public Optional<Long> createQuizz(QuizzDAO game) {
 		if (game.getGen() != null && game.getGen().equals("random"))
 			game = withQuestions(game);
-
 		if (games.existsByOwnerAndName(game.getOwner(), game.getName()))
 			throw new Conflict409Exception(alreadyExists(QUIZZ, "name", game.getName()));
 		games.save(game);
@@ -114,7 +111,7 @@ public class QuizzService {
 		if (!username.equals(quizz.getOwner()))
 			throw new Unauthorized401Exception("");
 		return new AsyncResult<>(detailed ? Utils.detailedPdfResult(frontPage, results.findByQuizz(id), lang)
-				: Utils.simplePdfResult(frontPage, quizz.getNumQuestion(), results.findByQuizz(id), lang));
+				: Utils.simplePdfResult(frontPage, results.findByQuizz(id), lang));
 	}
 
 	public Future<byte[]> excelReport(Long id, String username, HttpServletRequest request) {
@@ -124,7 +121,7 @@ public class QuizzService {
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
 			throw new Unauthorized401Exception("");
-		return new AsyncResult<byte[]>(Utils.excelReport(quizz, results.findByQuizz(id), lang));
+		return new AsyncResult<byte[]>(Utils.excelReport(results.findByQuizz(id), lang));
 	}
 
 	@Async

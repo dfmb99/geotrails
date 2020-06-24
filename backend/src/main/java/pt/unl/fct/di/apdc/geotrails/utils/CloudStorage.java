@@ -32,7 +32,11 @@ public class CloudStorage {
 
 	public enum CloudStorageFolder {
 
-		PROFILE_PICS("profpics/"), PATH_PICS("pathpics/"), SYSTEM("system/"), SYSTEM_EMAIL("system/email/"),
+		PROFILE_PICS("profpics/"),
+		PATH_PICS("pathpics/"),
+		REPORT_PICS("reports/"),
+		SYSTEM("system/"),
+		SYSTEM_EMAIL("system/email/"),
 		SYSTEM_DOCS("system/docs/");
 
 		private final String value;

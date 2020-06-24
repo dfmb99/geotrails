@@ -1,0 +1,32 @@
+{
+    "properties": {
+        "update": "false",
+        "expiration": "54000000"
+    },
+    "pt": {
+        "student": "Aluno: ",
+        "students": "Alunos: ",
+        "title": "Classificações Geotrails",
+        "auto-gen": "Este relatório foi auto-gerado.",
+        "d-headers": "Resposta Esperada,Resposta,Cotação",
+        "l-headers": "Nome,IP,Localização,Cidade,País,Instante,Tipo",
+        "confirmation": "Confirmação de email.",
+        "reset": "Trocar de email.",
+        "reset-pwd": "Trocar de password.",
+        "report-answer": "O seu ticket foi registado!",
+        "report-feedback": "Resposta ao seu ticket."
+    },
+    "en": {
+        "student": "Student: ",
+        "students": "Students: ",
+        "title": "Geotrails Score Report",
+        "auto-gen": "This report was auto-generated.",
+        "d-headers": "Expected Answer,Answer,Score",
+        "l-headers": "Name,IP,Location,City,Country,Instant,Type",
+        "confirmation": "Email confirmation",
+        "reset": "Email reset.",
+        "reset-pwd": "Change Password.",
+        "report-answer": "Your ticket was registered!",
+        "report-feedback": "Feedback on your ticket."
+    }
+}

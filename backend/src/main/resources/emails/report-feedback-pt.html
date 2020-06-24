@@ -1,0 +1,106 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css" />
+    <style type="text/css">
+        .nav-wrapper {
+            background-image: linear-gradient(lightgrey, white);
+            height: 12vh;
+            text-align: center;
+            width: 90%;
+        }
+
+        .nav-wrapper .nav-title {
+            color: black;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 6vh;
+            padding-top: 2vh;
+            text-align: center;
+        }
+
+        .body-wrapper {
+            padding-top: 2vh;
+            width: 90%;
+        }
+
+        .body-wrapper .body-wrapper-style {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .body-wrapper .body-wrapper-style .body-img {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 4vh;
+            margin-bottom: 6vh;
+        }
+
+        .body-wrapper .body-intro {
+            width: 90%;
+            margin: 2vh auto;
+            background-color: rgba(210, 210, 210, 0.5);
+            border-radius: 25px;
+            border: 2px solid #3e8e41;
+        }
+
+        .body-wrapper .body-intro>* {
+            line-height: 160%;
+        }
+
+        .body-wrapper .body-intro .body-intro-tags {
+            font-weight: bold;
+            margin: 2vh 2vh 2vh 2vh;
+        }
+
+        .body-wrapper .body-intro .talk-wrapper {
+            font-family: "Times New Roman", Times, serif;
+            font-size: large;
+            margin: 2vh 2vh 2vh 2vh;
+        }
+
+        .body-wrapper .end-warning {
+            margin-top: 5vh;
+            font-size: smaller;
+            font-family: "Times New Roman", Times, serif;
+            text-align: center;
+        }
+
+        .footer-wrapper {
+            width: 90%;
+            padding-top: 2vh;
+            height: 10vh;
+            background-image: linear-gradient(white, lightgrey);
+            text-align: center;
+            font-family: Courier;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav-wrapper">
+        <span class="nav-title">GeoTrails</span>
+    </div>
+    <div class="body-wrapper">
+        <div class="body-wrapper-style">
+            <img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logo.svg" />
+        </div>
+        <div class="body-intro">
+            <span class="body-intro-tags">Estado:</span>
+            <span style="$style">{$status}</span><br />
+            <span class="body-intro-tags">Descrição: </span>
+            <span>{$desc}</span>
+            <div class="talk-wrapper">{$answer}</div>
+        </div>
+        <p class="end-warning">
+            No caso de querer responder ou corrigir algo no seu ticket submeta um novo ticket no nosso site.<br />
+            Se recebeu este email e não sabe porquê, por favor ignore.<br />
+            Copyright © 2020 "GeoTrails". Todos os direitos reservados e protegidos por lei.
+        </p>
+    </div>
+    <div class="footer-wrapper">Powered by Geogrammers.</div>
+</body>
+
+</html>

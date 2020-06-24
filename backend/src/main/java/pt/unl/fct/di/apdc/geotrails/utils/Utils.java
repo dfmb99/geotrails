@@ -1,26 +1,26 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
-import static be.quodlibet.boxable.HorizontalAlignment.CENTER;
-import static be.quodlibet.boxable.VerticalAlignment.MIDDLE;
-import static java.awt.Color.BLACK;
-import static java.awt.Color.WHITE;
-import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
-import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNAUTHORIZED;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.expiration;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.*;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.OS;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.*;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.*;
+import static java.awt.Color.WHITE;
+import static java.awt.Color.BLACK;
+import static be.quodlibet.boxable.VerticalAlignment.MIDDLE;
+import static be.quodlibet.boxable.HorizontalAlignment.CENTER;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,14 +29,11 @@ import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.function.BiFunction;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import org.apache.poi.ss.usermodel.HorizontalAlignment;
-import org.apache.poi.ss.usermodel.IndexedColors;
-import org.apache.poi.ss.usermodel.VerticalAlignment;
+import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -45,6 +42,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
+import be.quodlibet.boxable.HorizontalAlignment;
+import be.quodlibet.boxable.VerticalAlignment;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
 import io.jsonwebtoken.Claims;
@@ -52,11 +51,13 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
@@ -64,6 +65,7 @@ import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzResultsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.ReportDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Forbidden403Exception;
@@ -71,30 +73,20 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapot418Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
+import pt.unl.fct.di.apdc.geotrails.utils.office.Excel;
+import pt.unl.fct.di.apdc.geotrails.utils.office.ExcelFormula;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.Align;
-import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFBuilder;
-import pt.unl.fct.di.apdc.geotrails.utils.pdf.TableCellStyle;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.CellStyle;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDF;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFHyperlink;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFImage;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFParagraph;
+import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFTable;
 import pt.unl.fct.di.apdc.geotrails.utils.types.Result;
 
 @Slf4j
 public class Utils {
 
-	public static long DURATION = 43200000L;
-	public static long MAIL_EXPIRATION_TIME = 43200000L;
-	private static Color geotrails = new Color(62, 142, 65);
-	private static final String SUBJECT = "Json Web Token for APDC Project";
-	private static final byte[] JUNK = "Izz+r97En5uTOWtT".getBytes();
-	private static final List<String> users = Arrays.asList("username", "name", "role");
-	private static final List<String> logs = Arrays.asList("key", "username");
-	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
-	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean", "rating");
-	private static final List<String> risk = Arrays.asList("id", "location");
-	private static final List<String> questions = Arrays.asList("id", "diff", "random", "verified");
-	private static final List<String> games = Arrays.asList("id", "owner", "name");
-	private static final List<String> ratings = Arrays.asList("id", "owner", "path");
-	private static final List<String> follow = Arrays.asList("title", "username", "path");
-	private static final List<String> results = Arrays.asList("id", "owner", "quizz");
-	
 	/**
 	 * Base64 stuff
 	 */
@@ -115,16 +107,19 @@ public class Utils {
 	 * JWT stuff
 	 */
 
+	private static final String SUBJECT = "Json Web Token for APDC Project";
+	private static final byte[] JUNK = "Izz+r97En5uTOWtT".getBytes();
+
 	public static String buildToken(UserDAO user, String uuid, HttpServletRequest request) {
 		String os = request.getHeader(OS);
 		long end = 0;
 		if (os.contains("android"))
 			end = Long.MAX_VALUE;
 		else
-			end = System.currentTimeMillis() + DURATION;
+			end = System.currentTimeMillis() + expiration();
 		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername()).claim(TYPE, os)
 				.claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis())).setExpiration(new Date(end))
-				.setSubject(SUBJECT)
+				.claim(LANG, request.getHeader(LANG)).setSubject(SUBJECT)
 				.signWith(SignatureAlgorithm.HS512, Base64.getEncoder().encodeToString(mix(request.getRemoteAddr())))
 				.compact();
 	}
@@ -151,10 +146,10 @@ public class Utils {
 		String type = (String) claims.get(TYPE);
 		if (!type.equals(request.getHeader(OS)))
 			throw new Forbidden403Exception(JWT_TYPE);
-		claims.setExpiration(new Date(System.currentTimeMillis() + DURATION));
+		claims.setExpiration(new Date(System.currentTimeMillis() + expiration()));
 		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip).compact();
 		handleHeaders("Bearer: " + auth, response);
-		return new Object[] {claims.get(NAME), theRole};
+		return new Object[] { claims.get(NAME), theRole, claims.get(LANG) };
 	}
 
 	public static byte[] mix(String ip) {
@@ -194,31 +189,37 @@ public class Utils {
 		page.get().forEach((obj) -> dtos.add(RatingDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static Page<QuestionDTO> toQuestionDTO(Page<QuestionDAO> page) {
 		List<QuestionDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(QuestionDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static List<QuestionDTO> toQuestionDTO(List<QuestionDAO> daos) {
 		List<QuestionDTO> dtos = new ArrayList<>(daos.size());
 		daos.forEach((obj) -> dtos.add(QuestionDTO.newInstance(obj)));
 		return dtos;
 	}
-	
+
 	public static Page<QuizzDTO> toQuizzDTO(Page<QuizzDAO> page) {
 		List<QuizzDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(QuizzDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static Page<QuizzResultsDTO> toQuizzResultsDTO(Page<QuizzResultsDAO> page) {
 		List<QuizzResultsDTO> dtos = new ArrayList<>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(QuizzResultsDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
+	public static Page<ReportDTO> toReportDTO(Page<ReportDAO> page) {
+		List<ReportDTO> dtos = new ArrayList<>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(ReportDTO.newInstance(obj)));
+		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
 	/**
 	 * Google Cloud Natural Language
 	 */
@@ -242,6 +243,18 @@ public class Utils {
 	 * Pageables
 	 */
 
+	private static final List<String> users = Arrays.asList("username", "name", "role");
+	private static final List<String> logs = Arrays.asList("key", "username");
+	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
+	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean", "rating");
+	private static final List<String> risk = Arrays.asList("id", "location");
+	private static final List<String> questions = Arrays.asList("id", "diff", "random", "verified");
+	private static final List<String> games = Arrays.asList("id", "owner", "name");
+	private static final List<String> ratings = Arrays.asList("id", "owner", "path");
+	private static final List<String> follow = Arrays.asList("title", "username", "path");
+	private static final List<String> results = Arrays.asList("id", "owner", "quizz");
+	private static final List<String> reports = Arrays.asList("id", "owner", "status", "type");
+	
 	public static Pageable usersPage(String by, Integer page, Integer size, String order, String orderDir) {
 		return verifyPage(users, by, page, size, order, orderDir);
 	}
@@ -277,12 +290,17 @@ public class Utils {
 	public static Pageable followsPage(Integer page, String by, Integer size, String order, String orderDir) {
 		return verifyPage(follow, by, page, size, order, orderDir);
 	}
-	
+
 	public static Pageable resultsPage(Integer page, String by, Integer size, String order, String orderDir) {
 		return verifyPage(results, by, page, size, order, orderDir);
 	}
 	
-	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order, String orderDir) {
+	public static Pageable reportsPage(Integer page, String by, Integer size, String order, String orderDir) {
+		return verifyPage(reports, by, page, size, order, orderDir);
+	}
+
+	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order,
+			String orderDir) {
 		if (!collection.contains(by))
 			throw new BadRequest400Exception(String.format("Can only find by %s", collection.toString()));
 		if (!collection.contains(order))
@@ -297,172 +315,209 @@ public class Utils {
 	/**
 	 * Pdf
 	 */
-
-	private static final Function<String, TableCellStyle> evaluator = input -> {
-		if (input.equals("0"))
-			return new TableCellStyle(null, new Color(255, 255, 230), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else if (input.equals("1"))
-			return new TableCellStyle(null, new Color(204, 255, 204), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else if (input.equals("-1"))
-			return new TableCellStyle(null, new Color(255, 179, 179), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		return new TableCellStyle(null, WHITE, BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-	};
-	
-	private static final BiFunction<String, Boolean, TableCellStyle> biEvaluator = (input, bool) -> {
-		if(!bool)
-			return new TableCellStyle(null, BLACK, WHITE, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else if (input.equals("0"))
-			return new TableCellStyle(null, new Color(255, 255, 230), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else if (input.equals("1"))
-			return new TableCellStyle(null, new Color(204, 255, 204), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else if (input.equals("-1"))
-			return new TableCellStyle(null, new Color(255, 179, 179), BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		return new TableCellStyle(null, WHITE, BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-	};
-	
-	private static final BiFunction<String, Boolean, TableCellStyle> footer = (string, bool) -> {
-		if(bool)
-			return new TableCellStyle(null, BLACK, BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
-		else
-			return new TableCellStyle(null, BLACK, WHITE, 11f, null, CENTER, MIDDLE, TIMES_BOLD); 
-	};
-	
-	private static final Function<List<QuizzResultsDAO>, List<List<String>>> adapter = input -> {
-		List<List<String>> result = new ArrayList<>(input.size());
-		input.forEach(res -> {
-			List<String> userResult = new LinkedList<>();
-			userResult.add(res.getOwner());
-			double grade = 0;
-			for(Result questionRes : res.getResults()) {
-				if(questionRes.getGiven() == null)
-					userResult.add("0");
-				else if(questionRes.getExpected().equals(questionRes.getGiven())) {
-					userResult.add("1");
-					grade += 1;
-				} else {
-					userResult.add("-1");
-					grade -= 1;
-				}
-			}
-			userResult.add(Double.toString(grade));
-			result.add(userResult);
-		});
-		return result;
-	};
-
+	private static Color geotrails = new Color(62, 142, 65);
 	private static String logo = "https://storage.googleapis.com/geotrails.appspot.com/system/logopng.png";
-	private static final TableCellStyle headers = new TableCellStyle(null, geotrails, WHITE, 15f, null, CENTER, MIDDLE,
-			TIMES_BOLD);
+	private static CellStyle headerStyle = new CellStyle(null, geotrails, WHITE, 15f, null, CENTER, MIDDLE,
+			TIMES_ROMAN);
 
-	public static byte[] simplePdfResult(boolean frontPage, Integer hSize, List<QuizzResultsDAO> list, String pt) {
-		log.info(list.toString());
-		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
-			PDFBuilder builder = PDFBuilder.newInstance();
-			if (frontPage) {
-				builder.withY(650).withText().withColor(geotrails).withTitle("Geotrails Score Report")
-						.withFont(TIMES_BOLD, 32).withAlign(Align.CENTER).create().withImage(logo).create().withY(150)
-						.withText().withTitle("This report was auto generated.").withFont(TIMES_ROMAN, 16)
-						.withColor(BLACK).withAlign(Align.CENTER).create().newPage();
+	private static final BiFunction<String, Integer[], CellStyle> condition = (s, i) -> {
+		if (i[0] == 0)
+			return new CellStyle(null, geotrails, WHITE, 11f, null, null, MIDDLE, TIMES_ROMAN);
+		if (i[0] == i[1] - 1)
+			return Double.parseDouble(s) < (i[1] / 2)
+					? new CellStyle(null, new Color(255, 189, 189).brighter(), BLACK, 11f, null, null, MIDDLE,
+							TIMES_ROMAN)
+					: new CellStyle(null, new Color(169, 255, 161).brighter(), BLACK, 11f, null, null, MIDDLE,
+							TIMES_ROMAN);
+		if (s.equals("1"))
+			return new CellStyle(null, new Color(169, 255, 161), BLACK, 11f, null, null, MIDDLE, TIMES_ROMAN);
+		else if (s.equals("0"))
+			return new CellStyle(null, new Color(255, 252, 179), BLACK, 11f, null, null, MIDDLE, TIMES_ROMAN);
+		if (s.equals("-1"))
+			return new CellStyle(null, new Color(255, 189, 189), BLACK, 11f, null, null, MIDDLE, TIMES_ROMAN);
+		return null;
+	};
+
+	private static final BiFunction<String, Integer[], CellStyle> footer = (s, i) -> {
+		if (i[0] != i[1] - 1)
+			return new CellStyle(null, BLACK, BLACK, 11f, null, CENTER, MIDDLE, TIMES_ROMAN);
+		else
+			return new CellStyle(null, BLACK, WHITE, 11f, null, CENTER, MIDDLE, TIMES_BOLD);
+	};
+
+	public static byte[] simplePdfResult(boolean frontPage, List<QuizzResultsDAO> results, String lang) {
+		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
+			int size = results.get(0).getResults().size();
+			PDF pdf;
+			if (size > 10)
+				pdf = PDF.newInstanceHorizontal();
+			else
+				pdf = PDF.newInstance();
+			if (frontPage)
+				addFrontPage(pdf, lang);
+			PDFTable table = new PDFTable(pdf);
+			List<String> headers = Stream.iterate("1", n -> Integer.toString(Integer.parseInt(n) + 1)).limit(size)
+					.collect(Collectors.toList());
+			headers.add(0, student(lang));
+			headers.add(TOTAL);
+			table.addStyledHeaders(headers, 2.5f, 2.5f, headerStyle);
+			for (QuizzResultsDAO result : results) {
+				List<String> res = new LinkedList<>();
+				res.add(result.getOwner());
+				result.getResults().forEach(
+						r -> res.add(r.getGiven() == null ? "0" : r.getExpected().equals(r.getGiven()) ? "1" : "-1"));
+				double grade = 0;
+				for (int i = 1; i < res.size(); i++)
+					grade += Double.parseDouble(res.get(i));
+				res.add(Double.toString(Math.max(0, grade)));
+				table.addConditionalStyleRow(res, condition);
 			}
-			List<String> header = Stream.iterate("1", n -> Integer.toString(Integer.parseInt(n)+1))
-					.limit(hSize).collect(Collectors.toList());
-			header.add(0, "Alunos");
-			header.add("T");
-			builder.withTable()
-					.withStyledHeaders(header, 3f, headers)
-					.withConditionalAndLastStyelRows(adapter.apply(list), biEvaluator)
-					.create();
-			builder.create(stream);
-			stream.close();
+			pdf.drawTable(table);
+			pdf.drawPagination();
+			pdf.create(stream);
 			return stream.toByteArray();
 		} catch (IOException e) {
-			throw new InternalServer500Exception("PDF Error");
+			throw new InternalServer500Exception(PDF_ERR);
 		}
 	}
 
-	public static byte[] detailedPdfResult(boolean frontPage, List<QuizzResultsDAO> list, String pt) {
-		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
-			PDFBuilder builder = PDFBuilder.newInstance();
-			if(frontPage) {
-				builder.withY(650).withText().withColor(geotrails).withTitle("Geotrails Score Report")
-						.withFont(TIMES_BOLD, 32).withAlign(Align.CENTER).create().withImage(logo).create().withY(150)
-						.withText().withTitle("This report was auto generated.").withFont(TIMES_ROMAN, 16)
-						.withColor(BLACK).withAlign(Align.CENTER).create().newPage();
-			}
-			for(int i = 0; i < list.size(); i++) {
-				List<String> header = Arrays.asList("Answer expected", "Answer given", "Score");
-				QuizzResultsDAO res = list.get(i);
-				List<Result> results = res.getResults();
-				List<List<String>> data = new ArrayList<>();
+	public static byte[] detailedPdfResult(boolean frontPage, List<QuizzResultsDAO> results, String lang) {
+		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
+			PDF pdf = PDF.newInstance();
+			if (frontPage)
+				addFrontPage(pdf, lang);
+			for (int i = 0; i < results.size(); i++) {
+				QuizzResultsDAO res = results.get(i);
+				PDFHyperlink hyper = new PDFHyperlink(pdf);
+				hyper.setText(student(lang) + res.getOwner());
+				hyper.setFont(PDType1Font.TIMES_BOLD);
+				hyper.setSize(12f);
+				hyper.setHyperlink("https://www.google.pt/");
+				hyper.setColor(geotrails);
+				pdf.drawHyperlink(hyper);
+				PDFTable table = new PDFTable(pdf);
+				table.addStyledHeaders(dHeaders(lang), headerStyle);
 				double grade = 0;
-				for(Result r : results) {
-					List<String> row = new LinkedList<>();
-					row.add(r.getExpected());
-					row.add(r.getGiven() == null ? "-" : r.getGiven());
-					if(r.getGiven() == null) 
-						row.add("0");
-					else if(r.getGiven().equals(r.getExpected())) {
-						row.add("1");
+				for (Result r : res.getResults()) {
+					List<String> data = new LinkedList<>();
+					data.add(toString(r.getExpected()));
+					data.add(toString(r.getGiven()));
+					if (r.getGiven() == null)
+						data.add("0");
+					else if (r.getGiven().equals(r.getExpected())) {
+						data.add("1");
 						grade += 1;
 					} else {
-						row.add("-1");
+						data.add("-1");
 						grade -= 1;
 					}
-					data.add(row);
+					table.addStyledRow(data, new CellStyle(null, new Color(169, 255, 161), Color.BLACK, 11f, null,
+							HorizontalAlignment.CENTER, VerticalAlignment.MIDDLE, PDType1Font.TIMES_ROMAN));
 				}
-				builder.withText().withColor(BLACK).withFont(TIMES_ROMAN, 16).withParagraph("Aluno: " + res.getOwner()).create()
-					.withTable(750).withStyledHeaders(header, 1f, headers)
-					.withConditionalStyleRows(data, evaluator)
-					.withConditionalAndLastStyelRow(Arrays.asList("", "", TOTAL + Double.toString(grade)), footer)
-					.create();
-				if(i != list.size()-1)
-					builder.newPage();
+				table.addConditionalStyledFooter(Arrays.asList("", "", grade + ""), footer);
+				pdf.drawTable(table);
+				if (i != results.size() - 1)
+					pdf.newPage();
 			}
-			builder.create(stream);
-			stream.close();
+			pdf.drawPagination();
+			pdf.create(stream);
 			return stream.toByteArray();
 		} catch (IOException e) {
-			throw new InternalServer500Exception("PDF Error");
+			throw new InternalServer500Exception(PDF_ERR);
 		}
 	}
-	
-	public static final byte[] geotrailsLight = new byte[] {(byte)134, (byte)216, (byte)131};
-	
-	public static byte[] excelReport(QuizzDAO quizz, List<QuizzResultsDAO> results, String pt) {
-		try(ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
-			List<Object> header = Stream.iterate(1, n -> n + 1)
-					.limit(results.get(0).getResults().size()).collect(Collectors.toList());
+
+	public static byte[] logsPdf(List<LogDAO> logs, String lang) {
+		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
+			PDF pdf = PDF.newInstanceHorizontal();
+			addFrontPage(pdf, lang);
+			PDFTable table = new PDFTable(pdf);
+			table.addStyledHeaders(lHeaders(lang), headerStyle);
+			for (LogDAO log : logs) {
+				List<String> list = new ArrayList<>(7);
+				list.add(log.getUsername());
+				list.add(log.getIp());
+				list.add(log.getLoginLatLon());
+				list.add(log.getCity());
+				list.add(log.getCountry());
+				Instant instant = Instant.ofEpochMilli(log.getLoginInstant());
+				LocalDateTime date = instant.atZone(ZoneId.systemDefault()).toLocalDateTime();
+				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+				list.add(formatter.format(date));
+				list.add(log.getType().equalsIgnoreCase("android") ? "android" : "web");
+				table.addRow(list);
+			}
+			pdf.drawTable(table);
+			pdf.drawPagination();
+			pdf.create(stream);
+			return stream.toByteArray();
+		} catch (IOException e) {
+			throw new InternalServer500Exception(PDF_ERR);
+		}
+	}
+
+	public static byte[] excelReport(List<QuizzResultsDAO> results, String lang) {
+		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
+			Excel excel = Excel.newInstance(title(lang));
+			List<Object> header = Stream.iterate(1, n -> n + 1).limit(results.get(0).getResults().size())
+					.collect(Collectors.toList());
 			header.add(0, "Alunos");
 			header.add("Total");
-			List<List<Object>> data = new LinkedList<>();
-			for(QuizzResultsDAO q : results) {
-				List<Object> result = new LinkedList<>();
-				result.add(q.getOwner());
-				double res = 0;
-				for(Result r : q.getResults()) {
-					if(r.getGiven() == null)
-						result.add(0);
-					else if(r.getGiven().equals(r.getExpected())) {
-						result.add(1);
-						res++;
-					} else {
-						res--;
-						result.add(-1);
-					}
+			excel.setStyle(org.apache.poi.ss.usermodel.HorizontalAlignment.CENTER,
+					org.apache.poi.ss.usermodel.VerticalAlignment.CENTER, BLACK, BLACK, 0);
+			excel.setFont("Times", WHITE, 11, false, true);
+			excel.setHeader(header);
+			excel.setStyle(org.apache.poi.ss.usermodel.HorizontalAlignment.CENTER,
+					org.apache.poi.ss.usermodel.VerticalAlignment.CENTER, new Color(169, 255, 161), new Color(169, 255, 161), 0);
+			int number = 2;
+			for (QuizzResultsDAO result : results) {
+				List<Object> res = new LinkedList<>();
+				res.add(result.getOwner());
+				for (Result r : result.getResults()) {
+					if (r.getGiven() == null)
+						res.add(0);
+					else if (r.getGiven().equals(r.getExpected()))
+						res.add(1);
+					else
+						res.add(-1);
 				}
-				result.add(res);
-				data.add(result);
+				String str = String.format("SUM(%s%d:%s%d)", 'B', number, ((char) (65 + result.getResults().size())), number);
+				res.add(new ExcelFormula(str));
+				excel.addRow(res);
+				excel.addConditionalFormatting(new String[] {str + "<8", str + ">7"}, new Color[] {Color.RED, Color.GREEN},
+						new String[] {((char) (66 + result.getResults().size())) + "" + number, ((char) (66 + result.getResults().size())) + "" + number++});
 			}
-			ExcelBuilder.newInstance("Report").withFont("Arial", IndexedColors.WHITE.index, (short)14, false, true)
-			.withStyle(HorizontalAlignment.CENTER, VerticalAlignment.CENTER, IndexedColors.BLACK.index, IndexedColors.BLACK.index, (short)0)
-			.withHeader(header)
-			.withFont("Arial", IndexedColors.BLACK.index, (short)11, false, false)
-			.withStyle(HorizontalAlignment.CENTER, VerticalAlignment.CENTER, geotrailsLight, geotrailsLight, (short) 0)
-			.withRows(data)
-			.create(stream);
+			excel.create(stream);
 			return stream.toByteArray();
 		} catch (IOException e) {
 			throw new InternalServer500Exception("Excel Error");
 		}
+	}
+
+	private static String toString(Integer arg) {
+		return arg != null ? Character.toString((char) (97 + arg)) : "-";
+	}
+
+	private static void addFrontPage(PDF pdf, String lang) {
+		if (pdf.isHorizontal())
+			pdf.setY(480);
+		else
+			pdf.setY(650);
+		PDFParagraph title = new PDFParagraph(pdf);
+		title.setAlign(Align.CENTER);
+		title.setFont(PDType1Font.TIMES_BOLD);
+		title.setSize(32);
+		title.setColor(geotrails);
+		title.setTitle();
+		title.setText(title(lang));
+		pdf.drawText(title);
+		pdf.drawImage(new PDFImage(pdf, logo));
+		pdf.setY(150);
+		PDFParagraph footer = new PDFParagraph(pdf);
+		footer.setAlign(Align.CENTER);
+		footer.setTitle();
+		footer.setText(autoGen(lang));
+		pdf.drawText(footer);
+		pdf.newPage();
 	}
 }

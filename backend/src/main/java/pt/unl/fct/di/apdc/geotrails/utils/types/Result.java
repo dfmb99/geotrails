@@ -13,5 +13,5 @@ import lombok.Setter;
 @Setter
 public class Result {
 
-	private String given, expected;
+	private Integer given, expected;
 }

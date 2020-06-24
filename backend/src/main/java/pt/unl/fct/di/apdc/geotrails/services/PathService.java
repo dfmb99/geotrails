@@ -50,8 +50,8 @@ import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
-@Service
 @Slf4j
+@Service
 public class PathService {
 
 	@Autowired
@@ -76,7 +76,7 @@ public class PathService {
 		if (paths.existsByTitleAndOwner(path.getTitle(), path.getOwner()))
 			throw new Conflict409Exception(
 					alreadyExists(PATH, "title and owner", path.getTitle() + " " + path.getOwner()));
-		users.existsById(path.getOwner());
+		getUser(path.getOwner());
 		paths.save(path);
 		log.info(created(PATH, path.getTitle()));
 		return of(path);
@@ -127,13 +127,6 @@ public class PathService {
 		return of(p);
 	}
 
-	private PathDAO doGet(Long id) {
-		Optional<PathDAO> path = paths.findById(id);
-		if (!path.isPresent())
-			throw new FailedDependency424Exception(missing(PATH, id));
-		return path.get();
-	}
-
 	@Transactional
 	public Optional<Void> deletePath(Long id) {
 		PathDAO path = doGet(id);
@@ -143,20 +136,6 @@ public class PathService {
 	}
 
 	// PATH COMMENTS
-
-	private UserDAO getUser(String username) {
-		Optional<UserDAO> user = users.findById(username);
-		if (user.isPresent()) {
-			log.info(got(USER, username));
-			UserDAO u = user.get();
-			if (!u.getConfirmed())
-				throw new Locked423Exception(CONFIRM);
-			if (u.getBlocked())
-				throw new UpdateRequired426Exception(RESETPWD);
-			return u;
-		} else
-			throw new NotFound404Exception(notFound(USER, username));
-	}
 
 	@Transactional
 	public Optional<CommentDAO> addComment(CommentDAO comment) {
@@ -309,7 +288,30 @@ public class PathService {
 		return page;
 	}
 
-	void existsById(Long path) {
+	// PATH COMMENTS
+	
+	private UserDAO getUser(String username) {
+		Optional<UserDAO> user = users.findById(username);
+		if (user.isPresent()) {
+			log.info(got(USER, username));
+			UserDAO u = user.get();
+			if (!u.getConfirmed())
+				throw new Locked423Exception(CONFIRM);
+			if (u.getBlocked())
+				throw new UpdateRequired426Exception(RESETPWD);
+			return u;
+		} else
+			throw new FailedDependency424Exception(notFound(USER, username));
+	}
+
+	private PathDAO doGet(Long id) {
+		Optional<PathDAO> path = paths.findById(id);
+		if (!path.isPresent())
+			throw new FailedDependency424Exception(missing(PATH, id));
+		return path.get();
+	}
+
+	private void existsById(Long path) {
 		if (!paths.existsById(path))
 			throw new FailedDependency424Exception(missing(PATH, path));
 	}

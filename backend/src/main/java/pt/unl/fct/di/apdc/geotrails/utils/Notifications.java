@@ -6,12 +6,11 @@ import static javax.mail.Message.RecipientType.TO;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Email.*;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.sent;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Languages.*;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.EMAIL;
+import static java.util.regex.Pattern.quote;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.util.Properties;
-import java.util.regex.Pattern;
 import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.Multipart;
@@ -28,30 +27,45 @@ import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 public class Notifications {
 
 	public static void confirmationEmail(String name, String email, String lang) {
-		doSendHTML(email, name, encode(name), lang.equals(EN) ? CONFIRMATION_EN : CONFIRMATION_PT,
-				format("confirmation-%s.html", lang));
+		String html = getHTML(format("confirmation-%s.html", lang)).replaceAll(quote("$name"), name)
+				.replaceAll(quote("$path"), encode(name));
+		send(email, name, confirmation(lang), html);
 	}
 
 	public static void resetEmail(String name, String email, String lang) {
-		doSendHTML(email, name, encode(name), lang.equals(EN) ? RESET_EN : RESET_PT, format("reset-%s.html", lang));
+		String html = getHTML(format("reset-%s.html", lang)).replaceAll(quote("$name"), name)
+				.replaceAll(quote("$path"), encode(name));
+		send(email, name, reset(lang), html);
 	}
 
 	public static void resetPassword(String token, String email, String lang) {
-		doSendHTML(email, token, token, lang.equals(EN) ? RESET_PWD_EN : RESET_PWD_PT,
-				format("reset-pwd-%s.html", lang));
+		String html = getHTML(format("reset-pwd-%s.html", lang)).replaceAll(quote("$name"), token)
+				.replaceAll(quote("$path"), token);
+		send(email, token, resetPwd(lang), html);
 	}
 
-	private static void doSendHTML(String email, String name, String path, String subject, String file) {
+	public static void reportEmail(String email, String name, String lang, String type, String desc) {
+		String html = getHTML(format("report-answer-%s.html", lang))
+				.replaceAll(quote("$type"), type)
+				.replaceAll(quote("$desc"), desc);
+		send(email, name, report(lang), html);
+	}
+	
+	public static void reportFeedbackEmail(String email, String name, String lang, Integer status, String desc, String answer) {
+		String html = getHTML(format("report-feedback-%s.html", lang))
+				.replaceAll(quote("$status"), status.toString())
+				.replaceAll(quote("$desc"), desc)
+				.replaceAll(quote("$answer"), answer);
+		send(email, name, feedback(lang), html);
+	}
+	
+	private static void send(String email, String name, String subject, String data) {
 		Session session = Session.getDefaultInstance(new Properties(), null);
 		try {
 			Message msg = new MimeMessage(session);
 			msg.setFrom(new InternetAddress(email("noreply")));
 			msg.addRecipient(TO, new InternetAddress(email, name));
 			msg.setSubject(subject);
-			String data = new String(CloudStorage.getPrivate(String.format(file), CloudStorageFolder.SYSTEM_EMAIL),
-					StandardCharsets.UTF_8);
-			data = data.replaceAll(Pattern.quote("$name"), name);
-			data = data.replaceAll(Pattern.quote("$path"), path);
 			Multipart multi = new MimeMultipart();
 			MimeBodyPart html = new MimeBodyPart();
 			html.setContent(data, "text/html");
@@ -62,5 +76,9 @@ public class Notifications {
 		} catch (MessagingException | UnsupportedEncodingException e) {
 			log.error(UNKNOWN, e);
 		}
+	}
+
+	private static String getHTML(String file) {
+		return new String(CloudStorage.getPrivate(file, CloudStorageFolder.SYSTEM_EMAIL), StandardCharsets.UTF_8);
 	}
 }

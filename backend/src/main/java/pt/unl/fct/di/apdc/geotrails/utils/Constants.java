@@ -3,73 +3,78 @@ package pt.unl.fct.di.apdc.geotrails.utils;
 import static java.lang.String.format;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 
 public class Constants {
 
+	private static Map<String, Map<String, String>> map;
+	
+	public static void setData(Map<String, Map<String, String>> newMap) {
+		map = newMap;
+	}
+	
+	public static long expiration() {
+		return Long.parseLong(map.get("properties").get("expiration"));
+	}
+	
 	public static final String APP = "geotrails";
 
 	public static class Reports {
 		public static final String TOTAL = "TOTAL:  ";
-		public static final String STUDENT_PT = "Aluno: ";
-		public static final String STUDENT_EN = "Student:";
-		public static final String STUDENTS_PT = "Alunos: ";
-		public static final String STUDENTS_EN = "Students:";
-		public static final String TITLE_PT = "Classificações Geotrails";
-		public static final String TITLE_EN = "Geotrails Score Report";
 		
 		public static String title(String lang) {
-			switch(lang.toUpperCase()) {
-			case Languages.EN: return TITLE_EN;
-			case Languages.PT: return TITLE_PT;
-			}
-			return null;
+			return map.get(lang).get("title");
 		}
-	}
-	
-	public static class Sterotype {
-		public static final String USER = "user";
-		public static final String FILE = "file";
-		public static final String LOG = "log";
-		public static final String EMAIL = "email";
-		public static final String PATH = "path";
-		public static final String COMMENT = "comment";
-		public static final String RATING = "rating";
-		public static final String RISK = "riskzone";
-		public static final String QUESTION = "question";
-		public static final String QUIZZ = "quizz";
-		public static final String RESULT = "result";
-		public static final String FOLLOW = "path follow";
-		public static final String RESULTS = "quizz results";
-		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT);
-	}
-	
-	public static class Languages {
-		public static final String PT = "pt";
-		public static final String EN = "en";
+		
+		public static String student(String lang) {
+			return map.get(lang).get("student");
+		}
+		
+		public static String students(String lang) {
+			return map.get(lang).get("students");
+		}
+		
+		public static String autoGen(String lang) {
+			return map.get(lang).get("auto-gen");
+		}
+		
+		public static List<String> dHeaders(String lang) {
+			return Arrays.asList(map.get(lang).get("d-headers").split(","));
+		}
+		
+		public static List<String> lHeaders(String lang) {
+			return Arrays.asList(map.get(lang).get("l-headers").split(","));
+		}
 	}
 	
 	public static class Email {
 		private static final String APPSPOT = "appspotmail.com";
-		public static final String CONFIRMATION_PT = "Confirmação de email.";
-		public static final String CONFIRMATION_EN = "Email confirmation";
-		public static final String RESET_PT = "Trocar de email.";
-		public static final String RESET_EN = "Email reset.";
-		public static final String RESET_PWD_PT = "Trocar de password.";
-		public static final String RESET_PWD_EN = "Change Password.";
 		
 		public static String email(String id) {
 			return format("%s@%s.%s", id, APP, APPSPOT);
 		}
-	}
-
-	public static class Rest {
-		public static final String USERS = "rest/user";
-		public static final String SYSTEM = "rest/system";
-		public static final String PATH = "rest/path";
-		public static final String QUESTIONS = "rest/question";
-		public static final String QUIZZ = "rest/quizz";
-		public static final String CRON = "cron";
+		
+		public static String confirmation(String lang) {
+			return map.get(lang).get("confirmation");
+		}
+		
+		public static String reset(String lang) {
+			return map.get(lang).get("reset");
+		}
+		
+		public static String resetPwd(String lang) {
+			return map.get(lang).get("reset-pwd");
+		}
+		
+		public static String report(String lang) {
+			return map.get(lang).get("report-answer");
+		}
+		
+		public static String feedback(String lang) {
+			return map.get(lang).get("report-feedback");
+		}
 	}
 
 	public static class Success {
@@ -83,7 +88,7 @@ public class Constants {
 		public static final String created(String type, Object id) {
 			return format(CREATED, type, id);
 		}
-
+	
 		public static final String logged(String id, Object type) {
 			return format(LOGGED, id, type);
 		}
@@ -118,15 +123,16 @@ public class Constants {
 		public static final String MISSING = "The dependency %s %s does not exist.";
 		public static final String CONFIRM = "Email confirmation needed.";
 		public static final String RESETPWD = "The password needs to be reset.";
+		public static final String PDF_ERR = "There was an unexpected error creating the report.";
 		
 		public static final String notFound(String type, Object id) {
 			return format(NOT_FOUND, type, id);
 		}
-
+	
 		public static final String noHeader(String header) {
 			return format(NO_HEADER, header);
 		}
-
+	
 		public static final String alreadyExists(String type, String var, Object id) {
 			return format(ALREADY_EXISTS, type, var, id);
 		}
@@ -134,6 +140,41 @@ public class Constants {
 		public static final String missing(String type, Object id) {
 			return format(MISSING, type, id);
 		}
+	}
+
+	public static class Sterotype {
+		public static final String USER = "user";
+		public static final String FILE = "file";
+		public static final String LOG = "log";
+		public static final String EMAIL = "email";
+		public static final String PATH = "path";
+		public static final String COMMENT = "comment";
+		public static final String RATING = "rating";
+		public static final String RISK = "riskzone";
+		public static final String QUESTION = "question";
+		public static final String QUIZZ = "quizz";
+		public static final String RESULT = "result";
+		public static final String FOLLOW = "path follow";
+		public static final String RESULTS = "quizz results";
+		public static final String REPORT = "report";
+		public static final String GAME = "game";
+		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT);
+	}
+	
+	public static class Languages {
+		public static final String PT = "pt";
+		public static final String EN = "en";
+	}
+	
+	public static class Rest {
+		public static final String USERS = "rest/user";
+		public static final String SYSTEM = "rest/system";
+		public static final String PATH = "rest/path";
+		public static final String QUESTIONS = "rest/question";
+		public static final String QUIZZ = "rest/quizz";
+		public static final String CRON = "cron";
+		public static final String REPORT = "rest/report";
+		public static final String GAME = "rest/game";
 	}
 
 	public static class Headers {

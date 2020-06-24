@@ -1,6 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -9,6 +11,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Future;
+
+import javax.servlet.http.HttpServletRequest;
+
 import org.eclipse.collections.impl.map.mutable.UnifiedMap;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -24,6 +29,7 @@ import com.google.appengine.api.datastore.Query.FilterOperator;
 import com.google.appengine.repackaged.com.google.api.client.util.Lists;
 import com.google.cloud.monitoring.v3.MetricServiceClient;
 import com.google.cloud.monitoring.v3.MetricServiceClient.ListTimeSeriesPagedResponse;
+import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.google.monitoring.v3.Aggregation;
 import com.google.monitoring.v3.ListTimeSeriesRequest;
@@ -36,10 +42,12 @@ import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetricsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
@@ -116,6 +124,17 @@ public class SystemService {
 				users.countByRole(ROOT), paths.countByDiff(0), paths.countByDiff(1), paths.countByDiff(2),
 				paths.countByDiff(3));
 	}
+	
+	@Async
+	@SuppressWarnings("serial")
+	public Future<byte[]> oldLogs(HttpServletRequest request) {
+		String lang = request.getHeader(LANG);
+		if (lang == null)
+			throw new NotAcceptable406Exception(noHeader(LANG));
+		byte[] data = CloudStorage.getPrivate("logs.json", CloudStorageFolder.SYSTEM);
+		List<LogDAO> oldLogs = g.fromJson(new String(data), new TypeToken<List<LogDAO>>() {}.getType());
+		return new AsyncResult<byte[]>(Utils.logsPdf(oldLogs, lang));
+	}
 
 	@SuppressWarnings("unchecked")
 	// @Scheduled(cron = "0 * * ? * *")
@@ -123,11 +142,9 @@ public class SystemService {
 		log.info("Starting daily system overhaul.");
 		String properties = new String(CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM),
 				StandardCharsets.UTF_8);
-
-		Map<String, Object> props = g.fromJson(properties, UnifiedMap.class);
-		if ((boolean) props.get("update")) {
-			Utils.DURATION = (int) props.get("expiration");
-		}
+		Map<String, Map<String, String>> props = g.fromJson(properties, UnifiedMap.class);
+		if (Boolean.valueOf(props.get("properties").get("update"))) 
+			Constants.setData(props);
 	}
 
 	private static Map<String, Object> clean(Entity entity) {

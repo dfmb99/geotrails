@@ -1,0 +1,134 @@
+ package pt.unl.fct.di.apdc.geotrails.services;
+
+import static java.util.Optional.empty;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.CONFIRM;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUIZZ;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.REPORT;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.Future;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.AsyncResult;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
+import lombok.extern.slf4j.Slf4j;
+import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.ReportDTO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
+import pt.unl.fct.di.apdc.geotrails.repositories.ReportRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
+import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
+
+@Slf4j
+@Service
+public class ReportService {
+
+	@Autowired
+	private ReportRepository repo;
+
+	@Autowired
+	private UserRepository users;
+
+	@Transactional
+	public Optional<Void> createReport(ReportDAO report) {
+		UserDAO user = getUser(report.getOwner());
+		repo.save(report);
+		Notifications.reportEmail(user.getEmail(), user.getUsername(), user.getLang(), report.getType(),
+				report.getDescription());
+		log.info(created(REPORT, report.getId()));
+		return empty();
+	}
+	
+	@Transactional
+	public Optional<Void> addPhotos(Long id, MultipartFile[] pics) {
+		ReportDAO report = getReport(id).get();
+		List<String> urls = report.getScreenshots();
+		if(urls == null)
+			urls = new ArrayList<String>(pics.length);
+		for(MultipartFile file : pics)
+			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.REPORT_PICS, Long.toString(id), file));
+		report.setScreenshots(urls);
+		repo.save(report);
+		return empty();
+	}
+
+	public Optional<ReportDAO> getReport(Long id) {
+		Optional<ReportDAO> report = repo.findById(id);
+		if (!report.isPresent())
+			throw new NotFound404Exception(notFound(REPORT, id));
+		log.info(got(QUIZZ, id));
+		return report;
+	}
+
+	@Transactional
+	public Optional<Void> deleteReport(Long id) {
+		ReportDAO report = getReport(id).get();
+		repo.delete(report);
+		log.info(deleted(REPORT, id));
+		return empty();
+	}
+
+	@Transactional
+	public Optional<Void> changeStatus(ReportDTO rep) {
+		ReportDAO report = getReport(rep.getId()).get();
+		report.setStatus(rep.getStatus());
+		UserDAO user = getUser(report.getOwner());
+		if (rep.getStatus() == 3 && report.getFeedback())
+			Notifications.reportFeedbackEmail(user.getEmail(), user.getUsername(), user.getLang(), report.getStatus(),
+					report.getDescription(), rep.getDescription());
+		repo.save(report);
+		return empty();
+	}
+
+	@Async
+	public Future<Page<ReportDAO>> find(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
+		Pageable pageable = Utils.reportsPage(page, by, size, order, orderDir);
+		switch (by) {
+		case "id":
+			return new AsyncResult<Page<ReportDAO>>(repo.findAll(pageable));
+		case "owner":
+			return new AsyncResult<Page<ReportDAO>>(repo.findByOwner(value, pageable));
+		case "type":
+			return new AsyncResult<Page<ReportDAO>>(repo.findByType(value, pageable));
+		case "status":
+			return new AsyncResult<Page<ReportDAO>>(repo.findByStatus(Integer.parseInt(value), pageable));
+		}
+		return null;
+	}
+
+	private UserDAO getUser(String username) {
+		Optional<UserDAO> user = users.findById(username);
+		if (user.isPresent()) {
+			log.info(got(USER, username));
+			UserDAO u = user.get();
+			if (!u.getConfirmed())
+				throw new Locked423Exception(CONFIRM);
+			if (u.getBlocked())
+				throw new UpdateRequired426Exception(RESETPWD);
+			return u;
+		} else
+			throw new FailedDependency424Exception(notFound(USER, username));
+	}
+}

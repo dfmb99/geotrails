@@ -99,7 +99,9 @@ public class UserService {
 		doRegisterCheck(request);
 		if(repository.existsById(user.getUsername()) || repository.existsByEmail(user.getEmail()))
 			throw new Conflict409Exception("");
-		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), request.getHeader(LANG));
+		String lang = request.getHeader(LANG);
+		user.setLang(lang);
+		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), lang);
 		repository.save(user);
 		log.info(created(USER, user.getUsername()));
 		return empty();
@@ -115,6 +117,7 @@ public class UserService {
 		String photo = data.get("photo");
 		doRegisterCheck(request);
 		Optional<UserDAO> user = null;
+		String lang = request.getHeader(LANG);
 		if (type.equals("google"))
 			user = repository.findByGoogle(id);
 		else
@@ -123,7 +126,7 @@ public class UserService {
 			user = repository.findByEmail(email);
 		UserDAO me = null;
 		if (!user.isPresent())
-			me = UserDAO.newInstance(username, name, email, photo, type, id);
+			me = UserDAO.newInstance(username, name, email, photo, type, id, lang);
 		else
 			me = user.get();
 		if (type.equals("google"))
@@ -203,6 +206,13 @@ public class UserService {
 		log.info(modified(USER, update.getUsername()));
 		repository.save(user);
 		return of(user);
+	}
+	
+	public Optional<Void> changeLanguage(String username, String lang) {
+		UserDAO user = getUser(username);
+		user.setLang(lang);
+		repository.save(user);
+		return empty();
 	}
 
 	@Transactional

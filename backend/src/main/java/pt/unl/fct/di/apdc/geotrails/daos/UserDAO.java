@@ -32,9 +32,9 @@ public class UserDAO implements DAO {
 	private String email, name, facebook, google;
 
 	@Unindexed
-	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, photo;
-
-	private int role;
+	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, photo, lang;
+	
+	private int role, score;
 
 	private Set<String> uuids;
 	
@@ -69,7 +69,7 @@ public class UserDAO implements DAO {
 		return dao;
 	}
 
-	public static UserDAO newInstance(String username, String name, String email, String photo, String from, String id) {
+	public static UserDAO newInstance(String username, String name, String email, String photo, String from, String id, String lang) {
 		UserDAO dao = new UserDAO();
 		dao.setUsername(username);
 		dao.setName(name);
@@ -84,6 +84,7 @@ public class UserDAO implements DAO {
 		dao.setStart(Long.toString(System.currentTimeMillis()));
 		dao.setUuids(new HashSet<>());
 		dao.setRole(1);
+		dao.setLang(lang);
 		dao.validOrThrow();
 		return dao;
 	}
