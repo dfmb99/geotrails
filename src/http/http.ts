@@ -453,9 +453,18 @@ export async function weather(p:google.maps.LatLng) {
     throw err.response;
 }
 }
-export async function sendAnswers(auth : string, answers : Answer[], idioms: string){
+export async function sendAnswers(auth : string, answers : Answer[], idioms: string) {
     try {
         const result = axios.post(server + 'quizz/result/', answers, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function oldLogs(auth : string) {
+    try {
+        const result = axios.get(server + "system/oldLogs", requestHeaders(auth, 'pt'))
         return result
     } catch (err) {
         throw err.response;

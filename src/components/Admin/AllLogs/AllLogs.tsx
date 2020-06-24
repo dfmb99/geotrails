@@ -2,7 +2,7 @@ import React, {FC, useEffect, useState} from 'react';
 import {StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import {AllUsersOrder, Log} from "../../../http/httpTypes";
-import {getLogs} from "../../../http/http";
+import {getLogs, oldLogs} from "../../../http/http";
 import './AllLogs.css'
 import {
     Button,
@@ -68,12 +68,24 @@ const AllLogs: FC<IProps> = (props) => {
             )
     }, [page, props.token, nElements, order])
 
+    const downloadPdf = () => {
+        oldLogs(props.token).then(
+            response => {
+                console.log(response)
+            },
+            err => {
+                console.log(err)
+            }
+        )
+    }
+
     return (
         <div>
         <div className = "search-wrapper">
             <IconButton>
                 <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
             </IconButton>
+            <Button onClick={downloadPdf}>ugfsmnadsf</Button>
             <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
                 <DialogTitle>{props.idiom.allLogs.searchUser}</ DialogTitle>
                 <DialogContent>
