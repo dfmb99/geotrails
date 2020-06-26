@@ -1,4 +1,3 @@
-import {AutoSnackbarProps} from "../../utils/AutoSnackbar";
 
 export const SET_FEEDBACK = "SET_FEEDBACK"
 export const RESET_FEEDBACK = "RESET_FEEDBACK"

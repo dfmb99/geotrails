@@ -337,7 +337,22 @@ export interface Idiom {
         diffHard: string
         diffVeryHard:string
         submitQuestion:string
-
     }
-
+    report: {
+        intro: string
+        text: string
+        type: string
+        file: string
+        files: string
+        description: string
+        yes: string
+        no: string
+        submit: string
+        cancel: string
+        notFilled: string
+        desc: string
+        feedback: string
+        choose: string
+        options: string[]
+    }
 }

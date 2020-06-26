@@ -354,5 +354,29 @@
         "diffHard": "Difícil",
         "diffVeryHard":"Muito Díficil",
         "submitQuestion":"Submeter"
+    },
+    "report": {
+        "intro": "Benvindo à página de reports do GeoTrails",
+        "type": "Tipo",
+        "text": "Aqui pode reportar erros ou abusos de outros utilizadores. Se desejar pode ser contactado com atualizações no estado do report. Se este report for uma resposta ou uma errata dum report anterior por favor inclua o código do anterior na secção \"relacionado\". Por favor submita reports com consciência, spam pode fazer com que o sistema o bloqueie de submeter reports futuramente.",
+        "desc": "Descreva o assunto em questão. Inclua detalhes por favor...",
+        "feedback": "Gostaria de ser atualizado sobre o estado do seu report via email?",
+        "description": "Descrição",
+        "files": "Fotografias de exemplo",
+        "yes": "Sim gostaria de receber atualizações!",
+        "file": "Insira, caso ache que ajuda, alguma fotografias do problema.",
+        "no": "Não, não me encham o email de spam!",
+        "choose": "Escolha um tipo...",
+        "submit": "Submeter",
+        "cancel": "Cancelar",
+        "notFilled": "Por favor preencha o formulário.",
+        "options": [
+            "Bug",
+            "Linguagem ofensiva",
+            "Problema com a conta",
+            "Problema com um quiz",
+            "Problema no jogo",
+            "Requerer contacto via email direto"
+        ]
     }
 }

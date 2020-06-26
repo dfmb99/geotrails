@@ -1,0 +1,63 @@
+.report-wrapper {
+    width: 85%;
+    margin: 0 auto;
+}
+
+.report-wrapper .report-intro-wrapper {
+    font-size: 2.5vh;
+    font-weight: bold;
+    color: #3e8e41;
+    text-align: center;
+    margin-top: 2vh;
+}
+
+.report-wrapper .report-text-wrapper {
+    font-size: large;
+    margin-top: 2vh;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.report-wrapper .feedback-needed-wrapper {
+    margin: 4vh 0;
+}
+
+.report-wrapper .feedback-needed-wrapper .feedback-question-wrapper {
+    font-size: large;
+    color: #3e8e41;
+    font-weight: bold;
+    margin-right: 2vh;
+}
+
+.report-wrapper .feedback-needed-wrapper .feedback-yes-wrapper {
+    color: #3e8e41;
+    font-weight: bold;
+}
+
+.report-wrapper .feedback-needed-wrapper .feedback-no-wrapper {
+    color: red;
+    font-weight: bold;
+}
+.report-wrapper .report-buttons-flex {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.report-wrapper .report-buttons-flex > * {
+    background-color: #3e8e41;
+    text-align:center;
+    color: white;
+    font-size: larger;
+    user-select: none;
+    outline: none;
+    width: 20%;
+}
+.report-wrapper .report-buttons-flex > *:hover{
+    background-color: #58c85b;
+}

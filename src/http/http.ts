@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz, Question, Answer
+    Quiz, Question, Answer, ReportDetails
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -271,10 +271,10 @@ export async function addPathPic(auth: string, id: number, pic: FormData, idioms
     }
 }
 
-export async function getPaths(auth: string, by: string | null, value: string, order: string | null, orderDir: string | null, page:number,size:number, idioms: string) {
+export async function getPaths(auth: string, by: string | null, value: string, order: string | null, orderDir: string | null, page: number, size: number, idioms: string) {
     try {
-        let query = '?page=' + page + '&size='+size;
-        if(by !== null)
+        let query = '?page=' + page + '&size=' + size;
+        if (by !== null)
             query = query + '&by=' + by + '&value=' + base64url.encode(value)
         else if (order !== null)
             query += '&order=' + order
@@ -310,9 +310,9 @@ export async function delPath(auth: string, id: number, idioms: string) {
 export async function stats(auth: string, idioms: string, kind?: string, from?: number, interval?: number) {
     try {
         let path = server + 'system/metrics'
-        if(kind !== undefined)
+        if (kind !== undefined)
             path += '/' + kind
-        if(from !== undefined)
+        if (from !== undefined)
             path += '?start=' + from
         const result = axios.get(path, requestHeaders(auth, idioms))
         return result
@@ -321,7 +321,7 @@ export async function stats(auth: string, idioms: string, kind?: string, from?: 
     }
 }
 
-export async function addComment(auth : string, idioms: string, comment : Message){
+export async function addComment(auth: string, idioms: string, comment: Message) {
     try {
         const result = axios.post(server + 'path/comment/', comment, requestHeaders(auth, idioms))
         return result
@@ -329,10 +329,11 @@ export async function addComment(auth : string, idioms: string, comment : Messag
         throw err.response;
     }
 }
-export async function getComments(auth: string, by: string | null, value: string, order: string | null, page:number,size:number, idioms: string){
+
+export async function getComments(auth: string, by: string | null, value: string, order: string | null, page: number, size: number, idioms: string) {
     try {
-        let query = '?page=' + page + '&size='+size;
-        if(by !== null)
+        let query = '?page=' + page + '&size=' + size;
+        if (by !== null)
             query = query + '&by=' + by + '&value=' + base64url.encode(value)
         if (order !== null)
             query += '&order=' + order
@@ -347,7 +348,7 @@ export async function getComments(auth: string, by: string | null, value: string
 export async function addFav(auth: string, user: string, id: number, idioms: string) {
     const user64 = base64url.encode(user)
     try {
-        const result = axios.put(server + 'user/follow/'+user64+'/'+id,id, requestHeaders(auth, idioms))
+        const result = axios.put(server + 'user/follow/' + user64 + '/' + id, id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response
@@ -357,26 +358,26 @@ export async function addFav(auth: string, user: string, id: number, idioms: str
 export async function removeFav(auth: string, user: string, id: number, idioms: string) {
     try {
         const user64 = base64url.encode(user)
-        const result = axios.delete(server + 'user/follow/'+user64+"/"+id, requestHeaders(auth, idioms))
+        const result = axios.delete(server + 'user/follow/' + user64 + "/" + id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
 
-export async function getFavs(auth: string, user: string, page:number,size:number, idioms: string) {
+export async function getFavs(auth: string, user: string, page: number, size: number, idioms: string) {
     const user64 = base64url.encode(user)
     try {
-        let query = '?page=' + page + '&size='+ size;
+        let query = '?page=' + page + '&size=' + size;
 
-        const result = axios.get(server + 'user/follow/'+ user64 + query, requestHeaders(auth, idioms))
+        const result = axios.get(server + 'user/follow/' + user64 + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
 
-export async function createQuiz(auth : string, quiz : Quiz, idioms: string){
+export async function createQuiz(auth: string, quiz: Quiz, idioms: string) {
     try {
         const result = axios.post(server + 'quizz', quiz, requestHeaders(auth, idioms))
         return result
@@ -394,6 +395,7 @@ export async function getQuiz(auth: string, id: number, idioms: string) {
         throw err.response;
     }
 }
+
 export async function getQuestion(auth: string, id: number, idioms: string) {
 
     try {
@@ -403,17 +405,18 @@ export async function getQuestion(auth: string, id: number, idioms: string) {
         throw err.response;
     }
 }
+
 export async function getQuestionsById(auth: string, idList: number[], idioms: string) {
 
     try {
         let str = "ids="
-        for(let i = 0; i < idList.length; i++){
+        for (let i = 0; i < idList.length; i++) {
             str += idList[i];
-            if(idList.length -1 !== i){
-                str+=","
+            if (idList.length - 1 !== i) {
+                str += ","
             }
         }
-        const result = axios.get(server + 'question/all/id?'+str, requestHeaders(auth, idioms))
+        const result = axios.get(server + 'question/all/id?' + str, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
@@ -421,7 +424,7 @@ export async function getQuestionsById(auth: string, idList: number[], idioms: s
 }
 
 
-export async function postQuestion(auth : string, question : Question, idioms: string){
+export async function postQuestion(auth: string, question: Question, idioms: string) {
     try {
 
         const result = axios.post(server + 'question', question, requestHeaders(auth, idioms))
@@ -431,9 +434,9 @@ export async function postQuestion(auth : string, question : Question, idioms: s
     }
 }
 
-export async function getQuestions(auth: string, page:number,size:number, idioms: string) {
+export async function getQuestions(auth: string, page: number, size: number, idioms: string) {
     try {
-        let query = '?page=' + page + '&size='+ size;
+        let query = '?page=' + page + '&size=' + size;
         const result = axios.get(server + 'question' + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {
@@ -442,18 +445,16 @@ export async function getQuestions(auth: string, page:number,size:number, idioms
 }
 
 
-
-
-
-export async function weather(p:google.maps.LatLng) {
-   try{
-    const result = axios.get('http://api.openweathermap.org/data/2.5/onecall?lat='+p.lat.toString()+'&lon='+p.lng.toString()+'&units=metric&exclude=hourly,minutely&appid=db6598650db1ba9ff1f688fcf7213911')
-       return result
+export async function weather(p: google.maps.LatLng) {
+    try {
+        const result = axios.get('https://api.openweathermap.org/data/2.5/onecall?lat=' + p.lat.toString() + '&lon=' + p.lng.toString() + '&units=metric&exclude=hourly,minutely&appid=db6598650db1ba9ff1f688fcf7213911')
+        return result
     } catch (err) {
-    throw err.response;
+        throw err.response;
+    }
 }
-}
-export async function sendAnswers(auth : string, answers : Answer[], idioms: string) {
+
+export async function sendAnswers(auth: string, answers: Answer[], idioms: string) {
     try {
         const result = axios.post(server + 'quizz/result/', answers, requestHeaders(auth, idioms))
         return result
@@ -462,7 +463,7 @@ export async function sendAnswers(auth : string, answers : Answer[], idioms: str
     }
 }
 
-export async function oldLogs(auth : string) {
+export async function oldLogs(auth: string) {
     try {
         const result = axios.get(server + "system/oldLogs", requestHeaders(auth, 'pt'))
         return result
@@ -471,4 +472,20 @@ export async function oldLogs(auth : string) {
     }
 }
 
+export async function sendReport(auth: string, report: ReportDetails) {
+    try {
+        const result = axios.post(server + 'report/', report, requestHeaders(auth, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
 
+export async function sendReportPics(auth: string, id: number, pics: FormData) {
+    try {
+        const result = axios.put(server + 'report/' + id, pics, requestHeaders(auth, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}

@@ -20,6 +20,7 @@
     "backoffice": "/backoffice",
     "paths" : "/paths",
     "expired": "/expired",
-    "game": "/game"
+    "game": "/game",
+    "report": "/report"
   }
 }

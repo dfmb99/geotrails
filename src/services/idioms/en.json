@@ -348,6 +348,29 @@
         "diffHard": "Difficult",
         "diffVeryHard":" Very Difficult",
         "submitQuestion":"Submit"
-
+    },
+    "report": {
+        "intro": "Welcome to the GeoTrails report's page",
+        "text": "Here you can report errors or abuse by other users. If you desire our team will contact you with a response to your report. If your report is a response to somebody in our team or just a correction of a previous one, please include the code of the previous report in the \"related\" section. Please only submit requests that are justified, spam could eventually prevent you from submiting in the future.",
+        "type": "Type",
+        "description": "Description",
+        "desc": "Describe your issue here. Provide details please...",
+        "files": "Example screenshots",
+        "feedback": "Would you like to receive updates via email on the status of your report?",
+        "choose": "Choose a type...",
+        "file": "Insert, if you think it would help, some screenshots of the problem.",
+        "yes": "Yes I would like to get status reports!",
+        "no": "No, don't spam my email thanks!",
+        "submit": "Submit",
+        "cancel": "Cancel",
+        "notFilled": "Please fill the form.",
+        "options": [
+            "Bug",
+            "Offensive language / username",
+            "Account related Issue",
+            "Quiz related Issue",
+            "Game related Issue",
+            "Require direct email contact"
+        ]
     }
 }

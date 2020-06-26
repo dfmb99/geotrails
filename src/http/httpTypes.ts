@@ -142,3 +142,13 @@ export interface Result{
     given ?:number
     expected:number
 }
+
+export interface ReportDetails {
+    id?: number
+    owner: string
+    type: string
+    description: string
+    status: number
+    screenshots: string[]
+    feedback: boolean
+}
