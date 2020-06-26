@@ -51,11 +51,13 @@ public class Notifications {
 		send(email, name, report(lang), html);
 	}
 	
+	private static String[] colors = new String[] {"color: green;", "color: yellow;", "color:orange;", "color: red"};	
 	public static void reportFeedbackEmail(String email, String name, String lang, Integer status, String desc, String answer) {
 		String html = getHTML(format("report-feedback-%s.html", lang))
 				.replaceAll(quote("$status"), status.toString())
 				.replaceAll(quote("$desc"), desc)
-				.replaceAll(quote("$answer"), answer);
+				.replaceAll(quote("$answer"), answer)
+				.replaceAll(quote("$style"), colors[status]);
 		send(email, name, feedback(lang), html);
 	}
 	

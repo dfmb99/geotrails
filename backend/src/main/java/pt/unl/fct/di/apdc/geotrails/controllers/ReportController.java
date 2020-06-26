@@ -44,13 +44,13 @@ public class ReportController extends AbstractController {
 	private ReportService service;
 	
 	@PostMapping
-	@ApiOperation(value = "Adiciona um report ao sistema.", response = Void.class)
+	@ApiOperation(value = "Adiciona um report ao sistema.", response = Long.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O report foi adicionado."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 406, message = "Faltou o auth header."),
 			@ApiResponse(code = 424, message = "As dependências não foram cumpridas.") })
-	public ResponseEntity<Void> addReport(@RequestBody ReportDTO report, HttpServletRequest request,
+	public ResponseEntity<Long> addReport(@RequestBody ReportDTO report, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(service.createReport(ReportDAO.newInstance(report)));

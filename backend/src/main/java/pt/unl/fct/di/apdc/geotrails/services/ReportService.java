@@ -51,13 +51,13 @@ public class ReportService {
 	private UserRepository users;
 
 	@Transactional
-	public Optional<Void> createReport(ReportDAO report) {
+	public Optional<Long> createReport(ReportDAO report) {
 		UserDAO user = getUser(report.getOwner());
 		repo.save(report);
 		Notifications.reportEmail(user.getEmail(), user.getUsername(), user.getLang(), report.getType(),
 				report.getDescription());
 		log.info(created(REPORT, report.getId()));
-		return empty();
+		return Optional.of(report.getId());
 	}
 	
 	@Transactional
