@@ -133,6 +133,7 @@ public class SystemService {
 			throw new NotAcceptable406Exception(noHeader(LANG));
 		byte[] data = CloudStorage.getPrivate("logs.json", CloudStorageFolder.SYSTEM);
 		List<LogDAO> oldLogs = g.fromJson(new String(data, StandardCharsets.UTF_8), new TypeToken<List<LogDAO>>() {}.getType());
+		log.info("logs retrieved");
 		return new AsyncResult<String>(Utils.logsPdf(oldLogs, lang));
 	}
 
