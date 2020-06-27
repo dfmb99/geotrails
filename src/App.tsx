@@ -14,13 +14,13 @@ import Profile from "./components/Profile/Profile";
 import ConfirmEmail from "./components/ConfirmEmail/ConfirmEmail";
 import GeneralServices from "./services/GeneralServices.json"
 import ChangePassword from "./components/ChangePassword/ChangePassword";
-import Backoffice from "./components/Backoffice/Backoffice";
 import Admin from "./components/Admin/Admin";
 import Paths from "./components/Paths/Paths";
 import Expired from "./components/Expired/Expired";
 import {getUser} from "./http/http";
 import Game from "./components/Game/Game";
-import Report from "./components/Report/Report";
+import Reports from "./components/Reports/Reports";
+import CreateReport from "./components/Reports/CreateReport/CreateReport";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -107,12 +107,12 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
                     <Route exact path={GeneralServices.paths.confirm + '/:id'} render={(props) => <ConfirmEmail {...props}/>}/>
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
-                    <Route exact path={GeneralServices.paths.backoffice} render={(props) => <Backoffice {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>
                     <Route exact path={GeneralServices.paths.paths} render={(props) => <Paths {...props}/>}/>
                     <Route exact path={GeneralServices.paths.game} render={(props) => <Game {...props}/>}/>
                     <Route exact path={GeneralServices.paths.expired + '/:type/:id'} render={(props) => <Expired {...props}/>}/>
-                    <Route exact path={GeneralServices.paths.report} render={(props) => <Report {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.report} render={(props) => <CreateReport {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.reports} render={(props) => <Reports {...props}/>}/>
                     <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>
             </main>

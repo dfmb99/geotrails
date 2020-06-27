@@ -80,7 +80,10 @@
         "backoffice" : "Gestão de Sistema",
         "paths" : "Os Meus Percursos",
         "admin": "Administração",
-        "game": "Quem Quer Ser Geólogo"
+        "game": "Quem Quer Ser Geólogo",
+        "reports": "Reports",
+        "newQuiz": "Criar Quiz",
+        "newQuestion": "Criar Questão"
     },
     "profile": {
         "username": "Nome de Utilizador",
@@ -370,6 +373,7 @@
         "submit": "Submeter",
         "cancel": "Cancelar",
         "notFilled": "Por favor preencha o formulário.",
+        "success": "Report submetido com sucesso!",
         "options": [
             "Bug",
             "Linguagem ofensiva",
@@ -378,5 +382,11 @@
             "Problema no jogo",
             "Requerer contacto via email direto"
         ]
+    },
+    "reports": {
+        "intro": "Aqui pode ver a lista dos reports feitos por outros usuários.",
+        "owner": "Utilizador",
+        "type": "Tipo",
+        "status": "Estado"
     }
 }

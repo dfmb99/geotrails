@@ -71,12 +71,10 @@ const AllLogs: FC<IProps> = (props) => {
     const downloadPdf = () => {
         oldLogs(props.token).then(
             response => {
-
                 let data = new Blob([response.data], {type: 'application/pdf'})
                 let url = window.URL.createObjectURL(data)
                 let a = document.createElement('a')
                 a.href = url
-                a.download = 'oldLogs'
                 a.click()
             },
             err => {

@@ -79,7 +79,10 @@
         "backoffice": "System Management",
         "paths": "My Trails",
         "admin": "Administration",
-        "game": "Who Wants to Be a Geologist"
+        "game": "Who Wants to Be a Geologist",
+        "reports": "Reports",
+        "newQuiz": "Create Quiz",
+        "newQuestion": "Create Question"
     },
     "profile": {
         "username": "Username",
@@ -364,6 +367,7 @@
         "submit": "Submit",
         "cancel": "Cancel",
         "notFilled": "Please fill the form.",
+        "success": "Report successfully submited!",
         "options": [
             "Bug",
             "Offensive language / username",
@@ -372,5 +376,11 @@
             "Game related Issue",
             "Require direct email contact"
         ]
+    },
+    "reports": {
+        "intro": "Here you can see the reports submited by users.",
+        "owner": "User",
+        "type": "Type",
+        "status": "Status"
     }
 }

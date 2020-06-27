@@ -1,26 +1,26 @@
 import React, {FC, useEffect, useState} from 'react';
 import {RouteComponentProps} from "react-router";
-import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
+import {feedbackToProps, StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import {Form} from 'react-bootstrap';
-import './Report.css'
+import './CreateReport.css'
 import {Button, Switch} from "@material-ui/core";
-import {ReportDetails} from "../../http/httpTypes";
-import {sendReport, sendReportPics} from "../../http/http";
+import {sendReport, sendReportPics} from "../../../http/http";
+import {Report} from "../../../http/httpTypes";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
 }
 
 
-const Report: FC<IProps> = (props) => {
+const CreateReport: FC<IProps> = (props) => {
 
     const [pics, setPics] = useState<FileList | null>(null);
-    const [report, setReport] = useState<ReportDetails>({
+    const [report, setReport] = useState<Report>({
         description: '',
         feedback: false,
         owner: '',
         screenshots: [],
-        status: 1,
+        status: 3,
         type: ''
     })
 
@@ -47,7 +47,19 @@ const Report: FC<IProps> = (props) => {
             sendReport(props.token, report).then(
                 response => {
                     if(pics !== null) {
-                        sendReportPics(props.token, )
+                        let photos = new FormData()
+                        for (let i = 0; i < pics.length; i++) {
+                            photos.append(`files`, pics[i]);
+                        }
+                        sendReportPics(props.token, response.data, photos).then(
+                            response => {
+                                props.setFeedback({message: props.idiom.report.success, type: "success", isOpen: true})
+                                props.history.push('/')
+                            }
+                        )
+                    } else {
+                        props.setFeedback({message: props.idiom.report.success, type: "success", isOpen: true})
+                        props.history.push('/')
                     }
                 }
             )
@@ -99,4 +111,4 @@ const Report: FC<IProps> = (props) => {
     );
 }
 
-export default connect(stateToProps, feedbackToProps)(Report);
+export default connect(stateToProps, feedbackToProps)(CreateReport)

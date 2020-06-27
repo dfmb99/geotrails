@@ -1,72 +1,49 @@
-.button-wrapper {
+.sidenav-wrapper {
     background-color: black;
     color: white;
     width: 20vw;
+    min-height: 100vh;
 }
 
 @media (max-width: 1180px)  {
-    .button-wrapper {
+    .sidenav-wrapper {
         width: 30vw;
     }
 }
 
 @media (max-width: 800px) {
-    .button-wrapper {
+    .sidenav-wrapper {
         width: 40vw;
     }
 }
 
 @media (max-width: 600px) {
-    .button-wrapper {
+    .sidenav-wrapper {
         width: 50vw;
     }
 }
 
-.button-wrapper .icon-button-wrapper {
+.sidenav-wrapper .sidenav-list-wrapper > *{
+    margin: 2vh 0;
+}
+
+.sidenav-wrapper .icon-button-wrapper {
     outline: none;
     user-select: none;
-    width: 5vw;
-
-}
-
-.menu-wrapper {
-    padding-top: 1vh;
-    height: 92vh;
-    width: 100%;
-    background-color: black;
-    overflow-y: hidden;
-    display: flex;
-    display: -webkit-flex;
-    display: -moz-flex;
-    display: -ms-flexbox;
-    -ms-flex-direction: row;
-    -webkit-flex-direction: row;
-    flex-direction: row;
-}
-
-.menu-wrapper .menu-navlink {
-    color: white;
-    text-decoration: none;
-    width: 100%;
-    display: flex;
-    display: -webkit-flex;
-    display: -moz-flex;
-    display: -ms-flexbox;
-    -ms-flex-direction: row;
-    -webkit-flex-direction: row;
-    flex-direction: row;
-}
-
-.menu-wrapper .menu-navlink .menu-link-icon {
-    color: rgb(255, 255, 255);
+    border: none;
     transform: scale(1.5);
-    padding-top: -1vh;
-    padding-left: 1vw;
-    width: 20%;
+    margin: 2vh 0 0 2vh;
 }
 
-.menu-wrapper .menu-navlink .menu-link-text {
-    width: 80%;
-    font-family: "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+.sidenav-wrapper .sidenav-list-wrapper .list-item-icon {
+    margin: 0 0 0 3vh;
+    color: white;
+    transform: scale(1.6);
 }
 
+.sidenav-wrapper .sidenav-list-wrapper .list-item-text {
+    color: white;
+    font-weight: bold;
+    font-size: larger;
+    margin-left: -1vw;
+}

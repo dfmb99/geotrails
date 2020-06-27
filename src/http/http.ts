@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz, Question, Answer, ReportDetails
+    Quiz, Question, Answer, Report
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -472,7 +472,7 @@ export async function oldLogs(auth: string) {
     }
 }
 
-export async function sendReport(auth: string, report: ReportDetails) {
+export async function sendReport(auth: string, report: Report) {
     try {
         const result = axios.post(server + 'report/', report, requestHeaders(auth, 'pt'))
         return result
@@ -483,7 +483,16 @@ export async function sendReport(auth: string, report: ReportDetails) {
 
 export async function sendReportPics(auth: string, id: number, pics: FormData) {
     try {
-        const result = axios.put(server + 'report/' + id, pics, requestHeaders(auth, 'pt'))
+        const result = axios.put(server + 'report/pic/' + id, pics, requestHeaders(auth, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function getReports(auth: string, page: number, size: number, idiom: string) {
+    try {
+        const result = axios.get(server + 'all?page=' + page + '&size=' + size, requestHeaders(auth, idiom))
         return result
     } catch (err) {
         throw err.response;

@@ -18,7 +18,6 @@ import {Form, Col} from "react-bootstrap";
 import {Answer, Path, Question, Quiz, Result} from "../../http/httpTypes";
 import {createQuiz, getQuestion, getQuestions, getQuestionsById, getQuiz, postQuestion} from "../../http/http";
 import {MdAddCircleOutline, TiDelete} from "react-icons/all";
-import {setFeedback} from "../../store/feedback/actions";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 

@@ -143,7 +143,7 @@ export interface Result{
     expected:number
 }
 
-export interface ReportDetails {
+export interface Report {
     id?: number
     owner: string
     type: string

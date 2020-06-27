@@ -167,6 +167,9 @@ export interface Idiom {
         paths : string
         admin: string
         game:string
+        reports: string
+        newQuiz: string
+        newQuestion: string
     },
     profile: {
         username: string
@@ -350,9 +353,16 @@ export interface Idiom {
         submit: string
         cancel: string
         notFilled: string
+        success: string
         desc: string
         feedback: string
         choose: string
         options: string[]
+    }
+    reports: {
+        intro: string
+        owner: string
+        type: string
+        status: string
     }
 }
