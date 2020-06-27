@@ -381,6 +381,7 @@
         "intro": "Here you can see the reports submited by users.",
         "owner": "User",
         "type": "Type",
-        "status": "Status"
+        "status": "Status",
+        "rowsPerPage": "Reports per page"
     }
 }

@@ -364,5 +364,6 @@ export interface Idiom {
         owner: string
         type: string
         status: string
+        rowsPerPage: string
     }
 }

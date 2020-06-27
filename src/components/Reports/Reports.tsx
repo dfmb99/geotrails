@@ -3,12 +3,11 @@ import './Reports.css'
 import {RouteComponentProps} from "react-router";
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {connect} from "react-redux";
-import {Paper, Table, TableBody, TableCell, TableHead, TableRow} from "@material-ui/core";
+import {Paper, Table, TableBody, TableCell, TableFooter, TableHead, TablePagination, TableRow} from "@material-ui/core";
 import {Report} from "../../http/httpTypes";
 import {getReports} from "../../http/http";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
-
 }
 
 const Reports : FC<IProps> = (props) => {
@@ -28,6 +27,14 @@ const Reports : FC<IProps> = (props) => {
             )
     }, [page, props.token, nElements])
 
+    const changePageSize = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setNElements(parseInt(event.target.value, 10))
+    }
+
+    const changePage = (event: React.MouseEvent<HTMLButtonElement> | null, page: number) => {
+        setPage(page)
+    }
+
     return (
         <div className='reports-wrapper'>
             <p className='reports-intro-wrapper'>{props.idiom.reports.intro}</p>
@@ -35,14 +42,30 @@ const Reports : FC<IProps> = (props) => {
                 <Table stickyHeader>
                     <TableHead>
                         <TableRow className='reports-head-wrapper'>
+                            <TableCell>ID</TableCell>
                             <TableCell>{props.idiom.reports.owner}</TableCell>
                             <TableCell>{props.idiom.reports.status}</TableCell>
                             <TableCell>{props.idiom.reports.type}</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
-
+                        {rows.map((r) => (
+                            <TableRow className='reports-body-wrapper'>
+                                <TableCell>{r.id}</TableCell>
+                                <TableCell>{r.owner}</TableCell>
+                                <TableCell>{r.status}</TableCell>
+                                <TableCell>{r.type}</TableCell>
+                            </TableRow>
+                        ))}
                     </TableBody>
+                    <TableFooter>
+                        <TableRow>
+                            <TablePagination onChangePage={changePage} count={total}
+                                             rowsPerPageOptions={[10, 20, 25]} rowsPerPage={nElements} page={page}
+                                             labelRowsPerPage={props.idiom.reports.rowsPerPage}
+                                             onChangeRowsPerPage={changePageSize} className='table-head-cells-wrapper'/>
+                        </TableRow>
+                    </TableFooter>
                 </Table>
             </Paper>
         </div>

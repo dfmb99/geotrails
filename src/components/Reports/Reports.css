@@ -1,6 +1,7 @@
 .reports-wrapper {
     width: 80%;
     margin: 0 auto;
+    min-height: 73vh;
 }
 
 .reports-wrapper .reports-intro-wrapper {
@@ -15,4 +16,9 @@
     background-color: #3e8e41;
     color: white;
     font-size: large;
+}
+
+.reports-wrapper .reports-body-wrapper > * {
+    background-color: white;
+    font-weight: bold;
 }

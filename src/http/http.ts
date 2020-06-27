@@ -492,7 +492,7 @@ export async function sendReportPics(auth: string, id: number, pics: FormData) {
 
 export async function getReports(auth: string, page: number, size: number, idiom: string) {
     try {
-        const result = axios.get(server + 'all?page=' + page + '&size=' + size, requestHeaders(auth, idiom))
+        const result = axios.get(server + 'report/all?page=' + page + '&size=' + size, requestHeaders(auth, idiom))
         return result
     } catch (err) {
         throw err.response;

@@ -387,6 +387,7 @@
         "intro": "Aqui pode ver a lista dos reports feitos por outros usuários.",
         "owner": "Utilizador",
         "type": "Tipo",
-        "status": "Estado"
+        "status": "Estado",
+        "rowsPerPage": "Reports por página"
     }
 }
