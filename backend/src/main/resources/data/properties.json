@@ -1,6 +1,6 @@
 {
     "properties": {
-        "update": "false",
+        "update":"false",
         "expiration": "54000000"
     },
     "pt": {
