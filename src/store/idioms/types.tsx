@@ -173,6 +173,7 @@ export interface Idiom {
     },
     profile: {
         username: string
+        report: string
         email: string
         name: string
         password: string
@@ -343,9 +344,15 @@ export interface Idiom {
     }
     report: {
         intro: string
+        getIntro: string
+        id: string
         text: string
         type: string
+        newStatus: string
+        successEdit: string
         file: string
+        screenshots: string
+        answer: string
         files: string
         description: string
         yes: string
@@ -360,6 +367,7 @@ export interface Idiom {
         options: string[]
     }
     reports: {
+        getMineIntro: string
         intro: string
         owner: string
         type: string

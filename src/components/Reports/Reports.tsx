@@ -19,12 +19,20 @@ const Reports : FC<IProps> = (props) => {
 
     useEffect(() => {
         if(props.token !== '')
+            if(props.role > 2)
             getReports(props.token, page, nElements, props.idiom.idiom).then(
                 response => {
                     setRows(response.data.content)
                     setTotal(response.data.total)
                 }
             )
+            else
+                getReports(props.token, page, nElements, props.idiom.idiom, 'owner', props.user).then(
+                    response => {
+                        setRows(response.data.content)
+                        setTotal(response.data.total)
+                    }
+                )
     }, [page, props.token, nElements])
 
     const changePageSize = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -35,9 +43,17 @@ const Reports : FC<IProps> = (props) => {
         setPage(page)
     }
 
+    const goto = (id: number | undefined) => {
+        props.history.push('/report/' + id)
+    }
+
     return (
         <div className='reports-wrapper'>
-            <p className='reports-intro-wrapper'>{props.idiom.reports.intro}</p>
+            {props.role > 2 ?
+                <p className='reports-intro-wrapper'>{props.idiom.reports.intro}</p>
+            :
+                <p className='reports-intro-wrapper'>{props.idiom.reports.getMineIntro}</p>
+            }
             <Paper>
                 <Table stickyHeader>
                     <TableHead>
@@ -51,7 +67,7 @@ const Reports : FC<IProps> = (props) => {
                     <TableBody>
                         {rows.map((r) => (
                             <TableRow className='reports-body-wrapper'>
-                                <TableCell>{r.id}</TableCell>
+                                <TableCell style={{cursor: 'pointer'}} onClick={() => goto(r.id)}>{r.id}</TableCell>
                                 <TableCell>{r.owner}</TableCell>
                                 <TableCell>{r.status}</TableCell>
                                 <TableCell>{r.type}</TableCell>

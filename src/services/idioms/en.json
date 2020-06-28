@@ -86,6 +86,7 @@
     },
     "profile": {
         "username": "Username",
+        "report": "Report error",
         "email": "Email",
         "name": "Name",
         "password": "Password",
@@ -354,8 +355,13 @@
     },
     "report": {
         "intro": "Welcome to the GeoTrails report's page",
+        "id": "Report's Id: ",
+        "getIntro": "In this page you can check the details of the reports as well as respond / solve the issue in the report. With that, if requested you can send feedback to the user.",
         "text": "Here you can report errors or abuse by other users. If you desire our team will contact you with a response to your report. If your report is a response to somebody in our team or just a correction of a previous one, please include the code of the previous report in the \"related\" section. Please only submit requests that are justified, spam could eventually prevent you from submiting in the future.",
         "type": "Type",
+        "screenshots": "Error's screenshots",
+        "answer": "Answer",
+        "newStatus": "New Status",
         "description": "Description",
         "desc": "Describe your issue here. Provide details please...",
         "files": "Example screenshots",
@@ -368,6 +374,7 @@
         "cancel": "Cancel",
         "notFilled": "Please fill the form.",
         "success": "Report successfully submited!",
+        "successEdit": "Report successfully edited!",
         "options": [
             "Bug",
             "Offensive language / username",
@@ -379,6 +386,7 @@
     },
     "reports": {
         "intro": "Here you can see the reports submited by users.",
+        "getMineIntro": "Here you can see a list of your reports",
         "owner": "User",
         "type": "Type",
         "status": "Status",

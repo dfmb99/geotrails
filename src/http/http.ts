@@ -490,9 +490,31 @@ export async function sendReportPics(auth: string, id: number, pics: FormData) {
     }
 }
 
-export async function getReports(auth: string, page: number, size: number, idiom: string) {
+export async function getReports(auth: string, page: number, size: number, idiom: string, by?: string, value?: string) {
     try {
-        const result = axios.get(server + 'report/all?page=' + page + '&size=' + size, requestHeaders(auth, idiom))
+        let arg = 'report/all?'
+        if(by !== undefined && value !== undefined)
+            arg += 'by=' + by + '&value=' + value + '&'
+        arg += 'page=' + page + '&size=' + size
+        const result = axios.get(server + arg, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function getReport(auth: string, id: number, idiom: string) {
+    try {
+        const result = axios.get(server + 'report/' + id, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function updateReport(auth: string, report: Report, idiom: string) {
+    try {
+        const result = axios.put(server + 'report/', report, requestHeaders(auth, idiom))
         return result
     } catch (err) {
         throw err.response;

@@ -39,8 +39,14 @@
     font-size: small;
     margin-left: 2vh;
     color: gray;
-    display: block;
     width: 100%;
+}
+
+.comments-wrapper .comment-wrapper .header-flex-wrapper .report-button-wrapper {
+    font-size: 2vh;
+    margin-left: 0.5vh;
+    cursor: pointer;
+    color: red;
 }
 
 .comments-wrapper .comment-wrapper .comment-text-wrapper {

@@ -87,6 +87,7 @@
     },
     "profile": {
         "username": "Nome de Utilizador",
+        "report": "Reportar erro",
         "email": "Email",
         "name": "Nome",
         "password": "Palavra-Passe",
@@ -360,6 +361,11 @@
     },
     "report": {
         "intro": "Benvindo à página de reports do GeoTrails",
+        "id": "Id do Report: ",
+        "screenshots": "Screenshots do erro",
+        "answer": "Resposta",
+        "newStatus": "Novo Estado",
+        "getIntro": "Nesta página pode ver os detalhes de um report bem como responder / resolver o report. Se requerido pode mandar um email de resposta por aqui.",
         "type": "Tipo",
         "text": "Aqui pode reportar erros ou abusos de outros utilizadores. Se desejar pode ser contactado com atualizações no estado do report. Se este report for uma resposta ou uma errata dum report anterior por favor inclua o código do anterior na secção \"relacionado\". Por favor submita reports com consciência, spam pode fazer com que o sistema o bloqueie de submeter reports futuramente.",
         "desc": "Descreva o assunto em questão. Inclua detalhes por favor...",
@@ -374,6 +380,7 @@
         "cancel": "Cancelar",
         "notFilled": "Por favor preencha o formulário.",
         "success": "Report submetido com sucesso!",
+        "successEdit": "Report editado com sucesso!",
         "options": [
             "Bug",
             "Linguagem ofensiva",
@@ -387,6 +394,7 @@
         "intro": "Aqui pode ver a lista dos reports feitos por outros usuários.",
         "owner": "Utilizador",
         "type": "Tipo",
+        "getMineIntro": "Aqui pode ser uma lista dos seus reports",
         "status": "Estado",
         "rowsPerPage": "Reports por página"
     }

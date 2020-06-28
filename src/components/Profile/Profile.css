@@ -80,12 +80,11 @@
 
 }
 
-.displays-flex-wrapper  .update-button{
-
+.displays-flex-wrapper .update-buttons-wrapper {
+    text-align: right;
 }
 
-
-.displays-flex-wrapper  .update-button > * {
+.displays-flex-wrapper .update-buttons-wrapper .update-button {
     text-align: center;
     color: black;
     background-color: #ddd;
@@ -93,16 +92,13 @@
     transition: 0.3s;
     opacity: 1;
     font-size: 2vh;
-
+    margin: 0 2vw;
 }
-.displays-flex-wrapper .update-button:hover > *{
+.displays-flex-wrapper .update-buttons-wrapper .update-button:hover{
     background-color: #3e8e41;
     color: white;
     opacity: 1;
     font-size: 2vh;
-}
-.displays-flex-wrapper .update-button {
-    text-align: right;
 }
 
 @media(max-width: 1100px){

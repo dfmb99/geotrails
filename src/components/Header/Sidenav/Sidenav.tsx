@@ -2,14 +2,12 @@ import React, {FC, useEffect, useState} from 'react';
 import {StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import {CSSProperties} from '@material-ui/styles';
-import {Collapse, Drawer, IconButton, List, ListItem, ListItemIcon, ListItemText} from '@material-ui/core';
+import {Collapse, Drawer, IconButton, List, ListItem, ListItemIcon} from '@material-ui/core';
 import './Sidenav.css'
 import {MdMenu, MdAccountCircle, MdExplore, MdSecurity, MdKeyboardArrowRight} from "react-icons/md";
 import {FaHome, FaTools, FaGamepad} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
 import GeneralServices from './../../../services/GeneralServices.json'
-import {RiAdminLine} from "react-icons/all";
-import {ExpandLess, ExpandMore, StarBorder} from "@material-ui/icons";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -73,7 +71,7 @@ const Sidenav: FC<IProps> = (props) => {
                             </ListItem>
                             <Collapse in={openCollapse} timeout="auto" unmountOnExit>
                                 <List component="div" disablePadding>
-                                    <ListItem button style={{paddingLeft: '2vw'}}>
+                                    <ListItem button style={{paddingLeft: '2vw'}} onClick={() => goto(GeneralServices.paths.reports)}>
                                         <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
                                         <span className='list-item-text'>{props.idiom.sidenav.reports}</span>
                                     </ListItem>

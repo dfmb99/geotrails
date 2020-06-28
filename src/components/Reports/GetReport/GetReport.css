@@ -1,0 +1,58 @@
+.get-report-wrapper {
+    width: 85%;
+    margin: 2vh auto;
+}
+
+.get-report-wrapper .intro-text-wrapper {
+    color: #3e8e41;
+    font-size: large;
+    margin: 2vh 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+.get-report-wrapper .submitted-report-wrapper {
+    border: 2px solid #3e8e41;
+    border-radius: 25px;
+    background-color: lightgray;
+}
+
+.get-report-wrapper .submitted-report-wrapper > * {
+    margin: 2vh;
+    font-size: large;
+}
+
+.get-report-wrapper .submitted-report-wrapper .id-bold-wrapper {
+    font-weight: bold;
+}
+
+.get-report-wrapper .photo-button-wrapper {
+    margin: 3vh 0;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+}
+
+.get-report-wrapper .photo-button-wrapper .img-resize-wrapper {
+    max-height: 50vh;
+    max-width: 50vh;
+    width: 22%;
+    margin: 0 2vh;
+}
+
+.get-report-wrapper .last-button-wrapper {
+    width: 15%;
+    background-color: #3e8e41;
+    color: white;
+    font-weight: bold;
+    position: relative;
+    float: right;
+}
