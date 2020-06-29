@@ -15,6 +15,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
 @Slf4j
@@ -38,8 +39,9 @@ public class CronService {
 			evenOlder = g.fromJson(new String(data), token);
 		log.info(String.format("Added %d to the %d logs file.", oldies.size(), evenOlder.size()));
 		evenOlder.addAll(oldies); 
-		byte[] bytes = g.toJson(evenOlder, token).getBytes("UTF8");
-		CloudStorage.uploadPrivate("logs.json", CloudStorageFolder.SYSTEM, null, bytes);
+		CloudStorage.uploadPrivate("logs.json", CloudStorageFolder.SYSTEM, null, g.toJson(evenOlder, token).getBytes("UTF8"));
+		Utils.logsPdf(evenOlder, "pt");
+		Utils.logsPdf(evenOlder, "en");
 		logs.deleteAll(oldies);
 		return empty();
 	}

@@ -28,7 +28,6 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.UUID;
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -429,7 +428,7 @@ public class Utils {
 		}
 	}
 
-	public static String logsPdf(List<LogDAO> logs, String lang) {
+	public static void logsPdf(List<LogDAO> logs, String lang) {
 		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			PDF pdf = PDF.newInstanceHorizontal();
 			addFrontPage(pdf, lang);
@@ -453,7 +452,7 @@ public class Utils {
 			pdf.drawTable(table);
 			pdf.drawPagination();
 			pdf.create(stream);
-			return CloudStorage.uploadPublic(UUID.randomUUID().toString(), CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
+			CloudStorage.uploadPublic(String.format("Logs%s.pdf", lang), CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception(PDF_ERR);
 		}

@@ -11,9 +11,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Future;
-
 import javax.servlet.http.HttpServletRequest;
-
 import org.eclipse.collections.impl.map.mutable.UnifiedMap;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -29,7 +27,6 @@ import com.google.appengine.api.datastore.Query.FilterOperator;
 import com.google.appengine.repackaged.com.google.api.client.util.Lists;
 import com.google.cloud.monitoring.v3.MetricServiceClient;
 import com.google.cloud.monitoring.v3.MetricServiceClient.ListTimeSeriesPagedResponse;
-import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.google.monitoring.v3.Aggregation;
 import com.google.monitoring.v3.ListTimeSeriesRequest;
@@ -126,15 +123,11 @@ public class SystemService {
 	}
 	
 	@Async
-	@SuppressWarnings("serial")
 	public Future<String> oldLogs(HttpServletRequest request) {
 		String lang = request.getHeader(LANG);
 		if (lang == null)
 			throw new NotAcceptable406Exception(noHeader(LANG));
-		byte[] data = CloudStorage.getPrivate("logs.json", CloudStorageFolder.SYSTEM);
-		List<LogDAO> oldLogs = g.fromJson(new String(data, StandardCharsets.UTF_8), new TypeToken<List<LogDAO>>() {}.getType());
-		log.info("logs retrieved");
-		return new AsyncResult<String>(Utils.logsPdf(oldLogs, lang));
+		return new AsyncResult<String>(String.format("https://storage.cloud.google.com/geotrails.appspot.com/system/staging/Logs%s.pdf", lang.toLowerCase()));
 	}
 
 	@SuppressWarnings("unchecked")
