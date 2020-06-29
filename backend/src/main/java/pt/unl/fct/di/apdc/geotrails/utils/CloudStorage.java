@@ -1,6 +1,5 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.encode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.FILE;
@@ -25,7 +24,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 @Slf4j
 public class CloudStorage {
 
-	private static Storage storage = BeanUtils.getBean(Storage.class);
+	public static Storage storage = BeanUtils.getBean(Storage.class);
 
 	private static final String GCS = "https://storage.googleapis.com/";
 	private static final String BUCKET = "geotrails.appspot.com";
@@ -65,21 +64,18 @@ public class CloudStorage {
 	}
 
 	public static String uploadPublic(String name, CloudStorageFolder folder, String subfolder, MultipartFile file) {
-		String base64 = encode(name);
-		return doUpload(base64, folder, subfolder, bytes(file), PredefinedAcl.PUBLIC_READ);
+		return doUpload(name, folder, subfolder, bytes(file), PredefinedAcl.PUBLIC_READ);
 	}
 
 	public static String uploadPublic(String name, CloudStorageFolder folder, String subfolder, byte[] file) {
-		String base64 = encode(name);
-		return doUpload(base64, folder, subfolder, file, PredefinedAcl.PUBLIC_READ);
+		return doUpload(name, folder, subfolder, file, PredefinedAcl.PUBLIC_READ);
 	}
 	
 	public static String getPublic(String name, CloudStorageFolder folder, String subfolder) {
-		String base64 = encode(name);
-		Blob blob = storage.get(id(withSubfolder(folder, subfolder) + base64));
+		Blob blob = storage.get(id(withSubfolder(folder, subfolder) + name));
 		if (blob != null) {
 			log.info(got(FILE, name));
-			return parse(withSubfolder(folder, subfolder) + base64);
+			return parse(withSubfolder(folder, subfolder) + name);
 		}
 		log.info(notFound(FILE, name));
 		return null;
@@ -96,8 +92,7 @@ public class CloudStorage {
 	}
 
 	public static void delete(String name, CloudStorageFolder folder, String subfolder) {
-		String base64 = encode(name);
-		if (!storage.delete(id(withSubfolder(folder, subfolder) + base64))) {
+		if (!storage.delete(id(withSubfolder(folder, subfolder) + name))) {
 			throw new NotFound404Exception(notFound(FILE, name));
 		}
 		log.info(deleted(FILE, name));
