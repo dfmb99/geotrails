@@ -175,7 +175,6 @@ const GetReport: FC<IProps> = (props) => {
                                 onChange={swap} valueLabelDisplay="auto" step={1} marks min={1} max={4}/>
                     </ThemeProvider>
                     <Button onClick={submit} className='last-button-wrapper'>{props.idiom.report.submit}</Button>
-                    : null}
                 </>
                 : null}
         </div>
