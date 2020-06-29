@@ -71,12 +71,9 @@ const AllLogs: FC<IProps> = (props) => {
     const downloadPdf = () => {
         oldLogs(props.token).then(
             response => {
-                console.log(response.data)
-                const link = document.createElement('a');
-                link.href = response.data;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
+                let a = document.createElement('a')
+                a.href = response.data
+                a.click()
             },
             err => {
                 console.log(err)
@@ -90,7 +87,7 @@ const AllLogs: FC<IProps> = (props) => {
             <IconButton>
                 <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
             </IconButton>
-            <Button onClick={downloadPdf}>ugfsmnadsf</Button>
+            <Button className='old-button-wrapper' onClick={downloadPdf}>{props.idiom.allLogs.olderLogs}</Button>
             <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
                 <DialogTitle>{props.idiom.allLogs.searchUser}</ DialogTitle>
                 <DialogContent>

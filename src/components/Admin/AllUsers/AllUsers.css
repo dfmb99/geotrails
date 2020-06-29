@@ -6,6 +6,15 @@
     color: black;
 }
 
+.search-wrapper .old-button-wrapper {
+    color: black;
+    background-color: #3e8e41;
+    outline: none;
+}
+
+.search-wrapper .old-button-wrapper:hover {
+    background-color: #58c85b;
+}
 
 .wrapper-all-users {
     width:100%;

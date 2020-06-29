@@ -88,6 +88,7 @@
     "profile": {
         "username": "Nome de Utilizador",
         "report": "Reportar erro",
+        "reports": "Os meus Reports",
         "email": "Email",
         "name": "Nome",
         "password": "Palavra-Passe",
@@ -194,7 +195,8 @@
         "searchUser": "Procurar um Utilizador",
         "nameSearch": "Pesquisa por nome",
         "search": "Procurar",
-        "type": "Tipo"
+        "type": "Tipo",
+        "olderLogs": "Baixar logs mais antigos"
     },
     "changepwd": {
         "confirm": "Confirmar",

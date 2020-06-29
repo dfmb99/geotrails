@@ -174,6 +174,7 @@ export interface Idiom {
     profile: {
         username: string
         report: string
+        reports: string
         email: string
         name: string
         password: string
@@ -226,6 +227,7 @@ export interface Idiom {
         nameSearch:  string
         search: string
         type: string
+        olderLogs: string
     },
     allUsers: {
         username:  string
