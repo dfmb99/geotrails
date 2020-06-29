@@ -8,6 +8,7 @@ import './GetReport.css'
 import {Button, Chip, createMuiTheme, Slider, Theme} from "@material-ui/core";
 import {ThemeProvider} from '@material-ui/styles';
 import {Form} from "react-bootstrap";
+import Lightbox from "react-image-lightbox";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
 }
@@ -80,6 +81,8 @@ const themes: Theme[] = [createMuiTheme({
 const GetReport: FC<IProps> = (props) => {
 
     const id = props.match.params.id
+    const [index, setIndex] = useState<number>(0)
+    const [open, setOpen] = useState<boolean>(false)
     const [report, setReport] = useState<Report>({
         status: 0,
         owner: '',
@@ -138,6 +141,11 @@ const GetReport: FC<IProps> = (props) => {
         )
     }
 
+    const openLightbox = (index: number) => {
+        setIndex(index)
+        setOpen(true)
+    }
+
     return (
         <div className='get-report-wrapper'>
             <p className='intro-text-wrapper'>{props.idiom.report.getIntro}</p>
@@ -148,14 +156,13 @@ const GetReport: FC<IProps> = (props) => {
                         {report.id}
                     </p>
                     : null}
-                    {report.related !== undefined ?
-                        <>
-                            <span className='id-bold-wrapper'>{props.idiom.report.related + ':'}</span>
-                            {report.related.map((r, index) => (
-                                <Chip style={ChipStyle} label={r} onClick={() => props.history.push('/report/' + r)}/>
-                            ))}
-                        </>
-                    : null }
+                {report.related !== undefined &&
+                <>
+                    <span className='id-bold-wrapper'>{props.idiom.report.related + ':'}</span>
+                    {report.related.map((r, index) => (
+                        <Chip style={ChipStyle} label={r} onClick={() => props.history.push('/report/' + r)}/>
+                    ))}
+                </>}
                 <p>
                     <span className='id-bold-wrapper'>{props.idiom.report.type + ': '}</span>
                     {report.type}
@@ -169,31 +176,37 @@ const GetReport: FC<IProps> = (props) => {
                 <>
                     <p className='intro-text-wrapper'>{props.idiom.report.screenshots}</p>
                     <div className='photo-button-wrapper'>
-                        {report.screenshots.map((s) => (
-                            <img className='img-resize-wrapper' src={s}/>
+                        {report.screenshots.map((s, index) => (
+                            <img style={{cursor: 'pointer'}}
+                                 onClick={() => openLightbox(index)} className='img-resize-wrapper' src={s}/>
                         ))}
                     </div>
                 </>
                 : null}
-            {props.role > 2 ?
+            {props.role > 2 &&
+            <>
+                {report.feedback &&
                 <>
-                    {report.feedback ?
-                        <>
-                            <Form.Group controlId="answerId">
-                                <Form.Label>{props.idiom.report.answer}</Form.Label>
-                                <Form.Control as="textarea" rows={10} placeholder={props.idiom.report.desc}
-                                              onChange={changeReport}/>
-                            </Form.Group>
-                        </>
-                        : null}
-                    <p className='intro-text-wrapper'>{props.idiom.report.newStatus}</p>
-                    <ThemeProvider theme={themes[report.status - 1]}>
-                        <Slider defaultValue={report.status} getAriaValueText={valuetext}
-                                onChange={swap} valueLabelDisplay="auto" step={1} marks min={1} max={4}/>
-                    </ThemeProvider>
-                    <Button onClick={submit} className='last-button-wrapper'>{props.idiom.report.submit}</Button>
-                </>
-                : null}
+                    <Form.Group controlId="answerId">
+                        <Form.Label>{props.idiom.report.answer}</Form.Label>
+                        <Form.Control as="textarea" rows={10} placeholder={props.idiom.report.desc}
+                                      onChange={changeReport}/>
+                    </Form.Group>
+                </>}
+                <p className='intro-text-wrapper'>{props.idiom.report.newStatus}</p>
+                <ThemeProvider theme={themes[report.status - 1]}>
+                    <Slider defaultValue={report.status} getAriaValueText={valuetext}
+                            onChange={swap} valueLabelDisplay="auto" step={1} marks min={1} max={4}/>
+                </ThemeProvider>
+                <Button onClick={submit} className='last-button-wrapper'>{props.idiom.report.submit}</Button>
+            </>}
+            {open &&
+            <Lightbox mainSrc={report.screenshots[index]} onCloseRequest={() => setOpen(false)}
+                      nextSrc={report.screenshots[(index + 1) % report.screenshots.length]}
+                      prevSrc={report.screenshots[(index + report.screenshots.length - 1) % report.screenshots.length]}
+                      onMovePrevRequest={() => setIndex((index + report.screenshots.length - 1) % report.screenshots.length)}
+                      onMoveNextRequest={() => setIndex((index + 1) % report.screenshots.length)}/>
+            }
         </div>
     )
 }
