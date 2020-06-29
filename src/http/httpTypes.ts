@@ -151,4 +151,5 @@ export interface Report {
     status: number
     screenshots: string[]
     feedback: boolean
+    related: number[]
 }

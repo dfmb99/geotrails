@@ -1,6 +1,7 @@
 .get-report-wrapper {
     width: 85%;
     margin: 2vh auto;
+    min-height: 71vh;
 }
 
 .get-report-wrapper .intro-text-wrapper {

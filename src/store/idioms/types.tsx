@@ -347,6 +347,7 @@ export interface Idiom {
     report: {
         intro: string
         getIntro: string
+        related: string
         id: string
         text: string
         type: string

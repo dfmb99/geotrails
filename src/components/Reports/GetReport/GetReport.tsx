@@ -1,4 +1,4 @@
-import React, {ChangeEvent, FC, useEffect, useState} from 'react';
+import React, {ChangeEvent, CSSProperties, FC, useEffect, useState} from 'react';
 import {RouteComponentProps} from "react-router";
 import {feedbackToProps, StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
@@ -10,6 +10,14 @@ import {ThemeProvider} from '@material-ui/styles';
 import {Form} from "react-bootstrap";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
+}
+
+const ChipStyle: CSSProperties = {
+    margin: '1.2vh 0.5vh',
+    backgroundColor: 'white',
+    border: 'solid',
+    borderWidth: '1px',
+    color: '#3e8e41'
 }
 
 const themes: Theme[] = [createMuiTheme({
@@ -78,7 +86,8 @@ const GetReport: FC<IProps> = (props) => {
         description: '',
         feedback: false,
         screenshots: [],
-        type: ''
+        type: '',
+        related: []
     })
 
     useEffect(() => {
@@ -89,7 +98,7 @@ const GetReport: FC<IProps> = (props) => {
                     setReport(response.data)
                 }
             )
-    }, [props.token])
+    }, [props.token, id])
 
     const click = (index: number) => {
         const link = document.createElement('a');
@@ -139,6 +148,14 @@ const GetReport: FC<IProps> = (props) => {
                         {report.id}
                     </p>
                     : null}
+                    {report.related !== undefined ?
+                        <>
+                            <span className='id-bold-wrapper'>{props.idiom.report.related + ':'}</span>
+                            {report.related.map((r, index) => (
+                                <Chip style={ChipStyle} label={r} onClick={() => props.history.push('/report/' + r)}/>
+                            ))}
+                        </>
+                    : null }
                 <p>
                     <span className='id-bold-wrapper'>{props.idiom.report.type + ': '}</span>
                     {report.type}

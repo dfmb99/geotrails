@@ -6,6 +6,7 @@ import {connect} from "react-redux";
 import {Paper, Table, TableBody, TableCell, TableFooter, TableHead, TablePagination, TableRow} from "@material-ui/core";
 import {Report} from "../../http/httpTypes";
 import {getReports} from "../../http/http";
+import {AiOutlineEye} from "react-icons/all";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
 }
@@ -58,6 +59,7 @@ const Reports : FC<IProps> = (props) => {
                 <Table stickyHeader>
                     <TableHead>
                         <TableRow className='reports-head-wrapper'>
+                            <TableCell style={{width: '5%'}}/>
                             <TableCell>ID</TableCell>
                             <TableCell>{props.idiom.reports.owner}</TableCell>
                             <TableCell>{props.idiom.reports.status}</TableCell>
@@ -67,7 +69,8 @@ const Reports : FC<IProps> = (props) => {
                     <TableBody>
                         {rows.map((r) => (
                             <TableRow className='reports-body-wrapper'>
-                                <TableCell style={{cursor: 'pointer'}} onClick={() => goto(r.id)}>{r.id}</TableCell>
+                                <TableCell className='table-cell-button' onClick={() => goto(r.id)}><AiOutlineEye/></TableCell>
+                                <TableCell>{r.id}</TableCell>
                                 <TableCell>{r.owner}</TableCell>
                                 <TableCell>{r.status}</TableCell>
                                 <TableCell>{r.type}</TableCell>

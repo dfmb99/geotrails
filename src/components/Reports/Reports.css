@@ -22,3 +22,12 @@
     background-color: white;
     font-weight: bold;
 }
+
+.reports-wrapper .reports-body-wrapper .table-cell-button {
+    cursor: pointer;
+    text-align: center;
+}
+
+.reports-wrapper .reports-body-wrapper .table-cell-button > * {
+    font-size: 220%;
+}

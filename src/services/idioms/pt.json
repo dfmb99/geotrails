@@ -363,6 +363,7 @@
     },
     "report": {
         "intro": "Benvindo à página de reports do GeoTrails",
+        "related": "Reports relacionados",
         "id": "Id do Report: ",
         "screenshots": "Screenshots do erro",
         "answer": "Resposta",
