@@ -41,6 +41,9 @@ public class ReportDAO implements DAO {
 	@Unindexed
 	private List<String> screenshots;
 
+	@Unindexed
+	private List<Long> related;
+	
 	protected ReportDAO(ReportDTO dto) {
 		this.owner = dto.getOwner();
 		this.type = dto.getType();
@@ -48,6 +51,7 @@ public class ReportDAO implements DAO {
 		this.feedback = dto.getFeedback();
 		this.status = dto.getStatus();
 		this.screenshots = dto.getScreenshots();
+		this.related = dto.getRelated();
 	}
 	
 	public static ReportDAO newInstance(ReportDTO dto) {

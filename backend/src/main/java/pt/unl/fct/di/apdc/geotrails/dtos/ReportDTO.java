@@ -16,6 +16,7 @@ public class ReportDTO {
 	private Boolean feedback;
 	private Integer status;
 	private List<String> screenshots;
+	private List<Long> related;
 	
 	protected ReportDTO(ReportDAO dao) {
 		this.id = dao.getId();
@@ -25,6 +26,7 @@ public class ReportDTO {
 		this.feedback = dao.getFeedback();
 		this.status = dao.getStatus();
 		this.screenshots = dao.getScreenshots();
+		this.related = dao.getRelated();
 	}
 	
 	public static ReportDTO newInstance(ReportDAO dao) {
