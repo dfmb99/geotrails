@@ -120,7 +120,7 @@ public class ReportController extends AbstractController {
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, BACK_OFFICE);
+		validate(request, response, END_USER);
 		return asResponse(Utils.toReportDTO(service.find(by, value, page, size, order, orderDir).get()));
 	}
 }
