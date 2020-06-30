@@ -16,7 +16,6 @@ import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -109,7 +108,7 @@ public class Utils {
 	 */
 
 	private static final String SUBJECT = "Json Web Token for APDC Project";
-	private static final byte[] JUNK = "Izz+r97En5uTOWtT".getBytes();
+	public static final String JUNK = "d31IXqHpsm2cwZP717eHioZ-HX-41K04Exk2Mfu-rjQ=";
 
 	public static String buildToken(UserDAO user, String uuid, HttpServletRequest request) {
 		String os = request.getHeader(OS);
@@ -121,7 +120,7 @@ public class Utils {
 		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername()).claim(TYPE, os)
 				.claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis())).setExpiration(new Date(end))
 				.claim(LANG, request.getHeader(LANG)).setSubject(SUBJECT)
-				.signWith(SignatureAlgorithm.HS512, Base64.getEncoder().encodeToString(mix(request.getRemoteAddr())))
+				.signWith(SignatureAlgorithm.HS512, JUNK)
 				.compact();
 	}
 
@@ -137,8 +136,7 @@ public class Utils {
 		if (auth == null)
 			throw new NotAcceptable406Exception(noHeader(AUTH));
 		auth = auth.substring(7);
-		String ip = Base64.getEncoder().encodeToString(mix(request.getRemoteAddr()));
-		Claims claims = Jwts.parser().setSigningKey(ip).parseClaimsJws(auth).getBody();
+		Claims claims = Jwts.parser().setSigningKey(JUNK).parseClaimsJws(auth).getBody();
 		int theRole = (int) claims.get(ROLE);
 		if (theRole < role)
 			throw new Unauthorized401Exception(UNAUTHORIZED);
@@ -148,18 +146,9 @@ public class Utils {
 		if (!type.equals(request.getHeader(OS)))
 			throw new Forbidden403Exception(JWT_TYPE);
 		claims.setExpiration(new Date(System.currentTimeMillis() + expiration()));
-		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, ip).compact();
+		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, JUNK).compact();
 		handleHeaders("Bearer: " + auth, response);
 		return new Object[] { claims.get(NAME), theRole, claims.get(LANG) };
-	}
-
-	public static byte[] mix(String ip) {
-		byte[] ipBytes = ip.getBytes();
-		ByteBuffer buffer = ByteBuffer.allocate(ipBytes.length + JUNK.length);
-		buffer.put(JUNK, 0, 6);
-		buffer.put(ipBytes);
-		buffer.put(JUNK, 6, 6);
-		return buffer.array();
 	}
 
 	/**

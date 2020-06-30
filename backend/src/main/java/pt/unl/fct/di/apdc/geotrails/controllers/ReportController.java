@@ -1,15 +1,10 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
-
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
-
 import java.util.concurrent.ExecutionException;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +18,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;

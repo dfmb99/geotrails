@@ -26,18 +26,14 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.logged;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
-
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.Future;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -48,7 +44,6 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
@@ -170,8 +165,7 @@ public class UserService {
 		if (auth == null)
 			throw new NotAcceptable406Exception(noHeader(AUTH));
 		auth = auth.substring(7);
-		String ip = Base64.getEncoder().encodeToString(Utils.mix(request.getRemoteAddr()));
-		Claims claims = Jwts.parser().setSigningKey(ip).parseClaimsJws(auth).getBody();
+		Claims claims = Jwts.parser().setSigningKey(Utils.JUNK).parseClaimsJws(auth).getBody();
 		UserDAO me = getUser((String) claims.get(NAME));
 		String uuid = (String) claims.get(ID);
 		me.removeUUID(uuid);

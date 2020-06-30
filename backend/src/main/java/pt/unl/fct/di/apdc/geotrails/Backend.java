@@ -13,8 +13,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.stereotype.Component;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
-
-import pt.unl.fct.di.apdc.geotrails.services.CronService;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
@@ -36,21 +34,18 @@ public class Backend {
 
 	@Component
 	static class CMD implements CommandLineRunner {
-		
+
 		@Autowired
 		Gson g;
-		
-		@Autowired
-		CronService s;
-		
+
 		@Override
 		@SuppressWarnings("serial")
 		public void run(String... args) throws Exception {
 			byte[] bytes = CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM);
 			Map<String, Map<String, String>> data = g.fromJson(new String(bytes, StandardCharsets.UTF_8),
-					new TypeToken<Map<String, Map<String, String>>>() {}.getType());
+					new TypeToken<Map<String, Map<String, String>>>() {
+					}.getType());
 			Constants.setData(data);
-			s.handleLogs();
 		}
 	}
 }
