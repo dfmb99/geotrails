@@ -1,6 +1,7 @@
 package com.example.geotrails.UI;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -11,8 +12,6 @@ import android.location.LocationManager;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.Menu;
-import android.view.MenuInflater;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -33,7 +32,7 @@ import java.util.Calendar;
 public class Activity_Meteorology extends AppCompatActivity implements LocationListener {
 
     TextView location, description, tempVal, humVal, uvVal, windVal;
-    ImageView weatherImage, backgroud;
+    ImageView weatherImage, background;
 
     LocationManager locationManager;
     String provider;
@@ -53,7 +52,7 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
         humVal = findViewById(R.id.humidadeValue);
         windVal = findViewById(R.id.ventoValue);
         weatherImage = findViewById(R.id.weather_image);
-        backgroud = findViewById(R.id.backgroud);
+        background = findViewById(R.id.backgroud);
 
         Calendar c = Calendar.getInstance();
         int timeOfDay = c.get(Calendar.HOUR_OF_DAY);
@@ -63,26 +62,25 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                     .load("https://i.ibb.co/TM5yFTb/U-60-351897432330-EC-0654-Venetian-Causeway-FL.jpg")
                     .fit()
                     .centerCrop()
-                    .into(backgroud);
+                    .into(background);
         else if (timeOfDay >= 12 && timeOfDay < 16)  //afternoon
             Picasso.get()
                     .load("https://i.ibb.co/HD89f7G/nc8WgYs.jpg")
                     .fit()
                     .centerCrop()
-                    .into(backgroud);
+                    .into(background);
         else if (timeOfDay >= 16 && timeOfDay < 21)  //evening
             Picasso.get()
                     .load("https://i.ibb.co/d6Wj4P8/unnamed.jpg")
                     .fit()
                     .centerCrop()
-                    .into(backgroud);
+                    .into(background);
         else if (timeOfDay >= 21 && timeOfDay < 24)  //night
             Picasso.get()
                     .load("https://i.ibb.co/hX5xJNR/4b15899f40161f78d27d52619911a631.jpg")
                     .fit()
                     .centerCrop()
-                    .into(backgroud);
-
+                    .into(background);
 
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         provider = locationManager.getBestProvider(new Criteria(), false);
@@ -100,20 +98,19 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                     Manifest.permission.SYSTEM_ALERT_WINDOW,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
 
-
             }, MY_PERMISSION);
         }
+
         Location location = locationManager.getLastKnownLocation(provider);
+
         if (location == null)
             Log.e("TAG", "No Location");
-
-        new GetWeather().execute(Common.apiRequest(String.valueOf(location.getLatitude()), String.valueOf(location.getLongitude())));
-
+        else
+            new GetWeather().execute(Common.apiRequest(String.valueOf(location.getLatitude()), String.valueOf(location.getLongitude())));
     }
 
     @Override
     public void onPause() {
-        Log.d("CENAS", "PAUSE");
 
         super.onPause();
         if (ActivityCompat.checkSelfPermission(this,
@@ -127,7 +124,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                     Manifest.permission.ACCESS_NETWORK_STATE,
                     Manifest.permission.SYSTEM_ALERT_WINDOW,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
-
             }, MY_PERMISSION);
         }
         locationManager.removeUpdates(this);
@@ -135,7 +131,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
     @Override
     public void onResume() {
-        Log.d("CENAS", "RESUME");
 
         super.onResume();
         if (ActivityCompat.checkSelfPermission(this,
@@ -157,7 +152,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
     @Override
     public void onLocationChanged(Location location) {
-        Log.d("CENAS", "LOCATION CHANGED");
 
         lat = location.getLatitude();
         lng = location.getLongitude();
@@ -177,12 +171,12 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
     public void onProviderDisabled(String provider) {
     }
 
+    @SuppressLint("StaticFieldLeak")
     private class GetWeather extends AsyncTask<String, Void, String> {
         ProgressDialog pd = new ProgressDialog(Activity_Meteorology.this);
 
         @Override
         protected void onPreExecute() {
-            Log.d("CENAS", "PRE-EXECUTE");
 
             super.onPreExecute();
             pd.setTitle("Please wait...");
@@ -191,7 +185,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
         @Override
         protected String doInBackground(String... params) {
-            Log.d("CENAS", "BACKGROUND");
 
             String stream = null;
             String urlString = params[0];
@@ -203,7 +196,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
         @Override
         protected void onPostExecute(String s) {
-            Log.d("CENAS", "POST-EXECUTE " + s);
 
             super.onPostExecute(s);
             if (s.contains("Error: Not found city")) {
