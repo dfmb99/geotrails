@@ -8,6 +8,7 @@
     -webkit-flex-direction: column;
     flex-direction: column;
     justify-content: space-evenly;
+    max-width: 15vw;
 }
 
 .info-wrapper .info-title-wrapper{
