@@ -72,7 +72,6 @@ public class Trail implements Serializable {
     public double getDistance() {
         double dist = 0;
         for (int i = 0; i < points.size() - 1; i++) {
-            Log.d("CENAS", String.valueOf(points.get(i).getPoint()));
 
             Marker p1 = points.get(i);
             Marker p2 = points.get(i + 1);
