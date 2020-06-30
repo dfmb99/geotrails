@@ -249,16 +249,20 @@
         "top": "Best Classified"
     },
     "homepage": {
-        "slide1": "Serra da Arrábida",
-        "slide1Text": "Do you like landscapes? What about Nature? Discover Arrábida and its peculiar geological characteristics!",
-        "slide2": "Cabo Sardão",
-        "slide2Text": "Observe the consequences of Earth's forces!",
-        "slide3": "Cabo Espichel",
-        "slide3Text": "Return to the past! Discover the footsteps of the dinosaurs that ruled our planet.",
-        "slide4": "Arouca Geopark",
-        "slide4Text": "Pedras Parideiras!?! Learn more about this weird phenomenon by visiting the park.",
-        "slide5": "Terras do Douro",
-        "slide5Text": "Fan of wine? Delight yourself with a glass of wine, contemplate the view and discover how geology influences Oenology!"
+        "slideTitle": [
+            "Serra da Arrábida",
+            "Cabo Sardão",
+            "Cabo Espichel",
+            "Arouca Geopark",
+            "Terras do Douro"
+        ],
+        "slideText": [
+            "Do you like landscapes? What about Nature? Discover Arrábida and its peculiar geological characteristics!",
+            "Observe the consequences of Earth's forces!",
+            "Return to the past! Discover the footsteps of the dinosaurs that ruled our planet.",
+            "Pedras Parideiras!?! Learn more about this weird phenomenon by visiting the park.",
+            "Fan of wine? Delight yourself with a glass of wine, contemplate the view and discover how geology influences Oenology!"
+        ]
     },
     "notFound": "Looking for something? Try our homepage!",
     "expired": {
