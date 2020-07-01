@@ -257,6 +257,8 @@ export interface Idiom {
         search: string
     },
     homepage : {
+        slideTitle: string[]
+        slideText: string[]
         slide1: string
         slide1Text: string
         slide2 : string
