@@ -328,7 +328,7 @@ export interface Idiom {
         back: string
         next: string
         finish: string
-        code: string
+        showCode: string
         submit:string
         evaluation:string
         addQuestion: string
@@ -343,6 +343,14 @@ export interface Idiom {
         diffHard: string
         diffVeryHard:string
         submitQuestion:string
+        chooseType: string
+        chooseQuestions: string
+        code: string
+        error: string
+        warnQuestion: string
+        warnRight: string
+        warnDif: string
+        warnAnswers: string
     }
     report: {
         intro: string

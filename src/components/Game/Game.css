@@ -44,53 +44,6 @@
  }
 
 
- .game-page-wrapper .game-wrapper .create-quiz-wrapper {
-     width: 80vw;
-     margin-left: 10vw;
-     text-align: center;
- }
-
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .quiz-title-input {
-     width: 60%;
-     margin-left: 20%;
-     text-align: left;
- }
-
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .quiz-title-input >*{
-     margin-bottom: 1px;
- }
-
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .type-checkbox-wrapper {
-     margin-top: 5vh;
-     width: 60%;
-     text-align: left;
-     margin-left: 20%;
- }
-
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .stepper-wrapper{
-     margin-top: 5vh;
-     color: #3e8e41;
- }
-
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .stepper-wrapper:root {
-    color: #3e8e41;
-    }
-
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .question-checkbox-wrapper {
-    max-height: 500px;
-    width: 60vw;
-    margin-left: 10vw;
-    overflow-y: scroll;
-}
-
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .quiz-number-question-input{
-     width: 20vw;
-     margin-left: 30vw;
- }
-
- .game-page-wrapper .game-wrapper .create-quiz-wrapper .quiz-number-question-input >*{
-     margin-bottom: 2px;
- }
 
  .game-page-wrapper .game-wrapper .add-question-wrapper {
      width: 80vw;
@@ -131,31 +84,4 @@
  }
  .game-page-wrapper .game-wrapper .play-button:disabled {
     background-color: dimgrey;
- }
-
-
- .game-page-wrapper .game-wrapper .add-question-wrapper .instruction-wrapper{
-     text-align: left;
-     margin-bottom: 5vh;
- }
-
- .game-page-wrapper .game-wrapper .add-question-wrapper .instruction-wrapper .instruction-icon{
-     transform: scale(1.2);
-     margin-left: 3px;
- }
-
- .game-page-wrapper .game-wrapper .add-question-wrapper.delete-icon {
-     transform: scale(1.5);
- }
-
- .game-page-wrapper .game-wrapper .add-question-wrapper .add-icon {
-     transform: scale(1.8);
- }
-
- .game-page-wrapper .game-wrapper .add-question-wrapper .submit-question-button {
-     background-color: #3e8e41;
-     color: white;
-     font-size: 15px;
-     width: 20%;
-     text-align: center;
  }

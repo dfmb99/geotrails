@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useCallback, useEffect, useState} from 'react';
 import {StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import {CSSProperties} from '@material-ui/styles';
@@ -8,6 +8,7 @@ import {MdMenu, MdAccountCircle, MdExplore, MdSecurity, MdKeyboardArrowRight} fr
 import {FaHome, FaTools, FaGamepad} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
 import GeneralServices from './../../../services/GeneralServices.json'
+import AddQuestion from "../../Game/AddQuestion/AddQuestion";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -23,6 +24,7 @@ const Sidenav: FC<IProps> = (props) => {
 
     const [open, setOpen] = useState<boolean>(false)
     const [openCollapse, setOpenCollapse] = useState<boolean>(false)
+    const [openNewQuestion, setOpenNewQuestion] = useState<boolean>(false);
 
     useEffect(() => {
         setOpen(props.open)
@@ -38,8 +40,25 @@ const Sidenav: FC<IProps> = (props) => {
         close()
     }
 
+    const newQuestion = () => {
+        setOpenNewQuestion(true)
+        close()
+    }
+
+    const newQuestionCallbackFunction = useCallback(
+        (callbackInfo: any) => {
+            if (callbackInfo === 'forgot') {
+                setOpenNewQuestion(false)
+                 props.setFeedback({isOpen: true, type: "warning", message: 'Foi cancelado a criação de nova pergunta'})
+            } else if (callbackInfo === 'success') {
+                setOpenNewQuestion(false)
+            } else
+                setOpenNewQuestion(true)
+        }, [])
+
 
     return (
+        <div>
         <Drawer variant='temporary' anchor='left' open={open} onClose={close} style={css}>
             <div className='sidenav-wrapper'>
                 <IconButton className='icon-button-wrapper' color='inherit' onClick={close}><MdMenu/></IconButton>
@@ -75,11 +94,11 @@ const Sidenav: FC<IProps> = (props) => {
                                         <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
                                         <span className='list-item-text'>{props.idiom.sidenav.reports}</span>
                                     </ListItem>
-                                    <ListItem button style={{paddingLeft: '2vw'}}>
+                                    <ListItem button style={{paddingLeft: '2vw'}} onClick={() => goto(GeneralServices.paths.quiz)}>
                                         <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
                                         <span className='list-item-text'>{props.idiom.sidenav.newQuiz}</span>
                                     </ListItem>
-                                    <ListItem button style={{paddingLeft: '2vw'}}>
+                                    <ListItem button style={{paddingLeft: '2vw'}} onClick={newQuestion}>
                                         <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
                                         <span className='list-item-text'>{props.idiom.sidenav.newQuestion}</span>
                                     </ListItem>
@@ -98,6 +117,8 @@ const Sidenav: FC<IProps> = (props) => {
                 </List>
             </div>
         </Drawer>
+            <AddQuestion opened={openNewQuestion} callback={newQuestionCallbackFunction}/>
+        </div>
     );
 }
 

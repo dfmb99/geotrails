@@ -21,7 +21,9 @@
     "paths" : "/paths",
     "expired": "/expired",
     "game": "/game",
+    "quiz": "/quiz",
     "report": "/report",
     "reports": "/reports"
+
   }
 }
