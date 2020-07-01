@@ -76,7 +76,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 @Slf4j
 @Service
 public class UserService {
-
+	
 	@Autowired
 	private UserRepository repository;
 
