@@ -2,6 +2,7 @@ package com.example.geotrails.UI;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -88,36 +89,24 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
         holder.report_button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                AlertDialog.Builder dialog = new AlertDialog.Builder(mView.getContext());
-                dialog.setTitle("Choose your new password");
 
-                LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-                final View mView = inflater.inflate(R.layout.dialog_change_password, null);
+                final Dialog dialog = new Dialog(context);
+                dialog.setContentView(R.layout.bug_report);
+                dialog.setTitle("Preencha os dados do Report");
 
-                final EditText reportType = mView.findViewById(R.id.reportType);
-                final EditText relatedReports = mView.findViewById(R.id.relatedReports);
-                final EditText description = mView.findViewById(R.id.description);
-                final Button addPhoto = mView.findViewById(R.id.addPhoto);
-                final Switch emailSwitch = mView.findViewById(R.id.emailSwitch);
+                final EditText reportType = dialog.findViewById(R.id.reportType);
+                final EditText relatedReports = dialog.findViewById(R.id.relatedReports);
+                final EditText description = dialog.findViewById(R.id.description);
+                final Button addPhoto = dialog.findViewById(R.id.addPhoto);
+                Switch emailSwitch = dialog.findViewById(R.id.emailSwitch);
+                final Button confirmReport = dialog.findViewById(R.id.confirmReport);
 
                 final String reportTypeText = reportType.toString();
                 final String relatedReportsText = relatedReports.toString();
                 final String descriptionText = description.toString();
-                final boolean[] feedback = new boolean[1];
+                final boolean[] feedback = {false};
 
-                addPhoto.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        Intent intent = new Intent();
-                        intent.setType("image/*");
-                        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
-                        intent.setAction(Intent.ACTION_GET_CONTENT);
-                        ((Activity) v.getContext()).startActivityForResult(
-                                Intent.createChooser(intent, "Select Pictures"),
-                                PHOTO_REQUEST);
-                    }
-                });
-
+                //receber emails ou nao
                 emailSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
                     @Override
                     public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
@@ -125,25 +114,34 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
                     }
                 });
 
-                dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                //seleciona varias fotografias
+                addPhoto.setOnClickListener(new View.OnClickListener() {
                     @Override
-                    public void onClick(DialogInterface dialog, int which) {
+                    public void onClick(View v) {
+                        Intent intent = new Intent();
+                        intent.setType("image/*");
+                        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                        intent.setAction(Intent.ACTION_GET_CONTENT);
+                        ((Activity) context).startActivityForResult(
+                                Intent.createChooser(intent, "Select Pictures"),
+                                PHOTO_REQUEST);
+                    }
+                });
+
+                //envia report
+                confirmReport.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
                         if (reportTypeText.trim().isEmpty() ||
                                 relatedReportsText.trim().isEmpty() ||
                                 descriptionText.trim().isEmpty())
-                            Toast.makeText(mView.getContext(), "Preencha os campos obrigatorios", Toast.LENGTH_LONG);
+                            Toast.makeText(context, "Preencha os campos obrigatorios", Toast.LENGTH_LONG);
                         else {
                             //fazer pedido rest
                         }
                     }
                 });
-                dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.cancel();
-                    }
-                });
-                dialog.setView(mView);
+
                 dialog.show();
             }
         });
@@ -169,5 +167,7 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
             report_button = itemView.findViewById(R.id.report_button);
             mainlayout = itemView.findViewById(R.id.trailComments);
         }
+
+
     }
 }
