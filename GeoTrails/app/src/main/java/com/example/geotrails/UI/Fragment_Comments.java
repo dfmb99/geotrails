@@ -49,6 +49,7 @@ public class Fragment_Comments extends Fragment {
         this.pathID = pathID;
         this.pageNum = pageNum;
     }
+
     @RequiresApi(api = Build.VERSION_CODES.O)
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mView = inflater.inflate(R.layout.trail_comment_section, container, false);
