@@ -33,68 +33,6 @@ const Homepage: FC<IProps> = (props) => {
     const [visible, setVisible] = useState<boolean>(true)
     const [selected, setSelected] = useState<number>(-1)
 
-    /*
-    <Carousel indicators={slides.indicator} interval={slides.interval}
-                      controls={slides.controls} fade={slides.fade} wrap={slides.loop} className="debugme">
-                <Carousel.Item>
-                    <div className='container-slides'>
-                        <img src={arrabida} className='background-slide' alt='kximage'/>
-                    </div>
-                    <Carousel.Caption className='slide-text'>
-                        <div>
-                            <h3 className='text1'>{props.idiom.homepage.slide1}</h3>
-                            <span className='text2'>{props.idiom.homepage.slide1Text}</span>
-                        </div>
-                    </Carousel.Caption>
-                </Carousel.Item>
-                <Carousel.Item>
-                    <div className='container-slides'>
-                        <img src={CaboSardao} className='background-slide' alt='kximage'/>
-                    </div>
-                    <Carousel.Caption className='slide-text'>
-                        <div>
-                            <h3 className='text1'>{props.idiom.homepage.slide2}</h3>
-                            <span className='text2'>{props.idiom.homepage.slide2Text}</span>
-                        </div>
-                    </Carousel.Caption>
-                </Carousel.Item>
-                <Carousel.Item>
-                    <div className='container-slides'>
-                        <img src={pegadasEspichel} className='background-slide' alt='kximage'/>
-                    </div>
-                    <Carousel.Caption className='slide-text'>
-                        <div>
-                            <h3 className='text1'>{props.idiom.homepage.slide3}</h3>
-                            <span className='text2'>{props.idiom.homepage.slide3Text}</span>
-                        </div>
-                    </Carousel.Caption>
-                </Carousel.Item>
-                <Carousel.Item>
-                    <div className='container-slides'>
-                        <img src={pedraParideira} className='background-slide' alt='kximage'/>
-                    </div>
-                    <Carousel.Caption className='slide-text'>
-                        <div>
-                            <h3 className='text1'>{props.idiom.homepage.slide4}</h3>
-                            <span className='text2'>{props.idiom.homepage.slide4Text}</span>
-                        </div>
-                    </Carousel.Caption>
-                </Carousel.Item>
-                <Carousel.Item>
-                    <div className='container-slides'>
-                        <img src={douro} className='background-slide' alt='kximage'/>
-                    </div>
-                    <Carousel.Caption className='slide-text'>
-                        <div>
-                            <h3 className='text1'>{props.idiom.homepage.slide5}</h3>
-                            <span className='text2'>{props.idiom.homepage.slide5Text}</span>
-                        </div>
-                    </Carousel.Caption>
-                </Carousel.Item>
-            </Carousel>
-     */
-
-
     const leftClick = () => {
         setSelected((index + imgs.length - 1) % imgs.length)
         setVisible(false)
@@ -116,27 +54,31 @@ const Homepage: FC<IProps> = (props) => {
     }
 
     useEffect(() => {
+        console.log('index: ' + index)
         setSelected(-1)
+        setTimeout(() => rightClick(), 6000)
     }, [index])
 
     useEffect(() => {
-        if(selected !== -1)
-            setTimeout(() => swap(), 800)
+        console.log('selected: ' + selected)
+        if (selected !== -1)
+            setTimeout(() => swap(), 1000)
     }, [selected])
 
     return (
-            <Animated className='wallpaper-wrapper' animationIn="fadeIn" animationInDuration={800} animationOutDuration={800} animationOut="fadeOut" isVisible={visible}>
-                <div style={{width: '100%', height: '100%'}}>
-                    <img src={imgs[index]} style={{width: '100%', height: '100%'}}/>
-                    <span onClick={leftClick} className='left-arrow-wrapper'><MdKeyboardArrowLeft/></span>
-                    <span onClick={rightClick} className='right-arrow-wrapper'><MdKeyboardArrowRight/></span>
-                    <span className='img-title-wrapper'>{props.idiom.homepage.slideTitle[index]}</span>
-                    <span className='img-description-wrapper'>{props.idiom.homepage.slideText[index]}</span>
-                    <div className='flex-wrapper'>
-                        {imgs.map((i, index) => <div onClick={() => select(index)}/>)}
-                    </div>
+        <Animated className='wallpaper-wrapper' animationIn="fadeIn" animationInDuration={1000}
+                  animationOutDuration={1000} animationOut="fadeOut" isVisible={visible}>
+            <div style={{width: '100%', height: '100%'}}>
+                <img src={imgs[index]} style={{width: '100%', height: '100%'}}/>
+                <span onClick={leftClick} className='left-arrow-wrapper'><MdKeyboardArrowLeft/></span>
+                <span onClick={rightClick} className='right-arrow-wrapper'><MdKeyboardArrowRight/></span>
+                <span className='img-title-wrapper'>{props.idiom.homepage.slideTitle[index]}</span>
+                <span className='img-description-wrapper'>{props.idiom.homepage.slideText[index]}</span>
+                <div className='flex-wrapper'>
+                    {imgs.map((img, i) => <div onClick={() => select(index)}/>)}
                 </div>
-            </Animated>
+            </div>
+        </Animated>
     )
 }
 
