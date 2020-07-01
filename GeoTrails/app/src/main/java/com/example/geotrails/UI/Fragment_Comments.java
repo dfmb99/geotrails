@@ -1,7 +1,11 @@
 package com.example.geotrails.UI;
 
+import android.content.ClipData;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -33,10 +37,15 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.List;
 
 public class Fragment_Comments extends Fragment {
+
+    private static final int PHOTO_REQUEST = 1;
+
     long initStamp;
     private View mView;
     private RecyclerView recyclerView;
@@ -71,8 +80,7 @@ public class Fragment_Comments extends Fragment {
                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
                 headers.add("User-Agent", "android");
 
-                SharedPreferences sharedPref = getActivity().getSharedPreferences(
-                        "GeoTrails", Context.MODE_PRIVATE);
+                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
                 String username = sharedPref.getString("USER", "");
 
@@ -82,7 +90,7 @@ public class Fragment_Comments extends Fragment {
 
                 TrailComment comment = new TrailComment(-1L, pathID, username, tv2.getText().toString(), null);
 
-                MyTaskParams params = new MyTaskParams("/rest/path/comment", HttpMethod.POST,"", comment , headers, Void.class);
+                MyTaskParams params = new MyTaskParams("/rest/path/comment", HttpMethod.POST, "", comment, headers, Void.class);
 
                 try {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
@@ -142,12 +150,12 @@ public class Fragment_Comments extends Fragment {
                     public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
                         super.onScrollStateChanged(recyclerView, newState);
                         if (!recyclerView.canScrollVertically(1)) {
-                            if(pageNum + 1 < comments.getTotalPages()) {
+                            if (pageNum + 1 < comments.getTotalPages()) {
                                 recyclerView.clearOnScrollListeners();
                                 pageNum++;
-                                Toast.makeText(getActivity(), String.format("Loading more comments Page %d/%d", pageNum , (int) comments.getTotalPages() - 1), Toast.LENGTH_LONG).show();
+                                Toast.makeText(getActivity(), String.format("Loading more comments Page %d/%d", pageNum, (int) comments.getTotalPages() - 1), Toast.LENGTH_LONG).show();
                                 getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, pageNum)).commit();
-                            } else if (comments.getTotalPages() > 1 && System.currentTimeMillis() > initStamp + 2000L){
+                            } else if (comments.getTotalPages() > 1 && System.currentTimeMillis() > initStamp + 2000L) {
                                 recyclerView.clearOnScrollListeners();
                                 Toast.makeText(getActivity(), "All comments loaded", Toast.LENGTH_LONG).show();
                                 getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, 0)).commit();
@@ -165,6 +173,5 @@ public class Fragment_Comments extends Fragment {
             Log.e("Exception", e.toString());
             System.exit(1);
         }
-
     }
 }

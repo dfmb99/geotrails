@@ -122,13 +122,12 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                 continue;
             }
             if (bestLocation == null || l.getAccuracy() < bestLocation.getAccuracy()) {
-                // Found best last known location: %s", l);
                 bestLocation = l;
             }
         }
         return bestLocation;
     }
-    
+
     @Override
     public void onPause() {
         Log.d("CENAS", "PAUSE");

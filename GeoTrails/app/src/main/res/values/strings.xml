@@ -22,6 +22,15 @@
     <string name="trail_removed_from_favorites">Percurso removido dos favoritos</string>
     <string name="failed_to_remove_to_favorites">Percurso não removido aos favoritos</string>
 
+    <string-array name="ReportType">
+        <item>Bug</item>
+        <item>Linguagem Ofensiva</item>
+        <item>Problema com a conta</item>
+        <item>Problema com um quizz</item>
+        <item>Problema no jogo</item>
+        <item>Requerer contacto via email direto</item>
+    </string-array>
+
     <string-array name="trails_title">
         <item>Trail 1</item>
         <item>Trail 2</item>
@@ -32,6 +41,7 @@
         <item>Trail 7</item>
         <item>Trail 8</item>
     </string-array>
+
     <string-array name="trails_desc">
         <item>Description 1</item>
         <item>Description 2</item>
