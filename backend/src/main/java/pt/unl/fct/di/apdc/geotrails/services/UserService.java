@@ -298,14 +298,14 @@ public class UserService {
 		UserDAO user = getUser(username);
 		user.setPhoto(null);
 		repository.save(user);
-		CloudStorage.delete(username, CloudStorageFolder.PROFILE_PICS, null);
+		CloudStorage.delete(user.getEmail(), CloudStorageFolder.PROFILE_PICS, null);
 		return empty();
 	}
 
 	@Transactional
 	public Optional<String> profilePic(String username, MultipartFile file) {
 		UserDAO user = getUser(username);
-		String url = CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, null, file);
+		String url = CloudStorage.uploadPublic(user.getEmail(), CloudStorageFolder.PROFILE_PICS, null, file);
 		user.setPhoto(url);
 		repository.save(user);
 		return of(url);
@@ -314,7 +314,7 @@ public class UserService {
 	@Transactional
 	public Optional<String> profilePicRaw(String username, byte[] photo) {
 		UserDAO user = getUser(username);
-		String url = CloudStorage.uploadPublic(username, CloudStorageFolder.PROFILE_PICS, null, photo);
+		String url = CloudStorage.uploadPublic(user.getEmail(), CloudStorageFolder.PROFILE_PICS, null, photo);
 		user.setPhoto(url);
 		repository.save(user);
 		return of(url);
