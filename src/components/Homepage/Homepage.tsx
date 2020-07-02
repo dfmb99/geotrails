@@ -10,7 +10,7 @@ import CaboSardao from "../../assets/CaboSardao.jpg"
 import arrabida from "../../assets/arrabida.jpg"
 import pedraParideira from "../../assets/pedraParideira.jpg"
 import douro from "../../assets/douro.jpg"
-import {AiOutlineArrowLeft, AiOutlineArrowRight, MdKeyboardArrowLeft, MdKeyboardArrowRight} from "react-icons/all";
+import {MdKeyboardArrowLeft, MdKeyboardArrowRight} from "react-icons/all";
 
 
 export interface ISlides {
@@ -54,13 +54,11 @@ const Homepage: FC<IProps> = (props) => {
     }
 
     useEffect(() => {
-        console.log('index: ' + index)
         setSelected(-1)
         setTimeout(() => rightClick(), 6000)
     }, [index])
 
     useEffect(() => {
-        console.log('selected: ' + selected)
         if (selected !== -1)
             setTimeout(() => swap(), 1000)
     }, [selected])
