@@ -130,7 +130,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
     @Override
     public void onPause() {
-        Log.d("CENAS", "PAUSE");
 
         super.onPause();
         if (ActivityCompat.checkSelfPermission(this,
@@ -152,7 +151,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
     @Override
     public void onResume() {
-        Log.d("CENAS", "RESUME");
 
         super.onResume();
         if (ActivityCompat.checkSelfPermission(this,
@@ -174,7 +172,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
     @Override
     public void onLocationChanged(Location location) {
-        Log.d("CENAS", "LOCATION CHANGED");
 
         lat = location.getLatitude();
         lng = location.getLongitude();
@@ -199,7 +196,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
         @Override
         protected void onPreExecute() {
-            Log.d("CENAS", "PRE-EXECUTE");
 
             super.onPreExecute();
             pd.setTitle("Please wait...");
@@ -208,7 +204,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
         @Override
         protected String doInBackground(String... params) {
-            Log.d("CENAS", "BACKGROUND");
 
             String stream = null;
             String urlString = params[0];
@@ -220,7 +215,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
         @Override
         protected void onPostExecute(String s) {
-            Log.d("CENAS", "POST-EXECUTE " + s);
 
             super.onPostExecute(s);
             if (s.contains("Error: Not found city")) {
