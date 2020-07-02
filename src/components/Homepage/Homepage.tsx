@@ -4,7 +4,6 @@ import {RouteComponentProps, withRouter} from "react-router";
 import {connect} from "react-redux";
 import './Homepage.css'
 import {Animated} from 'react-animated-css'
-
 import pegadasEspichel from "../../assets/pegadasEspichel.jpg"
 import CaboSardao from "../../assets/CaboSardao.jpg"
 import arrabida from "../../assets/arrabida.jpg"
@@ -27,7 +26,7 @@ interface IProps extends RouteComponentProps<any>, StoreProps {
 
 const Homepage: FC<IProps> = (props) => {
 
-
+    let timeoutId : NodeJS.Timeout | null = null
     const imgs = [arrabida, CaboSardao, pegadasEspichel, pedraParideira, douro]
     const [index, setIndex] = useState<number>(0)
     const [visible, setVisible] = useState<boolean>(true)
@@ -39,6 +38,8 @@ const Homepage: FC<IProps> = (props) => {
     }
 
     const rightClick = () => {
+        if(timeoutId)
+            clearTimeout(timeoutId)
         setSelected((index + 1) % imgs.length)
         setVisible(false)
     }
@@ -55,7 +56,10 @@ const Homepage: FC<IProps> = (props) => {
 
     useEffect(() => {
         setSelected(-1)
-        setTimeout(() => rightClick(), 6000)
+        timeoutId = setTimeout(() => {
+            setSelected((index + 1) % imgs.length)
+            setVisible(false)
+        }, 6000)
     }, [index])
 
     useEffect(() => {
