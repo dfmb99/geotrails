@@ -71,7 +71,7 @@ public class Activity_TrailPhotos extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == PHOTO_REQUEST) {
+        if (requestCode == PHOTO_REQUEST && data != null) {
 
             Uri newPictureUri = data.getData();
 

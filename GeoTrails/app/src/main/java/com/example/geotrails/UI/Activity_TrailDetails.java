@@ -49,7 +49,7 @@ import java.util.List;
 public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable, TaskLoadedCallback {
 
     private static final String LOG_TAG = "MAP";
-    private static final int DEFAULT_ZOOM = 10;
+    private static final int DEFAULT_ZOOM = 15;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;
