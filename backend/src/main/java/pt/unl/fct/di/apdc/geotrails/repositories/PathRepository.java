@@ -20,4 +20,5 @@ public interface PathRepository extends DatastoreRepository<PathDAO, Long> {
 	boolean existsByTitleAndOwner(String title, String owner);
 	
 	long countByDiff(int diff);
+	
 }

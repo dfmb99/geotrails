@@ -29,6 +29,9 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.google.appengine.repackaged.com.google.api.client.util.Lists;
+
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
@@ -49,6 +52,7 @@ import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+import pt.unl.fct.di.apdc.geotrails.utils.types.LatLng;
 
 @Slf4j
 @Service
@@ -276,6 +280,21 @@ public class PathService {
 		return null;
 	}
 
+	@Async
+	public Future<List<PathDAO>> findCloseby(Double latitude, Double longitude) {
+		List<PathDAO> paths = Lists.newArrayList(this.paths.findAll());
+		LatLng location = new LatLng(latitude, longitude);
+		System.out.println(paths.size());
+		System.out.println(latitude + " " + longitude);
+		for(int i = 0; i < paths.size(); i++) 
+			if(!Utils.isClose(location, paths.get(i))) {
+				System.out.println("deleted");
+				paths.remove(i);
+			}
+		System.out.println(paths.size());
+		return new AsyncResult<List<PathDAO>>(paths);
+	}
+	
 	private Page<PathDAO> withFavourites(Page<PathDAO> page, String username) {
 		List<PathDAO> paths = page.getContent();
 		List<PathFollowerDAO> followers = follow.findByUsername(username);

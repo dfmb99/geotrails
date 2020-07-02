@@ -3,6 +3,8 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
+
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -215,6 +217,18 @@ public class PathController extends AbstractController {
 		Object[] args = validate(request, response, END_USER);
 		return asResponse(Utils
 				.toPathDTO(service.findPaths(by, decode(value), page, size, order, orderDir, (String) args[0]).get()));
+	}
+	
+	@GetMapping("/closeby/{latitude}/{longitude}")
+	@ApiOperation(value = "Seguidores dum trilho.", response = PathDTO.class, responseContainer = "List")
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Seguidores dum trilho."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<List<PathDTO>> closeby(@PathVariable Double latitude, @PathVariable Double longitude, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
+		//validate(request, response, END_USER);
+		return asResponse(Utils.toPathDTO(service.findCloseby(latitude, longitude).get()));
 	}
 
 	@GetMapping("/comment/all")

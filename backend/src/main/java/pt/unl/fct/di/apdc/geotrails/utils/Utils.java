@@ -43,6 +43,10 @@ import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import be.quodlibet.boxable.HorizontalAlignment;
 import be.quodlibet.boxable.VerticalAlignment;
+import ch.hsr.geohash.GeoHash;
+import ch.hsr.geohash.WGS84Point;
+import ch.hsr.geohash.queries.GeoHashCircleQuery;
+
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
 import io.jsonwebtoken.Claims;
@@ -82,6 +86,8 @@ import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFHyperlink;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFImage;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFParagraph;
 import pt.unl.fct.di.apdc.geotrails.utils.pdf.PDFTable;
+import pt.unl.fct.di.apdc.geotrails.utils.types.LatLng;
+import pt.unl.fct.di.apdc.geotrails.utils.types.Marker;
 import pt.unl.fct.di.apdc.geotrails.utils.types.Result;
 
 @Slf4j
@@ -169,9 +175,13 @@ public class Utils {
 	}
 
 	public static Page<PathDTO> toPathDTO(Page<PathDAO> page) {
-		List<PathDTO> dtos = new ArrayList<>(page.getNumberOfElements());
-		page.get().forEach((obj) -> dtos.add(PathDTO.newInstance(obj)));
-		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+		return new PageImpl<>(toPathDTO(page.getContent()), page.getPageable(), page.getTotalElements());
+	}
+	
+	public static List<PathDTO> toPathDTO(List<PathDAO> paths) {
+		List<PathDTO> dtos = new ArrayList<>(paths.size());
+		paths.forEach((obj) -> dtos.add(PathDTO.newInstance(obj)));
+		return dtos;
 	}
 
 	public static Page<RatingDTO> toRatingDTO(Page<RatingDAO> page) {
@@ -181,9 +191,7 @@ public class Utils {
 	}
 
 	public static Page<QuestionDTO> toQuestionDTO(Page<QuestionDAO> page) {
-		List<QuestionDTO> dtos = new ArrayList<>(page.getNumberOfElements());
-		page.get().forEach((obj) -> dtos.add(QuestionDTO.newInstance(obj)));
-		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
+		return new PageImpl<>(toQuestionDTO(page.getContent()), page.getPageable(), page.getTotalElements());
 	}
 
 	public static List<QuestionDTO> toQuestionDTO(List<QuestionDAO> daos) {
@@ -302,6 +310,24 @@ public class Utils {
 		return PageRequest.of(page, size, Sort.by(Direction.valueOf(orderDir.toUpperCase()), order));
 	}
 
+	/**
+	 * Geo-hash
+	 */
+	
+	public static boolean isClose(LatLng place, PathDAO path) {
+		WGS84Point center = new WGS84Point(place.getLat(), place.getLng());
+		GeoHashCircleQuery query = new GeoHashCircleQuery(center, 25000);
+		System.out.println(query.toString());
+		for(Marker marker : path.getPoints()) {
+			GeoHash hash = GeoHash.withBitPrecision(marker.getPoint().getLat(), marker.getPoint().getLng(), 64);
+			System.out.println(hash);
+			System.out.println(query.contains(hash));
+			if(query.contains(hash))
+				return true;
+		}
+		return false;
+	}
+	
 	/**
 	 * Pdf
 	 */
