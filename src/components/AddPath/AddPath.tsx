@@ -1,5 +1,5 @@
 import {Button, Carousel, Form} from 'react-bootstrap';
-import React, {CSSProperties, FC, useCallback, useEffect, useState} from 'react';
+import React, {CSSProperties, FC, useCallback, useEffect, useRef, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path, Message} from "../../http/httpTypes";
@@ -18,7 +18,7 @@ import {
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from '../../utils/Map/Map'
-import {Chip, Switch} from "@material-ui/core";
+import {Chip, Switch, TextField} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 import Moment from 'react-moment';
@@ -55,6 +55,7 @@ const ChipStyle: CSSProperties = {
     color: '#3e8e41'
 }
 
+
 const AddPath: FC<IProps> = (props) => {
     const TITLE = "TITLE_GROUP"
     const DESCRIPTION = "DESCRIPTION_GROUP"
@@ -63,9 +64,12 @@ const AddPath: FC<IProps> = (props) => {
     const COMMENTS = "COMMENTS_GROUP"
 
     const id = props.match.params.id
-
-    const [path, setPath] = useState<Path>({id: 0, owner: props.user, title: "", topics: [],
-             points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite:false})
+    let latRef: any = useRef()
+    let lngRef: any = useRef()
+    const [path, setPath] = useState<Path>({
+        id: 0, owner: props.user, title: "", topics: [],
+        points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false
+    })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp: 0, humidity: 0, uvi: 0, wind: 0});
     const [slides, setSlides] = useState<ISlides>({
@@ -79,8 +83,9 @@ const AddPath: FC<IProps> = (props) => {
     const [forecast, setForecast] = useState<any>([])
     const [forecastIcon, setForecastIcon] = useState<any>([])
     const [openWeather, setOpenWeather] = useState<boolean>(false)
-    const [editPath,setEditPath] = useState<boolean>(false)
+    const [editPath, setEditPath] = useState<boolean>(false)
     const [danger, setDanger] = useState<boolean>(false);
+    const [showLatLng, setShowLatLng] = useState<boolean>(false)
 
     const today = new Date()
 
@@ -97,26 +102,27 @@ const AddPath: FC<IProps> = (props) => {
     }, [props.token])
 
 
-    useEffect( () => {
-        if(id === undefined)
+    useEffect(() => {
+        if (id === undefined)
             setEditPath(true)
     })
 
 
-    useEffect( () =>{
-        if(id === undefined )
+    useEffect(() => {
+        if (id === undefined)
             getDistance()
-    },[path.points])
+    }, [path.points])
 
 
     const handleClick = (event: any) => {
-        if (id === undefined ) {
+        if (id === undefined) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             if (!danger) {
                 if (path.points.length < 26) {
                     setPath({
                         ...path,
-                        points: [...path.points, {title: "", text: "", point: newPoint}] });
+                        points: [...path.points, {title: "", text: "", point: newPoint}]
+                    });
                 } else
                     props.setFeedback({isOpen: true, type: "warning", message: props.idiom.path.maxed})
             } else {
@@ -132,7 +138,7 @@ const AddPath: FC<IProps> = (props) => {
     const handleMarker = (index: number) => {
         if (id === undefined || editPath) {
             path.points.splice(index, 1)
-            setPath({...path, points:  path.points})
+            setPath({...path, points: path.points})
             getDistance()
         }
     }
@@ -154,15 +160,13 @@ const AddPath: FC<IProps> = (props) => {
         }, [path]
     )
 
-
     const dangerMarkerCallbackFunction = useCallback(
-        (callbackInfo : any)=>{
-            if(callbackInfo !== path.riskZones){
-                setPath({...path,riskZones: callbackInfo})
+        (callbackInfo: any) => {
+            if (callbackInfo !== path.riskZones) {
+                setPath({...path, riskZones: callbackInfo})
             }
         }, [path]
     )
-
 
     const checkValidity = (event: any) => {
         event.preventDefault()
@@ -183,7 +187,6 @@ const AddPath: FC<IProps> = (props) => {
                 break;
         }
     }
-
 
     const submit = () => {
         if (path.title === '') {
@@ -333,20 +336,23 @@ const AddPath: FC<IProps> = (props) => {
         setDanger(!danger)
     }
 
+    const showLatLngFunction = () => {
+        setShowLatLng(!showLatLng)
+    }
 
     const editable = () => {
-        if(path.owner === props.user || props.role > 2)
-        setEditPath(true)
+        if (path.owner === props.user || props.role > 2)
+            setEditPath(true)
         else
             setEditPath(false)
     }
 
 
-    const update = () =>{
-        if(props.token !== '' && id !== undefined)
+    const update = () => {
+        if (props.token !== '' && id !== undefined)
             updatePath(props.token, path, props.idiom.idiom).then(
                 response => {
-                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.paths.updated })
+                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.paths.updated})
                 }
             );
         setEditPath(false)
@@ -357,7 +363,7 @@ const AddPath: FC<IProps> = (props) => {
         if (props.token !== '')
             addFav(props.token, props.user, id, props.idiom.idiom).then(
                 response => {
-                    setPath({...path, favourite:true})
+                    setPath({...path, favourite: true})
                     props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.addFav})
                 },
                 err => {
@@ -370,7 +376,7 @@ const AddPath: FC<IProps> = (props) => {
         if (props.token !== '')
             removeFav(props.token, props.user, id, props.idiom.idiom).then(
                 response => {
-                    setPath({...path, favourite:false})
+                    setPath({...path, favourite: false})
                     props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.delFav})
                 },
                 err => {
@@ -378,26 +384,49 @@ const AddPath: FC<IProps> = (props) => {
             )
     }
 
-
+    const addPoint = () => {
+        let lat = latRef.value
+        let lng = lngRef.value
+        if (lat > 90 || lat < -90 || lng > 180 || lng < -180) {
+            alert(props.idiom.idiom === 'pt' ? `Valores válidos: 90 > latitude > -90 e 180 > longitude > -180` : 'Valid values: 90 > latitude > -90 e 180 > longitude > -180')
+        } else {
+            if (danger)
+                setPath({
+                    ...path,
+                    riskZones: [...path.riskZones, {title: "", text: "", point: new google.maps.LatLng(lat, lng)}]
+                })
+            else
+                setPath({
+                    ...path,
+                    points: [...path.points, {
+                        title: "",
+                        text: "",
+                        point: new google.maps.LatLng(latRef.value, lngRef.value)
+                    }]
+                })
+            lngRef.value = ''
+            latRef.value = ''
+        }
+    }
 
     return (
         <div className="add-path-wrapper">
             <Form>
                 {id !== undefined ?
                     <div className='path-header'>
-                    <h4 className='title-wrapper'>{path.title}</h4>
-                    <Button className='weather-button' variant='light'
-                            onClick={weatherHandler}>{openWeather ? "Esconder"
-                                                        :
-                                                    props.idiom.weather.getWeather}</Button>
+                        <h4 className='title-wrapper'>{path.title}</h4>
+                        <Button className='weather-button' variant='light'
+                                onClick={weatherHandler}>{openWeather ? "Esconder"
+                            :
+                            props.idiom.weather.getWeather}</Button>
 
-                    {path.owner === props.user || props.role > 2 ?
+                        {path.owner === props.user || props.role > 2 ?
                             <Button className='weather-button' variant='light'
-                            onClick={editable}>{props.idiom.path.edit}</Button>
+                                    onClick={editable}>{props.idiom.path.edit}</Button>
                             :
                             null}
                         <Button className='fav-button' variant='light'>
-                            { !path.favourite ?
+                            {!path.favourite ?
                                 <MdFavoriteBorder className='icon-button' style={{color: "black"}}
                                                   onClick={() => addFavorite(path.id)}/>
                                 :
@@ -417,37 +446,40 @@ const AddPath: FC<IProps> = (props) => {
                     </Form.Group>
                 }
 
-                <div className='weather-wrapper' >
-                    {(forecast !== []  && openWeather) ?
-                    <>
-                       <h5>{props.idiom.weather.now}</h5>
-                        <p className='row'>
-                        <div className='weather-extra-one'>
-                            <p/><br/>
-                            <span> {forecastIcon[0]} </span><p/>
-                            <p> {temp.temp}º </p>
-                        </div>
-                        <div className='weather-extra-two' >
-                            <br/>
-                            <b>{props.idiom.weather.humidity}: </b>{temp.humidity}%<br/>
-                            <b>{props.idiom.weather.uvi}: </b>{temp.uvi}<br/>
-                            <b>{props.idiom.weather.wind}: </b>{temp.wind} Km/h<p/>
-                        </div>
-                        </p><br/>
-                        <b>{props.idiom.weather.forecast}: </b><p/>
-                        <div className='week-weather-wrapper'>
-                            {forecast.map((i: string, index: number) => (
-                                <div className='week-weather'>
-                                    <Moment  add={ {days:index} } format="DD-MM-YYYY">{today}</Moment><p/>
-                                    <span > {forecastIcon[index]} </span><p/>
-                                    <span className='min-temp' style={{"color": "dodgerblue"}}> {i.split(' ')[0]+' '} </span>
-                                    <span style={{"color": "white"}}>-</span>
-                                    <b className='max-temp' style={{"color": "firebrick"}}> {' '+i.split(' ')[1]} </b>
+                <div className='weather-wrapper'>
+                    {(forecast !== [] && openWeather) ?
+                        <>
+                            <h5>{props.idiom.weather.now}</h5>
+                            <p className='row'>
+                                <div className='weather-extra-one'>
+                                    <p/><br/>
+                                    <span> {forecastIcon[0]} </span><p/>
+                                    <p> {temp.temp}º </p>
                                 </div>
-                            ))}
-                        </div>
-                    </>
-                    : null}
+                                <div className='weather-extra-two'>
+                                    <br/>
+                                    <b>{props.idiom.weather.humidity}: </b>{temp.humidity}%<br/>
+                                    <b>{props.idiom.weather.uvi}: </b>{temp.uvi}<br/>
+                                    <b>{props.idiom.weather.wind}: </b>{temp.wind} Km/h<p/>
+                                </div>
+                            </p>
+                            <br/>
+                            <b>{props.idiom.weather.forecast}: </b><p/>
+                            <div className='week-weather-wrapper'>
+                                {forecast.map((i: string, index: number) => (
+                                    <div className='week-weather'>
+                                        <Moment add={{days: index}} format="DD-MM-YYYY">{today}</Moment><p/>
+                                        <span> {forecastIcon[index]} </span><p/>
+                                        <span className='min-temp'
+                                              style={{"color": "dodgerblue"}}> {i.split(' ')[0] + ' '} </span>
+                                        <span style={{"color": "white"}}>-</span>
+                                        <b className='max-temp'
+                                           style={{"color": "firebrick"}}> {' ' + i.split(' ')[1]} </b>
+                                    </div>
+                                ))}
+                            </div>
+                        </>
+                        : null}
                 </div>
 
                 {id !== undefined ?
@@ -458,6 +490,17 @@ const AddPath: FC<IProps> = (props) => {
                         <Form.Group>
                             <Form.Label>{props.idiom.path.dangerPoint}</Form.Label>
                             <Switch onChange={dangerPoint}></Switch>
+                            <span>{props.idiom.path.showLatLng}</span>
+                            <Switch onChange={showLatLngFunction}></Switch>
+                            <br/>
+                            {
+                                showLatLng &&
+                                <div className='text-fields-lat-lng'>
+                                    <TextField inputRef={el => latRef = el} type='number' placeholder='Latitude'/>
+                                    <TextField inputRef={el => lngRef = el} type='number' placeholder='Longitude'/>
+                                    <Button onClick={addPoint} className='save-button'>{props.idiom.path.save}</Button>
+                                </div>
+                            }
                         </Form.Group>
                     </>
                 }
@@ -469,7 +512,7 @@ const AddPath: FC<IProps> = (props) => {
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                      callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}
-                        editPath={editPath}/>
+                     editPath={editPath}/>
 
                 <b>{props.idiom.path.distance}: {path.euclidean.toFixed(2)} km</b>
 
@@ -533,10 +576,10 @@ const AddPath: FC<IProps> = (props) => {
                     {props.idiom.path.save}
                 </Button>
                 <Button className='add-path-confirm-button' onClick={submit} hidden={id !== undefined}>
-                    {props.idiom.path.submit }
+                    {props.idiom.path.submit}
                 </Button>
                 <Button className='add-path-cancel-button' onClick={cancel}
-                        hidden={ id !== undefined && !editPath}>
+                        hidden={id !== undefined && !editPath}>
                     {props.idiom.path.cancel}
                 </Button>
             </div>

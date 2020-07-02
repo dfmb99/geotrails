@@ -116,6 +116,7 @@ export interface Idiom {
     },
     path: {
         title: string
+        showLatLng: string
         desc: string
         titleBar: string
         descBar: string

@@ -128,6 +128,7 @@
     "path": {
         "title" : "Título",
         "desc" : "Descrição",
+        "showLatLng": "Inserir Coordenadas",
         "titleBar": "Exemplo: Visita ao parque natural da Arrábida",
         "descBar" : "Descreva o seu percurso (máx 500 carateres)",
         "submit" : "Submeter",

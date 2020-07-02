@@ -127,6 +127,7 @@
     "path": {
         "title": "Title",
         "desc": "Description",
+        "showLatLng": "Insert Coordinates",
         "titleBar": "Example: Visit to Arrábida natural park",
         "descBar": "Describe your path (max 500 characters)",
         "submit": "Submit",
