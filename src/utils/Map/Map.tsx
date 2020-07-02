@@ -145,6 +145,12 @@ const Map : FC<IProps> = (props) => {
 
         setDangerPoints(p)
     }
+    const removeMarker =(i:number)=>{
+        let p = [...points]
+        p.splice(i,1);
+        setPoints(p)
+        props.markerHandler(i)
+    }
 
     const submit = () =>{
         props.callback(points)
@@ -159,7 +165,7 @@ const Map : FC<IProps> = (props) => {
                    defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
             {points.map((p:Point, index) => (
                 <Marker label={{text: `${index}`, color: 'white'}}
-                        onRightClick={() => props.markerHandler(index)} position={p.point}
+                        onRightClick={() => removeMarker(index)} position={p.point}
                         onClick={() => clicked(index)} icon = {markerImg}>
                     {open.open && open.i === index ?
                         <InfoWindow onCloseClick={() => setOpen({i:index, open:false})}>
