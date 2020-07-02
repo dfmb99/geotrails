@@ -57,21 +57,26 @@ public class Fragment_Quiz extends Fragment {
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        initDialog();
         mView = inflater.inflate(R.layout.quiz, container, false);
         counter = correctAnswers = wrongAnswers = 0;
 
         question = mView.findViewById(R.id.question);
-
         answer1 = mView.findViewById(R.id.answer1);
         answer2 = mView.findViewById(R.id.answer2);
         answer3 = mView.findViewById(R.id.answer3);
         answer4 = mView.findViewById(R.id.answer4);
 
+        initDialog();
         return mView;
     }
 
     private void initDialog() {
+        question.setVisibility(View.INVISIBLE);
+        answer1.setVisibility(View.INVISIBLE);
+        answer2.setVisibility(View.INVISIBLE);
+        answer3.setVisibility(View.INVISIBLE);
+        answer4.setVisibility(View.INVISIBLE);
+
         AlertDialog.Builder dialog = new AlertDialog.Builder(getActivity());
         dialog.setTitle("Enter the code to the quiz:");
 
@@ -103,6 +108,11 @@ public class Fragment_Quiz extends Fragment {
                     if (r.getStatusCode().value() == 200) {
 
                         questions = r.getBody().getQuestions();
+                        question.setVisibility(View.VISIBLE);
+                        answer1.setVisibility(View.VISIBLE);
+                        answer2.setVisibility(View.VISIBLE);
+                        answer3.setVisibility(View.VISIBLE);
+                        answer4.setVisibility(View.VISIBLE);
                         generateQuestion(questions.get(counter));
 
                     } else if (r.getStatusCode().value() == 404) {
