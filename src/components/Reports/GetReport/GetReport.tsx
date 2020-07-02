@@ -212,4 +212,3 @@ const GetReport: FC<IProps> = (props) => {
 }
 
 export default connect(stateToProps, feedbackToProps)(GetReport)
-  
