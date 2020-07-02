@@ -172,7 +172,8 @@ const GetReport: FC<IProps> = (props) => {
                     {report.description}
                 </p>
             </div>
-            {report.screenshots.length > 0 ?
+
+            {report.screenshots !== undefined && report.screenshots.length > 0 &&
                 <>
                     <p className='intro-text-wrapper'>{props.idiom.report.screenshots}</p>
                     <div className='photo-button-wrapper'>
@@ -182,7 +183,7 @@ const GetReport: FC<IProps> = (props) => {
                         ))}
                     </div>
                 </>
-                : null}
+                }
             {props.role > 2 &&
             <>
                 {report.feedback &&
