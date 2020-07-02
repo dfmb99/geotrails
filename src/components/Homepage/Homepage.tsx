@@ -59,7 +59,7 @@ const Homepage: FC<IProps> = (props) => {
         timeoutId = setTimeout(() => {
             setSelected((index + 1) % imgs.length)
             setVisible(false)
-        }, 6000)
+        }, 10000)
     }, [index])
 
     useEffect(() => {
