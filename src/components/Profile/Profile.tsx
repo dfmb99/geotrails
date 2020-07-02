@@ -301,6 +301,7 @@ const Profile: FC<IProps> = (props) => {
                     window.location.reload()
                 },
                 err => {
+                    setSnackbar({...snackbar, type: "error", isOpen: true, message: props.idiom.profile.error})
                 }
             )
     }

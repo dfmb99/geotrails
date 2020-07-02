@@ -16,7 +16,6 @@ import {idiomToProps, StateProps, stateToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
 import warning from "../../assets/warning.svg";
 import markerImg from "../../assets/markerImg.png";
-import {RouteComponentProps} from "react-router";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: Point[]
@@ -45,7 +44,6 @@ const Map : FC<IProps> = (props) => {
     const directionsService = new google.maps.DirectionsService();
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     const [dangerPoints, setDangerPoints] = useState<Point[]>(props.dangerMarkers);
-
 
     useEffect(()=>{
         directionsService.route(
@@ -87,6 +85,7 @@ const Map : FC<IProps> = (props) => {
     const clicked=(index:number)=>{
         setOpen({i:index, open:true})
     }
+
     const dangerClicked=(index:number)=>{
         setOpenDanger({i:index, openDanger:true})
     }
@@ -94,9 +93,11 @@ const Map : FC<IProps> = (props) => {
     const addInfo=()=>{
         setEdit(true)
     }
+
     const addInfoDanger=()=>{
         setEditDanger(true)
     }
+
     const handleDesc = (event: any, i:number) => {
         const input = event.currentTarget
         const value = input.value
