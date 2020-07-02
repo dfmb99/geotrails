@@ -45,7 +45,6 @@ const Map : FC<IProps> = (props) => {
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     const [dangerPoints, setDangerPoints] = useState<Point[]>(props.dangerMarkers);
 
-
     useEffect(()=>{
         directionsService.route(
             {
