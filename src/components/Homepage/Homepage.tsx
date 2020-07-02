@@ -54,7 +54,7 @@ const Homepage: FC<IProps> = (props) => {
     useEffect(() => {
         console.log('visible: '+visible)
         if (!visible)
-            setTimeout(() => setIndex(selected), 1000)
+            setTimeout(() => setIndex(selected), 900)
         else
             setSelected(-1)
     }, [visible])
