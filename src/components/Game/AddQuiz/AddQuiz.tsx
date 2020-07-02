@@ -41,7 +41,7 @@ const AddQuiz: FC<IProps> = (props) => {
 
     useEffect(() => {
         showQuestions()
-    }, [quiz.gen])
+    }, [quiz.gen === undefined])
 
 
     const handleNext = () => {

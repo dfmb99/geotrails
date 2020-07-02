@@ -37,12 +37,16 @@ const AddQuestion: FC<IProps> = (props) => {
         let q = question.answers
         q.push('')
         setQuestion({...question, answers: q})
+        console.log(question.answers)
     }
 
     const deleteForm = (i:number) =>{
         let q = question.answers
         q.splice(i,1)
         setQuestion({...question, answers:q})
+        if(question.right === i)
+            setQuestion({...question, right:-1})
+        console.log(question.answers)
     }
 
 
@@ -100,24 +104,23 @@ const AddQuestion: FC<IProps> = (props) => {
         else if(question.diff === 0) {
             props.setFeedback({isOpen: true, type: "warning", message: props.idiom.game.warnDif })
         }
-        else {
-            for(let i =0; i<question.answers.length; i++){
-                if(question.answers[i] === '') {
-                    props.setFeedback({isOpen: true, type: "warning", message: props.idiom.game.warnAnswers })
-                }
+        for(let i =0; i<question.answers.length; i++) {
+            if (question.answers[i] === '') {
+                props.setFeedback({isOpen: true, type: "warning", message: props.idiom.game.warnAnswers})
             }
         }
+
     }
 
     const addQuestion = () =>{
         if(!valid)
             errorMessages()
-        else if(props.token !== '' )
+        else if(props.token !== '' ) {
             postQuestion(props.token, question, props.idiom.idiom).then(
-                response=>{
+                response => {
                     props.setFeedback({isOpen: true, type: "success", message: 'A sua pergunta será validada'})
                     setMakeQuestion(false)
-                    setQuestion({ id :0, diff:-1, question:"", answers : ['',''], right:-1})
+                    setQuestion({id: 0, diff: -1, question: "", answers: ['', ''], right: -1})
                     close("success")
                 },
                 err => {
@@ -125,6 +128,7 @@ const AddQuestion: FC<IProps> = (props) => {
                     close("error")
                 }
             )
+        }
     }
 
     return (
@@ -155,7 +159,7 @@ const AddQuestion: FC<IProps> = (props) => {
 
 
                                 <Form.Group key={index} className='answer-input' controlId={ANSWER}>
-                                    <Form.Control type ="text" placeholder={index+1 +'.'}
+                                    <Form.Control type ="text" value={ question.answers[index] !== "" ? question.answers[index] : ''}
                                                   onChange={(event:any) => answerHandler(event, index)}>
                                     </Form.Control>
                                 </Form.Group>
