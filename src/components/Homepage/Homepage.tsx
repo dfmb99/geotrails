@@ -26,46 +26,46 @@ interface IProps extends RouteComponentProps<any>, StoreProps {
 
 const Homepage: FC<IProps> = (props) => {
 
-    let timeoutId : NodeJS.Timeout | null = null
     const imgs = [arrabida, CaboSardao, pegadasEspichel, pedraParideira, douro]
     const [index, setIndex] = useState<number>(0)
     const [visible, setVisible] = useState<boolean>(true)
     const [selected, setSelected] = useState<number>(-1)
+    const [id, setId] = useState<NodeJS.Timeout | null>(null)
 
     const leftClick = () => {
         setSelected((index + imgs.length - 1) % imgs.length)
-        setVisible(false)
     }
 
     const rightClick = () => {
-        if(timeoutId)
-            clearTimeout(timeoutId)
         setSelected((index + 1) % imgs.length)
-        setVisible(false)
-    }
-
-    const swap = () => {
-        setIndex(selected)
-        setVisible(true)
     }
 
     const select = (index: number) => {
+        console.log('select index: '+index)
         setSelected(index)
-        setVisible(false)
     }
 
     useEffect(() => {
-        setSelected(-1)
-        timeoutId = setTimeout(() => {
-            setSelected((index + 1) % imgs.length)
+        console.log('selected: '+selected)
+        if (selected !== -1)
             setVisible(false)
-        }, 10000)
-    }, [index])
+    }, [selected])
 
     useEffect(() => {
-        if (selected !== -1)
-            setTimeout(() => swap(), 800)
-    }, [selected])
+        console.log('visible: '+visible)
+        if (!visible)
+            setTimeout(() => setIndex(selected), 900)
+        else
+            setSelected(-1)
+    }, [visible])
+
+    useEffect(() => {
+        console.log('index: '+index)
+        setVisible(true)
+        if(id !== null)
+            clearTimeout(id)
+        setId(setTimeout(() => rightClick(), 10000))
+    }, [index])
 
     return (
         <Animated className='wallpaper-wrapper' animationIn="fadeIn" animationInDuration={1000}
@@ -77,7 +77,7 @@ const Homepage: FC<IProps> = (props) => {
                 <span className='img-title-wrapper'>{props.idiom.homepage.slideTitle[index]}</span>
                 <span className='img-description-wrapper'>{props.idiom.homepage.slideText[index]}</span>
                 <div className='flex-wrapper'>
-                    {imgs.map((img, i) => <div onClick={() => select(index)}/>)}
+                    {imgs.map((img, i) => <div onClick={() => select(i)}/>)}
                 </div>
             </div>
         </Animated>

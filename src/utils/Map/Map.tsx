@@ -164,7 +164,6 @@ const Map : FC<IProps> = (props) => {
                    defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
                    defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
             {points.map((p:Point, index) => (
-
                 <Marker label={{text: `${index}`, color: 'white'}}
                         onRightClick={() => removeMarker(index)} position={p.point}
                         onClick={() => clicked(index)} icon = {markerImg}>
@@ -181,7 +180,6 @@ const Map : FC<IProps> = (props) => {
                                                      <Button className='button' onClick={addInfo}>Editar</Button><br/>
                                                 </>
                                             :null}
-
                                             </div>
                                     </>
                                     :
@@ -211,7 +209,6 @@ const Map : FC<IProps> = (props) => {
                 </Marker>
             ))}
             {dangerPoints.map((p:Point, index) => (
-
                 <Marker onRightClick={() => props.dangerMarkerHandler(index)} position={p.point}
                         onClick={() => dangerClicked(index)} icon={warning}>
             {openDanger.openDanger && openDanger.i === index ?
