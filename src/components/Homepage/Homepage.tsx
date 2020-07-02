@@ -64,7 +64,7 @@ const Homepage: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (selected !== -1)
-            setTimeout(() => swap(), 1000)
+            setTimeout(() => swap(), 800)
     }, [selected])
 
     return (
