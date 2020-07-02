@@ -39,8 +39,10 @@ import com.google.android.gms.auth.api.signin.GoogleSignInResult;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.SignInButton;
 import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -49,6 +51,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
@@ -212,8 +215,6 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             public void onSuccess(LoginResult loginResult) {
 
                 final AccessToken authToken = loginResult.getAccessToken();
-                Log.d("CENAS", "entrou1");
-                Log.d("CENAS", authToken.toString());
 
                 GraphRequest request = GraphRequest.newMeRequest(authToken, new GraphRequest.GraphJSONObjectCallback() {
                     @Override
@@ -324,6 +325,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
     public void onConnectionFailed(@NonNull ConnectionResult connectionResult) {
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -334,6 +336,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             callbackManager.onActivityResult(requestCode, resultCode, data);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private void handleSignInResult(GoogleSignInResult result) {
         if (result.isSuccess()) {
             GoogleSignInAccount gsa = result.getSignInAccount();
@@ -365,9 +368,15 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
                     String token = r.getHeaders().get("Authorization").get(0);
 
+                    String user = new String(Base64.getDecoder().decode(token.split("\\.")[1].getBytes()), StandardCharsets.UTF_8);
+
+                    Gson g = new Gson();
+                    Map<String, Object> loginMap = g.fromJson(user, new TypeToken<Map<String, Object>>() {
+                    }.getType());
+
                     SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                     preferences.edit().putString("TOKEN", token).commit();
-                    preferences.edit().putString("USER", googleSignIn.get("username")).commit();
+                    preferences.edit().putString("USER", loginMap.get("username").toString()).commit();
                     Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", googleSignIn.get("username")), Toast.LENGTH_SHORT).show();
 
                     Intent myIntent = new Intent(this, Activity_MainPage.class);
