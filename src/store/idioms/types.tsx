@@ -203,13 +203,14 @@ export interface Idiom {
         wrongPass: string
         deletePic:  string
         error: string
-        changed:  string
+        changed: string
         changeMail: string
         yes: string
         no: string
         invalidMail :  string
         areYouSure:  string
         areYouSureText: string
+
     },
     passEval: string[],
 
