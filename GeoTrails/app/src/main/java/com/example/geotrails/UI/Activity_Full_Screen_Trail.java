@@ -99,12 +99,38 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView2);
         mapFragment.getMapAsync(this);
 
+        final TextView help_text = findViewById(R.id.help_trail_text);
+        final ImageView help_image = findViewById(R.id.help_trail);
+        help_text.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                helpGuide();
+            }
+        });
+        help_image.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                helpGuide();
+            }
+        });
+
         new Timer().scheduleAtFixedRate(new TimerTask() {
             @Override
             public void run() {
                 getLocationData();
             }
         }, 0, 1000); // Updates position data on map every second
+    }
+
+    private void helpGuide() {
+        dialog.setTitle("Guide to follow trails");
+        View mView = getLayoutInflater().inflate(R.layout.trail_help_guide, null);
+        dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.O)
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+            }
+        });
+        dialog.setView(mView);
+        dialog.show();
     }
 
     private void getLocationData() {
