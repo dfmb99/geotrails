@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -36,12 +37,9 @@
         android:layout_marginTop="8dp"
         android:layout_marginBottom="16dp"
         android:text="Distance to end:"
-        android:textColor="#A1B3A9A9"
+        android:textColor="#B3A9A9"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="@+id/mapView2"
-        app:layout_constraintEnd_toStartOf="@+id/distanceEnd"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/mapView2"
         app:layout_constraintStart_toStartOf="@+id/mapView2"
         app:layout_constraintTop_toBottomOf="@+id/imageView8" />
 
@@ -51,7 +49,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:text="km"
-        android:textColor="#A1B3A9A9"
+        android:textColor="#B3A9A9"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="@+id/textView5"
         app:layout_constraintStart_toEndOf="@+id/textView5"
