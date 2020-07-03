@@ -7,7 +7,7 @@
         "regSuccess" : "Registo efetuado com sucesso! Deve ter recebido um mail para ativar a sua conta",
         "exists": "Esse utilizador já existe...",
         "notExists": "Esse utilizador não existe!",
-        "notFilled": "Preencha tudo por favor.",
+        "notFilled": "Preencha os campos obrigatórios por favor.",
         "wrongPassword": "Password Errada...",
         "forgotEmail": "Esqueceu-se da sua password...",
         "forgotContent": "<span>Para repor a sua password, enviaremos-lhe um email. A partir desse email será redirecionado para uma página onde poderá repor a sua password.</span><br/><span style=\"color: red; font-weight: bold;\">Cuidado:</span><span> A partir do momento em que este email seja enviado, terá mesmo de fazer reset à sua password e a sua conta ficará bloqueada até então!</span>",
@@ -26,6 +26,7 @@
         "name": "Nome",
         "password": "Palavra-Passe",
         "confirmation": "Confirme palavra-passe",
+        "conf": "confirmação de palavra-passe",
         "phone": "Telefone",
         "cellphone": "Telemóvel",
         "city": "Cidade",
@@ -36,7 +37,9 @@
         "invalidMail" : "Email inválido",
         "weakPass" : "Palavra passe deve conter: mínimo 6 caracteres, números e letras maiúsculas",
         "strongPass": "Palavra passe forte",
-        "wrongConfirmation": "As palavras-passe não coincidem!"
+        "wrongConfirmation": "As palavras-passe não coincidem!",
+        "badDate": "Essa data não é válida",
+        "mandatory": "* Campos de preenchimento obrigatório"
     },
     "docs": {
         "title": "Documentação",

@@ -51,12 +51,14 @@ const Map : FC<IProps> = (props) => {
                 origin: points.length < 2 ? undefined : points[0].point,
                 destination: points.length < 2 ? undefined : points[points.length-1].point,
                 travelMode: google.maps.TravelMode.WALKING,
-                waypoints: ways
+                waypoints: ways,
+
             },
             (result, status) => {
                 if (status === google.maps.DirectionsStatus.OK) {
                     setDirections(result);
-                } else {
+                }
+                else {
                     console.error(`error fetching directions ${result}`);
                 }
             }
@@ -255,9 +257,11 @@ const Map : FC<IProps> = (props) => {
 
             ))}
             <DirectionsRenderer
-                defaultOptions={{suppressMarkers:true}}
+                defaultOptions={{suppressMarkers:true, preserveViewport:true}}
                 directions={directions}
             />
+
+
         </GoogleMap>
     )
 }

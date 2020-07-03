@@ -221,9 +221,11 @@ const Register: FC<IProps> = (props) => {
         registerUser(validForm, props.idiom.idiom).then(
             response => {
                 close("done")
+                console.log(200)
             },
             err => {
                 props.callback(err.status.toString())
+                console.log(400)
             }
         )
     }
@@ -276,6 +278,7 @@ const Register: FC<IProps> = (props) => {
                 break;
             }
             case DATEOFBIRTH: {
+
                 setValidForm({...validForm, dateOfBirth: value})
                 break;
             }
@@ -302,7 +305,6 @@ const Register: FC<IProps> = (props) => {
             }
             case EMAIL: {
                 setFormFocus({...formFocus, emailFocus: true})
-
                 break;
             }
             case PASSWORD: {
@@ -353,17 +355,18 @@ const Register: FC<IProps> = (props) => {
         let upd_nameValid = formValid.nameValid;
         let upd_passwordValid = formValid.passwordValid;
         let upd_confirmationValid = formValid.confirmationValid;
+        let upd_dateOfBirthValid = formValid.dateOfBirthValid;
+
 
         /*USERNAME VALIDATION*/
         if (validForm.username === '') {
             upd_usernameValid = false;
-            fieldValidationErrors.username = props.idiom.register.needed + "nome de Utilizador";
+            fieldValidationErrors.username = props.idiom.register.needed + props.idiom.register.username;
         } else {
             upd_usernameValid = true;
             fieldValidationErrors.username = "";
 
         }
-
 
         /*EMAIL VALIDATION*/
         //eslint-disable-next-line
@@ -385,7 +388,7 @@ const Register: FC<IProps> = (props) => {
         /*NAME VALIDATION*/
         if (validForm.name === '') {
             upd_nameValid = false;
-            fieldValidationErrors.name = props.idiom.register.needed + "nome";
+            fieldValidationErrors.name = props.idiom.register.needed + props.idiom.register.name;
         } else {
             upd_nameValid = true;
             fieldValidationErrors.name = "";
@@ -402,18 +405,35 @@ const Register: FC<IProps> = (props) => {
         else {
             upd_passwordValid = true;
             fieldValidationErrors.password = props.idiom.passEval[res];
-
         }
 
         upd_confirmationValid = validForm.password === validForm.confirmation && validForm.confirmation.length >= 6;
 
         if (validForm.confirmation === '') {
-            fieldValidationErrors.confirmation = props.idiom.register.needed + "confirmação de palavra-passe";
+            fieldValidationErrors.confirmation = props.idiom.register.needed + props.idiom.register.conf;
         } else if (!upd_confirmationValid) {
             fieldValidationErrors.confirmation = props.idiom.register.wrongConfirmation;
         } else {
             fieldValidationErrors.confirmation = "";
         }
+
+        console.log("-"+validForm.dateOfBirth+"-")
+
+        let d = new Date(validForm.dateOfBirth)
+        let d1 = new Date('01-01-1900')
+
+           if(validForm.dateOfBirth !== '' && d.getTime() > Date.now()) {
+                fieldValidationErrors.dateOfBirth = props.idiom.register.badDate;
+                upd_dateOfBirthValid = false
+            }
+            else if(validForm.dateOfBirth !== '' && d.getTime() < d1.getTime()) {
+                upd_dateOfBirthValid = false
+                fieldValidationErrors.dateOfBirth = props.idiom.register.badDate;
+        }
+        else {
+               upd_dateOfBirthValid = true
+               fieldValidationErrors.dateOfBirth = "";
+           }
 
         setFormError(fieldValidationErrors)
         setFormValid({
@@ -427,7 +447,7 @@ const Register: FC<IProps> = (props) => {
             districtValid: true,
             phoneValid: true,
             cellphoneValid: true,
-            dateOfBirthValid: true
+            dateOfBirthValid: upd_dateOfBirthValid
         })
 
     }, [validForm, formFocus])
@@ -456,7 +476,7 @@ const Register: FC<IProps> = (props) => {
                         <Form.Group as={Form.Row}>
                             <Col>
                                 <Form.Group controlId={USERNAME}>
-                                    <Form.Text>{props.idiom.register.username}*</Form.Text>
+                                    <Form.Text>{props.idiom.register.username}<b>*</b></Form.Text>
                                     <Form.Control type="text" placeholder={props.idiom.register.username}
                                                   onChange={(event: any) => changeInputHandler(event)}
                                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -468,7 +488,7 @@ const Register: FC<IProps> = (props) => {
                             </Col>
                             <Col>
                                 <Form.Group controlId={NAME}>
-                                    <Form.Text>{props.idiom.register.name}*</Form.Text>
+                                    <Form.Text>{props.idiom.register.name}<b>*</b></Form.Text>
                                     <Form.Control type="text" placeholder={props.idiom.register.name}
                                                   onChange={(event: any) => changeInputHandler(event)}
                                                   onFocus={(event: any) => validateFocusFields(event)}
@@ -480,7 +500,7 @@ const Register: FC<IProps> = (props) => {
                             </Col>
                         </Form.Group>
                         <Form.Group controlId={EMAIL}>
-                            <Form.Text>{props.idiom.register.email}*</Form.Text>
+                            <Form.Text>{props.idiom.register.email}<b>*</b></Form.Text>
                             <Form.Control type="text" placeholder={props.idiom.register.email}
                                           onChange={(event: any) => changeInputHandler(event)}
                                           onFocus={(event: any) => validateFocusFields(event)}
@@ -492,7 +512,7 @@ const Register: FC<IProps> = (props) => {
                         <Form.Group as={Form.Row}>
                             <Col style={{maxWidth: '90vh'}}>
                                 <Form.Group controlId={PASSWORD} style={{maxWidth: '90vh'}}>
-                                    <Form.Text>{props.idiom.register.password}*</Form.Text>
+                                    <Form.Text>{props.idiom.register.password}<b>*</b></Form.Text>
                                     <Form.Control style={{maxWidth: '85vh'}} type={showPassword.type}
                                                   placeholder={props.idiom.register.password}
                                                   onChange={(event: any) => changeInputHandler(event)}
@@ -512,7 +532,7 @@ const Register: FC<IProps> = (props) => {
                         <Form.Group as={Form.Row}>
                             <Col style={{maxWidth: '90vh'}}>
                                 <Form.Group controlId={PASSWORD_CHECK}>
-                                    <Form.Text>{props.idiom.register.confirmation}*</Form.Text>
+                                    <Form.Text>{props.idiom.register.confirmation}<b>*</b></Form.Text>
                                     <Form.Control style={{maxWidth: '85vh'}} type={showPassword.type}
                                                   placeholder={props.idiom.register.confirmation}
                                                   onChange={(event: any) => changeInputHandler(event)}
@@ -576,9 +596,13 @@ const Register: FC<IProps> = (props) => {
                             <Form.Text>{props.idiom.register.dateOfBirth}</Form.Text>
                             <Form.Control type="date" placeholder={props.idiom.register.dateOfBirth}
                                           onChange={(event: any) => changeInputHandler(event)}
-                                          onFocus={(event: any) => validateFocusFields(event)}/>
+                                          onFocus={(event: any) => validateFocusFields(event)}
+                                          isValid={validForm.dateOfBirth !== '' ? formValid.dateOfBirthValid : false}
+                                          isInvalid={validForm.dateOfBirth !== '' ? formFocus.dateOfBirthFocus && !formValid.dateOfBirthValid : false}/>
+                                <Form.Control.Feedback type="invalid">{formError.dateOfBirth}</Form.Control.Feedback>
+                                <Form.Control.Feedback type="valid">{formError.dateOfBirth}</Form.Control.Feedback>
                         </Form.Group>
-                        <Form.Text style={{color: "#3e8e41"}}>* Campos de preenchimento obrigatório</Form.Text>
+                        <Form.Text style={{color: "#3e8e41", fontWeight:"bold"}}>{props.idiom.register.mandatory}</Form.Text>
                     </Form>
                 </div>
             </Modal.Body>

@@ -67,22 +67,28 @@ const Header: FC<IProps> = (props) => {
 
     const registerHandler = () => {
         setOpenRegister(true)
+        setOpenLogin(false)
     }
 
     const registerCallbackFunction = useCallback(
         (callbackInfo: any) => {
-            if (callbackInfo === "done")
+            if (callbackInfo === "done") {
                 props.setFeedback({isOpen: true, type: "success", message: props.idiom.header.regSuccess})
-            else if (callbackInfo === "409")
+                setOpenRegister(false)
+            }
+            else if (callbackInfo === "409") {
                 props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.exists})
-             else if (callbackInfo === "400")
-                 props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})
-            setOpenRegister(false)
+                setOpenRegister(true)
+            }else if (callbackInfo === "400") {
+                props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})
+                setOpenRegister(true)
+            }
         }, []
     )
 
     const loginHandler = () => {
         setOpenLogin(true)
+        setOpenRegister(false)
     }
 
     const snackbarCallbackFunction = useCallback(
@@ -125,10 +131,13 @@ const Header: FC<IProps> = (props) => {
                         props.setFeedback({isOpen: true, type: "success", message: props.idiom.header.loggedIn})
                     } else if (callbackInfo === "400") {
                         props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})
+                        setOpenLogin(true)
                     } else if (callbackInfo === "403") {
                         props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.wrongPassword})
+                        setOpenLogin(true)
                     } else if (callbackInfo === "404") {
                         props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notExists})
+                        setOpenLogin(true)
                     }
                 } else {
                     setOpenLogin(false)

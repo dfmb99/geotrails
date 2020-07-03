@@ -1,3 +1,6 @@
+import {Form} from "react-bootstrap";
+import React from "react";
+
 export const SET_IDIOM = "SET_IDIOM"
 
 interface SetIdiomAction {
@@ -52,6 +55,7 @@ export interface Idiom {
         name: string
         password: string
         confirmation: string
+        conf: string
         phone: string
         cellphone: string
         city: string
@@ -63,6 +67,8 @@ export interface Idiom {
         weakPass : string
         strongPass: string
         wrongConfirmation: string
+        badDate: string
+        mandatory: string
     }
     docs: {
         title: string

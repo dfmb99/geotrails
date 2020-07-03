@@ -8,7 +8,7 @@
         "regSuccess": "Registered successfully! You will receive an email to confirm your account!",
         "exists": "Username already exists...",
         "notExists": "Username doesn't exist!",
-        "notFilled": "Please fill out every thing.",
+        "notFilled": "Please fill out the required fields.",
         "wrongPassword": "Wrong Password...",
         "forgotEmail": "Forgot my password...",
         "forgotContent": "<span>To reset your password, we will send you an email. From that email you'll be redirected to a web page where you can get your password.</span><br/><span style=\"color: red; font-weight: bold;\">Warning:</span><span> From the moment the email is sent, you will have to reset your password and your account will remain blocked until you do so!</span>",
@@ -27,6 +27,7 @@
         "name": "Name",
         "password": "Password",
         "confirmation": "Confirm password",
+        "conf": "password confirmation",
         "phone": "Telephone",
         "cellphone": "Mobile phone",
         "city": "City",
@@ -36,7 +37,9 @@
         "needed": "Insert ",
         "invalidMail": "Invalid email",
         "weakPass": "Password must contain: at least 6 characters, numbers and uppercase letters",
-        "wrongConfirmation": "Passwords don't match!"
+        "wrongConfirmation": "Passwords don't match!",
+        "badDate": "Invalid date of birth",
+        "mandatory": "* Required fields"
     },
     "docs": {
         "title": "Documentation",
