@@ -74,6 +74,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+
         holder.owner.setText(comments.get(position).getOwner());
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
         String dateString = formatter.format(new Date(Long.parseLong(comments.get(position).getInstant())));

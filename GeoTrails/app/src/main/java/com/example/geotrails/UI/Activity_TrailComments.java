@@ -34,10 +34,13 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.text.AttributedCharacterIterator;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.Date;
 
 public class Activity_TrailComments extends AppCompatActivity {
 
@@ -170,7 +173,10 @@ public class Activity_TrailComments extends AppCompatActivity {
 
                 EditText tv2 = findViewById(R.id.add_comment);
 
-                TrailComment comment = new TrailComment(-1L, pathID, username, tv2.getText().toString(), null);
+                Date date = new Date();
+                String dateString = String.valueOf(date.getTime());
+
+                TrailComment comment = new TrailComment(-1L, pathID, username, tv2.getText().toString(), dateString);
 
                 MyTaskParams params = new MyTaskParams("/rest/path/comment", HttpMethod.POST, "", comment, headers, Void.class);
 
