@@ -1,16 +1,17 @@
 package com.example.geotrails.UI;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
@@ -31,26 +32,81 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Collections;
 
 public class Fragment_MyTrails extends Fragment {
     View mView;
     RecyclerView recyclerView;
-    Trail trails[];
-    int counter = 0;
-    int pageNum;
+    LinearLayoutManager manager;
+    Adapter_Trails adapter;
 
-    public Fragment_MyTrails(int pageNum) {
-        this.pageNum = pageNum;
-    }
+    boolean isScrolling;
+    int currentItems, totalItems, scrollOutItems;
+
+    private int totalPages;
+
+    private int pageNum = 0;
+
+    private String retrievedToken;
+    private String username;
+
+    private ArrayList<Trail> trails;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         mView = inflater.inflate(R.layout.main_page, container, false);
+
+        trails = new ArrayList<Trail>();
+
+        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
+        username = sharedPref.getString("USER", "");
+
+        manager = new LinearLayoutManager(getActivity());
+        getTrailsList();
+
         recyclerView = mView.findViewById(R.id.main_page_recyclerView);
 
         getTrailsList();
+
+        adapter = new Adapter_Trails(getActivity(), trails);
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(manager);
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+                isScrolling = true;
+            }
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                currentItems = manager.getChildCount();
+                totalItems = manager.getItemCount();
+                scrollOutItems = manager.findFirstCompletelyVisibleItemPosition();
+
+                if (isScrolling && (currentItems + scrollOutItems == totalItems)) {
+                    if (pageNum == totalPages)
+                        Toast.makeText(getActivity(), "Todos os percursos carregados", Toast.LENGTH_LONG).show();
+                    else {
+                        Toast.makeText(getActivity(), "A carregar mais percursos", Toast.LENGTH_LONG).show();
+                        isScrolling = false;
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                getTrailsList();
+                                adapter.notifyDataSetChanged();
+                            }
+                        }, 2000);
+                    }
+                }
+            }
+        });
+
         return mView;
     }
 
@@ -70,49 +126,29 @@ public class Fragment_MyTrails extends Fragment {
 
         String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, String.format("?by=owner&value=%s&page=0", userEncoded), headers, TrailList.class);
+        MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, String.format("?by=owner&value=%s&page=%s", userEncoded, pageNum++), headers, TrailList.class);
         try {
             ResponseEntity<TrailList> r = new RestTask<TrailList>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
 
-                final TrailList trailsResp = r.getBody();
+                TrailList trails = r.getBody();
+                totalPages = (int) trails.getTotalPages();
 
-                this.trails = new Trail[trailsResp.getContents().length];
-                for(Trail trail: trailsResp.getContents())
-                    this.trails[counter++] = trail;
-
-                MainPageRecyclerView myAdapter = new MainPageRecyclerView(getActivity(), this.trails);
-                recyclerView.setAdapter(myAdapter);
-                recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
-                recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
-                // event that triggers when last comment is displayed and user want to see more comments
-                recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                    @Override
-                    public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
-                        super.onScrollStateChanged(recyclerView, newState);
-                        if (!recyclerView.canScrollVertically(1)) {
-                            recyclerView.clearOnScrollListeners();
-                            if(pageNum + 1 < trailsResp.getTotalPages()) {
-                                pageNum++;
-                                Toast.makeText(getActivity(), String.format("Loading more trails Page %d/%d", pageNum , (int) trailsResp.getTotalPages() - 1), Toast.LENGTH_LONG).show();
-                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_MyTrails(pageNum)).commit();
-                            } else {
-                                Toast.makeText(getActivity(), "All trails loaded", Toast.LENGTH_LONG).show();
-                            }
-                        }
-                    }
-                });
+                for (Trail trail : trails.getContents())
+                    this.trails.add(trail);
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                if(!obj.isJsonNull())
+                if (!obj.isJsonNull())
                     Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
             System.exit(1);
         }
-
     }
 }
+
+
+

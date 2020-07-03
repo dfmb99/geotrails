@@ -53,20 +53,15 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
     Long pathID;
     String username;
 
-    Gson g;
-
     String typeText = "";
     String descriptionText = "";
     boolean feedback = false;
-
-    private static final int PHOTO_REQUEST = 1;
 
     public Adapter_TrailComments(Context context, ArrayList<TrailComment> comments, Long pathID, String username) {
         this.context = context;
         this.comments = comments;
         this.username = username;
         this.pathID = pathID;
-        this.g = new Gson();
     }
 
     @NonNull
@@ -118,7 +113,6 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
                 reportType.setOnItemSelectedListener(Adapter_TrailComments.this);
 
                 final EditText description = dialog.findViewById(R.id.description);
-                final Button addPhoto = dialog.findViewById(R.id.addPhoto);
                 Switch emailSwitch = dialog.findViewById(R.id.emailSwitch);
                 final Button confirmReport = dialog.findViewById(R.id.confirmReport);
 
@@ -127,20 +121,6 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
                     @Override
                     public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                         feedback = isChecked;
-                    }
-                });
-
-                //seleciona varias fotografias
-                addPhoto.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        Intent intent = new Intent();
-                        intent.setType("image/*");
-                        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
-                        intent.setAction(Intent.ACTION_GET_CONTENT);
-                        ((AppCompatActivity) context).startActivityForResult(
-                                Intent.createChooser(intent, "Select Pictures"),
-                                PHOTO_REQUEST);
                     }
                 });
 

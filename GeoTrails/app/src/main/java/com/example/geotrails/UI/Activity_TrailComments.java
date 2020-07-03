@@ -44,7 +44,6 @@ public class Activity_TrailComments extends AppCompatActivity {
     RecyclerView recyclerView;
     LinearLayoutManager manager;
     Adapter_TrailComments adapter;
-    ProgressBar progressBar;
 
     boolean isScrolling = false;
     int currentItems, totalItems, scrollOutItems;
@@ -59,7 +58,6 @@ public class Activity_TrailComments extends AppCompatActivity {
     private String username;
 
     private ArrayList<TrailComment> comments;
-    private int counter = 0;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override

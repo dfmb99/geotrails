@@ -38,16 +38,6 @@
         app:layout_constraintTop_toBottomOf="@+id/relatedReports"
         tools:layout_editor_absoluteX="20dp" />
 
-    <Button
-        android:id="@+id/addPhoto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Carregar fotografia"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/description" />
-
     <TextView
         android:id="@+id/numberPhotos"
         android:layout_width="wrap_content"
@@ -57,7 +47,7 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/addPhoto" />
+        app:layout_constraintTop_toBottomOf="@+id/description" />
 
     <Switch
         android:id="@+id/emailSwitch"

@@ -66,7 +66,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         drawer.addDrawerListener(toggle);
         toggle.syncState();
-        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
     }
 
     @Override
@@ -80,7 +80,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
         switch (menuItem.getItemId()) {
             case R.id.nav_home:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage(0)).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
                 break;
             case R.id.nav_account:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_EditProfile()).commit();
@@ -92,10 +92,10 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 startActivity(newAct);
                 break;
             case R.id.nav_directions:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MyTrails(0)).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MyTrails()).commit();
                 break;
             case R.id.favorite_trails:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Favourites_Trails(0)).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Favourites_Trails()).commit();
                 break;
             case R.id.quiz_button:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Quiz()).commit();

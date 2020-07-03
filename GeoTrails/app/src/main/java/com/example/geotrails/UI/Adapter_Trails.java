@@ -3,7 +3,6 @@ package com.example.geotrails.UI;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,41 +14,35 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.PhotoRequest;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Trail;
-import com.google.common.io.ByteStreams;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
-public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerView.MyViewHolder> {
+public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHolder> {
 
     private static final String DOWNLOAD_APP = "Vem conhecer este trail fantástico que encontrei na nova app GeoTrails! " +
             "Chama-se %s.\nDescarrega já a app em https://geotrails.oa.r.appspot.com";
 
-    Trail[] trails;
+    ArrayList<Trail> trails;
     Context context;
+
     Gson g;
 
-    public MainPageRecyclerView(Context context, Trail[] trails) {
+    public Adapter_Trails(Context context, ArrayList<Trail> trails) {
         this.context = context;
         this.trails = trails;
         this.g = new Gson();
@@ -66,14 +59,14 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
     @Override
     public void onBindViewHolder(@NonNull final MyViewHolder holder, final int position) {
 
-        List<String> trailPhotos = trails[position].getPhotos();
+        List<String> trailPhotos = trails.get(position).getPhotos();
 
         holder.title.bringToFront();
 
-        holder.title.setText(trails[position].getTitle());
-        holder.owner.setText(trails[position].getOwner());
-        holder.desc.setText(trails[position].getDescription());
-        if (trails[position].isFavourite()) {
+        holder.title.setText(trails.get(position).getTitle());
+        holder.owner.setText(trails.get(position).getOwner());
+        holder.desc.setText(trails.get(position).getDescription());
+        if (trails.get(position).isFavourite()) {
             holder.coracao.setImageResource(R.drawable.ic_coracao_filled);
             holder.liked = true;
         } else {
@@ -82,7 +75,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
         }
         if (trailPhotos != null)
             Picasso.get()
-                    .load(trails[position].getPhotos().get(0))
+                    .load(trails.get(position).getPhotos().get(0))
                     .fit()
                     .centerCrop()
                     .into(holder.img);
@@ -93,7 +86,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(context, Activity_TrailDetails.class);
-                intent.putExtra("trail", g.toJson(trails[position]));
+                intent.putExtra("trail", g.toJson(trails.get(position)));
                 context.startActivity(intent);
             }
         });
@@ -103,7 +96,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
             public void onClick(View v) {
                 Intent myIntent = new Intent(Intent.ACTION_SEND);
                 myIntent.setType("text/plain");
-                String shareBody = String.format(DOWNLOAD_APP, trails[position].getTitle());
+                String shareBody = String.format(DOWNLOAD_APP, trails.get(position).getTitle());
                 myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
                 v.getContext().startActivity(myIntent);
             }
@@ -131,7 +124,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
                     try {
 
                         MyTaskParams params = new MyTaskParams(
-                                "/rest/user/follow/" + userEncoded + "/" + trails[position].getId(),
+                                "/rest/user/follow/" + userEncoded + "/" + trails.get(position).getId(),
                                 HttpMethod.PUT, "", null, headers, String.class);
 
                         ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
@@ -155,7 +148,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
                     try {
 
                         MyTaskParams params = new MyTaskParams(
-                                "/rest/user/follow/" + userEncoded + "/" + trails[position].getId(),
+                                "/rest/user/follow/" + userEncoded + "/" + trails.get(position).getId(),
                                 HttpMethod.DELETE, "", null, headers, String.class);
 
                         ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
@@ -178,7 +171,7 @@ public class MainPageRecyclerView extends RecyclerView.Adapter<MainPageRecyclerV
 
     @Override
     public int getItemCount() {
-        return trails.length;
+        return trails.size();
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
