@@ -56,18 +56,24 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.Base64;
 import java.util.Collections;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnMapReadyCallback, TaskLoadedCallback {
 
     private static final int DEFAULT_ZOOM = 10;
     private static final int ZOOM_IN = 15;
-    private static final int MAX_DISTANCE = 200;
+    private static final int MAX_DISTANCE = 50;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
     AlertDialog.Builder dialog;
     PolylineOptions polylineOptions;
+    com.google.android.gms.maps.model.Marker[] markers;
+    MarkerOptions[] markersOptions;
+    boolean[] markersFound;
+    int counter = 0;
 
     Trail trail;
     Gson g;
@@ -93,12 +99,106 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView2);
         mapFragment.getMapAsync(this);
 
-        eventListeners();
+        final TextView help_text = findViewById(R.id.help_trail_text);
+        final ImageView help_image = findViewById(R.id.help_trail);
+        help_text.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                helpGuide();
+            }
+        });
+        help_image.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                helpGuide();
+            }
+        });
+
+        new Timer().scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                getLocationData();
+            }
+        }, 0, 1000); // Updates position data on map every second
     }
 
-    private void eventListeners() {
+    private void helpGuide() {
+        dialog.setTitle("Guide to follow trails");
+        View mView = getLayoutInflater().inflate(R.layout.trail_help_guide, null);
+        dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.O)
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+            }
+        });
+        dialog.setView(mView);
+        dialog.show();
+    }
+
+    private void getLocationData() {
+        try {
+            if (mLocationPermissionGranted) {
+                Task locationResult = mFusedLocationProviderClient.getLastLocation();
+                locationResult.addOnCompleteListener(this, new OnCompleteListener() {
+                    @Override
+                    public void onComplete(@NonNull Task task) {
+                        if (task.isSuccessful()) {
+                            mLastKnownLocation = (Location) task.getResult();
+                            double mLastLatitude = mLastKnownLocation.getLatitude();
+                            double mLastLongitude = mLastKnownLocation.getLongitude();
+                            LatLng coords = new LatLng(mLastLatitude, mLastLongitude);
+                            for (int i = 0; i < counter; i++) {
+                                if (!markersFound[i]) {
+                                    float[] distance = new float[1];
+                                    Location.distanceBetween(
+                                            mLastLatitude,
+                                            mLastLongitude,
+                                            markersOptions[i].getPosition().latitude,
+                                            markersOptions[i].getPosition().longitude,
+                                            distance);
+
+                                    if (distance[0] < MAX_DISTANCE) {
+                                        markers[i].remove();
+                                        MarkerOptions marker = new MarkerOptions()
+                                                .position(markersOptions[i].getPosition())
+                                                .title(markersOptions[i].getTitle())
+                                                .snippet(markersOptions[i].getSnippet())
+                                                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN));
+                                        markersOptions[i] = marker;
+                                        markers[i] = mMap.addMarker(marker);
+                                        markersFound[i] = true;
+                                    }
+                                }
+                            }
+                            float[] distanceToEnd = new float[1];
+                            TextView distance = findViewById(R.id.distanceEnd);
+                            Location.distanceBetween(
+                                    mLastLatitude,
+                                    mLastLongitude,
+                                    endCoord.lat,
+                                    endCoord.lng,
+                                    distanceToEnd);
+                            distance.setText(String.format("%.3f km", distanceToEnd[0] / 1000));
+                            //mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(coords, ZOOM_IN));
+                            if(areAllTrue(markersFound))
+                                finishTrail();
+                        } else
+                            mMap.getUiSettings().setMyLocationButtonEnabled(false);
+                    }
+                });
+            }
+        } catch (SecurityException e) {
+            Log.e("Exception: %s", e.getMessage());
+        }
+    }
+
+    private static boolean areAllTrue(boolean[] array)
+    {
+        for(boolean b : array) if(!b) return false;
+        return true;
+    }
+
+    private void finishTrail() {
         ImageView finishFlag = findViewById(R.id.imageView8);
-        //Toast.makeText(this, String.valueOf( (int) bar.getRating()), Toast.LENGTH_SHORT).show();
+        finishFlag.setVisibility(View.VISIBLE);
         finishFlag.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 double mLastLatitude = mLastKnownLocation.getLatitude();
@@ -190,13 +290,22 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
                 .clickable(true);
+        counter = 0;
+        int pointsSize = trail.getPoints().size();
+        markers = new com.google.android.gms.maps.model.Marker[pointsSize];
+        markersOptions = new MarkerOptions[pointsSize];
+        markersFound = new boolean[pointsSize];
         for (Marker i : trail.getPoints()) {
             MarkerOptions marker = new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
                     .title(i.getTitle())
                     .snippet(i.getText())
-                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN));
-            mMap.addMarker(marker);
+                    .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED));
+            markers[counter] = mMap.addMarker(marker);
+            markersOptions[counter] = marker;
+            markersFound[counter] = false;
+            counter++;
+
             if (last != null) {
                 String url = getUrl(last.getPosition(), marker.getPosition(), "walking");
                 new FetchURL(this).execute(url, "walking");
@@ -214,7 +323,6 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         BitmapDrawable bitmapdraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
         Bitmap b = bitmapdraw.getBitmap();
         Bitmap smallMarker = Bitmap.createScaledBitmap(b, 75, 75, false);
-
 
         for (Marker i : trail.getRiskZones()) {
             mMap.addMarker(new MarkerOptions()
@@ -243,8 +351,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     public void onComplete(@NonNull Task task) {
                         if (task.isSuccessful()) {
                             mMap.setMyLocationEnabled(true);
-                            mMap.getUiSettings().setMyLocationButtonEnabled(true);
-                            // Set the map's camera position to the current location of the device.
+                            mMap.getUiSettings().setMyLocationButtonEnabled(true);// Set the map's camera position to the current location of the device.
                             mLastKnownLocation = (Location) task.getResult();
                             double mLastLatitude = mLastKnownLocation.getLatitude();
                             double mLastLongitude = mLastKnownLocation.getLongitude();
@@ -366,7 +473,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     @Override
     public void onTaskDone(Object... values) {
         PolylineOptions p = (PolylineOptions) values[0];
-        for(int i = 0; i < p.getPoints().size(); i++)
+        for (int i = 0; i < p.getPoints().size(); i++)
             polylineOptions.add(p.getPoints().get(i));
         mMap.addPolyline(polylineOptions);
     }
