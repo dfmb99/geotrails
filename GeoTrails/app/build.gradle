@@ -66,7 +66,6 @@ dependencies {
     implementation 'org.apache.httpcomponents:httpmime:4.3'
     implementation 'org.apache.httpcomponents:httpclient:4.5'
     implementation 'commons-io:commons-io:2.5'
-    implementation 'com.github.tosslife:pullloadview:1.1.0'
 
     implementation 'de.hdodenhof:circleimageview:2.1.0'
 }

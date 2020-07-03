@@ -4,13 +4,16 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.Log;
 import android.view.View;
+import android.widget.AbsListView;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -38,9 +41,13 @@ import java.util.Collections;
 
 public class Activity_TrailComments extends AppCompatActivity {
 
-    Adapter_TrailComments commentsRecyclerView;
-    private RecyclerView recyclerView;
+    RecyclerView recyclerView;
+    LinearLayoutManager manager;
+    Adapter_TrailComments adapter;
     ProgressBar progressBar;
+
+    boolean isScrolling = false;
+    int currentItems, totalItems, scrollOutItems;
 
     private int totalPages;
 
@@ -51,7 +58,7 @@ public class Activity_TrailComments extends AppCompatActivity {
     private String retrievedToken;
     private String username;
 
-    private TrailComment comments[];
+    private ArrayList<TrailComment> comments;
     private int counter = 0;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -61,6 +68,7 @@ public class Activity_TrailComments extends AppCompatActivity {
         setContentView(R.layout.trail_comment_section);
 
         g = new Gson();
+        comments = new ArrayList<TrailComment>();
 
         if (getIntent().hasExtra("trail"))
             pathID = g.fromJson(getIntent().getStringExtra("trail"), Trail.class).getId();
@@ -72,19 +80,48 @@ public class Activity_TrailComments extends AppCompatActivity {
         username = sharedPref.getString("USER", "");
 
         recyclerView = findViewById(R.id.trail_comments_recyclerView);
+        manager = new LinearLayoutManager(this);
 
         getCommentsList();
 
-        commentsRecyclerView = new Adapter_TrailComments(this, Arrays.asList(comments), pathID, username);
-        recyclerView.setAdapter(commentsRecyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new Adapter_TrailComments(this, comments, pathID, username);
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(manager);
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+                if (newState == AbsListView.OnScrollListener.SCROLL_STATE_TOUCH_SCROLL) {
+                    isScrolling = true;
+                }
+            }
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                currentItems = manager.getChildCount();
+                totalItems = manager.getItemCount();
+                scrollOutItems = manager.findFirstCompletelyVisibleItemPosition();
+
+                if (isScrolling && (currentItems + scrollOutItems == totalItems)) {
+                    if (pageNum == totalPages)
+                        Toast.makeText(Activity_TrailComments.this, "Todos os comentarios carregados", Toast.LENGTH_LONG).show();
+                    else {
+                        Toast.makeText(Activity_TrailComments.this, "A carregar mais comentarios", Toast.LENGTH_LONG).show();
+                        isScrolling = false;
+                        new Handler().postDelayed(new Runnable() {
+                            @Override
+                            public void run() {
+                                getCommentsList();
+                                adapter.notifyDataSetChanged();
+                            }
+                        }, 1000);
+                    }
+                }
+            }
+        });
 
         postComment();
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    private void updateInterface(ArrayList<TrailComment> comments) {
-        commentsRecyclerView.add(comments);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -97,7 +134,7 @@ public class Activity_TrailComments extends AppCompatActivity {
         headers.add("Authorization", retrievedToken);
         String pathEncoded = Base64.getUrlEncoder().encodeToString(pathID.toString().getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/path/comment/all", HttpMethod.GET, String.format("?by=path&value=%s&page=%d&order=instant", pathEncoded, pageNum), headers, TrailCommentList.class);
+        MyTaskParams params = new MyTaskParams("/rest/path/comment/all", HttpMethod.GET, String.format("?by=path&value=%s&page=%d&order=instant", pathEncoded, pageNum++), headers, TrailCommentList.class);
         try {
             ResponseEntity<TrailCommentList> r = new RestTask<TrailCommentList>().execute(params).get();
 
@@ -106,10 +143,8 @@ public class Activity_TrailComments extends AppCompatActivity {
                 TrailCommentList restComments = r.getBody();
                 totalPages = (int) restComments.getTotalPages();
 
-                comments = new TrailComment[restComments.getContents().length];
-                Log.d("CENAS", String.valueOf(comments.length));
                 for (TrailComment comment : restComments.getContents())
-                    comments[counter++] = comment;
+                    comments.add(comment);
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
@@ -146,6 +181,8 @@ public class Activity_TrailComments extends AppCompatActivity {
 
                     if (r.getStatusCode().value() == 200) {
                         tv2.getText().clear();
+                        comments.add(comment);
+                        adapter.notifyDataSetChanged();
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                         if (!obj.isJsonNull())

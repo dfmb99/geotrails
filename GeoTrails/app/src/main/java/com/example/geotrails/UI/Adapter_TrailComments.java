@@ -48,11 +48,11 @@ import java.util.List;
 
 public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailComments.MyViewHolder> implements AdapterView.OnItemSelectedListener {
 
-    List<TrailComment> comments;
+    ArrayList<TrailComment> comments;
+    Context context;
     Long pathID;
     String username;
-    Context context;
-    View mView;
+
     Gson g;
 
     String typeText = "";
@@ -61,7 +61,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
 
     private static final int PHOTO_REQUEST = 1;
 
-    public Adapter_TrailComments(Context context, List<TrailComment> comments, Long pathID, String username) {
+    public Adapter_TrailComments(Context context, ArrayList<TrailComment> comments, Long pathID, String username) {
         this.context = context;
         this.comments = comments;
         this.username = username;
@@ -72,9 +72,9 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.trail_comment_section_row, parent, false);
-        MyViewHolder holder = new MyViewHolder(view);
-        return holder;
+        LayoutInflater inflater = LayoutInflater.from(context);
+        View view = inflater.inflate(R.layout.trail_comment_section_row, parent, false);
+        return new MyViewHolder(view);
     }
 
     @Override
@@ -173,11 +173,6 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
 
     public void add(ArrayList<TrailComment> comments) {
         comments.addAll(comments);
-        notifyDataSetChanged();
-    }
-
-    public void clear() {
-        comments.clear();
         notifyDataSetChanged();
     }
 
