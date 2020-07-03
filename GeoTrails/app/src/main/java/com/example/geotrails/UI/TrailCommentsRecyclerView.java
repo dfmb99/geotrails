@@ -107,7 +107,6 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
         holder.delete_comment.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                ((AppCompatActivity) context).getSupportFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_CommentDelete(pathID, comments[position].getId())).commit();
             }
         });
 
@@ -167,7 +166,7 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
 
                             SharedPreferences sharedPref = context.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                             username = sharedPref.getString("USER", "");
-                            
+
                             ReportUtil u = new ReportUtil(username, typeText, descriptionText, feedback, null, null);
                             makeReport(u);
                         }
@@ -191,11 +190,10 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
 
     @Override
     public void onNothingSelected(AdapterView<?> parent) {
-
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public void makeReport(ReportUtil u){
+    public void makeReport(ReportUtil u) {
         SharedPreferences sharedPref = context.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String retrievedToken = sharedPref.getString("TOKEN", "");
 

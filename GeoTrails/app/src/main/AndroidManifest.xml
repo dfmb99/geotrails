@@ -75,6 +75,10 @@
             android:name=".UI.Activity_Meteorology"
             android:screenOrientation="portrait">
         </activity>
+        <activity
+            android:name=".UI.Activity_TrailComments"
+            android:screenOrientation="portrait">
+        </activity>
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
