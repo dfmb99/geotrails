@@ -1,11 +1,8 @@
 package com.example.geotrails.UI;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
@@ -35,10 +32,7 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.ReportUtil;
 import com.example.geotrails.Utils.TrailComment;
-import com.example.geotrails.Utils.UserUtil;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -46,14 +40,15 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import java.text.SimpleDateFormat;
-import java.util.Base64;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
-public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailCommentsRecyclerView.MyViewHolder> implements AdapterView.OnItemSelectedListener {
+public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailComments.MyViewHolder> implements AdapterView.OnItemSelectedListener {
 
-    TrailComment[] comments;
+    List<TrailComment> comments;
     Long pathID;
     String username;
     Context context;
@@ -64,11 +59,9 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
     String descriptionText = "";
     boolean feedback = false;
 
-    ReportUtil report;
-
     private static final int PHOTO_REQUEST = 1;
 
-    public TrailCommentsRecyclerView(Context context, TrailComment[] comments, Long pathID, String username) {
+    public Adapter_TrailComments(Context context, List<TrailComment> comments, Long pathID, String username) {
         this.context = context;
         this.comments = comments;
         this.username = username;
@@ -79,20 +72,20 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        LayoutInflater inflater = LayoutInflater.from(context);
-        mView = inflater.inflate(R.layout.trail_comment_section_row, parent, false);
-        return new MyViewHolder(mView);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.trail_comment_section_row, parent, false);
+        MyViewHolder holder = new MyViewHolder(view);
+        return holder;
     }
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
-        holder.owner.setText(comments[position].getOwner());
+        holder.owner.setText(comments.get(position).getOwner());
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
-        String dateString = formatter.format(new Date(Long.parseLong(comments[position].getInstant())));
+        String dateString = formatter.format(new Date(Long.parseLong(comments.get(position).getInstant())));
         holder.instant.setText(dateString);
-        holder.comment.setText(comments[position].getText());
+        holder.comment.setText(comments.get(position).getText());
 
-        if (username.equals(comments[position].getOwner()))
+        if (username.equals(comments.get(position).getOwner()))
             holder.delete_comment.setVisibility(View.VISIBLE);
 
         holder.mainlayout.setOnClickListener(new View.OnClickListener() {
@@ -122,7 +115,7 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
                 @SuppressLint("ResourceType") ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(context, R.array.ReportType, android.R.layout.simple_spinner_dropdown_item);
                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
                 reportType.setAdapter(adapter);
-                reportType.setOnItemSelectedListener(TrailCommentsRecyclerView.this);
+                reportType.setOnItemSelectedListener(Adapter_TrailComments.this);
 
                 final EditText description = dialog.findViewById(R.id.description);
                 final Button addPhoto = dialog.findViewById(R.id.addPhoto);
@@ -178,9 +171,19 @@ public class TrailCommentsRecyclerView extends RecyclerView.Adapter<TrailComment
         });
     }
 
+    public void add(ArrayList<TrailComment> comments) {
+        comments.addAll(comments);
+        notifyDataSetChanged();
+    }
+
+    public void clear() {
+        comments.clear();
+        notifyDataSetChanged();
+    }
+
     @Override
     public int getItemCount() {
-        return comments.length;
+        return comments.size();
     }
 
     @Override

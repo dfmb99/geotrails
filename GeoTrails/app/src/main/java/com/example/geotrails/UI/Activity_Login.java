@@ -68,6 +68,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
     private GoogleApiClient googleApiClient;
     CallbackManager callbackManager;
 
+    private long backPressedTime;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
@@ -284,6 +286,16 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 Toast.makeText(Activity_Login.this, "Login attempt failed", Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (backPressedTime + 2000 > System.currentTimeMillis()) {
+            this.finishAffinity();
+        } else {
+            Toast.makeText(Activity_Login.this, "Pressione novamente para sair", Toast.LENGTH_SHORT).show();
+        }
+        backPressedTime = System.currentTimeMillis();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)

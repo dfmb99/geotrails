@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -30,12 +31,18 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
 
 public class Activity_TrailComments extends AppCompatActivity {
 
+    Adapter_TrailComments commentsRecyclerView;
     private RecyclerView recyclerView;
+    ProgressBar progressBar;
+
+    private int totalPages;
 
     private int pageNum = 0;
     private Long pathID;
@@ -68,11 +75,16 @@ public class Activity_TrailComments extends AppCompatActivity {
 
         getCommentsList();
 
-        TrailCommentsRecyclerView commentsRecyclerView = new TrailCommentsRecyclerView(this, comments, pathID, username);
+        commentsRecyclerView = new Adapter_TrailComments(this, Arrays.asList(comments), pathID, username);
         recyclerView.setAdapter(commentsRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         postComment();
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void updateInterface(ArrayList<TrailComment> comments) {
+        commentsRecyclerView.add(comments);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -92,6 +104,7 @@ public class Activity_TrailComments extends AppCompatActivity {
             if (r.getStatusCode().value() == 200) {
 
                 TrailCommentList restComments = r.getBody();
+                totalPages = (int) restComments.getTotalPages();
 
                 comments = new TrailComment[restComments.getContents().length];
                 Log.d("CENAS", String.valueOf(comments.length));
@@ -132,7 +145,7 @@ public class Activity_TrailComments extends AppCompatActivity {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
                     if (r.getStatusCode().value() == 200) {
-                        comments[counter++] = comment;
+                        tv2.getText().clear();
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                         if (!obj.isJsonNull())
