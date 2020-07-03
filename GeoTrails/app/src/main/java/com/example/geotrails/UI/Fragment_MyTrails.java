@@ -47,7 +47,7 @@ public class Fragment_MyTrails extends Fragment {
 
     private int totalPages;
 
-    private int pageNum = 0;
+    private int pageNum;
 
     private String retrievedToken;
     private String username;
@@ -57,6 +57,7 @@ public class Fragment_MyTrails extends Fragment {
     @RequiresApi(api = Build.VERSION_CODES.O)
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        pageNum = 0;
         mView = inflater.inflate(R.layout.main_page, container, false);
 
         trails = new ArrayList<Trail>();
@@ -65,11 +66,8 @@ public class Fragment_MyTrails extends Fragment {
         retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
         username = sharedPref.getString("USER", "");
 
-        manager = new LinearLayoutManager(getActivity());
-        getTrailsList();
-
         recyclerView = mView.findViewById(R.id.main_page_recyclerView);
-
+        manager = new LinearLayoutManager(getActivity());
         getTrailsList();
 
         adapter = new Adapter_Trails(getActivity(), trails);

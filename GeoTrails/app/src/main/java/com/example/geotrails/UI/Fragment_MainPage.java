@@ -47,7 +47,7 @@ public class Fragment_MainPage extends Fragment {
 
     private int totalPages;
 
-    private int pageNum = 0;
+    private int pageNum;
 
     private String retrievedToken;
     private String username;
@@ -56,6 +56,7 @@ public class Fragment_MainPage extends Fragment {
 
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        pageNum = 0;
         mView = inflater.inflate(R.layout.main_page, container, false);
 
         trails = new ArrayList<Trail>();
