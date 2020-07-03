@@ -30,15 +30,15 @@ public class CronService {
 	@SuppressWarnings({ "serial" })
 	public Optional<Void> handleLogs() throws UnsupportedEncodingException {
 		Type token = new TypeToken<List<LogDAO>>() {}.getType();
-		List<LogDAO> oldies = logs.findByLoginInstantLessThan(System.currentTimeMillis() - 2592000000L);
+		List<LogDAO> oldies = logs.findByLoginInstantLessThan(System.currentTimeMillis() - 604800000L);
 		byte[] data = CloudStorage.getPrivate("logs.json", CloudStorageFolder.SYSTEM);
 		List<LogDAO> evenOlder;
 		if(data == null)
 			evenOlder = new LinkedList<>();
 		else
 			evenOlder = g.fromJson(new String(data), token);
-		log.info(String.format("Added %d to the %d logs file.", oldies.size(), evenOlder.size()));
-		evenOlder.addAll(oldies); 
+		log.info(String.format("Added %d to the %d logs file, making it %s long.", oldies.size(), evenOlder.size(), oldies.size() + evenOlder.size()));
+		oldies.forEach(l -> l.setUsername(Utils.encode(l.getUsername())));		
 		CloudStorage.uploadPrivate("logs.json", CloudStorageFolder.SYSTEM, null, g.toJson(evenOlder, token).getBytes("UTF8"));
 		Utils.logsPdf(evenOlder, "pt");
 		Utils.logsPdf(evenOlder, "en");

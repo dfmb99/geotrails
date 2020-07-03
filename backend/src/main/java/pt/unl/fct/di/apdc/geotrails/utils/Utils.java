@@ -370,7 +370,7 @@ public class Utils {
 			else
 				pdf = PDF.newInstance();
 			if (frontPage)
-				addFrontPage(pdf, lang);
+				addFrontPage(pdf, titleReport(lang), lang);
 			PDFTable table = new PDFTable(pdf);
 			List<String> headers = Stream.iterate("1", n -> Integer.toString(Integer.parseInt(n) + 1)).limit(size)
 					.collect(Collectors.toList());
@@ -401,7 +401,7 @@ public class Utils {
 		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			PDF pdf = PDF.newInstance();
 			if (frontPage)
-				addFrontPage(pdf, lang);
+				addFrontPage(pdf, titleReport(lang), lang);
 			for (int i = 0; i < results.size(); i++) {
 				QuizzResultsDAO res = results.get(i);
 				PDFHyperlink hyper = new PDFHyperlink(pdf);
@@ -446,12 +446,12 @@ public class Utils {
 	public static void logsPdf(List<LogDAO> logs, String lang) {
 		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			PDF pdf = PDF.newInstanceHorizontal();
-			addFrontPage(pdf, lang);
+			addFrontPage(pdf, titleLogs(lang), lang);
 			PDFTable table = new PDFTable(pdf);
 			table.addStyledHeaders(lHeaders(lang), headerStyle);
 			for (LogDAO log : logs) {
 				List<String> list = new ArrayList<>(7);
-				list.add(log.getUsername());
+				list.add(decode(log.getUsername()));
 				list.add(log.getIp());
 				list.add(log.getLoginLatLon());
 				list.add(log.getCity());
@@ -475,7 +475,7 @@ public class Utils {
 
 	public static byte[] excelReport(List<QuizzResultsDAO> results, String lang) {
 		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
-			Excel excel = Excel.newInstance(title(lang));
+			Excel excel = Excel.newInstance(titleReport(lang));
 			List<Object> header = Stream.iterate(1, n -> n + 1).limit(results.get(0).getResults().size())
 					.collect(Collectors.toList());
 			header.add(0, "Alunos");
@@ -519,7 +519,7 @@ public class Utils {
 		return arg != null ? Character.toString((char) (97 + arg)) : "-";
 	}
 
-	private static void addFrontPage(PDF pdf, String lang) {
+	private static void addFrontPage(PDF pdf, String titleText, String lang) {
 		if (pdf.isHorizontal())
 			pdf.setY(480);
 		else
@@ -530,7 +530,7 @@ public class Utils {
 		title.setSize(32);
 		title.setColor(geotrails);
 		title.setTitle();
-		title.setText(title(lang));
+		title.setText(titleText);
 		pdf.drawText(title);
 		pdf.drawImage(new PDFImage(pdf, logo));
 		pdf.setY(150);

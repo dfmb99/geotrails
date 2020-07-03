@@ -12,14 +12,18 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.PATH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RATING;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
+
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Future;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -89,9 +93,9 @@ public class PathService {
 	@Transactional
 	public Optional<Void> setPathPics(Long id, MultipartFile[] files) {
 		PathDAO path = doGet(id);
-		List<String> urls = path.getPhotos();
+		Set<String> urls = path.getPhotos();
 		if (path.getPhotos() == null)
-			urls = new ArrayList<>(files.length);
+			urls = new HashSet<>(files.length);
 		for (MultipartFile file : files)
 			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS,
 					Long.toString(id), file));
@@ -103,9 +107,9 @@ public class PathService {
 	@Transactional
 	public Optional<Void> setPathPicsRaw(Long id, byte[] file) {
 		PathDAO path = doGet(id);
-		List<String> urls = path.getPhotos();
+		Set<String> urls = path.getPhotos();
 		if (path.getPhotos() == null)
-			urls = new ArrayList<>();
+			urls = new HashSet<>();
 		urls.add(CloudStorage.uploadPublic(id + UUID.randomUUID().toString(), CloudStorageFolder.PATH_PICS,
 				Long.toString(id), file));
 		path.setPhotos(urls);
@@ -177,7 +181,7 @@ public class PathService {
 	@Transactional
 	public Optional<Void> addRating(RatingDAO rating) {
 		existsById(rating.getPath());
-		users.existsById(rating.getOwner());
+		UserDAO user = getUser(rating.getOwner());
 		PathDAO path = doGet(rating.getPath());
 		int count = ratings.countByPath(rating.getPath());
 		Optional<RatingDAO> prev = ratings.findByOwnerAndPath(rating.getOwner(), rating.getPath());
@@ -197,6 +201,7 @@ public class PathService {
 			ratings.save(rat);
 			log.info(modified(RATING, rat.getId()));
 		}
+		path.getFollowers().add(user.getName());
 		paths.save(path);
 		return empty();
 	}
@@ -252,17 +257,24 @@ public class PathService {
 	public Future<Page<CommentDAO>> findComments(String by, String value, Integer page, Integer size, String order,
 			String orderDir) {
 		Pageable pageable = Utils.commentsPage(by, page, size, order, orderDir);
+		Page<CommentDAO> p = null;
 		switch (by) {
 		case "id":
-			return new AsyncResult<Page<CommentDAO>>(comments.findAll(pageable));
+			p = comments.findAll(pageable);
+			break;
 		case "owner":
-			return new AsyncResult<Page<CommentDAO>>(comments.findByOwner(value, pageable));
+			p = comments.findByOwner(value, pageable);
+			break;
 		case "path":
-			return new AsyncResult<Page<CommentDAO>>(comments.findByPath(Long.parseLong(value), pageable));
+			p = comments.findByPath(Long.parseLong(value), pageable);
+			break;
 		case "instant":
-			return new AsyncResult<Page<CommentDAO>>(comments.findByInstant(value, pageable));
+			p = comments.findByInstant(value, pageable);
+			break;
 		}
-		return null;
+		p.getContent().forEach(c -> c.setProfilePic(getUser(c.getOwner()).getPhoto()));
+		log.info(""+p.getContent().size());
+		return new AsyncResult<Page<CommentDAO>>(p);
 	}
 
 	@Async

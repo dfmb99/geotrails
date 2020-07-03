@@ -6,7 +6,8 @@
     "pt": {
         "student": "Aluno: ",
         "students": "Alunos: ",
-        "title": "Classificações Geotrails",
+        "titleReport": "Classificações Geotrails",
+        "titleLogs": "Logs mais antigos",
         "auto-gen": "Este relatório foi auto-gerado.",
         "d-headers": "Resposta Esperada,Resposta,Cotação",
         "l-headers": "Nome,IP,Localização,Cidade,País,Instante,Tipo",
@@ -19,7 +20,8 @@
     "en": {
         "student": "Student: ",
         "students": "Students: ",
-        "title": "Geotrails Score Report",
+        "titleReport": "Geotrails Score Report",
+        "titleLogs": "Older Logs",
         "auto-gen": "This report was auto-generated.",
         "d-headers": "Expected Answer,Answer,Score",
         "l-headers": "Name,IP,Location,City,Country,Instant,Type",

@@ -24,8 +24,12 @@ public class Constants {
 	public static class Reports {
 		public static final String TOTAL = "TOTAL:  ";
 		
-		public static String title(String lang) {
-			return map.get(lang).get("title");
+		public static String titleReport(String lang) {
+			return map.get(lang).get("titleReport");
+		}
+		
+		public static String titleLogs(String lang) {
+			return map.get(lang).get("titleLogs");
 		}
 		
 		public static String student(String lang) {
@@ -158,12 +162,16 @@ public class Constants {
 		public static final String RESULTS = "quizz results";
 		public static final String REPORT = "report";
 		public static final String GAME = "game";
-		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT);
+		public static final String NOTIFICATION = "notification";
+		public static final String GROUP = "group";
+		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT, REPORT, NOTIFICATION);
 	}
 	
 	public static class Languages {
 		public static final String PT = "pt";
 		public static final String EN = "en";
+		
+		public static final List<String> LANGUAGES = Arrays.asList(PT, EN);
 	}
 	
 	public static class Rest {

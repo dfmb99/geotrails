@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.dtos;
 
 import java.util.List;
+import java.util.Set;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
@@ -15,7 +16,7 @@ public class PathDTO {
 	private Double euclidean, rating;
 	private Integer diff;
 	private boolean favourite;
-	private List<String> topics, photos;
+	private Set<String> topics, photos, followers;
 	private List<Marker> points, riskZones;
 	
 	protected PathDTO(PathDAO path) {
@@ -31,6 +32,7 @@ public class PathDTO {
 		this.points = path.getPoints();
 		this.euclidean = path.getEuclidean();
 		this.riskZones = path.getRiskZones();
+		this.followers = path.getFollowers();
 	}
 	
 	public static PathDTO newInstance(PathDAO path) {

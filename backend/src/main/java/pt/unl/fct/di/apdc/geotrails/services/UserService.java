@@ -38,7 +38,10 @@ import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Sort.Direction;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -48,6 +51,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
@@ -65,6 +69,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
@@ -88,6 +93,9 @@ public class UserService {
 
 	@Autowired
 	private PathRepository paths;
+	
+	@Autowired
+	private NotificationRepository notifs;
 
 	@Transactional
 	public Optional<Void> register(UserDAO user, HttpServletRequest request) {
@@ -350,6 +358,11 @@ public class UserService {
 		return empty();
 	}
 
+	@Async
+	public Future<Page<NotificationDAO>> myNotifs(String username, Integer page, Integer size) {
+		return new AsyncResult<Page<NotificationDAO>>(notifs.findByUsername(username, PageRequest.of(page, size, Sort.by(Direction.DESC, "eventTime"))));
+	}
+	
 	@Async
 	public Future<Page<PathDAO>> followed(String username, Integer page, Integer size) {
 		Page<PathFollowerDAO> followed = follow.findByUsername(username, Utils.followsPage(page, "username", size, "title", "ASC"));

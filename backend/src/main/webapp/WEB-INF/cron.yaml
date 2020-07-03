@@ -1,4 +1,4 @@
 cron:
 - description: "montly log cleanup"
   url: /cron/cleanup/log
-  schedule: 1 of month 00:00
+  schedule: every monday 00:00
