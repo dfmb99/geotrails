@@ -39,6 +39,7 @@ import java.util.Collections;
 public class Activity_MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     FusedLocationProviderClient mFusedLocationProviderClient;
     private DrawerLayout drawer;
+    private long backPressedTime;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +57,8 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
         SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
+        Toast.makeText(Activity_MainPage.this, "Current user is " + actualUser, Toast.LENGTH_LONG).show();
+
         View headerView = navigationView.getHeaderView(0);
         TextView navUsername = headerView.findViewById(R.id.header_username);
         navUsername.setText(actualUser);
@@ -114,18 +117,18 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
     @Override
     public void onBackPressed() {
-        if (drawer.isDrawerOpen(GravityCompat.START)) {
-            drawer.closeDrawer(GravityCompat.START);
+        if (backPressedTime + 2000 > System.currentTimeMillis()) {
+            this.finishAffinity();
         } else {
-            super.onBackPressed();
+            Toast.makeText(Activity_MainPage.this, "Pressione novamente para sair", Toast.LENGTH_SHORT).show();
         }
+        backPressedTime = System.currentTimeMillis();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void doLogOut() {
 
         SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
         String retrievedToken = sharedPref.getString("TOKEN", "");
 
         HttpHeaders headers = new HttpHeaders();
@@ -158,4 +161,5 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             Log.e("Exception", e.toString());
         }
     }
+
 }

@@ -48,6 +48,13 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
         super.onCreate(savedInstanceState);
         setContentView(R.layout.metereologia);
 
+        if (ActivityCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+            }, MY_PERMISSION);
+        }
+
         location = findViewById(R.id.location);
         description = findViewById(R.id.description);
         tempVal = findViewById(R.id.tempValue);
@@ -84,7 +91,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                     .centerCrop()
                     .into(backgroud);
 
-
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         provider = locationManager.getBestProvider(new Criteria(), false);
 
@@ -93,7 +99,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
             Log.e("TAG", "No Location");
         else
             new GetWeather().execute(Common.apiRequest(String.valueOf(location.getLatitude()), String.valueOf(location.getLongitude())));
-
     }
 
     private Location getLastKnownLocation() {
@@ -113,7 +118,7 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
             }, MY_PERMISSION);
         }
 
-        locationManager = (LocationManager)getApplicationContext().getSystemService(LOCATION_SERVICE);
+        locationManager = (LocationManager) getApplicationContext().getSystemService(LOCATION_SERVICE);
         List<String> providers = locationManager.getProviders(true);
         Location bestLocation = null;
         for (String provider : providers) {

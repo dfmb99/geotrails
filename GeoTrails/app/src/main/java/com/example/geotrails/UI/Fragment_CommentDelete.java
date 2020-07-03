@@ -64,7 +64,7 @@ public class Fragment_CommentDelete extends Fragment {
             @Override
             public void onClick(DialogInterface dialog, int which) {
                 dialog.cancel();
-                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, 0)).commit();
+                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Activity_TrailComments(pathID, 0)).commit();
             }
         });
         dialog.setView(inflater.inflate(R.layout.dialog_delete_comment, null));
@@ -90,7 +90,7 @@ public class Fragment_CommentDelete extends Fragment {
 
             if (r.getStatusCode().value() == 200) {
                 Toast.makeText(getActivity(), "Comment deleted with success!", Toast.LENGTH_SHORT).show();
-                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, 0)).commit();
+                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Activity_TrailComments(pathID, 0)).commit();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())

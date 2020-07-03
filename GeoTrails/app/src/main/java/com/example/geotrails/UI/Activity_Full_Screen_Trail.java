@@ -1,5 +1,6 @@
 package com.example.geotrails.UI;
 
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -163,8 +164,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
             if (r.getStatusCode().value() == 200) {
                 Toast.makeText(this, "Trail rating added with success!", Toast.LENGTH_SHORT).show();
-                Intent myIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_MainPage.class);
-                startActivityForResult(myIntent, 0);
+                Activity_Full_Screen_Trail.this.finish();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
@@ -175,7 +175,6 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
             System.exit(1);
         }
     }
-
 
     @Override
     public void onMapReady(GoogleMap googleMap) {
@@ -275,15 +274,13 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                 dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
-                                        Intent myIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_MainPage.class);
-                                        startActivityForResult(myIntent, 0);
+                                        Activity_Full_Screen_Trail.this.finish();
                                     }
                                 });
                                 dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
                                     @Override
                                     public void onDismiss(DialogInterface dialog) {
-                                        Intent myIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_MainPage.class);
-                                        startActivityForResult(myIntent, 0);
+                                        Activity_Full_Screen_Trail.this.finish();
                                     }
                                 });
                                 dialog.setView(mView);

@@ -1,11 +1,7 @@
 package com.example.geotrails.UI;
 
-import android.content.ClipData;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -19,6 +15,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -37,12 +34,10 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
-import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Collections;
-import java.util.List;
 
-public class Fragment_Comments extends Fragment {
+public class Activity_TrailComments extends AppCompatActivity {
 
     private static final int PHOTO_REQUEST = 1;
 
@@ -54,7 +49,7 @@ public class Fragment_Comments extends Fragment {
     private int pageNum = 0;
     private Long pathID;
 
-    public Fragment_Comments(Long pathID, int pageNum) {
+    public Activity_TrailComments(Long pathID, int pageNum) {
         this.pathID = pathID;
         this.pageNum = pageNum;
     }
@@ -80,7 +75,7 @@ public class Fragment_Comments extends Fragment {
                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
                 headers.add("User-Agent", "android");
 
-                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                SharedPreferences sharedPref = Activity_TrailComments.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
                 String username = sharedPref.getString("USER", "");
 
@@ -96,14 +91,14 @@ public class Fragment_Comments extends Fragment {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
                     if (r.getStatusCode().value() == 200) {
-                        Toast.makeText(getActivity(), "Comment added with success!", Toast.LENGTH_SHORT).show();
-                        InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+                        Toast.makeText(Activity_TrailComments.this, "Comment added with success!", Toast.LENGTH_SHORT).show();
+                        InputMethodManager imm = (InputMethodManager) Activity_TrailComments.this.getSystemService(Context.INPUT_METHOD_SERVICE);
                         imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
-                        getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, pageNum)).commit();
+                        getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Activity_TrailComments(pathID, pageNum)).commit();
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                         if (!obj.isJsonNull())
-                            Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(Activity_TrailComments.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                     }
                 } catch (Exception e) {
                     Log.e("Exception", e.toString());
@@ -113,6 +108,8 @@ public class Fragment_Comments extends Fragment {
         });
     }
 
+
+
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void getCommentsList() {
         HttpHeaders headers = new HttpHeaders();
@@ -120,7 +117,7 @@ public class Fragment_Comments extends Fragment {
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
         headers.add("User-Agent", "android");
 
-        SharedPreferences sharedPref = getActivity().getSharedPreferences(
+        SharedPreferences sharedPref = Activity_TrailComments.this.getSharedPreferences(
                 "GeoTrails", Context.MODE_PRIVATE);
         String retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
         String username = sharedPref.getString("USER", "");
@@ -140,9 +137,9 @@ public class Fragment_Comments extends Fragment {
                 for (TrailComment comment : comments.getContents())
                     this.comments[counter++] = comment;
 
-                TrailCommentsRecyclerView myAdapter = new TrailCommentsRecyclerView(getActivity(), this.comments, pathID, username);
+                TrailCommentsRecyclerView myAdapter = new TrailCommentsRecyclerView(Activity_TrailComments.this, this.comments, pathID, username);
                 recyclerView.setAdapter(myAdapter);
-                recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+                recyclerView.setLayoutManager(new LinearLayoutManager(Activity_TrailComments.this));
                 recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
                 // event that triggers when last comment is displayed and user want to see more comments
                 recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -153,12 +150,12 @@ public class Fragment_Comments extends Fragment {
                             if (pageNum + 1 < comments.getTotalPages()) {
                                 recyclerView.clearOnScrollListeners();
                                 pageNum++;
-                                Toast.makeText(getActivity(), String.format("Loading more comments Page %d/%d", pageNum, (int) comments.getTotalPages() - 1), Toast.LENGTH_LONG).show();
-                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, pageNum)).commit();
+                                Toast.makeText(Activity_TrailComments.this, String.format("Loading more comments Page %d/%d", pageNum, (int) comments.getTotalPages() - 1), Toast.LENGTH_LONG).show();
+                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Activity_TrailComments(pathID, pageNum)).commit();
                             } else if (comments.getTotalPages() > 1 && System.currentTimeMillis() > initStamp + 2000L) {
                                 recyclerView.clearOnScrollListeners();
-                                Toast.makeText(getActivity(), "All comments loaded", Toast.LENGTH_LONG).show();
-                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Fragment_Comments(pathID, 0)).commit();
+                                Toast.makeText(Activity_TrailComments.this, "All comments loaded", Toast.LENGTH_LONG).show();
+                                getFragmentManager().beginTransaction().replace(R.id.trailDetails_fragment_container, new Activity_TrailComments(pathID, 0)).commit();
                             }
                         }
                     }
@@ -167,7 +164,7 @@ public class Fragment_Comments extends Fragment {
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_TrailComments.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
