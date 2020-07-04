@@ -158,18 +158,19 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         getDeviceLocation();
 
         TextView title = findViewById(R.id.trailTitle);
+        TextView rating = findViewById(R.id.ratingValue);
+        TextView description = findViewById(R.id.description);
         TextView followers = findViewById(R.id.followersValue);
         TextView distance = findViewById(R.id.distanceValue);
-        TextView rating = findViewById(R.id.ratingValue);
 
         title.setText(trail.getTitle());
-        followers.setText(String.format("%d", trail.getFollowers()));
-        followers.setText(String.format("%d", 0));
-        distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
         if (trail.getRating() != null)
             rating.setText(trail.getRating().toString() + " ★");
         else
             rating.setText(R.string.trail_not_rated);
+        description.setText(trail.getDescription());
+        followers.setText(String.format("%d", trail.getFollowers()));
+        distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
 
         MarkerOptions last = null;
         polylineOptions = new PolylineOptions();

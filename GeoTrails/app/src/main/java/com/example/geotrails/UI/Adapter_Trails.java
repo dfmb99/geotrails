@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -60,8 +61,6 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
     public void onBindViewHolder(@NonNull final MyViewHolder holder, final int position) {
 
         List<String> trailPhotos = trails.get(position).getPhotos();
-
-        holder.title.bringToFront();
 
         holder.title.setText(trails.get(position).getTitle());
         holder.owner.setText(trails.get(position).getOwner());

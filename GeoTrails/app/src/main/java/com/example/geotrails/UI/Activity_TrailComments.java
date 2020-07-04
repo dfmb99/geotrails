@@ -9,6 +9,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.AbsListView;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -159,7 +160,7 @@ public class Activity_TrailComments extends AppCompatActivity {
     }
 
     public void postComment() {
-        TextView tv = findViewById(R.id.post_comment);
+        ImageView tv = findViewById(R.id.post_comment);
         tv.setOnClickListener(new View.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.O)
             @Override

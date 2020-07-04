@@ -15,6 +15,10 @@
     <color name="blue">#00ccff</color>
     <color name="orange"></color>
     <color name="grey">#666666</color>
-    <color name="transparentLightGrey">#50CECECE</color>
+    <color name="transparentLightGrey">#80CECECE</color>
     <color name="black">#000000</color>
+
+    <color name="easyTrail">#58D68D</color>
+    <color name="mediumTrail">#F7DC6F</color>
+    <color name="hardTrail">#EC7063</color>
 </resources>

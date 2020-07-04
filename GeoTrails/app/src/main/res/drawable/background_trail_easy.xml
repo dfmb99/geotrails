@@ -2,11 +2,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <gradient
-                android:startColor="@color/geoTrailsColor"
-                android:endColor="@color/colorAccent"
-                android:angle="90"
-                />
+            <solid android:color="@color/easyTrail" />
         </shape>
     </item>
 </layer-list>

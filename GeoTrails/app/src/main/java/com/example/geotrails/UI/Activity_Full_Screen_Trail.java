@@ -11,6 +11,7 @@ import android.location.Location;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RatingBar;
@@ -63,8 +64,6 @@ import java.util.TimerTask;
 
 public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnMapReadyCallback, TaskLoadedCallback {
 
-    private static final int DEFAULT_ZOOM = 10;
-    private static final int ZOOM_IN = 15;
     private static final int MAX_DISTANCE = 50;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
@@ -101,8 +100,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView2);
         mapFragment.getMapAsync(this);
 
-        final TextView help_text = findViewById(R.id.help_trail_text);
-        final ImageView help_image = findViewById(R.id.help_trail);
+        TextView help_text = findViewById(R.id.help_trail_text);
+        ImageView help_image = findViewById(R.id.help_trail);
         help_text.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 helpGuide();
@@ -111,6 +110,18 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         help_image.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 helpGuide();
+            }
+        });
+        ImageView spotifyPlayer = findViewById(R.id.spotifyIcon);
+        spotifyPlayer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(Activity_Full_Screen_Trail.this, AlertDialog.THEME_HOLO_DARK);
+                final View spotifyLayout = getLayoutInflater().inflate(R.layout.dialog_spotify_player, null);
+                builder.setView(spotifyLayout);
+                AlertDialog dialog = builder.create();
+                dialog.show();
+                dialog.getWindow().setGravity(Gravity.TOP);
             }
         });
 
@@ -146,7 +157,6 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                             mLastKnownLocation = (Location) task.getResult();
                             double mLastLatitude = mLastKnownLocation.getLatitude();
                             double mLastLongitude = mLastKnownLocation.getLongitude();
-                            LatLng coords = new LatLng(mLastLatitude, mLastLongitude);
                             for (int i = 0; i < counter; i++) {
                                 if (!markersFound[i]) {
                                     float[] distance = new float[1];
@@ -179,8 +189,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                     endCoord.lng,
                                     distanceToEnd);
                             distance.setText(String.format("Distância para terminar: %.3f km", distanceToEnd[0] / 1000));
-                            //mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(coords, ZOOM_IN));
-                            if(areAllTrue(markersFound))
+                            if (areAllTrue(markersFound))
                                 finishTrail();
                         } else
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);
@@ -192,9 +201,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         }
     }
 
-    private static boolean areAllTrue(boolean[] array)
-    {
-        for(boolean b : array) if(!b) return false;
+    private static boolean areAllTrue(boolean[] array) {
+        for (boolean b : array) if (!b) return false;
         return true;
     }
 
