@@ -26,16 +26,18 @@ import androidx.core.content.res.ResourcesCompat;
 import com.example.geotrails.Network.FetchURL;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
-import com.example.geotrails.Utils.Marker;
+import com.example.geotrails.Utils.GeoTrailsMarker;
 import com.example.geotrails.Utils.Trail;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.maps.CameraUpdate;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -49,7 +51,6 @@ import java.util.List;
 public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable, TaskLoadedCallback {
 
     private static final String LOG_TAG = "MAP";
-    private static final int DEFAULT_ZOOM = 15;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
 
     GoogleMap mMap;
@@ -165,23 +166,23 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         TextView rating = findViewById(R.id.ratingValue);
 
         title.setText(trail.getTitle());
-        // followers.setText(String.format("%d", trail.getFollowers()));
+        followers.setText(String.format("%d", trail.getFollowers()));
         followers.setText(String.format("%d", 0));
         distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
         if (trail.getRating() != null)
-            rating.setText(trail.getRating().toString());
+            rating.setText(trail.getRating().toString() + " ★");
         else
             rating.setText(R.string.trail_not_rated);
 
-        Double avgX = 0.0;
-        Double avgY = 0.0;
-        int ciclo = 0;
         MarkerOptions last = null;
         polylineOptions = new PolylineOptions();
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
                 .clickable(true);
-        for (Marker i : trail.getPoints()) {
+
+        LatLngBounds.Builder builder = new LatLngBounds.Builder();
+
+        for (GeoTrailsMarker i : trail.getPoints()) {
             MarkerOptions marker = new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
                     .title(i.getTitle())
@@ -194,16 +195,21 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             }
             last = marker;
 
-            avgX += i.getPoint().lat;
-            avgY += i.getPoint().lng;
-            ciclo++;
+            LatLng latLng = new LatLng(i.getPoint().lat, i.getPoint().lng);
+            builder.include(latLng);
         }
+
+        LatLngBounds bounds = builder.build();
+        int width = getResources().getDisplayMetrics().widthPixels;
+        int height = getResources().getDisplayMetrics().heightPixels;
+        int padding = (int) (height * 0.2);
+        CameraUpdate cu = CameraUpdateFactory.newLatLngBounds(bounds, width, height, padding);
 
         BitmapDrawable bitmapdraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
         Bitmap b = bitmapdraw.getBitmap();
         Bitmap smallMarker = Bitmap.createScaledBitmap(b, 75, 75, false);
 
-        for (Marker i : trail.getRiskZones()) {
+        for (GeoTrailsMarker i : trail.getRiskZones()) {
             mMap.addMarker(new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
                     .title(i.getTitle())
@@ -211,10 +217,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                     .icon(BitmapDescriptorFactory.fromBitmap(smallMarker)));
         }
 
-        avgX /= ciclo;
-        avgY /= ciclo;
-
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), DEFAULT_ZOOM));
+        mMap.moveCamera(cu);
     }
 
     private String getUrl(LatLng origin, LatLng dest, String directionMode) {

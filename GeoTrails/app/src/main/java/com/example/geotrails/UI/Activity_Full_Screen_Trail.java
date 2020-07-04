@@ -30,17 +30,19 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
-import com.example.geotrails.Utils.Marker;
+import com.example.geotrails.Utils.GeoTrailsMarker;
 import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.TrailRating;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.maps.CameraUpdate;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.LatLngBounds;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -176,7 +178,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                     endCoord.lat,
                                     endCoord.lng,
                                     distanceToEnd);
-                            distance.setText(String.format("%.3f km", distanceToEnd[0] / 1000));
+                            distance.setText(String.format("Distância para terminar: %.3f km", distanceToEnd[0] / 1000));
                             //mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(coords, ZOOM_IN));
                             if(areAllTrue(markersFound))
                                 finishTrail();
@@ -282,20 +284,20 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         // Get the current location of the device and set the position of the map.
         getDeviceLocation();
 
-        Double avgX = 0.0;
-        Double avgY = 0.0;
-        int ciclo = 0;
         MarkerOptions last = null;
         polylineOptions = new PolylineOptions();
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
                 .width(5f)
                 .clickable(true);
+
+        LatLngBounds.Builder builder = new LatLngBounds.Builder();
+
         counter = 0;
         int pointsSize = trail.getPoints().size();
         markers = new com.google.android.gms.maps.model.Marker[pointsSize];
         markersOptions = new MarkerOptions[pointsSize];
         markersFound = new boolean[pointsSize];
-        for (Marker i : trail.getPoints()) {
+        for (GeoTrailsMarker i : trail.getPoints()) {
             MarkerOptions marker = new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
                     .title(i.getTitle())
@@ -312,10 +314,16 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
             }
             last = marker;
 
-            avgX += i.getPoint().lat;
-            avgY += i.getPoint().lng;
-            ciclo++;
+            LatLng latLng = new LatLng(i.getPoint().lat, i.getPoint().lng);
+            builder.include(latLng);
+
         }
+
+        LatLngBounds bounds = builder.build();
+        int width = getResources().getDisplayMetrics().widthPixels;
+        int height = getResources().getDisplayMetrics().heightPixels;
+        int padding = (int) (width * 0.1);
+        CameraUpdate cu = CameraUpdateFactory.newLatLngBounds(bounds, width, height, padding);
 
         startCoord = trail.getPoints().get(0).getPoint();
         endCoord = trail.getPoints().get(trail.getPoints().size() - 1).getPoint();
@@ -324,7 +332,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         Bitmap b = bitmapdraw.getBitmap();
         Bitmap smallMarker = Bitmap.createScaledBitmap(b, 75, 75, false);
 
-        for (Marker i : trail.getRiskZones()) {
+        for (GeoTrailsMarker i : trail.getRiskZones()) {
             mMap.addMarker(new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
                     .title(i.getTitle())
@@ -332,10 +340,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     .icon(BitmapDescriptorFactory.fromBitmap(smallMarker)));
         }
 
-        avgX /= ciclo;
-        avgY /= ciclo;
-
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(avgX, avgY), DEFAULT_ZOOM));
+        mMap.animateCamera(cu);
     }
 
     private void getDeviceLocation() {
@@ -371,7 +376,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                     endCoord.lat,
                                     endCoord.lng,
                                     distanceToEnd);
-                            distance.setText(String.format("%.1f km", distanceToEnd[0] / 1000));
+                            distance.setText(String.format(" Distancia para terminar: %.1f km", distanceToEnd[0] / 1000));
                             if (distanceToStart[0] > MAX_DISTANCE) {
                                 dialog.setTitle("Cannot start trail");
                                 View mView = getLayoutInflater().inflate(R.layout.dialog_start_trail_err, null);
@@ -390,7 +395,6 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                 dialog.setView(mView);
                                 dialog.show();
                             }
-                            mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(coords, ZOOM_IN));
                         } else
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);
                     }

@@ -2,13 +2,13 @@ package com.example.geotrails.Utils;
 
 import com.google.gson.annotations.SerializedName;
 
-public class Marker {
+public class GeoTrailsMarker {
 
     private LatLng point;
 
     private String title, text;
 
-    public Marker() {
+    public GeoTrailsMarker() {
     }
 
     public LatLng getPoint() {

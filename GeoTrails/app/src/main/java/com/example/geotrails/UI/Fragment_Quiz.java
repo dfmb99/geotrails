@@ -41,6 +41,7 @@ import java.util.Base64;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public class Fragment_Quiz extends Fragment {
 
@@ -89,20 +90,21 @@ public class Fragment_Quiz extends Fragment {
             @SuppressLint("StringFormatMatches")
             @Override
             public void onClick(DialogInterface dialog, int which) {
-                long code = Long.parseLong(quizzCode.getText().toString());
-
-                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                String retrievedToken = sharedPref.getString("TOKEN", "");
-
-                HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_JSON);
-                headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-                headers.add("User-Agent", "android");
-                headers.add("Authorization", retrievedToken);
-
-                MyTaskParams params = new MyTaskParams("/rest/quizz/" + code, HttpMethod.GET, "", headers, QuizzDTO.class);
-
                 try {
+                    long code = Long.parseLong(quizzCode.getText().toString());
+
+                    SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                    String retrievedToken = sharedPref.getString("TOKEN", "");
+
+                    HttpHeaders headers = new HttpHeaders();
+                    headers.setContentType(MediaType.APPLICATION_JSON);
+                    headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+                    headers.add("User-Agent", "android");
+                    headers.add("Authorization", retrievedToken);
+
+                    MyTaskParams params = new MyTaskParams("/rest/quizz/" + code, HttpMethod.GET, "", headers, QuizzDTO.class);
+
+
                     ResponseEntity<QuizzDTO> r = new RestTask<QuizzDTO>().execute(params).get();
 
                     if (r.getStatusCode().value() == 200) {
@@ -124,7 +126,7 @@ public class Fragment_Quiz extends Fragment {
                         startActivity(new Intent(getActivity(), Activity_MainPage.class));
                     }
                 } catch (Exception e) {
-                    Log.e("Exception", e.toString());
+                    e.printStackTrace();
                 }
             }
         });
@@ -132,6 +134,14 @@ public class Fragment_Quiz extends Fragment {
         dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
+                dialog.cancel();
+                startActivity(new Intent(getActivity(), Activity_MainPage.class));
+            }
+        });
+
+        dialog.setOnCancelListener(new DialogInterface.OnCancelListener() {
+            @Override
+            public void onCancel(DialogInterface dialog) {
                 dialog.cancel();
                 startActivity(new Intent(getActivity(), Activity_MainPage.class));
             }

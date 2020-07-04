@@ -67,4 +67,9 @@
 
     <string name="favouriteTrails">Percursos favoritos</string>
     <string name="NoQuizzCode">Não existe nenhum quizz com o código %s</string>
+
+    <string name="TrailHelpDescription">Para terminar o percurso terá de passar por todos os pontos do mapa e estar no máximo a 50 metros do último ponto. Terminará o percurso carregando na bandeira que irá aparecer</string>
+    <string name="TrailGreenMarkers">Pontos Verdes - Pontos já visitados</string>
+    <string name="TrailRedMarkers">Pontos vermelhos - Pontos ainda não visitados</string>
+    <string name="DangerPoints">Triangulos vermelhos - Pontos de perigo</string>
 </resources>

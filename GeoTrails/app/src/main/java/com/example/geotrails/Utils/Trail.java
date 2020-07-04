@@ -1,7 +1,5 @@
 package com.example.geotrails.Utils;
 
-import android.util.Log;
-
 import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
@@ -14,8 +12,8 @@ public class Trail implements Serializable {
     private Integer diff;
     private Double rating;
     private List<String> topics;
-    private List<Marker> points;
-    private List<Marker> riskZones;
+    private List<GeoTrailsMarker> points;
+    private List<GeoTrailsMarker> riskZones;
     private List<String> photos;
     private List<String> followers;
     private boolean favourite;
@@ -53,11 +51,11 @@ public class Trail implements Serializable {
         return rating;
     }
 
-    public List<Marker> getPoints() {
+    public List<GeoTrailsMarker> getPoints() {
         return this.points;
     }
 
-    public List<Marker> getRiskZones() {
+    public List<GeoTrailsMarker> getRiskZones() {
         return this.riskZones;
     }
 
@@ -73,8 +71,8 @@ public class Trail implements Serializable {
         double dist = 0;
         for (int i = 0; i < points.size() - 1; i++) {
 
-            Marker p1 = points.get(i);
-            Marker p2 = points.get(i + 1);
+            GeoTrailsMarker p1 = points.get(i);
+            GeoTrailsMarker p2 = points.get(i + 1);
 
             dist += distance(p1.getPoint().lat,
                     p1.getPoint().lng,
