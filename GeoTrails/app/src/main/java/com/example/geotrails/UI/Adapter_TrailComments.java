@@ -32,7 +32,10 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.ReportUtil;
 import com.example.geotrails.Utils.TrailComment;
+import com.example.geotrails.Utils.TrailCommentList;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -42,6 +45,7 @@ import org.springframework.http.ResponseEntity;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
@@ -51,6 +55,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
     ArrayList<TrailComment> comments;
     Context context;
     Long pathID;
+    String retrievedToken;
     String username;
 
     String typeText = "";
@@ -67,6 +72,11 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
+        SharedPreferences sharedPref = context.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
+        username = sharedPref.getString("USER", "");
+
         LayoutInflater inflater = LayoutInflater.from(context);
         View view = inflater.inflate(R.layout.trail_comment_section_row, parent, false);
         return new MyViewHolder(view);
@@ -74,6 +84,8 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, final int position) {
+
+        final Long comentId = comments.get(position).getId();
 
         holder.owner.setText(comments.get(position).getOwner());
         SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
@@ -94,8 +106,12 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
         });
 
         holder.delete_comment.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.O)
             @Override
             public void onClick(View view) {
+                comments.remove(position);
+                deleteComment(comentId);
+                notifyDataSetChanged();
             }
         });
 
@@ -198,6 +214,31 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
             Log.e("Exception", e.toString());
         }
 
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public void deleteComment(Long comentID){
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        MyTaskParams params = new MyTaskParams("/rest/path/comment/" + comentID, HttpMethod.DELETE, "", headers, Void.class);
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+                Toast.makeText(context, "Comentário apagado com sucesso", Toast.LENGTH_SHORT).show();
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                if (!obj.isJsonNull())
+                    Toast.makeText(context, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+            System.exit(1);
+        }
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {

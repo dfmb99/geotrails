@@ -76,16 +76,16 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         else
             Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
 
-        ImageView backgroud = findViewById(R.id.backgroud);
+        ImageView background = findViewById(R.id.backgroud);
         switch (trail.getDiff()) {
             case 2:
-                backgroud.setImageResource(R.drawable.background_trail_medium);
+                background.setImageResource(R.drawable.background_trail_medium);
                 break;
             case 3:
-                backgroud.setImageResource(R.drawable.background_trail_hard);
+                background.setImageResource(R.drawable.background_trail_hard);
                 break;
             default:
-                backgroud.setImageResource(R.drawable.background_trail_easy);
+                background.setImageResource(R.drawable.background_trail_easy);
                 break;
         }
 
@@ -127,24 +127,21 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        InputMethodManager imm = (InputMethodManager) this.getSystemService(Context.INPUT_METHOD_SERVICE);
-        switch (item.getItemId()) {
-            case R.id.trail_photos:
-                List<String> imageUrls = new LinkedList<String>();
+        if (item.getItemId() == R.id.trail_photos) {
+            List<String> imageUrls = new LinkedList<>();
 
-                if (trail.getPhotos() == null) {
-                    imageUrls.add("https://i.ibb.co/Srp8Rgw/no-image.jpg");
-                } else {
-                    imageUrls = trail.getPhotos();
-                }
+            if (trail.getPhotos() == null) {
+                imageUrls.add("https://i.ibb.co/Srp8Rgw/no-image.jpg");
+            } else {
+                imageUrls = trail.getPhotos();
+            }
 
-                Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
-                myIntent.putExtra("trailPhotos", (Serializable) imageUrls);
-                myIntent.putExtra("trailId", trail.getId());
-                startActivity(myIntent);
-                break;
-            default:
-                return super.onOptionsItemSelected(item);
+            Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailPhotos.class);
+            myIntent.putExtra("trailPhotos", (Serializable) imageUrls);
+            myIntent.putExtra("trailId", trail.getId());
+            startActivity(myIntent);
+        } else {
+            return super.onOptionsItemSelected(item);
         }
         return false;
     }
@@ -205,8 +202,8 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         int padding = (int) (height * 0.2);
         CameraUpdate cu = CameraUpdateFactory.newLatLngBounds(bounds, width, height, padding);
 
-        BitmapDrawable bitmapdraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
-        Bitmap b = bitmapdraw.getBitmap();
+        BitmapDrawable bitmapDraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
+        Bitmap b = bitmapDraw.getBitmap();
         Bitmap smallMarker = Bitmap.createScaledBitmap(b, 75, 75, false);
 
         for (GeoTrailsMarker i : trail.getRiskZones()) {
@@ -267,13 +264,10 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                                            @NonNull String[] permissions,
                                            @NonNull int[] grantResults) {
         mLocationPermissionGranted = false;
-        switch (requestCode) {
-            case MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION: {
-                // If request is cancelled, the result arrays are empty.
-                if (grantResults.length > 0
-                        && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    mLocationPermissionGranted = true;
-                }
+        if (requestCode == MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION) {// If request is cancelled, the result arrays are empty.
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                mLocationPermissionGranted = true;
             }
         }
         updateLocationUI();
