@@ -5,10 +5,8 @@ import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path, Message} from "../../http/httpTypes";
 import "./AddPath.css";
 import {
-    addComment,
     addFav,
     addPathPic,
-    getComments,
     getPath,
     postPath,
     removeFav,

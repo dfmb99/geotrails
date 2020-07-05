@@ -46,14 +46,23 @@ const Header: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (props.location.pathname !== GeneralServices.paths.home) {
+            if(localStorage.getItem(GeneralServices.localStorage.role) !== props.role ||
+            localStorage.getItem(GeneralServices.localStorage.user) !== props.user
+            || localStorage.getItem(GeneralServices.localStorage.token) !== props.token) {
+                localStorage.setItem("token", props.token)
+                localStorage.setItem("user", props.user)
+                localStorage.setItem("role", props.role)
+            }
             validateAuthentication(props.location.pathname, props.isLogged, props.role,
                 () => {
                     if (!localStorage.getItem("token") && prev === props.isLogged)
                         props.history.push(GeneralServices.paths.home)
                     if (prev === props.isLogged)
                         setOpenLogin(true)
+                    console.log("dam")
                 }, () => {
                     props.history.push(GeneralServices.paths.home)
+                    console.log("fuk")
                 })
         }
     }, [props.isLogged, props.location.pathname, props.role])
