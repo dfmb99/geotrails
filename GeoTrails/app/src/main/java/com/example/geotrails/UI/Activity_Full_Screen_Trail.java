@@ -213,7 +213,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                             distance);
 
                                     // only updates market if prior point is already found or this is the first point of the trail
-                                    if (distance[0] < MAX_DISTANCE && ( i == 0 || markersFound[i-1])) {
+                                    if (distance[0] < MAX_DISTANCE && (i == 0 || markersFound[i - 1])) {
                                         markers[i].remove();
                                         MarkerOptions marker = new MarkerOptions()
                                                 .position(markersOptions[i].getPosition())
@@ -277,6 +277,13 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                             setTrailRating((int) bar.getRating());
                         }
                     });
+                    dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                        @RequiresApi(api = Build.VERSION_CODES.O)
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            setTrailRating(-1);
+                        }
+                    });
                     dialog.setView(mView);
                     dialog.show();
                 } else {
@@ -316,7 +323,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(this, "Trail rating added with success!", Toast.LENGTH_SHORT).show();
+                if (numStars != -1)
+                    Toast.makeText(this, "Trail rating added with success!", Toast.LENGTH_SHORT).show();
                 Activity_Full_Screen_Trail.this.finish();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
@@ -449,7 +457,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                 dialog.show();
                             }
                         } else if (task.getResult() == null) {
-                            for (int i=0; i < 2; i++)
+                            for (int i = 0; i < 2; i++)
                                 Toast.makeText(Activity_Full_Screen_Trail.this, "Não conseguimos aceder à sua localização", Toast.LENGTH_LONG).show();
                             startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
                         } else

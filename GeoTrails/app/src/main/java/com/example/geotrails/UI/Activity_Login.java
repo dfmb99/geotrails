@@ -170,10 +170,10 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                     headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
                     headers.add("User-Agent", "android");
 
-                    MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.PUT, "", loginData, headers, Void.class);
+                    MyTaskParams params = new MyTaskParams("/rest/user", HttpMethod.PUT, "", loginData, headers, String.class);
 
                     try {
-                        ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+                        ResponseEntity<String> r = new RestTask<String>().execute(params).get();
                         loading.setVisibility(View.INVISIBLE);
                         loginButton.setVisibility(View.VISIBLE);
                         if (r.getStatusCode().value() == 200) {
@@ -182,6 +182,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                             SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                             preferences.edit().putString("TOKEN", token).commit();
                             preferences.edit().putString("USER", loginData.getUsername()).commit();
+                            preferences.edit().putString("PHOTO", r.getBody()).commit();
+
                             Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
 
                             Intent myIntent = new Intent(view.getContext(), Activity_MainPage.class);
@@ -371,10 +373,10 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             headers.add("User-Agent", "android");
             headers.add("Accept-Language", "pt");
 
-            MyTaskParams params = new MyTaskParams("/rest/user/with", HttpMethod.POST, "", googleSignIn, headers, Void.class);
+            MyTaskParams params = new MyTaskParams("/rest/user/with", HttpMethod.POST, "", googleSignIn, headers, String.class);
 
             try {
-                ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+                ResponseEntity<String> r = new RestTask<String>().execute(params).get();
                 if (r.getStatusCode().value() == 200) {
 
                     String token = r.getHeaders().get("Authorization").get(0);
@@ -388,6 +390,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                     SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                     preferences.edit().putString("TOKEN", token).commit();
                     preferences.edit().putString("USER", loginMap.get("username").toString()).commit();
+                    preferences.edit().putString("PHOTO", r.getBody()).commit();
+                    
                     Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", googleSignIn.get("username")), Toast.LENGTH_SHORT).show();
 
                     Intent myIntent = new Intent(this, Activity_MainPage.class);

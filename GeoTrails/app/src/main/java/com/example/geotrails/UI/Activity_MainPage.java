@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -28,6 +29,7 @@ import com.google.android.gms.location.LocationServices;
 import com.google.android.material.navigation.NavigationView;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -57,11 +59,17 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
         SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
+        String photo = sharedPref.getString("PHOTO", "");
         Toast.makeText(Activity_MainPage.this, "Current user is " + actualUser, Toast.LENGTH_LONG).show();
 
         View headerView = navigationView.getHeaderView(0);
         TextView navUsername = headerView.findViewById(R.id.header_username);
         navUsername.setText(actualUser);
+        ImageView navAvatar = headerView.findViewById(R.id.header_avatar);
+        if (photo == "")
+            navAvatar.setImageDrawable(getDrawable(R.drawable.ic_account_circle_black_24dp));
+        else
+            Picasso.get().load(photo).into(navAvatar);
 
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         drawer.addDrawerListener(toggle);

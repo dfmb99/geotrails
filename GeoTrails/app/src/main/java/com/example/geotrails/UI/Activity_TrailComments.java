@@ -82,7 +82,7 @@ public class Activity_TrailComments extends AppCompatActivity {
         SharedPreferences sharedPref = Activity_TrailComments.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", "");
         username = sharedPref.getString("USER", "");
-        profilePicture = sharedPref.getString("PICTURE", "");
+        profilePicture = sharedPref.getString("PHOTO", "");
 
         ImageView profilePicView = findViewById(R.id.profilePicture);
         if(profilePicture == "")
