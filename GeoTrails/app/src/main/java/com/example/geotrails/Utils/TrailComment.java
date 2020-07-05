@@ -6,13 +6,15 @@ public class TrailComment {
     final String owner;
     final String text;
     final String instant;
+    final String profilePic;
 
-    public TrailComment(long id, long path, String owner, String text, String instant) {
+    public TrailComment(long id, long path, String owner, String text, String instant, String profilePic) {
         this.id = id;
         this.path = path;
         this.owner = owner;
         this.text = text;
         this.instant = instant;
+        this.profilePic = profilePic;
     }
 
     public long getId() {
@@ -34,4 +36,6 @@ public class TrailComment {
     public String getInstant() {
         return instant;
     }
+
+    public String getProfilePic(){return profilePic;}
 }

@@ -29,6 +29,7 @@ import com.example.geotrails.Utils.TrailCommentList;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -60,6 +61,7 @@ public class Activity_TrailComments extends AppCompatActivity {
 
     private String retrievedToken;
     private String username;
+    private String profilePicture;
 
     private ArrayList<TrailComment> comments;
 
@@ -78,8 +80,15 @@ public class Activity_TrailComments extends AppCompatActivity {
             Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
 
         SharedPreferences sharedPref = Activity_TrailComments.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
+        retrievedToken = sharedPref.getString("TOKEN", "");
         username = sharedPref.getString("USER", "");
+        profilePicture = sharedPref.getString("PICTURE", "");
+
+        ImageView profilePicView = findViewById(R.id.profilePicture);
+        if(profilePicture == "")
+            profilePicView.setImageDrawable(this.getDrawable(R.drawable.ic_account_circle_black_24dp));
+        else
+            Picasso.get().load(profilePicture).into(profilePicView);
 
         recyclerView = findViewById(R.id.trail_comments_recyclerView);
         manager = new LinearLayoutManager(this);
@@ -177,7 +186,7 @@ public class Activity_TrailComments extends AppCompatActivity {
                 Date date = new Date();
                 String dateString = String.valueOf(date.getTime());
 
-                TrailComment comment = new TrailComment(-1L, pathID, username, tv2.getText().toString(), dateString);
+                TrailComment comment = new TrailComment(-1L, pathID, username, tv2.getText().toString(), dateString, null);
 
                 MyTaskParams params = new MyTaskParams("/rest/path/comment", HttpMethod.POST, "", comment, headers, Void.class);
 

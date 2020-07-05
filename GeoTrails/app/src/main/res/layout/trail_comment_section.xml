@@ -36,8 +36,8 @@
         app:layout_constraintStart_toEndOf="@+id/add_comment"
         app:srcCompat="@drawable/ic_send_message" />
 
-    <ImageView
-        android:id="@+id/imageView5"
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/profilePicture"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginStart="10dp"

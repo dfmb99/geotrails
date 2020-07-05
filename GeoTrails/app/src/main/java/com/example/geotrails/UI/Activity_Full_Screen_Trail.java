@@ -56,6 +56,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.w3c.dom.Text;
 
 import java.util.Base64;
 import java.util.Collections;
@@ -112,6 +113,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 helpGuide();
             }
         });
+
         ImageView spotifyPlayer = findViewById(R.id.spotifyIcon);
         spotifyPlayer.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -122,6 +124,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 AlertDialog dialog = builder.create();
                 dialog.show();
                 dialog.getWindow().setGravity(Gravity.TOP);
+                spotifyPlayerController(spotifyLayout);
             }
         });
 
@@ -131,6 +134,47 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 getLocationData();
             }
         }, 0, 1000); // Updates position data on map every second
+    }
+
+    public void spotifyPlayerController(View spotifyLayout) {
+        TextView spotifyTitle = spotifyLayout.findViewById(R.id.title);
+        TextView spotifyArtist = spotifyLayout.findViewById(R.id.artist);
+        ImageView spotifyAlbum = spotifyLayout.findViewById(R.id.album);
+        final ImageView spotifyPlayButton = spotifyLayout.findViewById(R.id.play);
+        final ImageView spotifyPauseButton = spotifyLayout.findViewById(R.id.pause);
+        ImageView spotifySkipButton = spotifyLayout.findViewById(R.id.skip);
+        ImageView spotifyBackButton = spotifyLayout.findViewById(R.id.back);
+
+        spotifyPlayButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                spotifyPlayButton.setVisibility(View.INVISIBLE);
+                spotifyPauseButton.setVisibility(View.VISIBLE);
+            }
+        });
+        spotifyPauseButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                spotifyPlayButton.setVisibility(View.VISIBLE);
+                spotifyPauseButton.setVisibility(View.INVISIBLE);
+            }
+        });
+        spotifySkipButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                spotifyPlayButton.setVisibility(View.INVISIBLE);
+                spotifyPauseButton.setVisibility(View.VISIBLE);
+            }
+        });
+        spotifyBackButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                spotifyPlayButton.setVisibility(View.INVISIBLE);
+                spotifyPauseButton.setVisibility(View.VISIBLE);
+            }
+        });
+
+
     }
 
     private void helpGuide() {
@@ -153,7 +197,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 locationResult.addOnCompleteListener(this, new OnCompleteListener() {
                     @Override
                     public void onComplete(@NonNull Task task) {
-                        if (task.isSuccessful()) {
+                        if (task.isSuccessful() && task.getResult() != null) {
                             mLastKnownLocation = (Location) task.getResult();
                             double mLastLatitude = mLastKnownLocation.getLatitude();
                             double mLastLongitude = mLastKnownLocation.getLongitude();
