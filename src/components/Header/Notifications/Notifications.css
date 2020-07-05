@@ -1,0 +1,5 @@
+.notifs-wrapper {
+    height: 25vh;
+    width: 25vw;
+    overflow-y: scroll;
+}

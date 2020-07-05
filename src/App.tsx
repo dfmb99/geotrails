@@ -52,24 +52,9 @@ export function validateAuthentication(path: string, logged: boolean, role: numb
 const App: FC<IProps> = (props) => {
 
     useEffect(() => {
-        let token = localStorage.getItem("token")
-        if(token !== null) {
-           getUser(token, localStorage.getItem("user") as string, 'pt').then(
-               res => {
-               },
-               err => {
-                   props.setFeedback({message: props.idiom.expired.expire, isOpen: true, type: "error"})
-                   localStorage.clear()
-                   props.logout()
-               }
-           )
-       }
-    }, [])
-
-    useEffect(() => {
         initCheckSession()
         initIdiom()
-    })
+    }, [])
 
     const initCheckSession = () => {
         let token = localStorage.getItem(GeneralServices.localStorage.token);
@@ -79,19 +64,25 @@ const App: FC<IProps> = (props) => {
         if (token !== undefined && user !== undefined && role !== undefined && profilePic !== undefined &&
             token !== null && user !== null && role !== null && profilePic !== null) {
             try {
-                const parsedToken: any = jwt_decode(token)
-                props.login({
-                    token: token,
-                    user: parsedToken.username,
-                    role: parsedToken.role,
-                    profilePic:profilePic
-
-                })
-
+                getUser(token, user, props.idiom.idiom).then(
+                    response => {
+                        const parsedToken: any = jwt_decode(response.headers.authorization)
+                        props.login({
+                            token: response.headers.authorization,
+                            user: parsedToken.username,
+                            role: parsedToken.role,
+                            profilePic:response.data
+                        })
+                    },
+                    error => {
+                        props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.expired})
+                    }
+                )
             } catch (e) {
             }
         }
     }
+
     const initIdiom = () => {
         let idiom = localStorage.getItem(GeneralServices.localStorage.idiom);
         if (idiom !== null) {

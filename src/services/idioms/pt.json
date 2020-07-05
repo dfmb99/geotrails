@@ -15,7 +15,8 @@
         "forgotCancel": "Cancelar",
         "mailSent": "O email para definir a nova password foi enviado.",
         "user": "Insira o seu username.",
-        "edited": "Conta editada com sucesso!"
+        "edited": "Conta editada com sucesso!",
+        "expired": "A sua sessão expirou..."
     },
     "footer" : "Powered by Geogrammers.",
     "register": {

@@ -31,6 +31,7 @@ export interface Idiom {
     }
     header: {
         title: string,
+        expired: string
         login: string,
         register: string
         loggedIn: string

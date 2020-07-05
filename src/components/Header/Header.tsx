@@ -1,12 +1,12 @@
-import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
+import React, {CSSProperties, FC, useCallback, useEffect, useRef, useState} from 'react';
 import './Header.css'
 import {
-    Button,
+    Button, ClickAwayListener,
     Dialog,
     DialogActions,
     DialogContent,
-    DialogTitle,
-    MenuItem,
+    DialogTitle, Grow,
+    MenuItem, Paper, Popper,
     Select,
     TextField
 } from "@material-ui/core";
@@ -23,6 +23,7 @@ import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
 import {resetPassword} from "../../http/http";
+import Notifications from "./Notifications/Notifications";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -35,34 +36,32 @@ function usePrevious(value: any) {
     return ref.current
 }
 
+const injectProfileMenuBackgroundStyle: CSSProperties = {
+    'backgroundColor': 'rgba(255, 255, 255, 0.897)',
+}
+
 const Header: FC<IProps> = (props) => {
+
+    let notifsRef : any = useRef(null)
 
     const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
     const [forgot, setForgot] = useState<boolean>(false)
     const [username, setUsername] = useState<string>('')
+    const [openNotifs, setOpenNotifs] = useState<boolean>(false)
     const prev = usePrevious(props.isLogged)
 
     useEffect(() => {
         if (props.location.pathname !== GeneralServices.paths.home) {
-            if(localStorage.getItem(GeneralServices.localStorage.role) !== props.role ||
-            localStorage.getItem(GeneralServices.localStorage.user) !== props.user
-            || localStorage.getItem(GeneralServices.localStorage.token) !== props.token) {
-                localStorage.setItem("token", props.token)
-                localStorage.setItem("user", props.user)
-                localStorage.setItem("role", props.role)
-            }
             validateAuthentication(props.location.pathname, props.isLogged, props.role,
                 () => {
                     if (!localStorage.getItem("token") && prev === props.isLogged)
                         props.history.push(GeneralServices.paths.home)
                     if (prev === props.isLogged)
                         setOpenLogin(true)
-                    console.log("dam")
                 }, () => {
                     props.history.push(GeneralServices.paths.home)
-                    console.log("fuk")
                 })
         }
     }, [props.isLogged, props.location.pathname, props.role])
@@ -178,6 +177,13 @@ const Header: FC<IProps> = (props) => {
         props.setIdiom(changeIdiom(event.target.value));
     }
 
+    const closeNotifs = (event: React.MouseEvent<EventTarget>) => {
+        if (notifsRef.current && notifsRef.current.contains(event.target as HTMLElement)) {
+            return;
+        }
+        setOpenNotifs(false)
+    }
+
     return (
         <React.Fragment>
             <header className='header-wrapper'>
@@ -197,7 +203,7 @@ const Header: FC<IProps> = (props) => {
 
                 {props.isLogged ?
                     <div className='buttons-wrapper'>
-                      <p onClick={() => home(GeneralServices.paths.profile)}>
+                      <p ref={notifsRef} onClick={() => /*home(GeneralServices.paths.profile)*/ setOpenNotifs(true)}>
                           {props.user}
                       </p>
                     </div>
@@ -226,6 +232,18 @@ const Header: FC<IProps> = (props) => {
                             autoFocus>{props.idiom.header.forgotCancel}</Button>
                 </DialogActions>
             </Dialog>
+            <Popper style={{'zIndex': 1000, 'marginTop': '3.2em', 'marginLeft': '-0.5em' }} anchorEl={notifsRef.current}
+                    open={openNotifs} transition disablePortal>
+                {({ TransitionProps, placement }: any) => (
+                    <Grow {...TransitionProps} style={{ transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom' }}>
+                        <Paper style={injectProfileMenuBackgroundStyle}>
+                            <ClickAwayListener onClickAway={closeNotifs}>
+                                <Notifications {...props}/>
+                            </ClickAwayListener>
+                        </Paper>
+                    </Grow>
+                )}
+            </Popper>
         </ React.Fragment>
     );
 }

@@ -141,10 +141,7 @@ const AllLogs: FC<IProps> = (props) => {
                 </TableBody>
                 <TableFooter>
                     <TableRow>
-                        <TablePagination onChangePage={changePage} count={total} SelectProps={{
-                            inputProps: { 'aria-label': 'rows per page' },
-                            native: true,
-                        }}
+                        <TablePagination onChangePage={changePage} count={total}
                                          rowsPerPageOptions={[10, 20, 25]} rowsPerPage={nElements} page={page}
                                          labelRowsPerPage={props.idiom.allLogs.rowsPerPage}
                                          onChangeRowsPerPage={changePageSize} className='table-head-cells-wrapper'/>

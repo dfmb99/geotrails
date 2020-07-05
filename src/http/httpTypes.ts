@@ -153,3 +153,10 @@ export interface Report {
     feedback: boolean
     related: number[]
 }
+
+export interface Notification {
+    id: number
+    eventTime: number
+    type: number
+    owner: string
+}
