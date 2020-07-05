@@ -285,7 +285,6 @@ public class Fragment_EditProfile extends Fragment {
         headers.add("Authorization", retrievedToken);
 
         String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
-        Log.d("CENAS", userEncoded);
 
         MyTaskParams params = new MyTaskParams("/rest/user/", HttpMethod.GET, userEncoded, headers, UserUtil.class);
 

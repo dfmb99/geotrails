@@ -36,6 +36,7 @@ import com.example.geotrails.Utils.TrailCommentList;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -92,6 +93,10 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
         String dateString = formatter.format(new Date(Long.parseLong(comments.get(position).getInstant())));
         holder.instant.setText(dateString);
         holder.comment.setText(comments.get(position).getText());
+        if (comments.get(position).getProfilePic() == "" || comments.get(position).getProfilePic() == null)
+            holder.comment_avatar.setImageDrawable(context.getDrawable(R.drawable.ic_account_circle_black_24dp));
+        else
+            Picasso.get().load(comments.get(position).getProfilePic()).into(holder.comment_avatar);
 
         if (username.equals(comments.get(position).getOwner()))
             holder.delete_comment.setVisibility(View.VISIBLE);
@@ -217,7 +222,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public void deleteComment(Long comentID){
+    public void deleteComment(Long comentID) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -244,7 +249,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
         TextView owner, instant, comment;
-        ImageView delete_comment, report_button;
+        ImageView delete_comment, report_button, comment_avatar;
         ConstraintLayout mainlayout;
 
         public MyViewHolder(@NonNull View itemView) {
@@ -255,6 +260,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
             delete_comment = itemView.findViewById(R.id.comment_delete);
             report_button = itemView.findViewById(R.id.report_button);
             mainlayout = itemView.findViewById(R.id.trailComments);
+            comment_avatar = itemView.findViewById(R.id.comment_avatar);
         }
     }
 }
