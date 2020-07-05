@@ -52,12 +52,12 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
     private static final String LOG_TAG = "MAP";
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
+    boolean mLocationPermissionGranted = false;
 
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
     Location mLastKnownLocation;
     PolylineOptions polylineOptions;
-    boolean mLocationPermissionGranted = false;
 
     Trail trail;
     Gson g;
@@ -244,11 +244,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     }
 
     private void getLocationPermission() {
-        /*
-         * Request location permission, so that we can get the location of the
-         * device. The result of the permission request is handled by a callback,
-         * onRequestPermissionsResult.
-         */
         if (ContextCompat.checkSelfPermission(this,
                 android.Manifest.permission.ACCESS_FINE_LOCATION)
                 == PackageManager.PERMISSION_GRANTED) {
@@ -261,9 +256,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode,
-                                           @NonNull String[] permissions,
-                                           @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         mLocationPermissionGranted = false;
         if (requestCode == MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION) {// If request is cancelled, the result arrays are empty.
             if (grantResults.length > 0
@@ -294,25 +287,23 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     }
 
     private void getDeviceLocation() {
-        /*
-         * Get the best and most recent location of the device, which may be null in rare
-         * cases when a location is not available.
-         */
         try {
             if (mLocationPermissionGranted) {
                 Task locationResult = mFusedLocationProviderClient.getLastLocation();
                 locationResult.addOnCompleteListener(this, new OnCompleteListener() {
                     @Override
                     public void onComplete(@NonNull Task task) {
-                        if (task.isSuccessful()) {
+                        if (task.isSuccessful() && task.getResult() != null) {
                             mMap.setMyLocationEnabled(true);
                             mMap.getUiSettings().setMyLocationButtonEnabled(true);
                             // Set the map's camera position to the current location of the device.
                             mLastKnownLocation = (Location) task.getResult();
-                            double mLastLatitude = mLastKnownLocation.getLatitude();
-                            double mLastLongitude = mLastKnownLocation.getLongitude();
-                            LatLng coords = new LatLng(mLastLatitude, mLastLongitude);
-                        } else {
+                        } else if (task.getResult() == null){
+                            for (int i=0; i < 2; i++)
+                                Toast.makeText(Activity_TrailDetails.this, "Não conseguimos aceder à sua localização", Toast.LENGTH_LONG).show();
+                            startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+                        }
+                        else {
                             Log.d(LOG_TAG, "Current location is null. Using defaults.");
                             Log.e(LOG_TAG, "Exception: %s", task.getException());
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);

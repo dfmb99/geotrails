@@ -66,7 +66,7 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
         Calendar c = Calendar.getInstance();
         int timeOfDay = c.get(Calendar.HOUR_OF_DAY);
 
-        if (timeOfDay >= 0 && timeOfDay < 12)  //morning
+        if (timeOfDay >= 6 && timeOfDay < 12)  //morning
             Picasso.get()
                     .load("https://i.ibb.co/TM5yFTb/U-60-351897432330-EC-0654-Venetian-Causeway-FL.jpg")
                     .fit()
@@ -84,7 +84,7 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                     .fit()
                     .centerCrop()
                     .into(backgroud);
-        else if (timeOfDay >= 21 && timeOfDay < 24)  //night
+        else if (timeOfDay < 6 || timeOfDay >= 21 && timeOfDay < 24)  //night
             Picasso.get()
                     .load("https://i.ibb.co/hX5xJNR/4b15899f40161f78d27d52619911a631.jpg")
                     .fit()

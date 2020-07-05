@@ -3,6 +3,7 @@ package com.example.geotrails.UI;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -406,13 +407,12 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 locationResult.addOnCompleteListener(this, new OnCompleteListener() {
                     @Override
                     public void onComplete(@NonNull Task task) {
-                        if (task.isSuccessful()) {
+                        if (task.isSuccessful() && task.getResult() != null) {
                             mMap.setMyLocationEnabled(true);
                             mMap.getUiSettings().setMyLocationButtonEnabled(true);// Set the map's camera position to the current location of the device.
                             mLastKnownLocation = (Location) task.getResult();
                             double mLastLatitude = mLastKnownLocation.getLatitude();
                             double mLastLongitude = mLastKnownLocation.getLongitude();
-                            LatLng coords = new LatLng(mLastLatitude, mLastLongitude);
                             float[] distanceToEnd = new float[1];
                             float[] distanceToStart = new float[1];
                             TextView distance = findViewById(R.id.distanceEnd);
@@ -447,6 +447,10 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                 dialog.setView(mView);
                                 dialog.show();
                             }
+                        } else if (task.getResult() == null) {
+                            for (int i=0; i < 2; i++)
+                                Toast.makeText(Activity_Full_Screen_Trail.this, "Não conseguimos aceder à sua localização", Toast.LENGTH_LONG).show();
+                            startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
                         } else
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);
                     }
@@ -477,11 +481,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     }
 
     private void getLocationPermission() {
-        /*
-         * Request location permission, so that we can get the location of the
-         * device. The result of the permission request is handled by a callback,
-         * onRequestPermissionsResult.
-         */
+
         if (ContextCompat.checkSelfPermission(this,
                 android.Manifest.permission.ACCESS_FINE_LOCATION)
                 == PackageManager.PERMISSION_GRANTED) {
