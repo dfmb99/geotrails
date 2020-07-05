@@ -14,7 +14,7 @@
         android:layout_marginTop="15dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="15dp"
-        android:text="You are to far away from finish point, get closer to the finish point to end trail"
+        android:text="Está demasiado longe do último ponto do trilho para poder acabar com sucesso, aproxime-se do ponto de chegada!"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
