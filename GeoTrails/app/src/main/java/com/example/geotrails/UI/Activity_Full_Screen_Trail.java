@@ -179,7 +179,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     }
 
     private void helpGuide() {
-        dialog.setTitle("Guide to follow trails");
+        dialog.setTitle("Guia para seguir trilhos!");
         View mView = getLayoutInflater().inflate(R.layout.trail_help_guide, null);
         dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.O)
@@ -212,7 +212,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                             markersOptions[i].getPosition().longitude,
                                             distance);
 
-                                    if (distance[0] < MAX_DISTANCE) {
+                                    // only updates market if prior point is already found or this is the first point of the trail
+                                    if (distance[0] < MAX_DISTANCE && ( i == 0 || markersFound[i-1])) {
                                         markers[i].remove();
                                         MarkerOptions marker = new MarkerOptions()
                                                 .position(markersOptions[i].getPosition())
@@ -266,7 +267,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                         endCoord.lng,
                         distanceToEnd);
                 if (distanceToEnd[0] <= MAX_DISTANCE) {
-                    dialog.setTitle("Finished with success, rate the trail");
+                    dialog.setTitle("Trilho efetuado com sucesso, insira o rating!");
                     View mView = getLayoutInflater().inflate(R.layout.dialog_rating, null);
                     final RatingBar bar = mView.findViewById(R.id.ratingBar);
                     dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
@@ -279,7 +280,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     dialog.setView(mView);
                     dialog.show();
                 } else {
-                    dialog.setTitle("Cannot finish trail");
+                    dialog.setTitle("Não é possível acabar o trilho");
                     View mView = getLayoutInflater().inflate(R.layout.dialog_end_trail_err, null);
                     dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                         @Override

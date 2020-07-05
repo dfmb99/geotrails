@@ -14,7 +14,7 @@
         android:layout_marginTop="15dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="15dp"
-        android:text="You are to far away from starting point to start the trail try other trails or get closer to the starting point"
+        android:text="Está demasiado longe do ponto de partida para iniciar o trilho, tente outros trilhos ou aproxime-se do ponto de partida"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
