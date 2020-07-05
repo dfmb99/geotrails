@@ -183,6 +183,7 @@ public class Constants {
 		public static final String CRON = "cron";
 		public static final String REPORT = "rest/report";
 		public static final String GAME = "rest/game";
+		public static final String GROUP = "rest/group";
 	}
 
 	public static class Headers {

@@ -1,0 +1,94 @@
+package pt.unl.fct.di.apdc.geotrails.controllers;
+
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
+
+import java.util.concurrent.ExecutionException;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.ApiResponses;
+import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.GroupDTO;
+import pt.unl.fct.di.apdc.geotrails.services.GroupService;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+
+@RestController
+@RequestMapping(Constants.Rest.GROUP)
+@Api(description = "Pedidos Rest relacionados com grupos.")
+public class GroupController extends AbstractController {
+	
+	@Autowired
+	private GroupService service;
+	
+	@PostMapping
+	@ApiOperation(value = "Adiciona um grupo ao sistema.", response = Void.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O grupo foi adicionado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header."),
+			@ApiResponse(code = 424, message = "As dependências não foram cumpridas.") })
+	public ResponseEntity<Void> createGroup(@RequestBody GroupDTO group, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.createGroup(GroupDAO.newInstance(group)));
+	}
+	
+	@GetMapping("/{id}")
+	@ApiOperation(value = "Vai buscar o grupo.", response = GroupDTO.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O grupo foi retornado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O grupo não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<GroupDTO> getGroup(@PathVariable Long id, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(GroupDTO.newInstance(service.getGroup(id)));
+	}
+	
+	@DeleteMapping("/{id}")
+	@ApiOperation(value = "Apaga o grupo.", response = Void.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O grupo foi apagado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O grupo não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<Void> deleteGroup(@PathVariable Long id, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(service.deleteGroup(id));
+	}
+	
+	@GetMapping("/all")
+	@ApiOperation(value = "Vai buscar os grupos.", response = Page.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Groups retornados."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O grupo não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<Page<GroupDTO>> find(@RequestParam(defaultValue = "id") String by,
+			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
+			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
+			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(Utils.toGroupDTO(service.find(by, value, page, size, order, orderDir).get()));
+	}
+}

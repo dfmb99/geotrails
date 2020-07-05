@@ -10,5 +10,5 @@ import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 @Repository
 public interface NotificationRepository extends DatastoreRepository<NotificationDAO, Long> {
 
-	Page<NotificationDAO> findByUsername(String username, Pageable page);
+	Page<NotificationDAO> findByOwner(String owner, Pageable page);
 }

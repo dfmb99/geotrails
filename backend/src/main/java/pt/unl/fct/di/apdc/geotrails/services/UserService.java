@@ -360,7 +360,7 @@ public class UserService {
 
 	@Async
 	public Future<Page<NotificationDAO>> myNotifs(String username, Integer page, Integer size) {
-		return new AsyncResult<Page<NotificationDAO>>(notifs.findByUsername(username, PageRequest.of(page, size, Sort.by(Direction.DESC, "eventTime"))));
+		return new AsyncResult<Page<NotificationDAO>>(notifs.findByOwner(username, PageRequest.of(page, size, Sort.by(Direction.DESC, "eventTime"))));
 	}
 	
 	@Async

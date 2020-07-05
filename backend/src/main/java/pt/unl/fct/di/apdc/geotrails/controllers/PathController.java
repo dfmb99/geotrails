@@ -219,16 +219,16 @@ public class PathController extends AbstractController {
 				.toPathDTO(service.findPaths(by, decode(value), page, size, order, orderDir, (String) args[0]).get()));
 	}
 	
-	@GetMapping("/closeby/{latitude}/{longitude}")
+	@GetMapping("/closeby/{latitude}/{longitude}/{distance}")
 	@ApiOperation(value = "Seguidores dum trilho.", response = PathDTO.class, responseContainer = "List")
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Seguidores dum trilho."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
-	public ResponseEntity<List<PathDTO>> closeby(@PathVariable Double latitude, @PathVariable Double longitude, HttpServletRequest request,
+	public ResponseEntity<List<PathDTO>> closeby(@PathVariable Double latitude, @PathVariable Double longitude, @PathVariable Integer distance, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
-		//validate(request, response, END_USER);
-		return asResponse(Utils.toPathDTO(service.findCloseby(latitude, longitude).get()));
+		validate(request, response, END_USER);
+		return asResponse(Utils.toPathDTO(service.findCloseby(latitude, longitude, distance).get()));
 	}
 
 	@GetMapping("/comment/all")

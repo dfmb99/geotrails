@@ -1,7 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.dtos;
 
 import java.util.List;
-
 import lombok.Getter;
 import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
@@ -20,5 +19,9 @@ public class GroupDTO {
 		this.id = dao.getId();
 		this.owner = dao.getOwner();
 		this.users = dao.getUsers();
+	}
+
+	public static GroupDTO newInstance(GroupDAO group) {
+		return new GroupDTO(group);
 	}
 }

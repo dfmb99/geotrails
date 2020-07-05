@@ -1,18 +1,32 @@
 package pt.unl.fct.di.apdc.geotrails.utils;
 
+import static be.quodlibet.boxable.HorizontalAlignment.CENTER;
+import static be.quodlibet.boxable.VerticalAlignment.MIDDLE;
+import static java.awt.Color.BLACK;
+import static java.awt.Color.WHITE;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
+import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.expiration;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.PDF_ERR;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNAUTHORIZED;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.OS;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.*;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.*;
-import static java.awt.Color.WHITE;
-import static java.awt.Color.BLACK;
-import static be.quodlibet.boxable.VerticalAlignment.MIDDLE;
-import static be.quodlibet.boxable.HorizontalAlignment.CENTER;
-import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
-import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ID;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.NAME;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.ROLE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.JWT.TYPE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.TOTAL;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.autoGen;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.dHeaders;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.lHeaders;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.student;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.titleLogs;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.titleReport;
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -41,19 +55,18 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
-import be.quodlibet.boxable.HorizontalAlignment;
-import be.quodlibet.boxable.VerticalAlignment;
-import ch.hsr.geohash.GeoHash;
-import ch.hsr.geohash.WGS84Point;
-import ch.hsr.geohash.queries.GeoHashCircleQuery;
-
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
+import be.quodlibet.boxable.HorizontalAlignment;
+import be.quodlibet.boxable.VerticalAlignment;
+import ch.hsr.geohash.WGS84Point;
+import ch.hsr.geohash.queries.GeoHashCircleQuery;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
@@ -63,6 +76,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.GroupDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
@@ -217,6 +231,12 @@ public class Utils {
 		page.get().forEach((obj) -> dtos.add(ReportDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
+	
+	public static Page<GroupDTO> toGroupDTO(Page<GroupDAO> page) {
+		List<GroupDTO> dtos = new ArrayList<GroupDTO>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(GroupDTO.newInstance(obj)));
+		return new PageImpl<GroupDTO>(dtos, page.getPageable(), page.getTotalElements());
+	}
 
 	/**
 	 * Google Cloud Natural Language
@@ -252,6 +272,7 @@ public class Utils {
 	private static final List<String> follow = Arrays.asList("title", "username", "path");
 	private static final List<String> results = Arrays.asList("id", "owner", "quizz");
 	private static final List<String> reports = Arrays.asList("id", "owner", "status", "type");
+	private static final List<String> groups = Arrays.asList("id", "owner", "name");
 
 	public static Pageable usersPage(String by, Integer page, Integer size, String order, String orderDir) {
 		return verifyPage(users, by, page, size, order, orderDir);
@@ -296,6 +317,10 @@ public class Utils {
 	public static Pageable reportsPage(Integer page, String by, Integer size, String order, String orderDir) {
 		return verifyPage(reports, by, page, size, order, orderDir);
 	}
+	
+	public static Pageable groupsPage(Integer page, String by, Integer size, String order, String orderDir) {
+		return verifyPage(groups, by, page, size, order, orderDir);
+	}
 
 	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order,
 			String orderDir) {
@@ -309,20 +334,16 @@ public class Utils {
 			throw new BadRequest400Exception("OrderDir must be ASC or DESC only.");
 		return PageRequest.of(page, size, Sort.by(Direction.valueOf(orderDir.toUpperCase()), order));
 	}
-
+	
 	/**
 	 * Geo-hash
 	 */
 	
-	public static boolean isClose(LatLng place, PathDAO path) {
-		WGS84Point center = new WGS84Point(place.getLat(), place.getLng());
-		GeoHashCircleQuery query = new GeoHashCircleQuery(center, 25000);
-		System.out.println(query.toString());
-		for(Marker marker : path.getPoints()) {
-			GeoHash hash = GeoHash.withBitPrecision(marker.getPoint().getLat(), marker.getPoint().getLng(), 64);
-			System.out.println(hash);
-			System.out.println(query.contains(hash));
-			if(query.contains(hash))
+	public static boolean isClose(WGS84Point point, List<Marker> points, int distance) {
+		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 100);
+		for(Marker marker : points) {
+			LatLng p = marker.getPoint();
+			if(query.contains(new WGS84Point(p.getLat(), p.getLng())))
 				return true;
 		}
 		return false;

@@ -15,7 +15,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -23,7 +22,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Future;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -34,8 +32,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.google.appengine.repackaged.com.google.api.client.util.Lists;
+import com.google.common.collect.Lists;
 
+import ch.hsr.geohash.WGS84Point;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
@@ -56,7 +55,6 @@ import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
-import pt.unl.fct.di.apdc.geotrails.utils.types.LatLng;
 
 @Slf4j
 @Service
@@ -293,17 +291,15 @@ public class PathService {
 	}
 
 	@Async
-	public Future<List<PathDAO>> findCloseby(Double latitude, Double longitude) {
+	public Future<List<PathDAO>> findCloseby(Double latitude, Double longitude, int distance) {
 		List<PathDAO> paths = Lists.newArrayList(this.paths.findAll());
-		LatLng location = new LatLng(latitude, longitude);
-		System.out.println(paths.size());
-		System.out.println(latitude + " " + longitude);
-		for(int i = 0; i < paths.size(); i++) 
-			if(!Utils.isClose(location, paths.get(i))) {
-				System.out.println("deleted");
+		WGS84Point point = new WGS84Point(latitude, longitude);
+		for(int i = 0; i < paths.size(); ) {
+			if(!Utils.isClose(point , paths.get(i).getPoints(), distance))
 				paths.remove(i);
-			}
-		System.out.println(paths.size());
+			else
+				i++;
+		}
 		return new AsyncResult<List<PathDAO>>(paths);
 	}
 	
