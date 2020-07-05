@@ -27,7 +27,7 @@ public class RatingDAO implements Serializable {
 	
 	private Long path;
 	
-	private int rating;
+	private Integer rating;
 	
 	public static RatingDAO newInstance(RatingDTO dto) {
 		return new RatingDAO(null, dto.getOwner(), dto.getPath(), dto.getRating());

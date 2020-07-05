@@ -181,6 +181,12 @@ public class PathService {
 		existsById(rating.getPath());
 		UserDAO user = getUser(rating.getOwner());
 		PathDAO path = doGet(rating.getPath());
+		if(rating.getRating() == -1) {
+			path.getFollowers().add(user.getUsername());
+			paths.save(path);
+			log.info(modified(PATH, path.getId()));
+			return empty();
+		}
 		int count = ratings.countByPath(rating.getPath());
 		Optional<RatingDAO> prev = ratings.findByOwnerAndPath(rating.getOwner(), rating.getPath());
 		if (!prev.isPresent()) {
@@ -199,7 +205,7 @@ public class PathService {
 			ratings.save(rat);
 			log.info(modified(RATING, rat.getId()));
 		}
-		path.getFollowers().add(user.getName());
+		path.getFollowers().add(user.getUsername());
 		paths.save(path);
 		return empty();
 	}
