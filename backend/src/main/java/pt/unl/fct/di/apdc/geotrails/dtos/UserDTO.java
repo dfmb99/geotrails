@@ -10,6 +10,7 @@ public class UserDTO {
 
 	private String username, name, email, password, phone, cellPhone, city, district, address, dateOfBirth, start, photo;
 	private int role;
+	private boolean[] preferences;
 	
 	protected UserDTO(UserDAO dao) {
 		this.username = dao.getUsername();
@@ -25,6 +26,7 @@ public class UserDTO {
 		this.start = dao.getStart();
 		this.role = dao.getRole();
 		this.photo = dao.getPhoto();
+		this.preferences = dao.getPreferences();
 	}
 	
 	public static UserDTO newInstance(UserDAO dao) {

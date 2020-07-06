@@ -271,7 +271,7 @@ public class UserService {
 		Notifications.resetEmail(username, user.getEmail(), request.getHeader(LANG));
 		return empty();
 	}
-
+	
 	@Transactional
 	public Optional<Void> deleteUser(String username) {
 		UserDAO me = getUser(username);
@@ -328,7 +328,14 @@ public class UserService {
 		return of(url);
 	}
 	
-	/**/
+	@Transactional
+	public Optional<Void> setPreferences(String username, boolean[] preferences) {
+		UserDAO user = getUser(username);
+		user.setPreferences(preferences);
+		log.info(modified(USER, username));
+		repository.save(user);
+		return empty();
+	}
 	
 	private PathDAO getPath(Long id) {
 		Optional<PathDAO> path = paths.findById(id);

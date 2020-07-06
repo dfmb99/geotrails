@@ -41,6 +41,9 @@ public class UserDAO implements DAO {
 	private Set<Long> favPaths;
 	
 	@Unindexed
+	private boolean[] preferences;
+	
+	@Unindexed
 	private Boolean confirmed, blocked;
 	
 	protected UserDAO(UserDTO dto, String external) {
