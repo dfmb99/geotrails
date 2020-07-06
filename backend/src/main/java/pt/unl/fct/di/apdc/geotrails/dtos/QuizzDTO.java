@@ -11,7 +11,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 @NoArgsConstructor
 public class QuizzDTO {
 
-	private Long id;
+	private Long id, path;
 	private Integer total;
 	private String name, gen, owner;
 

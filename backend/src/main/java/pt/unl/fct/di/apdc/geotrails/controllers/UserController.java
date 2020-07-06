@@ -293,7 +293,7 @@ public class UserController extends AbstractController {
 		return asResponse(service.setPreferences(username, preferences));
 	}
 	
-	@PutMapping("/follow/{username}/{path}")
+	@PutMapping("/favourite/{username}/{path}")
 	@ApiOperation(value = "Faz o utilizador seguir o path.", response = Void.class)
 	@ApiResponses(value = {@ApiResponse(code = 200, message = "O utilizador fez log out."),
             @ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
@@ -308,7 +308,7 @@ public class UserController extends AbstractController {
 		return asResponse(service.followPath(decode(username), path));
 	}
 
-	@DeleteMapping("/follow/{username}/{path}")
+	@DeleteMapping("/favourite/{username}/{path}")
 	@ApiOperation(value = "Faz o utilizador parar de seguir o path.", response = Void.class)
 	@ApiResponses(value = {@ApiResponse(code = 200, message = "O utilizador fez log out."),
             @ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
@@ -323,7 +323,7 @@ public class UserController extends AbstractController {
 		return asResponse(service.unfollowPath(decode(username), path));
 	}
 
-	@GetMapping("/follow/{username}")
+	@GetMapping("/favourite/{username}")
 	@ApiOperation(value = "Vai buscar os seguidores dum utilizador.", response = Page.class)
 	@ApiResponses(value = {@ApiResponse(code = 200, message = "O utilizador fez log out."),
             @ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),

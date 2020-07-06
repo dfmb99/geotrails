@@ -27,6 +27,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -352,7 +353,16 @@ public class UserService {
 		existsById(username);
 		if (follow.findByUsernameAndPath(username, path).isPresent())
 			throw new Conflict409Exception("");
+		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(username, 0);
+		NotificationDAO notif;
+		if(!notification.isPresent())
+			notif = new NotificationDAO(null, p.getOwner(), null, Arrays.asList(), Long.toString(path), 0);
+		else
+			notif = notification.get();
+		notif.setEventTime(System.currentTimeMillis());
+		notif.getParams().add(username);
 		follow.save(PathFollowerDAO.newInstance(path, username, p.getTitle()));
+		notifs.save(notif);
 		return empty();
 	}
 

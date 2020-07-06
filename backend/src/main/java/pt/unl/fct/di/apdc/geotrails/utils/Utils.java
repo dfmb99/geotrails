@@ -341,12 +341,8 @@ public class Utils {
 	
 	public static boolean isClose(WGS84Point point, List<Marker> points, int distance) {
 		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 100);
-		for(Marker marker : points) {
-			LatLng p = marker.getPoint();
-			if(query.contains(new WGS84Point(p.getLat(), p.getLng())))
-				return true;
-		}
-		return false;
+		LatLng p = points.get(0).getPoint();
+		return query.contains(new WGS84Point(p.getLat(), p.getLng()));
 	}
 	
 	/**

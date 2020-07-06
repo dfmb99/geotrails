@@ -16,7 +16,7 @@ public class PathDTO {
 	private Double euclidean, rating;
 	private Integer diff;
 	private boolean favourite;
-	private Set<String> topics, photos, followers;
+	private Set<String> topics, photos, completed;
 	private List<Marker> points, riskZones;
 	
 	protected PathDTO(PathDAO path) {
@@ -32,7 +32,7 @@ public class PathDTO {
 		this.points = path.getPoints();
 		this.euclidean = path.getEuclidean();
 		this.riskZones = path.getRiskZones();
-		this.followers = path.getFollowers();
+		this.completed = path.getFollowers();
 	}
 	
 	public static PathDTO newInstance(PathDAO path) {

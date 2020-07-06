@@ -1,8 +1,11 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
+import java.util.List;
+
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,7 +25,14 @@ public class NotificationDAO {
 	
 	private String owner;
 	
-	private long eventTime;
+	@Unindexed
+	private Long eventTime;
+	
+	@Unindexed
+	private List<String> params;
+	
+	@Unindexed
+	private String target;
 	
 	@Unindexed
 	private int type;
@@ -32,6 +42,8 @@ public class NotificationDAO {
 		this.eventTime = dto.getEventTime();
 		this.owner = dto.getOwner();
 		this.type = dto.getType();
+		this.target = dto.getTarget();
+		this.params = dto.getParams();
 	}
 
 	public static NotificationDAO newInstance(NotificationDTO dto) {

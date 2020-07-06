@@ -12,6 +12,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -26,6 +27,7 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.extern.slf4j.Slf4j;
+import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
@@ -34,6 +36,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzResultRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
@@ -49,6 +52,9 @@ public class QuizzService {
 
 	@Autowired
 	private QuizzResultRepository results;
+	
+	@Autowired
+	private NotificationRepository notifs;
 
 	@Transactional
 	public Optional<Long> createQuizz(QuizzDAO game) {
@@ -82,7 +88,17 @@ public class QuizzService {
 
 	@Transactional
 	public Optional<Void> addResult(QuizzResultsDAO result) {
+		QuizzDAO q = getQuizz(result.getQuizz()).get();
+		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(result.getOwner(), 1);
+		NotificationDAO notif;
+		if(!notification.isPresent())
+			notif = new NotificationDAO(null, result.getOwner(), null, Arrays.asList(), q.getName(), 1);
+		else
+			notif = notification.get();
+		notif.setEventTime(System.currentTimeMillis());
+		notif.getParams().add(result.getOwner());
 		results.save(result);
+		notifs.save(notif);
 		log.info(created(RESULT, result.getId()));
 		return empty();
 	}
