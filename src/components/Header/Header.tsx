@@ -1,12 +1,13 @@
-import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
+import React, {CSSProperties, FC, useCallback, useEffect, useRef, useState} from 'react';
 import './Header.css'
 import {
-    Button,
+    Badge,
+    Button, ClickAwayListener,
     Dialog,
     DialogActions,
     DialogContent,
-    DialogTitle,
-    MenuItem,
+    DialogTitle, Grow,
+    MenuItem, Paper, Popper,
     Select,
     TextField
 } from "@material-ui/core";
@@ -23,6 +24,8 @@ import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
 import {resetPassword} from "../../http/http";
+import {Notification} from "../../http/httpTypes";
+import {IoIosNotificationsOutline} from "react-icons/all";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -35,13 +38,35 @@ function usePrevious(value: any) {
     return ref.current
 }
 
+const injectProfileMenuBackgroundStyle: CSSProperties = {
+    'backgroundColor': 'rgba(255, 255, 255, 0.897)',
+}
+
 const Header: FC<IProps> = (props) => {
+
+    let notifsRef: any = useRef(null)
 
     const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
     const [forgot, setForgot] = useState<boolean>(false)
     const [username, setUsername] = useState<string>('')
+    const [openNotifs, setOpenNotifs] = useState<boolean>(false)
+    const [showNotifs, setShowNotifs] = useState<boolean>(false)
+    const [notifs, setNotifs] = useState<Notification[]>([
+        {id: 1, eventTime: 126453, owner: 'Gonçalo Condeço', type: 0},
+        {id: 3, eventTime: 79864531, owner: 'Gonçalo Condeço', type: 0},
+        {id: 8, eventTime: 126453, owner: 'Gonçalo Condeço', type: 1},
+        {id: 15, eventTime: 645136485, owner: 'Gonçalo Condeço', type: 1},
+        {id: 18, eventTime: 65128523, owner: 'Gonçalo Condeço', type: 0},
+        {id: 19, eventTime: 96321584, owner: 'Gonçalo Condeço', type: 1},
+        {id: 24, eventTime: 7539814, owner: 'Gonçalo Condeço', type: 0},
+        {id: 29, eventTime: 2064512, owner: 'Gonçalo Condeço', type: 1},
+        {id: 31, eventTime: 1241564, owner: 'Gonçalo Condeço', type: 0},
+        {id: 34, eventTime: 654123, owner: 'Gonçalo Condeço', type: 1},
+        {id: 37, eventTime: 9825134, owner: 'Gonçalo Condeço', type: 0},
+        {id: 39, eventTime: 41531615, owner: 'Gonçalo Condeço', type: 1}
+    ])
     const prev = usePrevious(props.isLogged)
 
     useEffect(() => {
@@ -75,11 +100,10 @@ const Header: FC<IProps> = (props) => {
             if (callbackInfo === "done") {
                 props.setFeedback({isOpen: true, type: "success", message: props.idiom.header.regSuccess})
                 setOpenRegister(false)
-            }
-            else if (callbackInfo === "409") {
+            } else if (callbackInfo === "409") {
                 props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.exists})
                 setOpenRegister(true)
-            }else if (callbackInfo === "400") {
+            } else if (callbackInfo === "400") {
                 props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})
                 setOpenRegister(true)
             }
@@ -101,6 +125,12 @@ const Header: FC<IProps> = (props) => {
         setOpenSide(true)
     }
 
+    const notifsCallback = useCallback(
+        (size: number) => {
+
+        }, []
+    )
+
     const sidenavCallbackFunction = useCallback(
         () => {
             setOpenSide(false)
@@ -108,7 +138,7 @@ const Header: FC<IProps> = (props) => {
     )
 
     const loginCallbackFunction = useCallback(
-        (callbackInfo: any, data : string) => {
+        (callbackInfo: any, data: string) => {
             if (callbackInfo === 'forgot') {
                 setOpenLogin(false)
                 setForgot(true)
@@ -122,12 +152,12 @@ const Header: FC<IProps> = (props) => {
                             token: callbackInfo,
                             user: parsedToken.username,
                             role: parsedToken.role,
-                            profilePic : data
+                            profilePic: data
                         })
                         localStorage.setItem("token", callbackInfo)
                         localStorage.setItem("user", parsedToken.username)
                         localStorage.setItem("role", parsedToken.role)
-                        localStorage.setItem("profilePic",data)
+                        localStorage.setItem("profilePic", data)
                         props.setFeedback({isOpen: true, type: "success", message: props.idiom.header.loggedIn})
                     } else if (callbackInfo === "400") {
                         props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})
@@ -169,6 +199,18 @@ const Header: FC<IProps> = (props) => {
         props.setIdiom(changeIdiom(event.target.value));
     }
 
+    const closeNotifs = (event: React.MouseEvent<EventTarget>) => {
+        if (notifsRef.current && notifsRef.current.contains(event.target as HTMLElement)) {
+            return;
+        }
+        setOpenNotifs(false)
+    }
+
+    const openNotifications = () => {
+        setOpenNotifs(!openNotifs)
+        setShowNotifs(true)
+    }
+
     return (
         <React.Fragment>
             <header className='header-wrapper'>
@@ -188,14 +230,19 @@ const Header: FC<IProps> = (props) => {
 
                 {props.isLogged ?
                     <div className='buttons-wrapper'>
-                      <p onClick={() => home(GeneralServices.paths.profile)}>
-                          {props.user}
-                      </p>
+                        <div>
+                            <Badge style={{left: '-2vh'}} badgeContent={15} color="secondary" max={9} ref={notifsRef}
+                                   onClick={() => openNotifications()} invisible={showNotifs}>
+                                <span className='icon-button-wrapper'><IoIosNotificationsOutline/></span>
+                            </Badge>
+                            <span onClick={() => home(GeneralServices.paths.profile)}>{props.user}</span>
+                        </div>
                     </div>
                     :
                     <div className='regLog-buttons-wrapper'>
                         <Button style={{outline: 'none'}} onClick={loginHandler}>{props.idiom.header.login}</Button>
-                        <Button style={{outline: 'none'}} onClick={registerHandler}>{props.idiom.header.register}</Button>
+                        <Button style={{outline: 'none'}}
+                                onClick={registerHandler}>{props.idiom.header.register}</Button>
                     </div>
                 }
             </header>
@@ -217,6 +264,27 @@ const Header: FC<IProps> = (props) => {
                             autoFocus>{props.idiom.header.forgotCancel}</Button>
                 </DialogActions>
             </Dialog>
+            <Popper style={{'zIndex': 1000, 'marginTop': '2vh', 'marginLeft': '-0.5em'}} anchorEl={notifsRef.current}
+                    open={openNotifs} transition disablePortal>
+                {({TransitionProps, placement}: any) => (
+                    <Grow {...TransitionProps}
+                          style={{transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom'}}>
+                        <Paper style={injectProfileMenuBackgroundStyle}>
+                            <ClickAwayListener onClickAway={closeNotifs}>
+                                <div className='notifs-wrapper'>
+                                    {notifs.map((n) => (
+                                        <div className='notif-wrapper'>
+                                            <span>{props.idiom.notifications.types[n.type]}</span><br/>
+                                            <span
+                                                className='timestamp-wrapper'>{new Date(n.eventTime).toLocaleString()}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </ClickAwayListener>
+                        </Paper>
+                    </Grow>
+                )}
+            </Popper>
         </ React.Fragment>
     );
 }

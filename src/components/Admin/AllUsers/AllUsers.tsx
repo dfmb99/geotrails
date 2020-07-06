@@ -30,6 +30,7 @@ import {RouteComponentProps, withRouter} from "react-router";
 import {GoTriangleDown, GoSearch} from "react-icons/go";
 import {GiArrowCursor} from "react-icons/gi";
 import TextField from "@material-ui/core/TextField";
+import TablePaginationActions from "../../../utils/Utils";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -152,7 +153,7 @@ const AllUsers: FC<IProps> = (props) => {
     return (
         <div>
             <div className = "search-wrapper">
-             <IconButton disabled={isTimeout}>
+             <IconButton style={{outline: 'none'}} disabled={isTimeout}>
                 <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
              </IconButton>
                 <Dialog open={searchDialog} keepMounted onClose={() => closeSearchDialog(false)}>
@@ -221,12 +222,11 @@ const AllUsers: FC<IProps> = (props) => {
                     ))}
                 </TableBody>
                 <TableFooter>
-                    <TableRow>
-                        <TablePagination onChangePage={changePage} count={total}
-                                         rowsPerPageOptions={[10, 20, 25]} rowsPerPage={nElements} page={page}
-                                         labelRowsPerPage={props.idiom.allUsers.usersPerPage}
-                                         onChangeRowsPerPage={changePageSize}
-                                         className='table-users-head-cells-wrapper'/>
+                    <TableRow className='table-users-head-cells-wrapper'>
+                        <TablePagination onChangePage={changePage} count={total} rowsPerPage={nElements} page={page}
+                                         rowsPerPageOptions={[10, 20, 25]} onChangeRowsPerPage={changePageSize}
+                                         labelRowsPerPage={props.idiom.allUsers.usersPerPage} colSpan={10}
+                                         ActionsComponent={TablePaginationActions}/>
 
                     </TableRow>
 

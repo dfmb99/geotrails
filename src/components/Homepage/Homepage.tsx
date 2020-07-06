@@ -41,18 +41,15 @@ const Homepage: FC<IProps> = (props) => {
     }
 
     const select = (index: number) => {
-        console.log('select index: '+index)
         setSelected(index)
     }
 
     useEffect(() => {
-        console.log('selected: '+selected)
         if (selected !== -1)
             setVisible(false)
     }, [selected])
 
     useEffect(() => {
-        console.log('visible: '+visible)
         if (!visible)
             setTimeout(() => setIndex(selected), 900)
         else
@@ -60,7 +57,6 @@ const Homepage: FC<IProps> = (props) => {
     }, [visible])
 
     useEffect(() => {
-        console.log('index: '+index)
         setVisible(true)
         if(id !== null)
             clearTimeout(id)
