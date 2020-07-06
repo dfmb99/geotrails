@@ -173,7 +173,9 @@
         "back": "Voltar ",
         "more": "Ver Mais ",
         "addFav": "Adicionado aos Favoritos!",
-        "delFav": "Removido dos Favoritos"
+        "delFav": "Removido dos Favoritos",
+        "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito",
+        "help": "Ajuda"
     },
     "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
     "passEval": [
