@@ -1,6 +1,5 @@
 package com.example.geotrails.UI;
 
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -12,7 +11,6 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -160,7 +158,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         TextView title = findViewById(R.id.trailTitle);
         TextView rating = findViewById(R.id.ratingValue);
         TextView description = findViewById(R.id.description);
-        TextView followers = findViewById(R.id.followersValue);
+        TextView completed = findViewById(R.id.followersValue);
         TextView distance = findViewById(R.id.distanceValue);
 
         title.setText(trail.getTitle());
@@ -169,7 +167,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         else
             rating.setText(R.string.trail_not_rated);
         description.setText(trail.getDescription());
-        followers.setText(String.format("%d", trail.getFollowers()));
+        completed.setText(String.format("Percurso completado por %d pessoas", trail.getCompleted()));
         distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
 
         MarkerOptions last = null;

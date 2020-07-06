@@ -125,7 +125,7 @@ public class Fragment_Favourites_Trails extends Fragment {
 
         String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/user/follow/" + userEncoded, HttpMethod.GET, String.format("?page=%s&size=25", pageNum++), headers, TrailList.class);
+        MyTaskParams params = new MyTaskParams("/rest/user/favourite/" + userEncoded, HttpMethod.GET, String.format("?page=%s&size=25", pageNum++), headers, TrailList.class);
         try {
             ResponseEntity<TrailList> r = new RestTask<TrailList>().execute(params).get();
 

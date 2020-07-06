@@ -15,10 +15,11 @@ public class Trail implements Serializable {
     private List<GeoTrailsMarker> points;
     private List<GeoTrailsMarker> riskZones;
     private List<String> photos;
-    private List<String> followers;
+    private List<String> completed;
     private boolean favourite;
 
     public Trail() {
+        completed = new LinkedList<>();
         points = new LinkedList<>();
         riskZones = new LinkedList<>();
     }
@@ -59,8 +60,8 @@ public class Trail implements Serializable {
         return this.riskZones;
     }
 
-    public int getFollowers() {
-        return this.followers.size();
+    public int getCompleted() {
+        return this.completed.size();
     }
 
     public List<String> getPhotos() {

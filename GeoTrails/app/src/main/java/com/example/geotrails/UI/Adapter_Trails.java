@@ -123,7 +123,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
                     try {
 
                         MyTaskParams params = new MyTaskParams(
-                                "/rest/user/follow/" + userEncoded + "/" + trails.get(position).getId(),
+                                "/rest/user/favourite/" + userEncoded + "/" + trails.get(position).getId(),
                                 HttpMethod.PUT, "", null, headers, String.class);
 
                         ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
@@ -147,7 +147,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
                     try {
 
                         MyTaskParams params = new MyTaskParams(
-                                "/rest/user/follow/" + userEncoded + "/" + trails.get(position).getId(),
+                                "/rest/user/favourite/" + userEncoded + "/" + trails.get(position).getId(),
                                 HttpMethod.DELETE, "", null, headers, String.class);
 
                         ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
