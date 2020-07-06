@@ -411,5 +411,11 @@
         "type": "Type",
         "status": "Status",
         "rowsPerPage": "Reports per page"
+    },
+    "notifications": {
+        "type": [
+            "Congrats!!! Your trail has reached 1000 fans!! Click here to open your trail and check it out!!",
+            "Dear user, all your students have concluded your quiz. In order to check out your results, click here!"
+        ]
     }
 }

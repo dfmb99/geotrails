@@ -13,6 +13,7 @@
     -webkit-flex-direction: row;
     flex-direction: row;
 }
+
 .header-wrapper .sidenav {
     padding-top: 5.2vh;
     margin-left: 4vw;
@@ -20,7 +21,7 @@
     text-align: center;
 }
 
-.header-wrapper .header-text  {
+.header-wrapper .header-text {
     width: 70%;
     color: black;
     text-align: left;
@@ -31,7 +32,6 @@
     cursor: pointer;
 
 }
-
 
 
 .header-wrapper .logo {
@@ -48,15 +48,13 @@
 }
 
 .header-wrapper .buttons-wrapper > * {
-        width: 80%;
-        font-size: large;
-        text-align: center;
-        cursor: pointer;
-        color: black;
-
-
+    width: 80%;
+    font-size: large;
+    text-align: center;
+    cursor: pointer;
+    color: black;
     margin: 1vh auto;
-    }
+}
 
 
 .header-wrapper .buttons-wrapper {
@@ -65,25 +63,54 @@
     margin-right: 5vh;
     font-size: 3vh;
 }
-.header-wrapper .regLog-buttons-wrapper{
+
+.header-wrapper .buttons-wrapper .icon-button-wrapper > * {
+    transform: scale(2);
+}
+
+.header-wrapper .regLog-buttons-wrapper {
     width: 30%;
     margin-top: 4vh;
     margin-right: 5vh;
     font-size: 3vh;
 
 }
-.header-wrapper .regLog-buttons-wrapper>*{
-    width:50%;
+
+.header-wrapper .regLog-buttons-wrapper > * {
+    width: 50%;
     font-size: large;
-    text-align:center;
-    cursor:pointer;
-    color:black;
-    
+    text-align: center;
+    cursor: pointer;
+    color: black;
+
 }
 
 
-@media(max-width: 800px){
+@media (max-width: 800px) {
     .header-wrapper .header-text {
         visibility: hidden;
     }
+}
+
+.notifs-wrapper {
+    height: 35vh;
+    width: 25vw;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.notifs-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.notifs-wrapper .notif-wrapper {
+    margin: 1% 1%;
+    border-radius: 5px;
+    border: 2px solid rgba(175, 175, 175, 0.4);
+}
+
+.notifs-wrapper .notif-wrapper .timestamp-wrapper {
+    font-size: small;
+    color: gray;
 }

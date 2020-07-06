@@ -417,5 +417,11 @@
         "getMineIntro": "Aqui pode ser uma lista dos seus reports",
         "status": "Estado",
         "rowsPerPage": "Reports por página"
+    },
+    "notifications": {
+        "types": [
+            "Parabéns!!! O seu trilho chegou aos 1000 fãs!! Clique aqui para abrir o seu trilho e consultar os detalhes.",
+            "Caro utilizador, todos os seus alunos concluiram o seu quiz. Para consultar os seus resultados, clique aqui!"
+        ]
     }
 }

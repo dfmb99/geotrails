@@ -20,6 +20,7 @@ import {
 import {GoSearch, GoTriangleDown} from "react-icons/go";
 import TextField from "@material-ui/core/TextField";
 import {GiArrowCursor} from "react-icons/gi";
+import TablePaginationActions from "../../../utils/Utils";
 
 interface IProps extends StateProps {
 }
@@ -84,7 +85,7 @@ const AllLogs: FC<IProps> = (props) => {
     return (
         <div>
         <div className = "search-wrapper">
-            <IconButton>
+            <IconButton style={{outline: 'none'}}>
                 <GoSearch className='search-icon' onClick={() => setSearchDialog(true)}/>
             </IconButton>
             <Button className='old-button-wrapper' onClick={downloadPdf}>{props.idiom.allLogs.olderLogs}</Button>
@@ -132,7 +133,7 @@ const AllLogs: FC<IProps> = (props) => {
                             <TableCell>{row.loginLatLon}</TableCell>
                             <TableCell>{row.city}</TableCell>
                             <TableCell>{row.country}</TableCell>
-                            <TableCell>{row.loginInstant}</TableCell>
+                            <TableCell>{new Date(row.loginInstant).toLocaleString()}</TableCell>
                             <TableCell>{row.type}</TableCell>
                         </TableRow>
                     ))}
@@ -140,11 +141,11 @@ const AllLogs: FC<IProps> = (props) => {
                     : null }
                 </TableBody>
                 <TableFooter>
-                    <TableRow>
-                        <TablePagination onChangePage={changePage} count={total}
-                                         rowsPerPageOptions={[10, 20, 25]} rowsPerPage={nElements} page={page}
-                                         labelRowsPerPage={props.idiom.allLogs.rowsPerPage}
-                                         onChangeRowsPerPage={changePageSize} className='table-head-cells-wrapper'/>
+                    <TableRow className='table-head-cells-wrapper'>
+                        <TablePagination onChangePage={changePage} count={total} rowsPerPage={nElements} page={page}
+                                         rowsPerPageOptions={[10, 20, 25]} onChangeRowsPerPage={changePageSize}
+                                         labelRowsPerPage={props.idiom.allLogs.rowsPerPage} colSpan={7}
+                                        ActionsComponent={TablePaginationActions}/>
                     </TableRow>
                 </TableFooter>
             </Table>

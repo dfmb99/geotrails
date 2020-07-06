@@ -396,4 +396,7 @@ export interface Idiom {
         status: string
         rowsPerPage: string
     }
+    notifications: {
+        types: string[]
+    }
 }
