@@ -23,6 +23,7 @@ import Reports from "./components/Reports/Reports";
 import CreateReport from "./components/Reports/CreateReport/CreateReport";
 import GetReport from "./components/Reports/GetReport/GetReport";
 import AddQuiz from "./components/Game/AddQuiz/AddQuiz";
+import Preferences from "./components/Profile/Preferences/Preferences";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -41,34 +42,20 @@ export function changeIdiom(lang: string): Idiom {
 }
 
 export function validateAuthentication(path: string, logged: boolean, role: number, action1: Function, action2: Function) {
-    if (!logged && path !== GeneralServices.paths.home) {
+    if (!logged && path !== GeneralServices.paths.home)
         action1()
-    } else if (logged && path.includes(GeneralServices.paths.admin) && role < 3) {
+    else if (logged && path.includes(GeneralServices.paths.admin) && role < 3)
         action2()
-    }
+    else if(logged && path.includes(GeneralServices.paths.backoffice) && role < 2)
+        action2()
 }
 
 const App: FC<IProps> = (props) => {
 
     useEffect(() => {
-        let token = localStorage.getItem("token")
-        if(token !== null) {
-           getUser(token, localStorage.getItem("user") as string, 'pt').then(
-               res => {
-               },
-               err => {
-                   props.setFeedback({message: props.idiom.expired.expire, isOpen: true, type: "error"})
-                   localStorage.clear()
-                   props.logout()
-               }
-           )
-       }
-    }, [])
-
-    useEffect(() => {
         initCheckSession()
         initIdiom()
-    })
+    }, [])
 
     const initCheckSession = () => {
         let token = localStorage.getItem(GeneralServices.localStorage.token);
@@ -78,19 +65,25 @@ const App: FC<IProps> = (props) => {
         if (token !== undefined && user !== undefined && role !== undefined && profilePic !== undefined &&
             token !== null && user !== null && role !== null && profilePic !== null) {
             try {
-                const parsedToken: any = jwt_decode(token)
-                props.login({
-                    token: token,
-                    user: parsedToken.username,
-                    role: parsedToken.role,
-                    profilePic:profilePic
-
-                })
-
+                getUser(token, user, props.idiom.idiom).then(
+                    response => {
+                        const parsedToken: any = jwt_decode(response.headers.authorization)
+                        props.login({
+                            token: response.headers.authorization,
+                            user: parsedToken.username,
+                            role: parsedToken.role,
+                            profilePic:response.data
+                        })
+                    },
+                    error => {
+                        props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.expired})
+                    }
+                )
             } catch (e) {
             }
         }
     }
+
     const initIdiom = () => {
         let idiom = localStorage.getItem(GeneralServices.localStorage.idiom);
         if (idiom !== null) {
@@ -107,6 +100,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.map} render={(props) => <AddPath {...props}/>}/>
                     <Route exact path={GeneralServices.paths.map +'/:id'} render={(props) => <AddPath {...props}/>}/>
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.profilePreferences} render={(props) => <Preferences {...props}/>}/>
                     <Route exact path={GeneralServices.paths.confirm + '/:id'} render={(props) => <ConfirmEmail {...props}/>}/>
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>

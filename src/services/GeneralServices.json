@@ -15,6 +15,7 @@
     "admin": "/admin",
     "map": "/map",
     "profile": "/profile",
+    "profilePreferences": "/profile/preferences",
     "confirm": "/confirm",
     "reset": "/reset",
     "backoffice": "/backoffice",

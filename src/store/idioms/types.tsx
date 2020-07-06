@@ -31,6 +31,7 @@ export interface Idiom {
     }
     header: {
         title: string,
+        expired: string
         login: string,
         register: string
         loggedIn: string
@@ -217,10 +218,9 @@ export interface Idiom {
         invalidMail :  string
         areYouSure:  string
         areYouSureText: string
-
+        settings: string
     },
     passEval: string[],
-
     allLogs: {
         title:  string
         username:  string
@@ -394,5 +394,20 @@ export interface Idiom {
         type: string
         status: string
         rowsPerPage: string
+    }
+    notifications: {
+        types: string[]
+    }
+    preferences: {
+        title: string
+        intro: string
+        quizCompleted: string
+        reportSubmited: string
+        trail1000: string
+        trail10000: string
+        trail100000: string
+        trail1000000: string
+        save: string
+        cancel: string
     }
 }

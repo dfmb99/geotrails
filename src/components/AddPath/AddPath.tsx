@@ -5,10 +5,8 @@ import GeneralServices from "../../../src/services/GeneralServices.json";
 import {Path, Message} from "../../http/httpTypes";
 import "./AddPath.css";
 import {
-    addComment,
     addFav,
     addPathPic,
-    getComments,
     getPath,
     postPath,
     removeFav,
@@ -108,12 +106,6 @@ const AddPath: FC<IProps> = (props) => {
     })
 
 
-    useEffect(() => {
-        if (id === undefined)
-            getDistance()
-    }, [path.points])
-
-
     const handleClick = (event: any) => {
         if (id === undefined) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
@@ -139,7 +131,6 @@ const AddPath: FC<IProps> = (props) => {
         if (id === undefined || editPath) {
             path.points.splice(index, 1)
             setPath({...path, points: path.points})
-            getDistance()
         }
     }
 
@@ -153,9 +144,12 @@ const AddPath: FC<IProps> = (props) => {
 
 
     const markerCallbackFunction = useCallback(
-        (callbackInfo: any) => {
+        (callbackInfo: any, distance: number) => {
             if (callbackInfo !== path.points) {
-                setPath({...path, points: callbackInfo})
+                setPath({...path, points: callbackInfo, euclidean: distance*0.001})
+            }
+            else if(distance !== -1) {
+                setPath({...path, euclidean: distance*0.001})
             }
         }, [path]
     )
@@ -252,22 +246,8 @@ const AddPath: FC<IProps> = (props) => {
 
     const reorderHandler = (event: any, previousIndex: number, nextIndex: number, fromId: number, toId: number) => {
         setPath({...path, points: reorder(path.points, previousIndex, nextIndex)})
-        getDistance()
+      //  getDistance()
     }
-
-
-    const getDistance = () => {
-        let distance = 0;
-        let i;
-        for (i = 0; i < path.points.length - 1; i++) {
-            distance = distance + window.google.maps.geometry.spherical.computeDistanceBetween(
-                path.points[i].point,
-                path.points[i + 1].point
-            )
-        }
-        setPath({...path, euclidean: distance * 0.001})
-    }
-
 
     const weatherHandler = () => {
         if (!openWeather)

@@ -12,7 +12,7 @@ import "./Map.css"
 import {Form} from "react-bootstrap";
 import {Point} from "../../http/httpTypes";
 import {connect} from "react-redux";
-import {idiomToProps, StateProps, stateToProps} from "../../store/appStore";
+import {idiomToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
 import warning from "../../assets/warning.svg";
 import markerImg from "../../assets/markerImg.png";
@@ -44,6 +44,7 @@ const Map : FC<IProps> = (props) => {
     const directionsService = new google.maps.DirectionsService();
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     const [dangerPoints, setDangerPoints] = useState<Point[]>(props.dangerMarkers);
+    const [distance, setDistance] = useState<number>(0)
 
     useEffect(()=>{
         directionsService.route(
@@ -52,14 +53,21 @@ const Map : FC<IProps> = (props) => {
                 destination: points.length < 2 ? undefined : points[points.length-1].point,
                 travelMode: google.maps.TravelMode.WALKING,
                 waypoints: ways,
-
             },
             (result, status) => {
                 if (status === google.maps.DirectionsStatus.OK) {
                     setDirections(result);
+                    let dist = result.routes[0].legs
+                    let distSum = 0;
+                    for(let i = 0; i< dist.length; i++)
+                        distSum += dist[i].distance.value
+                    console.log(result)
+                    console.log(distSum)
+                    props.callback(points, distSum)
                 }
                 else {
-                    console.error(`error fetching directions ${result}`);
+                    console.error("Error fetching directions")
+                    console.error(result);
                 }
             }
         );
@@ -73,6 +81,7 @@ const Map : FC<IProps> = (props) => {
         };
         setWays(intPoints);
     },[points])
+
 
 
     useEffect(() => {
@@ -156,7 +165,7 @@ const Map : FC<IProps> = (props) => {
     }
 
     const submit = () =>{
-        props.callback(points)
+        props.callback(points, distance)
         props.dangerCallback(dangerPoints)
         setEdit(false)
         setEditDanger(false)

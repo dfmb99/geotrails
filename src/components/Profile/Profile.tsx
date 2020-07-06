@@ -541,6 +541,7 @@ const Profile: FC<IProps> = (props) => {
                         </DialogActions>
                     </Dialog>
                     <div className='update-buttons-wrapper'>
+                        <Button className='update-button' onClick={() => props.history.push('/profile/preferences')}>{props.idiom.profile.settings}</Button>
                         <Button className='update-button' onClick={() => props.history.push('/reports')}>{props.idiom.profile.reports}</Button>
                         <Button className='update-button' onClick={() => props.history.push('/report')}>{props.idiom.profile.report}</Button>
                         <Button className='update-button' onClick={update}>{props.idiom.profile.saveChange}</Button>
