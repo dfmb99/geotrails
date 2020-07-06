@@ -1,0 +1,63 @@
+.pref-title-wrapper {
+    margin: 3vh auto;
+    width: 75%;
+    text-align: center;
+    font-size: 4vh;
+    font-weight: bolder;
+    color: #3e8e41;
+}
+
+.pref-intro-wrapper {
+    margin: 3vh auto;
+    width: 75%;
+    font-weight: bold;
+    font-size: 3vh;
+    text-align: center;
+}
+
+.my-profile-preferences-wrapper {
+    margin: 0 auto;
+    width: 75%;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+}
+
+.my-profile-preferences-wrapper .explanaition-wrapper {
+    width: 75%;
+    font-size: large;
+    margin: 2vh 0;
+}
+
+.my-profile-preferences-wrapper .switch-wrapper {
+    margin: 2vh 0;
+}
+
+.pref-buttons-wrapper {
+    margin: 0 auto;
+    width: 40%;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.pref-buttons-wrapper .button-wrapper {
+    background-color: #3e8e41;
+    color: white;
+    font-size: large;
+    font-weight: bold;
+    margin: 2vh 0;
+}

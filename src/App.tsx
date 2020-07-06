@@ -23,6 +23,7 @@ import Reports from "./components/Reports/Reports";
 import CreateReport from "./components/Reports/CreateReport/CreateReport";
 import GetReport from "./components/Reports/GetReport/GetReport";
 import AddQuiz from "./components/Game/AddQuiz/AddQuiz";
+import Preferences from "./components/Profile/Preferences/Preferences";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -99,6 +100,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.map} render={(props) => <AddPath {...props}/>}/>
                     <Route exact path={GeneralServices.paths.map +'/:id'} render={(props) => <AddPath {...props}/>}/>
                     <Route exact path={GeneralServices.paths.profile} render={(props) => <Profile {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.profilePreferences} render={(props) => <Preferences {...props}/>}/>
                     <Route exact path={GeneralServices.paths.confirm + '/:id'} render={(props) => <ConfirmEmail {...props}/>}/>
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>

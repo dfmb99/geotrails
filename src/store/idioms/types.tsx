@@ -218,10 +218,9 @@ export interface Idiom {
         invalidMail :  string
         areYouSure:  string
         areYouSureText: string
-
+        settings: string
     },
     passEval: string[],
-
     allLogs: {
         title:  string
         username:  string
@@ -398,5 +397,17 @@ export interface Idiom {
     }
     notifications: {
         types: string[]
+    }
+    preferences: {
+        title: string
+        intro: string
+        quizCompleted: string
+        reportSubmited: string
+        trail1000: string
+        trail10000: string
+        trail100000: string
+        trail1000000: string
+        save: string
+        cancel: string
     }
 }
