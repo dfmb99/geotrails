@@ -11,7 +11,7 @@ interface SetIdiomAction {
 export type SetIdiomType = SetIdiomAction
 
 export interface Idiom {
-    footer:string
+    footer: string
     idiom: string
     confirm: string
     admin: {
@@ -42,11 +42,15 @@ export interface Idiom {
         wrongPassword: string
         mailSent: string
         user: string
-        forgotEmail:string
-        forgotContent:string
-        forgotConfirm:string
+        forgotEmail: string
+        forgotContent: string
+        forgotConfirm: string
         forgotCancel: string
-        edited:string
+        edited: string
+        types: string[]
+        typesTitles: string[]
+        click: string
+        and: string
     },
     register: {
         title: string
@@ -64,8 +68,8 @@ export interface Idiom {
         address: string
         dateOfBirth: string
         needed: string
-        invalidMail : string
-        weakPass : string
+        invalidMail: string
+        weakPass: string
         strongPass: string
         wrongConfirmation: string
         badDate: string
@@ -89,7 +93,7 @@ export interface Idiom {
         errors: string
         desc: string
         comments: string
-        paths:string
+        paths: string
         riskZones: string
     },
     types: {
@@ -97,16 +101,16 @@ export interface Idiom {
         required: string
         optional: string
     },
-    login:{
+    login: {
         title: string
         username: string
         user: string
-        password : string
-        login : string
-        insert : string
-        forgot:string
+        password: string
+        login: string
+        insert: string
+        forgot: string
     },
-    paths:{
+    paths: {
         search: string
         doSearch: string
         create: string
@@ -116,7 +120,7 @@ export interface Idiom {
         seeAll: string
         deleted: string
         updated: string
-        mine:string
+        mine: string
         all: string
         favs: string
         top: string
@@ -142,28 +146,28 @@ export interface Idiom {
         text: string
         example: string
         topicsBar: string
-        topics:  string
+        topics: string
         difficulty: string
         diffEmpty: string
         diffEasy: string
         diffMedium: string
         diffHard: string
-        titleEmpty : string
-        pointsEmpty:string
-        topicsEmpty:string
-        success : string
+        titleEmpty: string
+        pointsEmpty: string
+        topicsEmpty: string
+        success: string
         marker: string
         reorder: string
         pathCreated: string
-        distance:string
-        open:string
+        distance: string
+        open: string
         edit: string
         save: string
-        mapText:string
+        mapText: string
         dangerPoint: string
-        rating:string
-        back:string
-        more:string
+        rating: string
+        back: string
+        more: string
         addFav: string
         delFav: string
         help: string
@@ -173,11 +177,11 @@ export interface Idiom {
     forgot: string
     sidenav: {
         home: string,
-        profile : string,
-        backoffice : string,
-        paths : string
+        profile: string,
+        backoffice: string,
+        paths: string
         admin: string
-        game:string
+        game: string
         reports: string
         newQuiz: string
         newQuestion: string
@@ -207,74 +211,74 @@ export interface Idiom {
         deleted: string
         changePic: string
         choosePic: string
-        cancel:  string
+        cancel: string
         sure: string
         confDelete: string
         badConfirm: string
         wrongPass: string
-        deletePic:  string
+        deletePic: string
         error: string
         changed: string
         changeMail: string
         yes: string
         no: string
-        invalidMail :  string
-        areYouSure:  string
+        invalidMail: string
+        areYouSure: string
         areYouSureText: string
         settings: string
     },
     passEval: string[],
     allLogs: {
-        title:  string
-        username:  string
-        ip:  string
-        host:  string
-        latlong:  string
-        city:  string
+        title: string
+        username: string
+        ip: string
+        host: string
+        latlong: string
+        city: string
         country: string
         instant: string
         rowsPerPage: string
         searchUser: string
-        nameSearch:  string
+        nameSearch: string
         search: string
         type: string
         olderLogs: string
     },
     allUsers: {
-        username:  string
-        email:  string
-        dateOfBirth:  string
-        city:  string
-        district:  string
+        username: string
+        email: string
+        dateOfBirth: string
+        city: string
+        district: string
         cellPhone: string
-        phone:  string
-        address:  string
-        actions:  string
+        phone: string
+        address: string
+        actions: string
         areYouSure: string,
-        areYouSureText:  string
-        yes:  string
-        no:  string
-        promote:   string
+        areYouSureText: string
+        yes: string
+        no: string
+        promote: string
         promoteText: string
-        confirm:  string
+        confirm: string
         cancel: string
         role: string
-        promoted:  string
-        deleted:  string
-        error:  string
-        usersPerPage:  string
+        promoted: string
+        deleted: string
+        error: string
+        usersPerPage: string
         searchUser: string
         nameSearch: string
         search: string
     },
-    homepage : {
+    homepage: {
         slideTitle: string[]
         slideText: string[]
         slide1: string
         slide1Text: string
-        slide2 : string
-        slide2Text : string
-        slide3 : string
+        slide2: string
+        slide2Text: string
+        slide3: string
         slide3Text: string
         slide4: string
         slide4Text: string
@@ -311,7 +315,7 @@ export interface Idiom {
         wind: string
         forecast: string
     },
-        stats: string
+    stats: string
 
     game: {
         title: string
@@ -328,34 +332,34 @@ export interface Idiom {
         quizTitle: string
         titleEx: string
         quizType: string
-        createRandom:string
+        createRandom: string
         randomText: string
-        createDiff:string
+        createDiff: string
         diffText: string
-        createPersonal:string
+        createPersonal: string
         personalText: string
         selectQuestion: string
         more: string
-        nQuestions:string
+        nQuestions: string
         finishText: string
         back: string
         next: string
         finish: string
         showCode: string
-        submit:string
-        evaluation:string
+        submit: string
+        evaluation: string
         addQuestion: string
-        instruction1:string
-        instruction2:string
-        instruction3:string
-        instruction4:string
-        question:string
+        instruction1: string
+        instruction2: string
+        instruction3: string
+        instruction4: string
+        question: string
         diffEmpty: string
         diffEasy: string
         diffMedium: string
         diffHard: string
-        diffVeryHard:string
-        submitQuestion:string
+        diffVeryHard: string
+        submitQuestion: string
         chooseType: string
         chooseQuestions: string
         code: string
@@ -398,9 +402,7 @@ export interface Idiom {
         status: string
         rowsPerPage: string
     }
-    notifications: {
-        types: string[]
-    }
+    notifications: {}
     preferences: {
         title: string
         intro: string

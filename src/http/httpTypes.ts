@@ -160,4 +160,6 @@ export interface NotificationData {
     eventTime: number
     type: number
     owner: string
+    target: string
+    params: string[]
 }

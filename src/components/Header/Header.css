@@ -105,12 +105,16 @@
 }
 
 .notifs-wrapper .notif-wrapper {
-    margin: 1% 1%;
-    border-radius: 5px;
-    border: 2px solid rgba(175, 175, 175, 0.4);
+    margin: 0 2%;
+    cursor: pointer;
 }
 
 .notifs-wrapper .notif-wrapper .timestamp-wrapper {
     font-size: small;
     color: gray;
+}
+
+.notifs-wrapper .divider-wrapper {
+    border: 1px solid black;
+    margin: 1vh 0;
 }

@@ -54,28 +54,40 @@ const Header: FC<IProps> = (props) => {
     const [openNotifs, setOpenNotifs] = useState<boolean>(false)
     const [showNotifs, setShowNotifs] = useState<boolean>(false)
     const [notifs, setNotifs] = useState<NotificationData[]>([
-        {id: 1, eventTime: 126453, owner: 'Gonçalo Condeço', type: 0},
-        {id: 3, eventTime: 79864531, owner: 'Gonçalo Condeço', type: 0},
-        {id: 8, eventTime: 126453, owner: 'Gonçalo Condeço', type: 1},
-        {id: 15, eventTime: 645136485, owner: 'Gonçalo Condeço', type: 1},
-        {id: 18, eventTime: 65128523, owner: 'Gonçalo Condeço', type: 0},
-        {id: 19, eventTime: 96321584, owner: 'Gonçalo Condeço', type: 1},
-        {id: 24, eventTime: 7539814, owner: 'Gonçalo Condeço', type: 0},
-        {id: 29, eventTime: 2064512, owner: 'Gonçalo Condeço', type: 1},
-        {id: 31, eventTime: 1241564, owner: 'Gonçalo Condeço', type: 0},
-        {id: 34, eventTime: 654123, owner: 'Gonçalo Condeço', type: 1},
-        {id: 37, eventTime: 9825134, owner: 'Gonçalo Condeço', type: 0},
-        {id: 39, eventTime: 41531615, owner: 'Gonçalo Condeço', type: 1}
+        {
+            id: 4865132,
+            eventTime: new Date().getTime(),
+            type: 0,
+            owner: 'Gonçalo Condeço',
+            target: '78653143',
+            params: ['Zé Diogo Oliveira', 'Daniel Batista', 'Guilherme Ribeiro', 'Matilde Lucas']
+        },
+        {
+            id: 8954128,
+            eventTime: new Date().getTime(),
+            type: 1,
+            owner: 'Gonçalo Condeço',
+            target: '98645786',
+            params: ['Zé Diogo Oliveira', 'Daniel Batista', 'Guilherme Ribeiro', 'Matilde Lucas']
+        }
     ])
     const prev = usePrevious(props.isLogged)
 
     useEffect(() => {
-        if (!("Notification" in window)) {
-            console.log("This browser does not support desktop notification");
-        } else {
-            Notification.requestPermission();
+        if (notifs.length !== 0) {
+            if ("Notification" in window)
+                Notification.requestPermission()
+            notifs.forEach((n) => {
+                let options = {
+                    body: toString(n.params) + props.idiom.header.types[n.type] + ' ' + n.target + '!' + props.idiom.header.click,
+                    icon: 'https://storage.cloud.google.com/geotrails.appspot.com/system/logopng.png',
+                    badge: 'https://storage.cloud.google.com/geotrails.appspot.com/system/logopng.png',
+                    timestamp: n.eventTime
+                }
+                new Notification(props.idiom.header.typesTitles[n.type], options)
+            })
         }
-    })
+    }, [notifs])
 
     useEffect(() => {
         if (props.location.pathname !== GeneralServices.paths.home) {
@@ -219,6 +231,14 @@ const Header: FC<IProps> = (props) => {
         setShowNotifs(true)
     }
 
+    const toString = (args: string[]) => {
+        if (args.length === 1)
+            return args[0]
+        if (args.length == 2)
+            return args[0] + props.idiom.notifications.and + args[1]
+        return args[0] + ', ' + args[1] + props.idiom.header.and + (args.length - 2) + props.idiom.header.others
+    }
+
     return (
         <React.Fragment>
             <header className='header-wrapper'>
@@ -239,7 +259,8 @@ const Header: FC<IProps> = (props) => {
                 {props.isLogged ?
                     <div className='buttons-wrapper'>
                         <div>
-                            <Badge style={{left: '-2vh'}} badgeContent={15} color="secondary" max={9} ref={notifsRef}
+                            <Badge style={{left: '-2vh'}} badgeContent={notifs.length} color="secondary" max={9}
+                                   ref={notifsRef}
                                    onClick={() => openNotifications()} invisible={showNotifs}>
                                 <span className='icon-button-wrapper'><IoIosNotificationsOutline/></span>
                             </Badge>
@@ -281,11 +302,20 @@ const Header: FC<IProps> = (props) => {
                             <ClickAwayListener onClickAway={closeNotifs}>
                                 <div className='notifs-wrapper'>
                                     {notifs.map((n) => (
-                                        <div className='notif-wrapper'>
-                                            <span>{props.idiom.notifications.types[n.type]}</span><br/>
-                                            <span
-                                                className='timestamp-wrapper'>{new Date(n.eventTime).toLocaleString()}</span>
-                                        </div>
+                                        <>
+                                            <div className='notif-wrapper'>
+                                            <span>
+                                                <b>{toString(n.params)}</b>
+                                                {props.idiom.header.types[n.type] + ' ' + n.target + '!'}
+                                                <br/>{props.idiom.header.click}
+                                            </span><br/>
+                                                <span className='timestamp-wrapper'>
+                                                {new Date(n.eventTime).toLocaleString()}
+                                            </span>
+
+                                            </div>
+                                            <div className='divider-wrapper'/>
+                                        </>
                                     ))}
                                 </div>
                             </ClickAwayListener>
