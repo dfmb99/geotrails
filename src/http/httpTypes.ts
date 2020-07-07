@@ -155,7 +155,7 @@ export interface Report {
     related: number[]
 }
 
-export interface Notification {
+export interface NotificationData {
     id: number
     eventTime: number
     type: number

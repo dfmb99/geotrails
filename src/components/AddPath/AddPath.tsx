@@ -16,7 +16,7 @@ import {
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from '../../utils/Map/Map'
-import {Chip, Switch, TextField} from "@material-ui/core";
+import {Chip, Switch, TextField, Tooltip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 import Moment from 'react-moment';
@@ -33,6 +33,7 @@ import {
 import Comments from "../Comments/Comments";
 import {pathToFileURL} from "url";
 import {MdFavorite, MdFavoriteBorder} from "react-icons/md";
+import {AiOutlineInfoCircle} from "react-icons/ai";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -486,7 +487,10 @@ const AddPath: FC<IProps> = (props) => {
                             <Form.Label>{props.idiom.path.dangerPoint}</Form.Label>
                             <Switch onChange={dangerPoint}/>
                             <span>{props.idiom.path.showLatLng}</span>
-                            <Switch onChange={showLatLngFunction}/>
+                            <Switch onChange={showLatLngFunction}></Switch>
+                            <Tooltip title={props.idiom.path.helpInfo} style={{scale:"200%"}}>
+                                <Button style={{marginLeft:"85vw", width: "4vw", height:"4vh"}}>{props.idiom.path.help}</Button>
+                            </Tooltip>
                             <br/>
                             {
                                 showLatLng &&

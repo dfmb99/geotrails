@@ -24,7 +24,7 @@ import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
 import {resetPassword} from "../../http/http";
-import {Notification} from "../../http/httpTypes";
+import {NotificationData} from "../../http/httpTypes";
 import {IoIosNotificationsOutline} from "react-icons/all";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
@@ -53,7 +53,7 @@ const Header: FC<IProps> = (props) => {
     const [username, setUsername] = useState<string>('')
     const [openNotifs, setOpenNotifs] = useState<boolean>(false)
     const [showNotifs, setShowNotifs] = useState<boolean>(false)
-    const [notifs, setNotifs] = useState<Notification[]>([
+    const [notifs, setNotifs] = useState<NotificationData[]>([
         {id: 1, eventTime: 126453, owner: 'Gonçalo Condeço', type: 0},
         {id: 3, eventTime: 79864531, owner: 'Gonçalo Condeço', type: 0},
         {id: 8, eventTime: 126453, owner: 'Gonçalo Condeço', type: 1},
@@ -68,6 +68,14 @@ const Header: FC<IProps> = (props) => {
         {id: 39, eventTime: 41531615, owner: 'Gonçalo Condeço', type: 1}
     ])
     const prev = usePrevious(props.isLogged)
+
+    useEffect(() => {
+        if (!("Notification" in window)) {
+            console.log("This browser does not support desktop notification");
+        } else {
+            Notification.requestPermission();
+        }
+    })
 
     useEffect(() => {
         if (props.location.pathname !== GeneralServices.paths.home) {
