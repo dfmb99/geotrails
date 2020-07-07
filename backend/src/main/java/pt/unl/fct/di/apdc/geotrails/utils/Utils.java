@@ -27,6 +27,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.lHeaders;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.student;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.titleLogs;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.titleReport;
+
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -44,8 +45,10 @@ import java.util.List;
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -53,10 +56,12 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
+
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
+
 import be.quodlibet.boxable.HorizontalAlignment;
 import be.quodlibet.boxable.VerticalAlignment;
 import ch.hsr.geohash.WGS84Point;
@@ -68,6 +73,7 @@ import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuestionDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
@@ -77,6 +83,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GroupDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.NotificationDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuestionDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
@@ -236,6 +243,12 @@ public class Utils {
 		List<GroupDTO> dtos = new ArrayList<GroupDTO>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(GroupDTO.newInstance(obj)));
 		return new PageImpl<GroupDTO>(dtos, page.getPageable(), page.getTotalElements());
+	}
+	
+	public static Page<NotificationDTO> toNotificationDTO(Page<NotificationDAO> page) {
+		List<NotificationDTO> dtos = new ArrayList<NotificationDTO>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(NotificationDTO.newInstance(obj)));
+		return new PageImpl<NotificationDTO>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
 	/**

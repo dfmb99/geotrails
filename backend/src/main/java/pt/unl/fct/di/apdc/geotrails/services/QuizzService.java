@@ -95,7 +95,7 @@ public class QuizzService {
 		else
 			notif = notification.get();
 		notif.setEventTime(System.currentTimeMillis());
-		notif.getParams().add(result.getOwner());
+		notif.getParams().add(0, result.getOwner());
 		results.save(result);
 		notifs.save(notif);
 		log.info(created(RESULT, result.getId()));

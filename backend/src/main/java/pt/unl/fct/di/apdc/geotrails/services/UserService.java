@@ -27,7 +27,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -360,7 +359,7 @@ public class UserService {
 		else
 			notif = notification.get();
 		notif.setEventTime(System.currentTimeMillis());
-		notif.getParams().add(username);
+		notif.getParams().add(0, username);
 		follow.save(PathFollowerDAO.newInstance(path, username, p.getTitle()));
 		notifs.save(notif);
 		return empty();
