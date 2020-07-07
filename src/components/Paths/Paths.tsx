@@ -16,13 +16,14 @@ import {
     CardMedia,
     Collapse,
     IconButton,
-    TextField
+    TextField,
+    Tooltip
 } from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
 import {MdArrowBack, MdArrowForward,
         MdDelete, MdExplore,
         MdExpandMore,MdExpandLess,
-        MdFavorite,MdFavoriteBorder} from "react-icons/md";
+        MdFavorite,MdFavoriteBorder,MdNoteAdd} from "react-icons/md";
 import {  Dropdown } from 'react-bootstrap';
 import ButtonGroup from "@material-ui/core/ButtonGroup";
 
@@ -275,6 +276,12 @@ const Paths: FC<IProps> = (props) => {
                             subheader={p.owner}
 
                                     action ={
+                                           <>
+                                               {props.user === p.owner?
+                                                   <Tooltip title={props.idiom.paths.quiz}>
+                                                        <Button className={'fav-button'}><MdNoteAdd></MdNoteAdd></Button>
+                                                   </Tooltip>
+                                               :null}
                                              <Button className='fav-button'>
                                                  { !p.favourite ?
                                                 <MdFavoriteBorder className='icon-button' onClick={() => addFavorite(p.id, index)}/>
@@ -283,7 +290,7 @@ const Paths: FC<IProps> = (props) => {
                                                             onClick={() => delFavorite(p.id, index)}/>
                                                  }
                                                  </Button>
-
+                                            </>
                                     }
                         >
                         </CardHeader>

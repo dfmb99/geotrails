@@ -20,6 +20,7 @@ import {Chip, Switch, TextField, Tooltip} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 import Moment from 'react-moment';
+import {GrCircleQuestion} from 'react-icons/gr';
 import {
     TiWeatherCloudy,
     TiWeatherNight,
@@ -488,8 +489,10 @@ const AddPath: FC<IProps> = (props) => {
                             <Switch onChange={dangerPoint}/>
                             <span>{props.idiom.path.showLatLng}</span>
                             <Switch onChange={showLatLngFunction}></Switch>
-                            <Tooltip title={props.idiom.path.helpInfo} style={{scale:"200%"}}>
-                                <Button style={{marginLeft:"85vw", width: "4vw", height:"4vh"}}>{props.idiom.path.help}</Button>
+                            <Tooltip title={props.idiom.path.helpInfo} leaveDelay ={2000} placement={'bottom-start'}>
+                                <Button style={{marginLeft:"85vw", outline:"none", border:"none",background:"transparent"}} disabled>
+                                    <GrCircleQuestion style={{width: "4vw", height:"4vh"}}></GrCircleQuestion>
+                                </Button>
                             </Tooltip>
                             <br/>
                             {
