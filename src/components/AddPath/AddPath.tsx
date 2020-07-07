@@ -33,7 +33,7 @@ import {
 
 import Comments from "../Comments/Comments";
 import {pathToFileURL} from "url";
-import {MdFavorite, MdFavoriteBorder} from "react-icons/md";
+import {MdFavorite, MdFavoriteBorder, MdMyLocation} from "react-icons/md";
 import {AiOutlineInfoCircle} from "react-icons/ai";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -86,6 +86,7 @@ const AddPath: FC<IProps> = (props) => {
     const [editPath, setEditPath] = useState<boolean>(false)
     const [danger, setDanger] = useState<boolean>(false);
     const [showLatLng, setShowLatLng] = useState<boolean>(false)
+
 
     const today = new Date()
 
@@ -395,7 +396,6 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
-
     return (
         <div className="add-path-wrapper">
             <Form>
@@ -488,10 +488,11 @@ const AddPath: FC<IProps> = (props) => {
                             <Form.Label>{props.idiom.path.dangerPoint}</Form.Label>
                             <Switch onChange={dangerPoint}/>
                             <span>{props.idiom.path.showLatLng}</span>
-                            <Switch onChange={showLatLngFunction}></Switch>
+                            <Switch onChange={showLatLngFunction}/>
+
                             <Tooltip title={props.idiom.path.helpInfo} leaveDelay ={2000} placement={'bottom-start'}>
                                 <Button style={{marginLeft:"85vw", outline:"none", border:"none",background:"transparent"}} disabled>
-                                    <GrCircleQuestion style={{width: "4vw", height:"4vh"}}></GrCircleQuestion>
+                                    <GrCircleQuestion style={{width: "4vw", height:"4vh"}}/>
                                 </Button>
                             </Tooltip>
                             <br/>

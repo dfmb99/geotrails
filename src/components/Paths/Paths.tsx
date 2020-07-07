@@ -4,7 +4,7 @@ import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appS
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import {Path} from "../../http/httpTypes";
-import {addFav, delPath, getFavs, getPaths, removeFav} from "../../http/http";
+import {addFav, delPath, getCloseby, getFavs, getPaths, removeFav} from "../../http/http";
 import Logotipo from "../../assets/Logotipo.svg"
 import {
     Avatar,
@@ -46,12 +46,18 @@ export interface IFollow {
     title: string
 }
 
+export interface ICoords{
+    lat: number
+    lng: number
+}
+
 const Paths: FC<IProps> = (props) => {
 
     const MINE = props.idiom.paths.mine
     const ALL = props.idiom.paths.all
     const TOP = props.idiom.paths.top
     const FAVS = props.idiom.paths.favs
+    const NEAR = props.idiom.paths.near
 
     const [paths, setPaths] = useState<Path[]>([])
     const [search, setSearch] = useState<string>('')
@@ -62,12 +68,15 @@ const Paths: FC<IProps> = (props) => {
     const [get, setGet] = useState<string>(MINE)
     const [elements, setElements] = useState<number>(9)
     const [favorites, setFavorites] =useState<any>([])
+    const [location, setLocation] = useState<ICoords>({lat: 38.736946, lng: -9.142685})
+
 
     useEffect(() => {
         if (props.token !== '')
             getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
+                    getLocation()
                 }
             )
     }, [props.token])
@@ -195,6 +204,20 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
+    const seeNear = (p: number) => {
+        setGet(NEAR)
+        if (p >= 0)
+            getCloseby(props.token, p, elements, location.lat, location.lng, 400, props.idiom.idiom).then(
+                response => {
+                    console.log(location)
+                    console.log(response.data)
+                    setPaths(response.data)
+                    setTotal(response.data.total)
+                    setPage(p)
+                }
+            )
+    }
+
 
     const handleExpandClick = (t: string) => {
         setExpanded({expand: !expanded.expand, title: t});
@@ -233,6 +256,25 @@ const Paths: FC<IProps> = (props) => {
             case TOP:
                 seeTop(p)
                 break;
+            case NEAR:
+                seeNear(p)
+                break;
+        }
+    }
+
+
+    const getLocation = () =>{
+        if (!!navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((position) => {
+
+                    setLocation({lat:position.coords.latitude, lng:position.coords.longitude});
+                    console.log("lat: "+ position.coords.latitude)
+                    console.log("lng: "+ position.coords.longitude)
+                },
+                (err) => console.log(err)
+            );
+        } else {
+            alert('El navegador no soporta la geolocalización')
         }
     }
 
@@ -252,6 +294,7 @@ const Paths: FC<IProps> = (props) => {
                         <Dropdown.Item as="button" onClick={() => seeAll(0)}>{props.idiom.paths.all}</Dropdown.Item>
                         <Dropdown.Item as="button" onClick={() => seeTop(0)}>{props.idiom.paths.top}</Dropdown.Item>
                         <Dropdown.Item as="button" onClick={() => seeFav(0)}>{props.idiom.paths.favs}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeNear(0)}>{props.idiom.paths.near}</Dropdown.Item>
                     </Dropdown.Menu>
                 </Dropdown>
 

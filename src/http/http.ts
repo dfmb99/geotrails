@@ -520,3 +520,15 @@ export async function updateReport(auth: string, report: Report, idiom: string) 
         throw err.response;
     }
 }
+
+
+export async function getCloseby(auth: string, page: number, size: number, lat:number, lng: number, distance:number, idiom: string) {
+    try {
+        let query = '?page=' + page + '&size=' + size;
+        const result = axios.get(server + 'path/closeby/' + lat + '/' + lng + '/' + distance + query, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
