@@ -244,7 +244,6 @@ const Paths: FC<IProps> = (props) => {
                            label={props.idiom.paths.search}/>
                 <Button onClick={handleSearch} className='button-input-wrapper'>{props.idiom.paths.doSearch}</Button>
 
-
                 <Dropdown as={ButtonGroup}>
                     <Dropdown.Toggle id="dropdown-item-button"  className='drop-menu-wrapper'>{get}</Dropdown.Toggle>
                     <Dropdown.Menu className='drop-menu-buttons'>
@@ -298,16 +297,18 @@ const Paths: FC<IProps> = (props) => {
                                     </>
                                     :
                                     null}<p/>
-                                <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/>
+
                                 <b>{props.idiom.path.rating}: </b> {p.rating !== undefined ? p.rating : '-'} <p/>
                                 <div className='card-topics-wrapper'>
-                                    <b>{props.idiom.path.topics}: </b>
-                                    {asString(p.topics)}<p/>
-                                </div>
+                                     <b>{props.idiom.path.topics}: </b>
+                                            {asString(p.topics)}<p/>
+                                 </div>
+
                                 <Collapse in={expanded.expand && expanded.title === p.title}
                                            unmountOnExit>
                                     <CardContent>
-                                        <div className='card-details-wrapper'>{p.description}</div>
+                                        <div className='card-details-wrapper'>{p.description}</div><p/>
+                                        <div className='card-diff-wrapper'><b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/></div>
                                     </CardContent>
                                 </Collapse>
                                 <IconButton className='card-content-collapse-button'

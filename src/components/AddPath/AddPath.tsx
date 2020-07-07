@@ -34,7 +34,6 @@ import Comments from "../Comments/Comments";
 import {pathToFileURL} from "url";
 import {MdFavorite, MdFavoriteBorder} from "react-icons/md";
 
-
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
 
@@ -66,7 +65,8 @@ const AddPath: FC<IProps> = (props) => {
     let lngRef: any = useRef()
     const [path, setPath] = useState<Path>({
         id: 0, owner: props.user, title: "", topics: [],
-        points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false
+        points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
+        completed:[]
     })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp: 0, humidity: 0, uvi: 0, wind: 0});
@@ -86,6 +86,8 @@ const AddPath: FC<IProps> = (props) => {
     const [showLatLng, setShowLatLng] = useState<boolean>(false)
 
     const today = new Date()
+
+
 
     useEffect(() => {
         if (id !== undefined && props.token !== '') {
@@ -146,9 +148,11 @@ const AddPath: FC<IProps> = (props) => {
     const markerCallbackFunction = useCallback(
         (callbackInfo: any, distance: number) => {
             if (callbackInfo !== path.points) {
-                setPath({...path, points: callbackInfo, euclidean: distance*0.001})
+                setPath({...path, points: callbackInfo})
+                if(id === undefined )
+                    setPath({...path, euclidean: distance*0.001})
             }
-            else if(distance !== -1) {
+            else if(distance !== -1 && id === undefined ) {
                 setPath({...path, euclidean: distance*0.001})
             }
         }, [path]
@@ -389,12 +393,23 @@ const AddPath: FC<IProps> = (props) => {
         }
     }
 
+
     return (
         <div className="add-path-wrapper">
             <Form>
                 {id !== undefined ?
                     <div className='path-header'>
-                        <h4 className='title-wrapper'>{path.title}</h4>
+                        {editPath && path.owner === props.user ?
+                            <Form.Group controlId={TITLE}>
+                                <Form.Label>{props.idiom.path.title}</Form.Label>
+                                <Form.Control type="title"
+                                              value={path.title}
+                                              onChange={(event: any) => checkValidity(event)}
+                                />
+                            </Form.Group>
+                            :
+                            <h4 className='title-wrapper'>{path.title}</h4>
+                        }
                         <Button className='weather-button' variant='light'
                                 onClick={weatherHandler}>{openWeather ? "Esconder"
                             :
@@ -469,9 +484,9 @@ const AddPath: FC<IProps> = (props) => {
                         <p className='intro-text-wrapper'>{props.idiom.path.text}</p>
                         <Form.Group>
                             <Form.Label>{props.idiom.path.dangerPoint}</Form.Label>
-                            <Switch onChange={dangerPoint}></Switch>
+                            <Switch onChange={dangerPoint}/>
                             <span>{props.idiom.path.showLatLng}</span>
-                            <Switch onChange={showLatLngFunction}></Switch>
+                            <Switch onChange={showLatLngFunction}/>
                             <br/>
                             {
                                 showLatLng &&
@@ -583,7 +598,7 @@ const AddPath: FC<IProps> = (props) => {
             </div>
 
 
-            {id !== undefined && path !== undefined ?
+            {id !== undefined ?
                 <Comments path={id} {...props} callback={callbackComments}/>
                 : null}
 

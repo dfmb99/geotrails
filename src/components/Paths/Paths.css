@@ -98,14 +98,17 @@
 
 .paths-wrapper .cards-wrapper .card-wrapper .fav-button {
     margin-top: 12px;
+    outline: none;
 }
 
 .paths-wrapper .cards-wrapper .card-wrapper .fav-button >*{
     transform: scale(1.7);
+    outline: none;
 }
 
 .paths-wrapper .cards-wrapper .card-wrapper .fav-button>*:hover{
     transform: scale(2);
+    outline: none;
 }
 
 .paths-wrapper .cards-wrapper .card-wrapper .card-media {
@@ -125,13 +128,15 @@
 }
 
 .paths-wrapper .cards-wrapper .card-wrapper .card-content-wrapper .card-content-collapse-button {
-    margin-top: -20px;
+    margin-top: -10px;
+    margin-bottom: 10px;
     outline: none;
 }
-
-.paths-wrapper .cards-wrapper .card-wrapper .card-content-wrapper .card-topics-wrapper {
-    height: 16vh;
+.paths-wrapper .cards-wrapper .card-wrapper .card-content-wrapper .card-diff-wrapper {
+    color: grey;
 }
+
+
 
 .paths-wrapper .cards-wrapper .card-wrapper .card-actions-wrapper {
     margin-top: -35px;

@@ -49,6 +49,7 @@ export interface Path {
     messages : Message[]
     rating?: number
     favourite: boolean
+    completed?:string[]
 }
 
 

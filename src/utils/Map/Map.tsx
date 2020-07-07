@@ -61,8 +61,7 @@ const Map : FC<IProps> = (props) => {
                     let distSum = 0;
                     for(let i = 0; i< dist.length; i++)
                         distSum += dist[i].distance.value
-                    console.log(result)
-                    console.log(distSum)
+
                     props.callback(points, distSum)
                 }
                 else {
@@ -72,6 +71,7 @@ const Map : FC<IProps> = (props) => {
             }
         );
     },[ways])
+
 
 
     useEffect(()=>{
@@ -87,6 +87,7 @@ const Map : FC<IProps> = (props) => {
     useEffect(() => {
         setPoints(props.markers)
     }, [props.markers])
+
 
     useEffect(()=>{
         setDangerPoints(props.dangerMarkers)
@@ -170,6 +171,11 @@ const Map : FC<IProps> = (props) => {
         setEdit(false)
         setEditDanger(false)
     }
+
+    const onPlacesChanged =()=>{
+
+        }
+
 
     return (
         <GoogleMap onClick={props.onClick}
@@ -265,12 +271,12 @@ const Map : FC<IProps> = (props) => {
                 </Marker>
 
             ))}
+            {console.log("editPath: " + props.editPath)}
+            {console.log("edit: " + edit)}
             <DirectionsRenderer
-                defaultOptions={{suppressMarkers:true, preserveViewport:true}}
+                defaultOptions={{suppressMarkers:true, preserveViewport: props.editPath}}
                 directions={directions}
             />
-
-
         </GoogleMap>
     )
 }
