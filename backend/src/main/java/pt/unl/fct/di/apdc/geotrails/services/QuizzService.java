@@ -12,7 +12,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -92,7 +91,7 @@ public class QuizzService {
 		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(result.getOwner(), 1);
 		NotificationDAO notif;
 		if(!notification.isPresent())
-			notif = new NotificationDAO(null, result.getOwner(), null, Arrays.asList(), q.getName(), 1);
+			notif = new NotificationDAO(null, result.getOwner(), null, new ArrayList<String>(), q.getName(), 1);
 		else
 			notif = notification.get();
 		notif.setEventTime(System.currentTimeMillis());

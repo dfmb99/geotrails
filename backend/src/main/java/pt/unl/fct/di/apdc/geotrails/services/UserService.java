@@ -356,7 +356,7 @@ public class UserService {
 		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(username, 0);
 		NotificationDAO notif;
 		if(!notification.isPresent())
-			notif = new NotificationDAO(null, p.getOwner(), null, Arrays.asList(), Long.toString(path), 0);
+			notif = new NotificationDAO(null, p.getOwner(), null, new ArrayList<String>(), Long.toString(path), 0);
 		else
 			notif = notification.get();
 		notif.setEventTime(System.currentTimeMillis());
