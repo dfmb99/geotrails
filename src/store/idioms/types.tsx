@@ -120,6 +120,7 @@ export interface Idiom {
         all: string
         favs: string
         top: string
+        near: string
     },
     path: {
         title: string
@@ -165,6 +166,8 @@ export interface Idiom {
         more:string
         addFav: string
         delFav: string
+        help: string
+        helpInfo: string
     }
 
     forgot: string

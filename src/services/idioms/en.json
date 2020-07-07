@@ -168,7 +168,9 @@
     "back": "Back ",
     "more": "See More ",
     "addFav": "Added to Favorites!",
-    "delFav": "Removed from Favorites!"
+    "delFav": "Removed from Favorites!",
+    "help": "Help",
+    "helpInfo" :"Insert the markers with the left button, remove them with the right button."
   },
   "confirm": "Thank you for confirming your email! Now you can Log In ",
   "passEval": [
@@ -252,7 +254,8 @@
     "mine": "My Trails",
     "all": "All Trails",
     "favs": "My Favorites",
-    "top": "Best Classified"
+    "top": "Best Classified",
+    "near": "Near Me"
   },
   "homepage": {
     "slideTitle": [
@@ -420,7 +423,7 @@
   },
   "preferences": {
     "title": "User Preferences",
-    "intro": "Here you can change your preferences relaetd to the notifications you receive.",
+    "intro": "Here you can change your preferences related to the notifications you receive.",
     "quizCompleted": "Check this switch and a notification will appear when your group mates/students fulfill their quizzes.",
     "reportSubmited": "Check this switch and a notification will appear when new reports are submited, telling you if you have anything to check",
     "trail1000": "Check this switch and a notification will appear when you trail has been done by 1000 users.",

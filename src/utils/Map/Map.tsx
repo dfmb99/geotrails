@@ -7,7 +7,7 @@ import {
     WithScriptjsProps,
     DirectionsRenderer, InfoWindow
 } from "react-google-maps";
-import React, {FC, useEffect, useState} from "react";
+import React, {FC, useEffect, useRef, useState} from "react";
 import "./Map.css"
 import {Form} from "react-bootstrap";
 import {Point} from "../../http/httpTypes";
@@ -16,6 +16,8 @@ import {idiomToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
 import warning from "../../assets/warning.svg";
 import markerImg from "../../assets/markerImg.png";
+import SearchBox from "react-google-maps/lib/components/places/SearchBox";
+import {MdMyLocation} from "react-icons/md";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: Point[]
@@ -45,6 +47,7 @@ const Map : FC<IProps> = (props) => {
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     const [dangerPoints, setDangerPoints] = useState<Point[]>(props.dangerMarkers);
     const [distance, setDistance] = useState<number>(0)
+
 
     useEffect(()=>{
         directionsService.route(
@@ -172,15 +175,14 @@ const Map : FC<IProps> = (props) => {
         setEditDanger(false)
     }
 
-    const onPlacesChanged =()=>{
 
-        }
 
 
     return (
         <GoogleMap onClick={props.onClick}
                    defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
                    defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
+
             {points.map((p:Point, index) => (
                 <Marker label={{text: `${index}`, color: 'white'}}
                         onRightClick={() => removeMarker(index)} position={p.point}
@@ -271,12 +273,12 @@ const Map : FC<IProps> = (props) => {
                 </Marker>
 
             ))}
-            {console.log("editPath: " + props.editPath)}
-            {console.log("edit: " + edit)}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true, preserveViewport: props.editPath}}
                 directions={directions}
             />
+
+
         </GoogleMap>
     )
 }
