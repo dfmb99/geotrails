@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz, Question, Answer, Report
+    Quiz, Question, Answer, Report, QuizResult
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -447,9 +447,9 @@ export async function getQuestions(auth: string, page: number, size: number, idi
     }
 }
 
-export async function sendAnswers(auth: string, answers: Answer[], idioms: string) {
+export async function postResult(auth: string, res: QuizResult, idioms: string) {
     try {
-        const result = axios.post(server + 'quizz/result/', answers, requestHeaders(auth, idioms))
+        const result = axios.post(server + 'quizz/result/', res, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;

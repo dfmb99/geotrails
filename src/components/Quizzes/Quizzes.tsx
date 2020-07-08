@@ -56,9 +56,9 @@ const Quizzes : FC<IProps> = (props) => {
             getExcel(props.token, id, props.idiom.idiom).then(
                 response => {
                     console.log(response.data)
-                 //   let a = document.createElement('a')
-                 //   a.href = response.data
-                 //   a.click()
+                    let a = document.createElement('a')
+                    a.href = response.data
+                    a.click()
                 },
                 err => {
                     console.log(err)
