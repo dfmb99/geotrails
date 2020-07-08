@@ -67,6 +67,45 @@
     background-color: #58c85b;
 }
 
+.paths-wrapper .distance-wrapper{
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+    margin-top: 5vh;
+
+}
+
+.paths-wrapper .distance-wrapper .distance-input-form{
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+    margin-left: 1.5vw;
+    margin-right: 1vw;
+}
+
+.paths-wrapper .distance-wrapper .distance-button-wrapper{
+    height: 4%;
+    margin-left: 2vw;
+    color: #3e8e41;
+}
+
+
 .paths-wrapper .cards-wrapper {
     margin: 2vh 0;
     display: flex;

@@ -125,6 +125,10 @@ export interface Idiom {
         favs: string
         top: string
         near: string
+        noGeolocalization: string
+        errorGeolocalization: string
+        searchDist: string
+        search2:string
     },
     path: {
         title: string

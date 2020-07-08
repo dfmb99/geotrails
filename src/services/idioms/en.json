@@ -266,7 +266,11 @@
     "all": "All Trails",
     "favs": "My Favorites",
     "top": "Best Classified",
-    "near": "Near Me"
+    "near": "Near Me",
+    "noGeolocalization": "Your Browser does not support Geolocalization",
+    "errorGeolocalization": "Error when trying to get device location",
+    "searchDist": "Personalize the search distance:",
+    "search2":"Search"
   },
   "homepage": {
     "slideTitle": [

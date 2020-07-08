@@ -94,7 +94,7 @@
     "home": "Página Inicial",
     "profile": "Meu Perfil",
     "backoffice": "Gestão de Sistema",
-    "paths": "Os Meus Percursos",
+    "paths": "Percursos",
     "admin": "Administração",
     "game": "Quem Quer Ser Geólogo",
     "reports": "Reports",
@@ -275,7 +275,11 @@
     "favs": "Os Meus Favoritos",
     "top": "Melhor Classificados",
     "near": "Próximos de Mim",
-    "quiz": "Crie um quiz relacionado com este percurso."
+    "quiz": "Crie um quiz relacionado com este percurso.",
+    "noGeolocalization": "O Browser não suporta Geolocalização",
+    "errorGeolocalization": "Erro a obter localização do dispositivo",
+    "searchDist": "Personalize o raio de pesquisa:",
+    "search2":"Procurar"
   },
   "homepage": {
     "slideTitle": [
