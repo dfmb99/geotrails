@@ -5,8 +5,7 @@ import {connect} from "react-redux";
 import "./Game.css"
 import {Button, TextField} from "@material-ui/core";
 import {Answer, Question, Quiz, QuizResult, Result} from "../../http/httpTypes";
-import {getQuestions, getQuestionsById, getQuiz, postQuestion, postResult} from "../../http/http";
-import {setFeedback} from "../../store/feedback/actions";
+import {getQuestions, getQuestionsById, getQuiz, postResult} from "../../http/http";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
@@ -23,7 +22,7 @@ const Game: FC<IProps> = (props) => {
     const [total, setTotal] = useState<number>(0)
     const [answer,setAnswer] = useState<Answer>({id : 0, quizz : 0, owner:props.user, result:[]})
     const [evaluation, setEval] = useState<number>(-200);
-    const [result, setResult] = useState<QuizResult>({ access: [], id: 0, owner: '', questions: [], quizz: 0, result: []})
+    const [result, setResult] = useState<QuizResult>({ access: [], id: 0, owner: '', questions: [], quizz: 0, results: []})
 
     const handlePlay = () =>{
         setPlay(true)
@@ -45,7 +44,9 @@ const Game: FC<IProps> = (props) => {
         setId(event.target.value)
 
     }
-    useEffect(()=> {
+
+    const submitResult = () => {
+        console.log(result)
         if(result.quizz !== 0)
         postResult(props.token,result, props.idiom.idiom).then(
             response=>{
@@ -53,7 +54,7 @@ const Game: FC<IProps> = (props) => {
             err =>{
             }
         )
-    },[eval])
+    }
 
 
     const getProfessorQuiz =()=>{
@@ -88,17 +89,23 @@ const Game: FC<IProps> = (props) => {
     const submitAnswers = () =>{
         let correctAns = 0;
         let score = 0;
+        let q = []
+        let r = []
         for(let i = 0; i < questions.length; i++){
+
             if(answer.result[i] !== undefined && answer.result[i].expected === answer.result[i].given){
                 correctAns++;
             } else if(answer.result[i] !== undefined && answer.result[i].given !== undefined && answer.result[i].expected !== answer.result[i].given){
                 if(correctAns > 0) correctAns -= 0.5;
             }
-            setResult({...result, questions:[...result.questions, answer.id], result:[...result.result, answer.result[i]] })
+            q[i]=questions[i].id
+            r[i]=answer.result[i]
+            //setResult({...result, questions:[...result.questions, answer.id], result:[...result.result, answer.result[i]] })
         }
+
         score = (correctAns/questions.length)*100
         setEval(score);
-        setResult({...result, access: [props.user, quiz.owner], id: 0, owner: props.user, quizz: quiz.id})
+        setResult({...result, access: [props.user, quiz.owner], questions: q, id: 0, owner: props.user, quizz: quiz.id, results:r})
     }
 
     useEffect(()=> {
@@ -191,14 +198,17 @@ const Game: FC<IProps> = (props) => {
         ))}
 
         {questions.length > 0 ?
-            <Button hidden = {quiz.id === 0 || evaluation !== -200} className="submit-answers-buttons-wrapper" onClick = {submitAnswers}> {props.idiom.game.submit}</Button>
+            <Button hidden = {quiz.id === 0 || evaluation !== -200}
+                    className="submit-answers-buttons-wrapper"
+                    onClick = {submitAnswers}> {props.idiom.game.submit}</Button>
         :null}
         </div>
         <div hidden = {evaluation === -200}>
             <h3 style={{textAlign : "center", marginTop:"30vh"}}>{props.idiom.game.evaluation}{evaluation}%</h3>
+            <Button className="submit-answers-buttons-wrapper"
+                    onClick={submitResult} >{props.idiom.game.submit} Resultados</Button>
         </div>
     </div>
-
   );
 }
 

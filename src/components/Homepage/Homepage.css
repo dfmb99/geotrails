@@ -2,8 +2,8 @@
 .wallpaper-wrapper {
     width: 100%;
     overflow: hidden;
-    margin: 4vh auto;
-    max-height: 90vh;
+    margin-top: 1vh;
+    max-height: 75vh;
     position: relative;
 }
 

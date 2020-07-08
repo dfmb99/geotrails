@@ -151,7 +151,7 @@ export interface QuizResult{
     owner: string
     questions: number[]
     quizz: number
-    result: Result[]
+    results: Result[]
 }
 
 export interface Report {
