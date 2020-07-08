@@ -55,7 +55,10 @@ import com.google.gson.JsonParser;
 
 import com.spotify.android.appremote.api.ConnectionParams;
 import com.spotify.android.appremote.api.Connector;
+import com.spotify.android.appremote.api.ImagesApi;
 import com.spotify.android.appremote.api.SpotifyAppRemote;
+import com.spotify.android.appremote.internal.ImagesApiImpl;
+import com.spotify.protocol.client.CallResult;
 import com.spotify.protocol.client.Subscription;
 import com.spotify.protocol.types.PlayerState;
 import com.spotify.protocol.types.Track;
@@ -81,6 +84,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     private static final String REDIRECT_URI = "https://geotrails.oa.r.appspot.com/rest/user";
 
     private SpotifyAppRemote mSpotifyAppRemote;
+    private boolean spotifyFirstClick;
+    private boolean spotifyIsPlaying;
 
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
@@ -103,6 +108,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.trail);
+        spotifyFirstClick = true;
+        spotifyIsPlaying = false;
         this.g = new Gson();
         dialog = new AlertDialog.Builder(this);
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
@@ -549,9 +556,18 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         ImageView spotifySkipButton = spotifyLayout.findViewById(R.id.skip);
         ImageView spotifyBackButton = spotifyLayout.findViewById(R.id.back);
 
-        mSpotifyAppRemote.getPlayerApi().play("spotify:playlist:4vVPjmB6uqUMSh6x1oEKyt");
-        spotifyPlayButton.setVisibility(View.INVISIBLE);
-        spotifyPauseButton.setVisibility(View.VISIBLE);
+        if(spotifyFirstClick){
+            spotifyFirstClick = false;
+            mSpotifyAppRemote.getPlayerApi().play("spotify:playlist:4vVPjmB6uqUMSh6x1oEKyt");
+            spotifyPlayButton.setVisibility(View.INVISIBLE);
+            spotifyPauseButton.setVisibility(View.VISIBLE);
+        } else if(spotifyIsPlaying){
+            spotifyPlayButton.setVisibility(View.INVISIBLE);
+            spotifyPauseButton.setVisibility(View.VISIBLE);
+        } else {
+            spotifyPlayButton.setVisibility(View.VISIBLE);
+            spotifyPauseButton.setVisibility(View.INVISIBLE);
+        }
 
         mSpotifyAppRemote.getPlayerApi()
                 .subscribeToPlayerState()
@@ -561,14 +577,22 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                         Track track = playerState.track;
                         spotifyTitle.setText(track.name);
                         spotifyArtist.setText(track.artist.name);
-                        Picasso.get().load(track.imageUri.raw).into(spotifyAlbum);
-                        Log.d("CENAS", String.valueOf(track.imageUri));
+
+                        ImagesApi imagesApi = mSpotifyAppRemote.getImagesApi();
+                        imagesApi.getImage(track.imageUri)
+                                .setResultCallback(new CallResult.ResultCallback<Bitmap>() {
+                                    @Override
+                                    public void onResult(Bitmap bitmap) {
+                                        spotifyAlbum.setImageBitmap(bitmap);
+                                    }
+                                });
                     }
                 });
 
         spotifyPlayButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                spotifyIsPlaying = true;
                 spotifyPlayButton.setVisibility(View.INVISIBLE);
                 spotifyPauseButton.setVisibility(View.VISIBLE);
 
@@ -578,6 +602,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         spotifyPauseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                spotifyIsPlaying = false;
                 spotifyPlayButton.setVisibility(View.VISIBLE);
                 spotifyPauseButton.setVisibility(View.INVISIBLE);
 
@@ -587,6 +612,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         spotifySkipButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                spotifyIsPlaying = true;
                 spotifyPlayButton.setVisibility(View.INVISIBLE);
                 spotifyPauseButton.setVisibility(View.VISIBLE);
 
@@ -596,6 +622,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         spotifyBackButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                spotifyIsPlaying = true;
                 spotifyPlayButton.setVisibility(View.INVISIBLE);
                 spotifyPauseButton.setVisibility(View.VISIBLE);
 

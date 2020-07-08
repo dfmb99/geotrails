@@ -1,8 +1,11 @@
 package com.example.geotrails.UI;
 
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.RingtoneManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -17,12 +20,15 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.Utils.NotificationUtil;
 import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -36,6 +42,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
+import java.util.Base64;
 import java.util.Collections;
 
 public class Activity_MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
@@ -43,6 +50,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     private DrawerLayout drawer;
     private long backPressedTime;
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -61,6 +69,8 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         String actualUser = sharedPref.getString("USER", "");
         String photo = sharedPref.getString("PHOTO", "");
         Toast.makeText(Activity_MainPage.this, "Current user is " + actualUser, Toast.LENGTH_LONG).show();
+
+        checkNotifications();
 
         View headerView = navigationView.getHeaderView(0);
         TextView navUsername = headerView.findViewById(R.id.header_username);
@@ -170,4 +180,59 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         }
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void checkNotifications() {
+        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+        String username = sharedPref.getString("USER", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        String userEncoded = Base64.getUrlEncoder().encodeToString(username.getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/user/notifications/", HttpMethod.GET, userEncoded, headers, NotificationUtil.class);
+
+        try {
+            ResponseEntity<NotificationUtil> r = new RestTask<NotificationUtil>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+                createNotificationChannel();
+
+                NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "geoTrails_channel")
+                        .setSmallIcon(R.drawable.logo_final)
+                        .setContentTitle("Notificação GeoTrails")
+                        .setContentText("This is a notification")
+                        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                        .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
+
+                NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(this);
+
+                notificationManagerCompat.notify(100, builder.build());
+
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(Activity_MainPage.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+        }
+    }
+
+    private void createNotificationChannel(){
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
+            CharSequence name = "name";
+            String description = "description";
+            int importance = NotificationManager.IMPORTANCE_DEFAULT;
+            NotificationChannel channel = new NotificationChannel("geoTrails_channel", name, importance);
+            channel.setDescription(description);
+
+            NotificationManager notificationManager = getSystemService(NotificationManager.class);
+            notificationManager.createNotificationChannel(channel);
+        }
+    }
 }
