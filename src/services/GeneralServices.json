@@ -23,6 +23,7 @@
     "expired": "/expired",
     "game": "/game",
     "quiz": "/quiz",
+    "quizzes": "/quizzes",
     "report": "/report",
     "reports": "/reports"
 

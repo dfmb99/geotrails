@@ -3,6 +3,7 @@
     color: white;
     width: 20vw;
     min-height: 100vh;
+    overflow-y: scroll;
 }
 
 @media (max-width: 1180px)  {
@@ -46,4 +47,11 @@
     font-weight: bold;
     font-size: larger;
     margin-left: -1vw;
+}
+
+
+.sidenav-wrapper .sidenav-list-wrapper .quiz-list-item-text{
+    font-weight: bold;
+    font-size: medium;
+    margin-left: -3vw;
 }

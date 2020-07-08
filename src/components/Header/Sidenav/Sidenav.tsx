@@ -4,11 +4,18 @@ import {connect} from "react-redux";
 import {CSSProperties} from '@material-ui/styles';
 import {Collapse, Drawer, IconButton, List, ListItem, ListItemIcon} from '@material-ui/core';
 import './Sidenav.css'
-import {MdMenu, MdAccountCircle, MdExplore, MdSecurity, MdKeyboardArrowRight} from "react-icons/md";
+import {
+    MdMenu,
+    MdAccountCircle,
+    MdExplore,
+    MdSecurity,
+    MdKeyboardArrowRight,
+    MdKeyboardArrowDown
+} from "react-icons/md";
 import {FaHome, FaTools, FaGamepad} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
 import GeneralServices from './../../../services/GeneralServices.json'
-import AddQuestion from "../../Game/AddQuestion/AddQuestion";
+import AddQuestion from "../../Quizzes/AddQuestion/AddQuestion";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -25,6 +32,7 @@ const Sidenav: FC<IProps> = (props) => {
     const [open, setOpen] = useState<boolean>(false)
     const [openCollapse, setOpenCollapse] = useState<boolean>(false)
     const [openNewQuestion, setOpenNewQuestion] = useState<boolean>(false);
+    const [openCollapseQuiz, setOpenCollapseQuiz] = useState<boolean>(false)
 
     useEffect(() => {
         setOpen(props.open)
@@ -90,17 +98,34 @@ const Sidenav: FC<IProps> = (props) => {
                             </ListItem>
                             <Collapse in={openCollapse} timeout="auto" unmountOnExit>
                                 <List component="div" disablePadding>
-                                    <ListItem button style={{paddingLeft: '2vw'}} onClick={() => goto(GeneralServices.paths.reports)}>
+                                    <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.reports)}>
                                         <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
                                         <span className='list-item-text'>{props.idiom.sidenav.reports}</span>
                                     </ListItem>
-                                    <ListItem button style={{paddingLeft: '2vw'}} onClick={() => goto(GeneralServices.paths.quiz)}>
-                                        <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
-                                        <span className='list-item-text'>{props.idiom.sidenav.newQuiz}</span>
+                                    <ListItem button style={{paddingLeft: '3vw'}} onClick={() => setOpenCollapseQuiz(!openCollapseQuiz)}>
+                                        <ListItemIcon className='list-item-icon'>
+                                            {openCollapseQuiz ?
+                                                <MdKeyboardArrowDown/>
+                                                :
+                                                <MdKeyboardArrowRight/>}
+                                        </ListItemIcon>
+                                        <span className='list-item-text'>Quizzes</span>
                                     </ListItem>
-                                    <ListItem button style={{paddingLeft: '2vw'}} onClick={newQuestion}>
+                                </List>
+                            </Collapse>
+                            <Collapse in={openCollapseQuiz} timeout="auto" unmountOnExit>
+                                <List component="div" disablePadding>
+                                    <ListItem button style={{paddingLeft: '6vw'}} onClick={() => goto(GeneralServices.paths.quizzes)}>
                                         <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
-                                        <span className='list-item-text'>{props.idiom.sidenav.newQuestion}</span>
+                                        <span className='quiz-list-item-text'>{props.idiom.sidenav.quizzes}</span>
+                                    </ListItem>
+                                    <ListItem button style={{paddingLeft: '6vw'}} onClick={() => goto(GeneralServices.paths.quiz)}>
+                                        <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
+                                        <span className='quiz-list-item-text'>{props.idiom.sidenav.newQuiz}</span>
+                                    </ListItem>
+                                    <ListItem button style={{paddingLeft: '6vw'}} onClick={newQuestion}>
+                                        <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
+                                        <span className='quiz-list-item-text'>{props.idiom.sidenav.newQuestion}</span>
                                     </ListItem>
                                 </List>
                             </Collapse>

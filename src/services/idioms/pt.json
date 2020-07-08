@@ -98,6 +98,7 @@
     "admin": "Administração",
     "game": "Quem Quer Ser Geólogo",
     "reports": "Reports",
+    "quizzes" : "Os Meus Quizzes",
     "newQuiz": "Criar Quiz",
     "newQuestion": "Criar Questão"
   },
@@ -458,5 +459,12 @@
     "infoLocalDanger": "Local de Perigo",
     "infoDescDanger": "Escreva algo sobre este Local de Perigo",
     "save": "Guardar"
+  },
+  "quizzes":{
+    "title": "Os Meus Quizzes",
+    "name": "Nome",
+    "questions": "Nº Questões",
+    "download": "Obter Resultados",
+    "perPage": "Quizzes por página"
   }
 }

@@ -1,0 +1,56 @@
+.quizzes-wrapper {
+    width: 80%;
+    margin: 0 auto;
+    min-height: 73vh;
+}
+
+.quizzes-wrapper .quizzes-title {
+   text-align: center;
+    margin-top: 5vh;
+    margin-bottom: 3vh;
+    color: #3e8e41;
+}
+
+.quizzes-wrapper .quizzes-intro-wrapper {
+    margin: 2vh 0;
+    color: #3e8e41;
+    text-align: center;
+    font-size: larger;
+    font-weight: bold;
+}
+
+.quizzes-wrapper .quizzes-head-wrapper > * {
+    background-color: #3e8e41;
+    color: white;
+    font-size: large;
+    text-align: center;
+}
+
+.quizzes-wrapper .quizzes-body-wrapper > * {
+    background-color: white;
+    font-weight: bold;
+    text-align: center;
+    height: 5vh;
+}
+
+.quizzes-wrapper .quizzes-body-wrapper .download-icon {
+    text-align: center;
+    transform: scale(1.5);
+    margin-right: 3vw;
+    margin-left: 3vw;
+}
+
+
+.quizzes-wrapper .quizzes-body-wrapper .download-icon:hover {
+    transform: scale(1.9);
+}
+
+
+.quizzes-wrapper .quizzes-body-wrapper .table-cell-button {
+    cursor: pointer;
+    text-align: center;
+}
+
+.quizzes-wrapper .quizzes-body-wrapper .table-cell-button > * {
+    font-size: 220%;
+}

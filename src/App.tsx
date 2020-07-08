@@ -22,8 +22,9 @@ import Game from "./components/Game/Game";
 import Reports from "./components/Reports/Reports";
 import CreateReport from "./components/Reports/CreateReport/CreateReport";
 import GetReport from "./components/Reports/GetReport/GetReport";
-import AddQuiz from "./components/Game/AddQuiz/AddQuiz";
+import AddQuiz from "./components/Quizzes/AddQuiz/AddQuiz";
 import Preferences from "./components/Profile/Preferences/Preferences";
+import Quizzes from "./components/Quizzes/Quizzes";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -111,6 +112,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.reports} render={(props) => <Reports {...props}/>}/>
                     <Route exact path={GeneralServices.paths.report + '/:id'} render={(props) => <GetReport {...props}/>}/>
                     <Route exact path={GeneralServices.paths.quiz} render={(props) => <AddQuiz {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.quizzes} render={(props) => <Quizzes/>}/>
                     <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>
             </main>

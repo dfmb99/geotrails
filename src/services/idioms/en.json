@@ -96,6 +96,7 @@
     "admin": "Administration",
     "game": "Who Wants to Be a Geologist",
     "reports": "Reports",
+    "quizzes" : "My Quizzes",
     "newQuiz": "Create Quiz",
     "newQuestion": "Create Question"
   },
@@ -449,5 +450,12 @@
     "infoLocalDanger": " Danger Point",
     "infoDescDanger": "Write something about this Danger Point",
     "save": "Save"
+  },
+  "quizzes":{
+    "title": "My Quizzes",
+    "name": "Name",
+    "questions": "Nº Questions",
+    "download": "Download Results",
+    "perPage": "Quizzes per page"
   }
 }

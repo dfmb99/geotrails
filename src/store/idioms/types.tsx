@@ -187,6 +187,7 @@ export interface Idiom {
         admin: string
         game: string
         reports: string
+        quizzes: string
         newQuiz: string
         newQuestion: string
     },
@@ -426,5 +427,12 @@ export interface Idiom {
         infoLocalDanger: string
         infoDescDanger: string
         save: string
+    }
+    quizzes:{
+        title: string
+        name: string
+        questions: string
+        download: string
+        perPage: string
     }
 }
