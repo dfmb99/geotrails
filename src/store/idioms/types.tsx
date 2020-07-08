@@ -434,5 +434,7 @@ export interface Idiom {
         questions: string
         download: string
         perPage: string
+        downloadDetail: string
+        error: string
     }
 }

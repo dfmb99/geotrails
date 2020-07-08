@@ -36,15 +36,16 @@ const Quizzes : FC<IProps> = (props) => {
         setPage(page)
     }
 
-    const getPdfResult = (id: number) =>{
+    const getPdfResult = (id: number, detail: boolean|null) =>{
         if(props.token !== '')
-            getPdf(props.token, id, props.idiom.idiom).then(
+            getPdf(props.token, id, detail, props.idiom.idiom).then(
                 response => {
                     let a = document.createElement('a')
                     a.href = response.data
                     a.click()
                 },
                 err => {
+                    props.setFeedback({isOpen: true, type: "error", message: props.idiom.quizzes.error})
                     console.log(err)
                 }
             )
@@ -77,6 +78,7 @@ const Quizzes : FC<IProps> = (props) => {
                         <TableCell>ID</TableCell>
                         <TableCell>{props.idiom.quizzes.questions}</TableCell>
                         <TableCell>{props.idiom.quizzes.download}</TableCell>
+                        <TableCell>{props.idiom.quizzes.downloadDetail}</TableCell>
                     </TableRow>
                 </TableHead>
                 <TableBody>
@@ -86,8 +88,11 @@ const Quizzes : FC<IProps> = (props) => {
                             <TableCell>{q.id}</TableCell>
                             <TableCell>{q.questions.length}</TableCell>
                             <TableCell>
-                                    <GrDocumentPdf className='download-icon' onClick={() => getPdfResult(q.id)}/>
+                                    <GrDocumentPdf className='download-icon' onClick={() => getPdfResult(q.id, false)}/>
                                     <RiFileExcel2Line className='download-icon' onClick={() => getExcelResult(q.id)}/>
+                            </TableCell>
+                            <TableCell>
+                                <GrDocumentPdf className='download-icon' onClick={() => getPdfResult(q.id, null)}/>
                             </TableCell>
                         </TableRow>
                     ))}

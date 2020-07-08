@@ -456,6 +456,8 @@
     "name": "Name",
     "questions": "Nº Questions",
     "download": "Download Results",
-    "perPage": "Quizzes per page"
+    "perPage": "Quizzes per page",
+    "downloadDetail": "Detailed Results",
+    "error": "The quiz was not answered"
   }
 }

@@ -449,16 +449,19 @@ export async function getQuestions(auth: string, page: number, size: number, idi
 
 export async function postResult(auth: string, res: QuizResult, idioms: string) {
     try {
-        const result = axios.post(server + 'quizz/result/', res, requestHeaders(auth, idioms))
+        const result = axios.post(server + 'quizz/result/' , res, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
 
-export async function getPdf(auth: string, id: number, idioms: string) {
+export async function getPdf(auth: string, id: number, details: boolean|null, idioms: string) {
     try {
-        const result = axios.get(server + 'quizz/pdf/' + id, requestHeaders(auth, idioms))
+        let query = ''
+        if(details!== null)
+            query = '?detailed=false'
+        const result = axios.get(server + 'quizz/pdf/' + id + query, requestHeaders(auth, idioms))
         console.log(result)
         return result
     } catch (err) {
