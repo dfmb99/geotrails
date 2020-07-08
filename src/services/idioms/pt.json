@@ -450,5 +450,13 @@
     "trail1000000": "Ative este botão e uma notificação aparecerá quando o seu trilho for feito por 1000000 utilizadores.",
     "save": "Guardar Alterações",
     "cancel": "Cancelar"
+  },
+  "map": {
+    "edit": "Editar",
+    "infoLocal": "Local",
+    "infoDesc": "Escreva algo sobre este local",
+    "infoLocalDanger": "Local de Perigo",
+    "infoDescDanger": "Escreva algo sobre este Local de Perigo",
+    "save": "Guardar"
   }
 }

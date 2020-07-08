@@ -441,5 +441,13 @@
     "trail1000000": "Check this switch and a notification will appear when you trail has been done by 1000000 users.",
     "save": "Save Changes",
     "cancel": "Cancel"
+  },
+  "map": {
+    "edit": "Edit",
+    "infoLocal": "Place",
+    "infoDesc": "Write something about this place",
+    "infoLocalDanger": " Danger Point",
+    "infoDescDanger": "Write something about this Danger Point",
+    "save": "Save"
   }
 }

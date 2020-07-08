@@ -419,4 +419,12 @@ export interface Idiom {
         save: string
         cancel: string
     }
+    map: {
+        edit: string
+        infoLocal: string
+        infoDesc: string
+        infoLocalDanger: string
+        infoDescDanger: string
+        save: string
+    }
 }
