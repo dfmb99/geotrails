@@ -24,11 +24,13 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.NotificationUtil;
+import com.example.geotrails.Utils.NotificationsList;
 import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -194,24 +196,19 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
         String userEncoded = Base64.getUrlEncoder().encodeToString(username.getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/user/notifications/", HttpMethod.GET, userEncoded, headers, NotificationUtil.class);
+        MyTaskParams params = new MyTaskParams("/rest/user/notifications/", HttpMethod.GET, userEncoded, headers, NotificationsList.class);
 
         try {
-            ResponseEntity<NotificationUtil> r = new RestTask<NotificationUtil>().execute(params).get();
+            ResponseEntity<NotificationsList> r = new RestTask<NotificationsList>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
                 createNotificationChannel();
 
-                NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "geoTrails_channel")
-                        .setSmallIcon(R.drawable.logo_final)
-                        .setContentTitle("Notificação GeoTrails")
-                        .setContentText("This is a notification")
-                        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                        .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
+                NotificationsList notificationsList = r.getBody();
+                for (NotificationUtil notificationUtil : notificationsList.getContents())
+                    createNotification(notificationUtil);
 
-                NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(this);
-
-                notificationManagerCompat.notify(100, builder.build());
+                Log.d("CENAS", r.getBody().getContents()[0].toString());
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
@@ -223,8 +220,28 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         }
     }
 
-    private void createNotificationChannel(){
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O){
+    private void createNotification(NotificationUtil notificationUtil) {
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "geoTrails_channel")
+                .setSmallIcon(R.drawable.logo_final)
+                .setContentTitle("Notificação GeoTrails")
+                .setContentText("This is a notification")
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
+
+        Log.d("CENAS", notificationUtil.toString());
+        Log.d("CENAS", notificationUtil.getOwner());
+        Log.d("CENAS", notificationUtil.getTarget());
+        Log.d("CENAS", notificationUtil.getParams().toString());
+        Log.d("CENAS", notificationUtil.getId().toString());
+        Log.d("CENAS", String.valueOf(notificationUtil.getType()));
+
+        NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(this);
+
+        notificationManagerCompat.notify(100, builder.build());
+    }
+
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             CharSequence name = "name";
             String description = "description";
             int importance = NotificationManager.IMPORTANCE_DEFAULT;

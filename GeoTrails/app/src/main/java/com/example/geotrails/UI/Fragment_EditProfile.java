@@ -276,8 +276,6 @@ public class Fragment_EditProfile extends Fragment {
         String actualUser = sharedPref.getString("USER", "");
         String retrievedToken = sharedPref.getString("TOKEN", "");
 
-        Log.d("CENAS", actualUser);
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -405,18 +403,9 @@ public class Fragment_EditProfile extends Fragment {
             if (avatarUri != null) {
 
                 //*****************Set image locally*****************
-
-                MultipartEntityBuilder builder = MultipartEntityBuilder.create();
-                builder.setMode(HttpMultipartMode.BROWSER_COMPATIBLE);
-
-                File f = new File(avatarUri.getPath());
-                FileBody fileBody = new FileBody(f); //image should be a String
-                builder.addPart("my_file", fileBody);
-
                 avatar.setImageURI(avatarUri);
 
                 //***************Send image to server***************
-
                 SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 String actualUser = sharedPref.getString("USER", "");
                 String retrievedToken = sharedPref.getString("TOKEN", "");

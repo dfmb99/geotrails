@@ -1,6 +1,7 @@
 package com.example.geotrails.UI;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
@@ -16,6 +17,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
@@ -64,6 +66,16 @@ public class Fragment_MainPage extends Fragment {
         SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
         username = sharedPref.getString("USER", "");
+
+        SwipeRefreshLayout pullToRefresh = mView.findViewById(R.id.pullToRefresh);
+        pullToRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+                Intent newAct = new Intent(getActivity(), Activity_MainPage.class);
+                startActivity(newAct);
+                pullToRefresh.setRefreshing(false);
+            }
+        });
 
         recyclerView = mView.findViewById(R.id.main_page_recyclerView);
         manager = new LinearLayoutManager(getActivity());
