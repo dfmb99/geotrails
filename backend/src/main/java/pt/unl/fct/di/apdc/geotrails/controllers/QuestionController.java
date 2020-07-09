@@ -47,6 +47,20 @@ public class QuestionController extends AbstractController {
 		Object[] res = validate(request, response, END_USER);
 		return asResponse(service.addQuestion(question, (int) res[1]));
 	}
+	
+	@PostMapping("/all")
+	@ApiOperation(value = "Adiciona várias perguntas ao sistema.", response = Void.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "As perguntas foram adicionadas."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 404, message = "O utilizador não existe."),
+            @ApiResponse(code = 406, message = "Faltou o auth header."),
+            @ApiResponse(code = 423, message = "O utilizador não está confirmado."),
+            @ApiResponse(code = 426, message = "O utilizador está bloqueado.")})
+	public ResponseEntity<List<Long>> addQuestions(@RequestBody List<QuestionDTO> questions, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.addQuestions(questions));
+	}
 
 	@GetMapping("/{id}")
 	@ApiOperation(value = "Vai buscar a pergunta ao sistema.", response = QuestionDTO.class)

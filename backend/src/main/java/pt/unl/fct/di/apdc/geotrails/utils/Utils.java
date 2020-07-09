@@ -353,7 +353,7 @@ public class Utils {
 	 */
 	
 	public static boolean isClose(WGS84Point point, List<Marker> points, int distance) {
-		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 100);
+		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 1000);
 		LatLng p = points.get(0).getPoint();
 		return query.contains(new WGS84Point(p.getLat(), p.getLng()));
 	}
@@ -391,7 +391,7 @@ public class Utils {
 			return new CellStyle(null, BLACK, WHITE, 11f, null, CENTER, MIDDLE, TIMES_BOLD);
 	};
 
-	public static byte[] simplePdfResult(boolean frontPage, List<QuizzResultsDAO> results, String lang) {
+	public static String simplePdfResult(boolean frontPage, List<QuizzResultsDAO> results, String lang) {
 		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			int size = results.get(0).getResults().size();
 			PDF pdf;
@@ -421,13 +421,13 @@ public class Utils {
 			pdf.drawTable(table);
 			pdf.drawPagination();
 			pdf.create(stream);
-			return stream.toByteArray();
+			return CloudStorage.uploadPublic("report.pdf", CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception(PDF_ERR);
 		}
 	}
 
-	public static byte[] detailedPdfResult(boolean frontPage, List<QuizzResultsDAO> results, String lang) {
+	public static String detailedPdfResult(boolean frontPage, List<QuizzResultsDAO> results, String lang) {
 		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
 			PDF pdf = PDF.newInstance();
 			if (frontPage)
@@ -467,7 +467,7 @@ public class Utils {
 			}
 			pdf.drawPagination();
 			pdf.create(stream);
-			return stream.toByteArray();
+			return CloudStorage.uploadPublic("report.pdf", CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception(PDF_ERR);
 		}
@@ -503,16 +503,18 @@ public class Utils {
 		}
 	}
 
-	public static byte[] excelReport(List<QuizzResultsDAO> results, String lang) {
+	public static String excelReport(List<QuizzResultsDAO> results, String lang) {
 		try (ByteArrayOutputStream stream = new ByteArrayOutputStream()) {
+			log.info(titleReport(lang));
 			Excel excel = Excel.newInstance(titleReport(lang));
 			List<Object> header = Stream.iterate(1, n -> n + 1).limit(results.get(0).getResults().size())
 					.collect(Collectors.toList());
+			log.info(header.toString());
 			header.add(0, "Alunos");
 			header.add("Total");
 			excel.setStyle(org.apache.poi.ss.usermodel.HorizontalAlignment.CENTER,
 					org.apache.poi.ss.usermodel.VerticalAlignment.CENTER, BLACK, BLACK, 0);
-			excel.setFont("Times", WHITE, 11, false, true);
+			excel.setFont("System", WHITE, 11, false, true);
 			excel.setHeader(header);
 			excel.setStyle(org.apache.poi.ss.usermodel.HorizontalAlignment.CENTER,
 					org.apache.poi.ss.usermodel.VerticalAlignment.CENTER, new Color(169, 255, 161),
@@ -539,7 +541,7 @@ public class Utils {
 								((char) (66 + result.getResults().size())) + "" + number++ });
 			}
 			excel.create(stream);
-			return stream.toByteArray();
+			return CloudStorage.uploadPublic("report.xlsx", CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception("Excel Error");
 		}

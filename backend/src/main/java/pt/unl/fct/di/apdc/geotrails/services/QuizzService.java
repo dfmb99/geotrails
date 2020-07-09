@@ -6,18 +6,21 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RESULT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUIZZ;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RESULT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
 import java.util.concurrent.Future;
+
 import javax.servlet.http.HttpServletRequest;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -25,18 +28,21 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
+import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzResultRepository;
-import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
-import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
@@ -54,6 +60,9 @@ public class QuizzService {
 	
 	@Autowired
 	private NotificationRepository notifs;
+	
+	@Autowired
+	private PathRepository paths;
 
 	@Transactional
 	public Optional<Long> createQuizz(QuizzDAO game) {
@@ -61,7 +70,12 @@ public class QuizzService {
 			game = withQuestions(game);
 		if (games.existsByOwnerAndName(game.getOwner(), game.getName()))
 			throw new Conflict409Exception(alreadyExists(QUIZZ, "name", game.getName()));
-		games.save(game);
+		game = games.save(game);
+		if(game.getPath() != null) {
+			PathDAO p = paths.findById(game.getPath()).get();
+			p.setQuizId(game.getId());
+			paths.save(p);
+		}
 		log.info(created(QUIZZ, game.getId()));
 		return of(game.getId());
 	}
@@ -117,7 +131,7 @@ public class QuizzService {
 	}
 
 	@Async
-	public Future<byte[]> pdfReport(Long id, String username, boolean detailed, boolean frontPage,
+	public Future<String> pdfReport(Long id, String username, boolean detailed, boolean frontPage,
 			HttpServletRequest request) {
 		String lang = request.getHeader(LANG);
 		if (lang == null)
@@ -129,14 +143,14 @@ public class QuizzService {
 				: Utils.simplePdfResult(frontPage, results.findByQuizz(id), lang));
 	}
 
-	public Future<byte[]> excelReport(Long id, String username, HttpServletRequest request) {
+	public Future<String> excelReport(Long id, String username, HttpServletRequest request) {
 		String lang = request.getHeader(LANG);
 		if (lang == null)
 			throw new NotAcceptable406Exception(noHeader(LANG));
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
 			throw new Unauthorized401Exception("");
-		return new AsyncResult<byte[]>(Utils.excelReport(results.findByQuizz(id), lang));
+		return new AsyncResult<>(Utils.excelReport(results.findByQuizz(id), lang));
 	}
 
 	@Async

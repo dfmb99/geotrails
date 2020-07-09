@@ -28,6 +28,8 @@ public class PathDAO implements DAO {
 
 	@Id
 	private Long id;
+	
+	private Long quizId;
 
 	private String owner, title;
 
@@ -51,6 +53,7 @@ public class PathDAO implements DAO {
 		this.owner = path.getOwner();
 		this.title = path.getTitle();
 		this.rating = path.getRating();
+		this.quizId = path.getQuizId();
 		this.description = path.getDescription();
 		this.euclidean = path.getEuclidean();
 		this.diff = path.getDiff();

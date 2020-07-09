@@ -3,6 +3,7 @@ package pt.unl.fct.di.apdc.geotrails.daos;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
 
 import java.util.List;
+
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
@@ -34,7 +35,7 @@ public class QuestionDAO implements DAO {
 	@Unindexed
 	private String question;
 	
-	private boolean verified;
+	private Boolean verified;
 	
 	@Unindexed
 	private List<String> answers;
@@ -45,7 +46,7 @@ public class QuestionDAO implements DAO {
 		this.right = dto.getRight();
 		this.question = dto.getQuestion();
 		this.answers = dto.getAnswers();
-		this.verified = true;
+		this.verified = verified;
 	}
 	
 	public static QuestionDAO newInstance(QuestionDTO dto, int random, boolean verified) {

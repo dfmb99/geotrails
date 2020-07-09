@@ -11,7 +11,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.types.Marker;
 @NoArgsConstructor
 public class PathDTO {
 	
-	private Long id;
+	private Long id, quizId;
 	private String owner, title, description;
 	private Double euclidean, rating;
 	private Integer diff;
@@ -33,6 +33,7 @@ public class PathDTO {
 		this.euclidean = path.getEuclidean();
 		this.riskZones = path.getRiskZones();
 		this.completed = path.getFollowers();
+		this.quizId = path.getQuizId();
 	}
 	
 	public static PathDTO newInstance(PathDAO path) {

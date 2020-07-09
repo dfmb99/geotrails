@@ -24,6 +24,7 @@ public class QuizzDTO {
 		this.total = game.getNumQuestion();
 		this.owner = game.getOwner();
 		this.questions = game.getQuestions();
+		this.path = game.getPath();
 	}
 	
 	public static QuizzDTO newInstance(QuizzDAO dao) {

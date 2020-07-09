@@ -353,7 +353,7 @@ public class UserController extends AbstractController {
 			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(Utils.toNotificationDTO(service.myNotifs(username, page, size).get()));
+		return asResponse(Utils.toNotificationDTO(service.myNotifs(decode(username), page, size).get()));
 	}
 
 	@GetMapping("/all")

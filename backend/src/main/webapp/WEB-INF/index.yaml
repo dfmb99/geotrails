@@ -7,3 +7,8 @@ indexes:
     properties:
     - name: username
     - name: title
+  - kind: notification
+    properties:
+    - name: owner
+    - name: eventTime
+      direction: desc

@@ -15,6 +15,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -22,6 +23,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Future;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -37,6 +39,7 @@ import com.google.common.collect.Lists;
 import ch.hsr.geohash.WGS84Point;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
@@ -48,6 +51,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.CommentRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.RatingRepository;
@@ -75,6 +79,9 @@ public class PathService {
 	@Autowired
 	private PathFollowRepository follow;
 
+	@Autowired
+	private NotificationRepository notifs;
+	
 	// PATHS
 
 	@Transactional
@@ -146,8 +153,19 @@ public class PathService {
 	@Transactional
 	public Optional<CommentDAO> addComment(CommentDAO comment) {
 		users.existsById(comment.getOwner());
-		existsById(comment.getPath());
+		PathDAO p = doGet(comment.getPath());
 		UserDAO u = getUser(comment.getOwner());
+		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 2);
+		NotificationDAO notif;
+		if(!notification.isPresent())
+			notif = new NotificationDAO(null, u.getUsername(), System.currentTimeMillis(), new ArrayList<>(), Long.toString(p.getId()), 2);
+		else
+			notif = notification.get();
+		if(!u.getUsername().equals(comment.getOwner())) {
+			notif.setEventTime(System.currentTimeMillis());
+			notif.getParams().add(0, u.getUsername());
+		}
+		notifs.save(notif);
 		comments.save(comment);
 		u.setPhoto(u.getPhone());
 		log.info(created(COMMENT, comment.getId()));

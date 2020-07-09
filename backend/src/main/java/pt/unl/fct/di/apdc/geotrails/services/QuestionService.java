@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
+import static java.util.Optional.of;
 import static java.util.Optional.empty;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
@@ -7,7 +8,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUESTION;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
-
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -40,6 +40,16 @@ public class QuestionService {
 		repository.save(dao);
 		log.info(created(QUESTION, question.getQuestion()));
 		return empty();
+	}
+	
+	@Transactional
+	public Optional<List<Long>> addQuestions(List<QuestionDTO> dto) {
+		List<QuestionDAO> daos = new LinkedList<>();
+		dto.forEach(q -> daos.add(QuestionDAO.newInstance(q, allocateRandom(q.getDiff()), true)));
+		Iterable<QuestionDAO> it = repository.saveAll(daos);
+		List<Long> ids = new LinkedList<>();
+		it.forEach(q -> ids.add(q.getId()));
+		return of(ids);
 	}
 
 	public Optional<QuestionDAO> getQuestion(Long id) {
@@ -97,6 +107,8 @@ public class QuestionService {
 			return repository.countByDiff(3) + 1000000000;
 		case 4:
 			return repository.countByDiff(4) + 1500000000;
+		case 5:
+			return repository.countByDiff(5) + 2000000000;
 		}
 		throw new BadRequest400Exception(BAD_REQUEST);
 	}

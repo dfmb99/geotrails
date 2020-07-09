@@ -25,6 +25,8 @@ public class QuizzDAO implements DAO {
 
 	@Id
 	private Long id;
+	
+	private Long path;
 
 	private String owner, name;
 
@@ -42,6 +44,7 @@ public class QuizzDAO implements DAO {
 		this.owner = dto.getOwner();
 		this.gen = dto.getGen();
 		this.questions = dto.getQuestions();
+		this.path = dto.getPath();
 		if(dto.getQuestions() != null && !dto.getQuestions().isEmpty())
 			this.numQuestion = dto.getQuestions().size();
 		else
