@@ -73,6 +73,10 @@ const Header: FC<IProps> = (props) => {
     ])
     const prev = usePrevious(props.isLogged)
 
+    useEffect(()=>{
+        console.log(props.history)
+    })
+
     useEffect(() => {
         if (notifs.length !== 0) {
             if ("Notification" in window)

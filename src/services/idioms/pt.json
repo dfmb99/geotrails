@@ -94,10 +94,11 @@
     "home": "Página Inicial",
     "profile": "Meu Perfil",
     "backoffice": "Gestão de Sistema",
-    "paths": "Os Meus Percursos",
+    "paths": "Percursos",
     "admin": "Administração",
     "game": "Quem Quer Ser Geólogo",
     "reports": "Reports",
+    "quizzes" : "Os Meus Quizzes",
     "newQuiz": "Criar Quiz",
     "newQuestion": "Criar Questão"
   },
@@ -275,7 +276,13 @@
     "favs": "Os Meus Favoritos",
     "top": "Melhor Classificados",
     "quiz": "Crie um quiz relacionado com este percurso.",
-    "answer": "Responda ao quiz deste percurso"
+    "answer": "Responda ao quiz deste percurso",
+    "near": "Próximos de Mim",
+    "noGeolocalization": "O Browser não suporta Geolocalização",
+    "errorGeolocalization": "Erro a obter localização do dispositivo",
+    "searchDist": "Personalize o raio de pesquisa:",
+    "search2":"Procurar"
+
   },
   "homepage": {
     "slideTitle": [
@@ -450,5 +457,22 @@
     "trail1000000": "Ative este botão e uma notificação aparecerá quando o seu trilho for feito por 1000000 utilizadores.",
     "save": "Guardar Alterações",
     "cancel": "Cancelar"
+  },
+  "map": {
+    "edit": "Editar",
+    "infoLocal": "Local",
+    "infoDesc": "Escreva algo sobre este local",
+    "infoLocalDanger": "Local de Perigo",
+    "infoDescDanger": "Escreva algo sobre este Local de Perigo",
+    "save": "Guardar"
+  },
+  "quizzes":{
+    "title": "Os Meus Quizzes",
+    "name": "Nome",
+    "questions": "Nº Questões",
+    "download": "Obter Resultados",
+    "perPage": "Quizzes por página",
+    "downloadDetail": "Resultados Detalhados",
+    "error": "O quiz não foi respondido"
   }
 }

@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz, Question, Answer, Report
+    Quiz, Question, Answer, Report, QuizResult
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -26,6 +26,9 @@ function requestHeaders(auth: string | null, idioms: string) {
     }
 }
 
+
+
+//pedidos user
 
 export async function registerUser(data: RegisterForm, idioms: string) {
     try {
@@ -93,7 +96,6 @@ export async function updateUser(auth: string, data: User, idioms: string) {
         throw err.response
     }
 }
-
 
 export async function updateEmail(auth: string, data: MailUpdate, idioms: string) {
     try {
@@ -225,16 +227,6 @@ export async function promoteUser(auth: string, user: string, newRole: number, i
     }
 }
 
-
-export async function docs(type: string) {
-    try {
-        const result = axios.get(server + 'system/docs/' + type)
-        return result
-    } catch (err) {
-        throw err.response;
-    }
-}
-
 export async function doConfirm(name: string) {
     try {
         const result = axios.put(server + 'user/confirm/' + name, null, requestHeaders(null, 'pt'))
@@ -243,6 +235,11 @@ export async function doConfirm(name: string) {
         throw err.response;
     }
 }
+
+
+
+
+//pedidos path
 
 export async function postPath(auth: string, path: Path, idioms: string) {
     try {
@@ -307,43 +304,6 @@ export async function delPath(auth: string, id: number, idioms: string) {
     }
 }
 
-export async function stats(auth: string, idioms: string, kind?: string, from?: number, interval?: number) {
-    try {
-        let path = server + 'system/metrics'
-        if (kind !== undefined)
-            path += '/' + kind
-        if (from !== undefined)
-            path += '?start=' + from
-        const result = axios.get(path, requestHeaders(auth, idioms))
-        return result
-    } catch (err) {
-        throw err.response;
-    }
-}
-
-export async function addComment(auth: string, idioms: string, comment: Message) {
-    try {
-        const result = axios.post(server + 'path/comment/', comment, requestHeaders(auth, idioms))
-        return result
-    } catch (err) {
-        throw err.response;
-    }
-}
-
-export async function getComments(auth: string, by: string | null, value: string, order: string | null, page: number, size: number, idioms: string) {
-    try {
-        let query = '?page=' + page + '&size=' + size;
-        if (by !== null)
-            query = query + '&by=' + by + '&value=' + base64url.encode(value)
-        if (order !== null)
-            query += '&order=' + order
-        console.log(query)
-        const result = axios.get(server + 'path/comment/all' + query, requestHeaders(auth, idioms))
-        return result
-    } catch (err) {
-        throw err.response;
-    }
-}
 
 export async function addFav(auth: string, user: string, id: number, idioms: string) {
     const user64 = base64url.encode(user)
@@ -376,6 +336,50 @@ export async function getFavs(auth: string, user: string, page: number, size: nu
         throw err.response;
     }
 }
+
+
+export async function getCloseby(auth: string, page: number, size: number, lat:number, lng: number, distance:number, idiom: string) {
+    try {
+        let query = '?page=' + page + '&size=' + size;
+        const result = axios.get(server + 'path/closeby/' + lat + '/' + lng + '/' + distance + query, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+
+
+//comments
+
+export async function addComment(auth: string, idioms: string, comment: Message) {
+    try {
+        const result = axios.post(server + 'path/comment/', comment, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function getComments(auth: string, by: string | null, value: string, order: string | null, page: number, size: number, idioms: string) {
+    try {
+        let query = '?page=' + page + '&size=' + size;
+        if (by !== null)
+            query = query + '&by=' + by + '&value=' + base64url.encode(value)
+        if (order !== null)
+            query += '&order=' + order
+        console.log(query)
+        const result = axios.get(server + 'path/comment/all' + query, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+
+
+
+//pedidos quiz/jogo
 
 export async function createQuiz(auth: string, quiz: Quiz, idioms: string) {
     try {
@@ -423,7 +427,6 @@ export async function getQuestionsById(auth: string, idList: number[], idioms: s
     }
 }
 
-
 export async function postQuestion(auth: string, question: Question, idioms: string) {
     try {
 
@@ -444,33 +447,63 @@ export async function getQuestions(auth: string, page: number, size: number, idi
     }
 }
 
-
-export async function weather(p: google.maps.LatLng) {
+export async function postResult(auth: string, res: QuizResult, idioms: string) {
     try {
-        const result = axios.get('https://api.openweathermap.org/data/2.5/onecall?lat=' + p.lat.toString() + '&lon=' + p.lng.toString() + '&units=metric&exclude=hourly,minutely&appid=db6598650db1ba9ff1f688fcf7213911')
+        const result = axios.post(server + 'quizz/result/' , res, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
 
-export async function sendAnswers(auth: string, answers: Answer[], idioms: string) {
+export async function getPdf(auth: string, id: number, details: boolean|null, idioms: string) {
     try {
-        const result = axios.post(server + 'quizz/result/', answers, requestHeaders(auth, idioms))
+        let query = ''
+        if(details!== null)
+            query = '?detailed=false'
+        const result = axios.get(server + 'quizz/pdf/' + id + query, requestHeaders(auth, idioms))
+        console.log(result)
         return result
     } catch (err) {
         throw err.response;
     }
 }
 
-export async function oldLogs(auth: string) {
+export async function getExcel(auth: string, id: number, idioms: string) {
     try {
-        const result = axios.get(server + "system/oldLogs", requestHeaders(auth, 'pt'))
+        const result = axios.get(server + 'quizz/excel/' + id, requestHeaders(auth, idioms))
         return result
     } catch (err) {
         throw err.response;
     }
 }
+
+export async function getQuizzes(auth: string, page: number, size: number, by: string|null, value: string|null, order: string|null, orderDir: string|null, idioms: string) {
+    try {
+        let query = '?page=' + page + '&size=' + size;
+
+        if (by !== null) {
+            query = query + '&by=' + by
+            if(value !== null)
+                query = query + '&value=' + base64url.encode(value)
+        }
+        else if (order !== null)
+            query += '&order=' + order
+        if (orderDir !== null)
+            query += '&orderDir=' + orderDir
+
+        const result = axios.get(server + 'quizz/all' + query, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+
+
+
+
+//pedidos reports
 
 export async function sendReport(auth: string, report: Report) {
     try {
@@ -520,12 +553,69 @@ export async function updateReport(auth: string, report: Report, idiom: string) 
         throw err.response;
     }
 }
+
 export async function postAllQuestions(auth: string, questions: Question[], idioms: string) {
     try {
 
-        const result = axios.post(server + 'question/all', questions, requestHeaders(auth, idioms))
+        const result = axios.post(server + 'question/all/', questions, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+
+    }
+}
+
+
+
+
+//meteorologia
+
+export async function weather(p: google.maps.LatLng) {
+    try {
+        const result = axios.get('https://api.openweathermap.org/data/2.5/onecall?lat=' + p.lat.toString() + '&lon=' + p.lng.toString() + '&units=metric&exclude=hourly,minutely&appid=db6598650db1ba9ff1f688fcf7213911')
         return result
     } catch (err) {
         throw err.response;
     }
 }
+
+
+
+
+//pedidos do sistema
+
+export async function docs(type: string) {
+    try {
+        const result = axios.get(server + 'system/docs/' + type)
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function stats(auth: string, idioms: string, kind?: string, from?: number, interval?: number) {
+    try {
+        let path = server + 'system/metrics'
+        if (kind !== undefined)
+            path += '/' + kind
+        if (from !== undefined)
+            path += '?start=' + from
+        const result = axios.get(path, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function oldLogs(auth: string) {
+    try {
+        const result = axios.get(server + "system/oldLogs", requestHeaders(auth, 'pt'))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+
+}
+
+
+

@@ -141,9 +141,19 @@ export interface Answer{
     owner: string
     result: Result[]
 }
+
 export interface Result{
     given ?:number
     expected:number
+}
+
+export interface QuizResult{
+    access: string[]
+    id: number
+    owner: string
+    questions: number[]
+    quizz: number
+    results: Result[]
 }
 
 export interface Report {

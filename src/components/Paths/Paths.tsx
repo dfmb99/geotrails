@@ -4,7 +4,7 @@ import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appS
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import {Path} from "../../http/httpTypes";
-import {addFav, delPath, getFavs, getPaths, removeFav} from "../../http/http";
+import {addFav, delPath, getCloseby, getFavs, getPaths, removeFav} from "../../http/http";
 import Logotipo from "../../assets/Logotipo.svg"
 import {
     Avatar,
@@ -24,7 +24,7 @@ import {MdArrowBack, MdArrowForward,
         MdDelete, MdExplore,
         MdExpandMore,MdExpandLess,
         MdFavorite,MdFavoriteBorder,MdNoteAdd} from "react-icons/md";
-import {  Dropdown } from 'react-bootstrap';
+import {Dropdown, Form} from 'react-bootstrap';
 import ButtonGroup from "@material-ui/core/ButtonGroup";
 import AddPathQuiz from "../Game/AddPathQuiz/AddPathQuiz";
 import {BsPencilSquare} from "react-icons/bs";
@@ -49,12 +49,18 @@ export interface IFollow {
     title: string
 }
 
+export interface ICoords{
+    lat: number
+    lng: number
+}
+
 const Paths: FC<IProps> = (props) => {
 
     const MINE = props.idiom.paths.mine
     const ALL = props.idiom.paths.all
     const TOP = props.idiom.paths.top
     const FAVS = props.idiom.paths.favs
+    const NEAR = props.idiom.paths.near
 
     const [paths, setPaths] = useState<Path[]>([])
     const [search, setSearch] = useState<string>('')
@@ -65,11 +71,14 @@ const Paths: FC<IProps> = (props) => {
     const [get, setGet] = useState<string>(MINE)
     const [elements, setElements] = useState<number>(9)
     const [favorites, setFavorites] =useState<any>([])
+
     const [openNewQuestion, setOpenNewQuestion] = useState<boolean>(false);
     const [clickPath, setClickPath] = useState<Path>({
         id: 0, owner: props.user, title: "", topics: [],
         points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
         completed:[]});
+    const [location, setLocation] = useState<ICoords>({lat: -1, lng: -1})
+    const [distance, setDistance] = useState<number>(20)
 
     useEffect(() => {
         if (props.token !== '' && !openNewQuestion )
@@ -86,6 +95,25 @@ const Paths: FC<IProps> = (props) => {
         setClickPath(p);
 
     }
+
+
+
+    useEffect(() => {
+        if (props.token !== ''){
+            getLocation()
+        }
+    }, [props.token])
+
+    useEffect(() => {
+        if (props.token !== ''){
+            if(location.lat === -1 && location.lng === -1)
+                seeMine(0)
+            else
+                seeNear(0)
+        }
+    }, [location])
+
+
 
     const handleTextfield = (event: any) => {
         setSearch(event.target.value)
@@ -209,6 +237,20 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
+    const seeNear = (p: number) => {
+        setGet(NEAR)
+        if (p >= 0)
+            getCloseby(props.token, p, elements, location.lat, location.lng, distance, props.idiom.idiom).then(
+                response => {
+                    console.log(location)
+                    console.log(response.data)
+                    setPaths(response.data)
+                    setTotal(response.data.total)
+                    setPage(p)
+                }
+            )
+    }
+
 
     const handleExpandClick = (t: string) => {
         setExpanded({expand: !expanded.expand, title: t});
@@ -247,6 +289,9 @@ const Paths: FC<IProps> = (props) => {
             case TOP:
                 seeTop(p)
                 break;
+            case NEAR:
+                seeNear(p)
+                break;
         }
     }
     const newQuestionCallbackFunction = useCallback(
@@ -261,6 +306,29 @@ const Paths: FC<IProps> = (props) => {
         }, [openNewQuestion])
 
 
+    const getLocation = () =>{
+        if (!!navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((position) => {
+
+                    setLocation({lat:position.coords.latitude, lng:position.coords.longitude});
+                    console.log("lat: "+ position.coords.latitude)
+                    console.log("lng: "+ position.coords.longitude)
+                },
+                (err) =>{
+                     console.log(err)
+                    props.setFeedback({type: "error", isOpen: true, message: props.idiom.paths.errorGeolocalization})
+                    setLocation({lat:-1, lng:-1});
+            }
+            );
+        } else {
+            props.setFeedback({type: "error", isOpen: true, message: props.idiom.paths.noGeolocalization})
+        }
+    }
+
+    const changeSearchDist = (event: any) => {
+        setDistance(event.target.value)
+    }
+
     return (
         <div className="paths-wrapper">
             <p className='welcome-wrapper'>{props.idiom.paths.welcome}</p>
@@ -273,14 +341,33 @@ const Paths: FC<IProps> = (props) => {
                     <Dropdown.Toggle id="dropdown-item-button"  className='drop-menu-wrapper'>{get}</Dropdown.Toggle>
                     <Dropdown.Menu className='drop-menu-buttons'>
                         <Dropdown.Item as="button" onClick={() => seeMine(0)}>{props.idiom.paths.mine}</Dropdown.Item>
-                        <Dropdown.Item as="button" onClick={() => seeAll(0)}>{props.idiom.paths.all}</Dropdown.Item>
-                        <Dropdown.Item as="button" onClick={() => seeTop(0)}>{props.idiom.paths.top}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeNear(0)}>{props.idiom.paths.near}</Dropdown.Item>
                         <Dropdown.Item as="button" onClick={() => seeFav(0)}>{props.idiom.paths.favs}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeTop(0)}>{props.idiom.paths.top}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeAll(0)}>{props.idiom.paths.all}</Dropdown.Item>
                     </Dropdown.Menu>
                 </Dropdown>
 
                 <Button onClick={createNew} className='button-input-wrapper'>{props.idiom.paths.create}</Button>
             </div>
+
+            {get === NEAR ?
+                <div  className='distance-wrapper'>
+                    <Form.Label >{props.idiom.paths.searchDist} </Form.Label>
+                    <Form.Group className='distance-input-form' controlId="distance">
+                        <div  style={{width:"7vw", height:"5%", marginTop:"-1vh"}}>
+                        <Form.Control type ="number"  min="1" value={distance}
+                                      onChange={(event:any) => changeSearchDist(event)}
+                                      />
+                        </div>
+                    </Form.Group>
+                    <b>km</b>
+                    <button onClick={() => seeNear(0)} className='distance-button-wrapper'>
+                        {props.idiom.paths.search2}</button>
+                </div>
+                :
+                null
+            }
 
             <div className='cards-wrapper'>
                 {paths.map((p: Path, index: number) => (

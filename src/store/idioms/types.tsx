@@ -125,6 +125,11 @@ export interface Idiom {
         favs: string
         top: string
         answer: string
+        near: string
+        noGeolocalization: string
+        errorGeolocalization: string
+        searchDist: string
+        search2:string
     },
     path: {
         title: string
@@ -170,6 +175,8 @@ export interface Idiom {
         more: string
         addFav: string
         delFav: string
+        help: string
+        helpInfo: string
     }
 
     forgot: string
@@ -181,6 +188,7 @@ export interface Idiom {
         admin: string
         game: string
         reports: string
+        quizzes: string
         newQuiz: string
         newQuestion: string
     },
@@ -414,5 +422,22 @@ export interface Idiom {
         trail1000000: string
         save: string
         cancel: string
+    }
+    map: {
+        edit: string
+        infoLocal: string
+        infoDesc: string
+        infoLocalDanger: string
+        infoDescDanger: string
+        save: string
+    }
+    quizzes:{
+        title: string
+        name: string
+        questions: string
+        download: string
+        perPage: string
+        downloadDetail: string
+        error: string
     }
 }

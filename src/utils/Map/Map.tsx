@@ -7,15 +7,16 @@ import {
     WithScriptjsProps,
     DirectionsRenderer, InfoWindow
 } from "react-google-maps";
-import React, {FC, useEffect, useState} from "react";
+import React, {FC, useEffect, useRef, useState} from "react";
 import "./Map.css"
 import {Form} from "react-bootstrap";
 import {Point} from "../../http/httpTypes";
 import {connect} from "react-redux";
-import {idiomToProps} from "../../store/appStore";
+import {feedbackToProps, IdiomFeedbackProps, idiomToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
 import warning from "../../assets/warning.svg";
 import markerImg from "../../assets/markerImg.png";
+import SearchBox from "react-google-maps/lib/components/places/SearchBox";
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: Point[]
@@ -27,6 +28,8 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     dangerCallback: any
     editPath:boolean
 
+}
+interface IProps extends IdiomFeedbackProps {
 }
 
 
@@ -45,6 +48,7 @@ const Map : FC<IProps> = (props) => {
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     const [dangerPoints, setDangerPoints] = useState<Point[]>(props.dangerMarkers);
     const [distance, setDistance] = useState<number>(0)
+
 
     useEffect(()=>{
         directionsService.route(
@@ -172,15 +176,14 @@ const Map : FC<IProps> = (props) => {
         setEditDanger(false)
     }
 
-    const onPlacesChanged =()=>{
 
-        }
 
 
     return (
         <GoogleMap onClick={props.onClick}
                    defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
                    defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
+
             {points.map((p:Point, index) => (
                 <Marker label={{text: `${index}`, color: 'white'}}
                         onRightClick={() => removeMarker(index)} position={p.point}
@@ -195,7 +198,7 @@ const Map : FC<IProps> = (props) => {
                                         <div className='button-wrapper' >
                                             {props.editPath ?
                                                 <>
-                                                     <Button className='button' onClick={addInfo}>Editar</Button><br/>
+                                                     <Button className='button' onClick={addInfo}>{props.idiom.map.edit}</Button><br/>
                                                 </>
                                             :null}
                                             </div>
@@ -204,19 +207,19 @@ const Map : FC<IProps> = (props) => {
                                     <>
                                         <Form.Group controlId={TITLE}>
                                             <Form.Control size="sm" className='input-title-wrapper'
-                                                          placeholder= "Local"
+                                                          placeholder= {props.idiom.map.infoLocal}
                                                           value={p.title !== '' ? p.title : undefined}
                                                           onChange={(event: any) => handleDesc(event, index)}/>
                                         </Form.Group>
                                         <Form.Group controlId={DESCRIPTION}>
                                             <Form.Control size="sm" className='input-text-wrapper' as="textarea" maxLength={500}
-                                                          placeholder='Escreva algo sobre este local'
+                                                          placeholder= {props.idiom.map.infoDesc}
                                                           value={p.text !== '' ? p.text : undefined}
                                                           onChange={(event: any) => handleDesc(event, index)}
                                             />
                                         </Form.Group>
                                         <div className='button-wrapper' >
-                                            <Button className='button' onClick={submit}>Editar</Button><br/>
+                                            <Button className='button' onClick={submit}>{props.idiom.map.edit}</Button><br/>
                                         </div>
                                     </>
                                 }
@@ -239,7 +242,7 @@ const Map : FC<IProps> = (props) => {
                         <div className='button-wrapper' >
                             {props.editPath ?
                                 <>
-                                    <Button className='button' onClick={addInfoDanger}>Editar</Button><br/>
+                                    <Button className='button' onClick={addInfoDanger}> {props.idiom.map.edit}</Button><br/>
                                 </>
                             : null}
                         </div>
@@ -248,19 +251,19 @@ const Map : FC<IProps> = (props) => {
                     <>
                         <Form.Group controlId={TITLE}>
                             <Form.Control size="sm" className='input-title-wrapper'
-                                          placeholder= "Local de Perigo"
+                                          placeholder=  {props.idiom.map.infoLocalDanger}
                                           value={p.title !== '' ? p.title : undefined}
                                           onChange={(event: any) => handleDangerDesc(event, index)}/>
                         </Form.Group>
                         <Form.Group controlId={DESCRIPTION}>
                             <Form.Control size="sm" className='input-text-wrapper' as="textarea" maxLength={500}
-                                          placeholder='Escreva algo sobre o perigo deste local'
+                                          placeholder= {props.idiom.map.infoDescDanger}
                                           value={p.text !== '' ? p.text : undefined}
                                           onChange={(event: any) => handleDangerDesc(event, index)}
                             />
                         </Form.Group>
                         <div className='button-wrapper' >
-                            <Button className='button' onClick={submit}>Guardar</Button><br/>
+                            <Button className='button' onClick={submit}>{props.idiom.map.save}</Button><br/>
                         </div>
                     </>
                 }
@@ -271,14 +274,14 @@ const Map : FC<IProps> = (props) => {
                 </Marker>
 
             ))}
-            {console.log("editPath: " + props.editPath)}
-            {console.log("edit: " + edit)}
             <DirectionsRenderer
                 defaultOptions={{suppressMarkers:true, preserveViewport: props.editPath}}
                 directions={directions}
             />
+
+
         </GoogleMap>
     )
 }
 
-export default connect(idiomToProps)(withScriptjs(withGoogleMap(Map)))
+export default connect(idiomToProps, feedbackToProps)(withScriptjs(withGoogleMap(Map)))
