@@ -22,7 +22,8 @@
     "paths" : "/paths",
     "expired": "/expired",
     "game": "/game",
-    "quiz": "/quiz",
+    "quiz": "/newQuiz",
+    "quizz": "/quiz",
     "quizzes": "/quizzes",
     "report": "/report",
     "reports": "/reports"

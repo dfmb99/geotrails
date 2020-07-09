@@ -13,12 +13,6 @@
      margin-top: 10vh;
      text-align: center;
  }
- .game-page-wrapper .game-insert-code {
-     text-align: center;
-     margin: 5vh auto;
-     width: 35%;
-
- }
 
  .game-page-wrapper .game-wrapper .play-button{
      background-color: #3e8e41;
@@ -28,14 +22,7 @@
      text-align: center;
      outline :none;
  }
- .game-page-wrapper .game-wrapper .gameOption-button{
-     background-color: #3e8e41;
-     color: white;
-     font-size: 12px;
-     width: 12%;
-     text-align: center;
-     outline: none;
- }
+
 
  .game-page-wrapper.game-wrapper .play-button:hover{
      background-color: #3e8e41;
@@ -44,44 +31,6 @@
  }
 
 
-
- .game-page-wrapper .game-wrapper .add-question-wrapper {
-     width: 80vw;
-     margin-left: 10vw;
-     text-align: center;
- }
- .game-page-wrapper .questions-wrapper{
-    width: 80%;
-     margin: 0 auto;
-
- }
- .game-page-wrapper .answers-wrapper{
-    margin-left: 20vw;
- }
- .game-page-wrapper .submit-answers-buttons-wrapper {
-     display: flex;
-     display: -webkit-flex;
-     display: -moz-flex;
-     display: -ms-flexbox;
-     -ms-flex-direction: row;
-     -webkit-flex-direction: row;
-     flex-direction: row;
-     justify-content: space-evenly;
-     color: white;
-     background-color: #3e8e41;
-     user-select: none;
-     width: 20%;
-     font-size: large;
-     outline: none;
-     user-select: none;
-     margin-left: 15vw;
-     margin-top:10vh;
- }
-
-
- .game-page-wrapper .submit-answers-buttons-wrapper:hover {
-     background-color: #58c85b;
- }
  .game-page-wrapper .game-wrapper .play-button:disabled {
     background-color: dimgrey;
  }
