@@ -70,7 +70,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         String actualUser = sharedPref.getString("USER", "");
         String photo = sharedPref.getString("PHOTO", "");
-        Toast.makeText(Activity_MainPage.this, "Current user is " + actualUser, Toast.LENGTH_LONG).show();
 
         checkNotifications();
 

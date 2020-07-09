@@ -45,6 +45,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
+import java.sql.Time;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -90,7 +91,7 @@ public class Activity_TrailPhotos extends AppCompatActivity {
                 File file = new File(Environment.getExternalStoragePublicDirectory(
                         Environment.DIRECTORY_PICTURES), "GeoTrailsPhotos/");
                 imageURI = Uri.fromFile(new File(file.getPath() + File.separator +
-                        "trailPicture.jpg"));
+                        "trailPicture" + System.currentTimeMillis() + ".jpg"));
                 intent.putExtra(MediaStore.EXTRA_OUTPUT, imageURI);
 
                 startActivityForResult(intent, PHOTO_REQUEST);

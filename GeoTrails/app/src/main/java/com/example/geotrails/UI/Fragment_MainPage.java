@@ -99,10 +99,7 @@ public class Fragment_MainPage extends Fragment {
                 scrollOutItems = manager.findFirstCompletelyVisibleItemPosition();
 
                 if (isScrolling && (currentItems + scrollOutItems == totalItems)) {
-                    if (pageNum == totalPages)
-                        Toast.makeText(getActivity(), "Todos os percursos carregados", Toast.LENGTH_LONG).show();
-                    else {
-                        Toast.makeText(getActivity(), "A carregar mais percursos", Toast.LENGTH_LONG).show();
+                    if (pageNum != totalPages) {
                         isScrolling = false;
                         new Handler().postDelayed(new Runnable() {
                             @Override
@@ -110,7 +107,7 @@ public class Fragment_MainPage extends Fragment {
                                 getTrailsList();
                                 adapter.notifyDataSetChanged();
                             }
-                        }, 2000);
+                        }, 500);
                     }
                 }
             }
