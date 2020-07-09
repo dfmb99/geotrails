@@ -50,6 +50,7 @@ export interface Path {
     rating?: number
     favourite: boolean
     completed?:string[]
+    quizId?: number
 }
 
 
@@ -132,6 +133,7 @@ export interface Quiz{
     owner ?: string
     questions: number[]
     total?:number
+    path ?: number
 }
 export interface Answer{
     id:number

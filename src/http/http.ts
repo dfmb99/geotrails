@@ -520,3 +520,12 @@ export async function updateReport(auth: string, report: Report, idiom: string) 
         throw err.response;
     }
 }
+export async function postAllQuestions(auth: string, questions: Question[], idioms: string) {
+    try {
+
+        const result = axios.post(server + 'question/all', questions, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}

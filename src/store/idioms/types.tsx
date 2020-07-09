@@ -124,6 +124,7 @@ export interface Idiom {
         all: string
         favs: string
         top: string
+        answer: string
     },
     path: {
         title: string
@@ -350,6 +351,8 @@ export interface Idiom {
         instruction2: string
         instruction3: string
         instruction4: string
+        instruction5 :string
+        instruction6: string
         question: string
         diffEmpty: string
         diffEasy: string

@@ -1,4 +1,4 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {FC, useCallback, useEffect, useState} from 'react';
 import "./Paths.css";
 import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appStore";
 import {connect} from "react-redux";
@@ -26,8 +26,11 @@ import {MdArrowBack, MdArrowForward,
         MdFavorite,MdFavoriteBorder,MdNoteAdd} from "react-icons/md";
 import {  Dropdown } from 'react-bootstrap';
 import ButtonGroup from "@material-ui/core/ButtonGroup";
+import AddPathQuiz from "../Game/AddPathQuiz/AddPathQuiz";
+import {BsPencilSquare} from "react-icons/bs";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
+
 }
 
 export interface ICard {
@@ -62,16 +65,27 @@ const Paths: FC<IProps> = (props) => {
     const [get, setGet] = useState<string>(MINE)
     const [elements, setElements] = useState<number>(9)
     const [favorites, setFavorites] =useState<any>([])
+    const [openNewQuestion, setOpenNewQuestion] = useState<boolean>(false);
+    const [clickPath, setClickPath] = useState<Path>({
+        id: 0, owner: props.user, title: "", topics: [],
+        points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
+        completed:[]});
 
     useEffect(() => {
-        if (props.token !== '')
+        if (props.token !== '' && !openNewQuestion )
             getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
                 response => {
+                    console.log(response.data.content)
                     setPaths(response.data.content)
                 }
             )
-    }, [props.token])
+    }, [props.token, openNewQuestion])
 
+    const newQuestion = (p:Path) => {
+        setOpenNewQuestion(true)
+        setClickPath(p);
+
+    }
 
     const handleTextfield = (event: any) => {
         setSearch(event.target.value)
@@ -235,6 +249,16 @@ const Paths: FC<IProps> = (props) => {
                 break;
         }
     }
+    const newQuestionCallbackFunction = useCallback(
+        (callbackInfo: any) => {
+            if (callbackInfo === 'forgot') {
+                setOpenNewQuestion(false)
+                props.setFeedback({isOpen: true, type: "warning", message: 'Criação do Quiz cancelada'})
+            } else if (callbackInfo === 'success') {
+                setOpenNewQuestion(false)
+            } else
+                setOpenNewQuestion(true)
+        }, [openNewQuestion])
 
 
     return (
@@ -277,10 +301,14 @@ const Paths: FC<IProps> = (props) => {
 
                                     action ={
                                            <>
-                                               {props.user === p.owner?
+                                               {props.user === p.owner && p.quizId === undefined?
                                                    <Tooltip title={props.idiom.paths.quiz}>
-                                                        <Button className={'fav-button'}><MdNoteAdd></MdNoteAdd></Button>
+                                                        <Button className={'fav-button'} onClick={()=>newQuestion(p)}><MdNoteAdd></MdNoteAdd></Button>
                                                    </Tooltip>
+                                               : p.quizId !== undefined && props.user !== p.owner ?
+                                                       <Tooltip title={props.idiom.paths.answer}>
+                                                           <Button className={'fav-button'} ><BsPencilSquare></BsPencilSquare></Button>
+                                                       </Tooltip>
                                                :null}
                                              <Button className='fav-button'>
                                                  { !p.favourite ?
@@ -365,6 +393,7 @@ const Paths: FC<IProps> = (props) => {
                     </>
                     : null}
             </div>
+            <AddPathQuiz opened={openNewQuestion} callback={newQuestionCallbackFunction} clickedPath ={clickPath}></AddPathQuiz>
         </div>
     );
 }

@@ -274,7 +274,8 @@
     "all": "Todos os Trilhos",
     "favs": "Os Meus Favoritos",
     "top": "Melhor Classificados",
-    "quiz": "Crie um quiz relacionado com este percurso."
+    "quiz": "Crie um quiz relacionado com este percurso.",
+    "answer": "Responda ao quiz deste percurso"
   },
   "homepage": {
     "slideTitle": [
@@ -378,6 +379,8 @@
     "instruction2": "Para acrescentar mais opções, clique ",
     "instruction3": "Selecione a resposta certa e escolha um grau de dificuldade da pergunta. ",
     "instruction4": "Para finalizar, clique em submeter.",
+    "instruction5": "Selecione a resposta correta selecionando o quadrado ao lado da resposta.",
+    "instruction6": "(Nota: Se já tinha sido criado um quiz para este percurso, vai ser substituído.)",
     "question": "Pergunta",
     "diffEmpty": "Selecione Dificuldade",
     "diffEasy": "Fácil",
@@ -392,7 +395,9 @@
     "warnQuestion": "Preencha a pergunta",
     "warnRight": "Insira a resposta correta",
     "warnDif": "Insira dificuldade",
-    "warnAnswers": "Preencha todas as respostas"
+    "warnAnswers": "Preencha todas as respostas",
+    "addQ": "Adicionar pergunta",
+    "submitQ" : "Submeter Quiz"
   },
   "report": {
     "intro": "Bem-vindo à página de reports do GeoTrails",

@@ -1,0 +1,74 @@
+.add-question-modal{
+    width: 80vw;
+    max-width: 90% !important;
+}
+
+.add-question-header {
+    font-size: 20px;
+    font-weight: bold;
+    color: #3e8e41;
+
+}
+.add-question-wrapper{
+    text-align: center;
+    margin-left:1vw;
+    margin-right: 1vw;
+
+}
+
+
+ .add-question-wrapper .instruction-wrapper{
+    text-align: left;
+    font-size: 13px;
+    margin-bottom: 5vh;
+}
+
+
+ .add-question-wrapper .instruction-wrapper .instruction-icon{
+    transform: scale(1.2);
+    margin-left: 3px;
+}
+
+ .add-question-wrapper .answer-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    width: 100%;
+}
+
+ .add-question-wrapper .answer-input{
+    width: 90%;
+}
+
+ .add-question-wrapper .checkbox-input{
+    width: 8%;
+    margin-top: -15px;
+}
+
+
+
+.add-question-wrapper .add-icon {
+    transform: scale(1.7);
+}
+
+.add-question-wrapper .diff-wrapper {
+    margin-top: 3vh;
+    margin-left: 20%;
+}
+
+.add-question-wrapper .submit-question-button {
+    background-color: #3e8e41;
+    color: white;
+    font-size: 15px;
+    width: 60%;
+    text-align: center;
+    margin-top: 3vh;
+}
+.add-question-wrapper .submit-question-button:hover {
+    background-color: #58c85b;
+
+}
