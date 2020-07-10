@@ -21,8 +21,9 @@
     "backoffice": "/backoffice",
     "paths" : "/paths",
     "expired": "/expired",
-    "test": "/test",
-    "quiz": "/quiz",
+    "game": "/game",
+    "quiz": "/newQuiz",
+    "quizz": "/quiz",
     "quizzes": "/quizzes",
     "report": "/report",
     "reports": "/reports"

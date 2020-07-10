@@ -25,6 +25,8 @@ import GetReport from "./components/Reports/GetReport/GetReport";
 import AddQuiz from "./components/Quizzes/AddQuiz/AddQuiz";
 import Preferences from "./components/Profile/Preferences/Preferences";
 import Quizzes from "./components/Quizzes/Quizzes";
+import Quiz from "./components/Quiz/Quiz";
+import Quizz from "./components/Quiz/Quiz";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -106,11 +108,12 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>
                     <Route exact path={GeneralServices.paths.paths} render={(props) => <Paths {...props}/>}/>
-                    <Route exact path={GeneralServices.paths.test + '/:id'} render={(props) => <Game {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.game } render={(props) => <Game {...props}/>}/>
                     <Route exact path={GeneralServices.paths.expired + '/:type/:id'} render={(props) => <Expired {...props}/>}/>
                     <Route exact path={GeneralServices.paths.report} render={(props) => <CreateReport {...props}/>}/>
                     <Route exact path={GeneralServices.paths.reports} render={(props) => <Reports {...props}/>}/>
                     <Route exact path={GeneralServices.paths.report + '/:id'} render={(props) => <GetReport {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.quizz + '/:id'} render={(props) => <Quizz {...props}/>}/>
                     <Route exact path={GeneralServices.paths.quiz} render={(props) => <AddQuiz {...props}/>}/>
                     <Route exact path={GeneralServices.paths.quizzes} render={(props) => <Quizzes/>}/>
                     <Route render={(props) => <NotFound {...props}/> }/>
