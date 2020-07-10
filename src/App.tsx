@@ -106,7 +106,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.reset + '/:token'} render={(props) => <ChangePassword {...props}/>}/>
                     <Route exact path={GeneralServices.paths.admin} render={(props) => <Admin {...props}/>}/>
                     <Route exact path={GeneralServices.paths.paths} render={(props) => <Paths {...props}/>}/>
-                    <Route exact path={GeneralServices.paths.game} render={(props) => <Game {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.test + '/:id'} render={(props) => <Game {...props}/>}/>
                     <Route exact path={GeneralServices.paths.expired + '/:type/:id'} render={(props) => <Expired {...props}/>}/>
                     <Route exact path={GeneralServices.paths.report} render={(props) => <CreateReport {...props}/>}/>
                     <Route exact path={GeneralServices.paths.reports} render={(props) => <Reports {...props}/>}/>

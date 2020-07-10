@@ -28,6 +28,7 @@ import {Dropdown, Form} from 'react-bootstrap';
 import ButtonGroup from "@material-ui/core/ButtonGroup";
 import AddPathQuiz from "../Game/AddPathQuiz/AddPathQuiz";
 import {BsPencilSquare} from "react-icons/bs";
+import Game from "../Game/Game";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
 
@@ -298,9 +299,17 @@ const Paths: FC<IProps> = (props) => {
         (callbackInfo: any) => {
             if (callbackInfo === 'forgot') {
                 setOpenNewQuestion(false)
+                setClickPath({
+                    id: 0, owner: props.user, title: "", topics: [],
+                    points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
+                    completed:[]})
                 props.setFeedback({isOpen: true, type: "warning", message: 'Criação do Quiz cancelada'})
             } else if (callbackInfo === 'success') {
                 setOpenNewQuestion(false)
+                setClickPath({
+                    id: 0, owner: props.user, title: "", topics: [],
+                    points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
+                    completed:[]})
             } else
                 setOpenNewQuestion(true)
         }, [openNewQuestion])
@@ -327,6 +336,9 @@ const Paths: FC<IProps> = (props) => {
 
     const changeSearchDist = (event: any) => {
         setDistance(event.target.value)
+    }
+    const solvePathQuiz = (p:Path)=>{
+        props.history.push("/game")
     }
 
     return (
@@ -394,7 +406,7 @@ const Paths: FC<IProps> = (props) => {
                                                    </Tooltip>
                                                : p.quizId !== undefined && props.user !== p.owner ?
                                                        <Tooltip title={props.idiom.paths.answer}>
-                                                           <Button className={'fav-button'} ><BsPencilSquare></BsPencilSquare></Button>
+                                                           <Button className={'fav-button'} onClick={()=>solvePathQuiz(p)}><BsPencilSquare></BsPencilSquare></Button>
                                                        </Tooltip>
                                                :null}
                                              <Button className='fav-button'>

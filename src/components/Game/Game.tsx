@@ -8,7 +8,6 @@ import {Answer, Question, Quiz, QuizResult, Result} from "../../http/httpTypes";
 import {getQuestions, getQuestionsById, getQuiz, postResult} from "../../http/http";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
-
 }
 
 const Game: FC<IProps> = (props) => {
