@@ -32,7 +32,9 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
+import com.example.geotrails.Utils.Game.QuizzDTO;
 import com.example.geotrails.Utils.GeoTrailsMarker;
+import com.example.geotrails.Utils.Game.QuizList;
 import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.TrailRating;
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -57,12 +59,10 @@ import com.spotify.android.appremote.api.ConnectionParams;
 import com.spotify.android.appremote.api.Connector;
 import com.spotify.android.appremote.api.ImagesApi;
 import com.spotify.android.appremote.api.SpotifyAppRemote;
-import com.spotify.android.appremote.internal.ImagesApiImpl;
 import com.spotify.protocol.client.CallResult;
 import com.spotify.protocol.client.Subscription;
 import com.spotify.protocol.types.PlayerState;
 import com.spotify.protocol.types.Track;
-import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -274,6 +274,45 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         });
     }
 
+    private long getTrailQuiz() {
+        SharedPreferences sharedPref = Activity_Full_Screen_Trail.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+        int pageNum = 0;
+        int totalPages = 0;
+
+        do{
+            MyTaskParams params = new MyTaskParams("/rest/quizz/all", HttpMethod.GET, String.format("?page=%d", pageNum++), headers, QuizList.class);
+            try {
+                ResponseEntity<QuizList> r = new RestTask<QuizList>().execute(params).get();
+
+                if (r.getStatusCode().value() == 200) {
+
+                    QuizList quizzes = r.getBody();
+                    totalPages = (int) quizzes.getTotalPages();
+
+                    for (QuizzDTO q : quizzes.getContents()) {
+                        if(trail.getId().equals(q.getPath()))
+                            return q.getId();
+                    }
+
+                } else {
+                    JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                    if (!obj.isJsonNull())
+                        Toast.makeText(Activity_Full_Screen_Trail.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                }
+            } catch (Exception e) {
+                Log.e("Exception", e.toString());
+            }
+        } while(pageNum < totalPages);
+        return -1l;
+    }
+
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void setTrailRating(int numStars) {
         HttpHeaders headers = new HttpHeaders();
@@ -298,7 +337,26 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
             if (r.getStatusCode().value() == 200) {
                 if (numStars != -1)
                     Toast.makeText(this, "Trail rating added with success!", Toast.LENGTH_SHORT).show();
-                Activity_Full_Screen_Trail.this.finish();
+                long quizID = getTrailQuiz();
+                if (quizID > 0) {
+                    dialog.setTitle("Quiz do percurso");
+                    View mView = getLayoutInflater().inflate(R.layout.dialog_end_trail_quiz, null);
+                    dialog.setPositiveButton("Sim", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container_trail, new Fragment_Trail_Quiz(quizID)).commit();
+                        }
+                    });
+                    dialog.setNegativeButton("Não", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            Activity_Full_Screen_Trail.this.finish();
+                        }
+                    });
+                    dialog.setView(mView);
+                    dialog.show();
+                } else
+                    Activity_Full_Screen_Trail.this.finish();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
@@ -556,12 +614,12 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         ImageView spotifySkipButton = spotifyLayout.findViewById(R.id.skip);
         ImageView spotifyBackButton = spotifyLayout.findViewById(R.id.back);
 
-        if(spotifyFirstClick){
+        if (spotifyFirstClick) {
             spotifyFirstClick = false;
             mSpotifyAppRemote.getPlayerApi().play("spotify:playlist:4vVPjmB6uqUMSh6x1oEKyt");
             spotifyPlayButton.setVisibility(View.INVISIBLE);
             spotifyPauseButton.setVisibility(View.VISIBLE);
-        } else if(spotifyIsPlaying){
+        } else if (spotifyIsPlaying) {
             spotifyPlayButton.setVisibility(View.INVISIBLE);
             spotifyPauseButton.setVisibility(View.VISIBLE);
         } else {

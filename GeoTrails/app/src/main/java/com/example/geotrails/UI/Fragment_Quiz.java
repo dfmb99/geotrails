@@ -52,7 +52,7 @@ public class Fragment_Quiz extends Fragment {
     int correctAnswers, wrongAnswers;
 
     private Button answer1, answer2, answer3, answer4;
-    private TextView question;
+    private TextView question, answerCounter;
     private View mView;
 
     @Nullable
@@ -66,6 +66,7 @@ public class Fragment_Quiz extends Fragment {
         answer2 = mView.findViewById(R.id.answer2);
         answer3 = mView.findViewById(R.id.answer3);
         answer4 = mView.findViewById(R.id.answer4);
+        answerCounter = mView.findViewById(R.id.answer_counter);
 
         initDialog();
         return mView;
@@ -77,6 +78,7 @@ public class Fragment_Quiz extends Fragment {
         answer2.setVisibility(View.INVISIBLE);
         answer3.setVisibility(View.INVISIBLE);
         answer4.setVisibility(View.INVISIBLE);
+        answerCounter.setVisibility(View.INVISIBLE);
 
         AlertDialog.Builder dialog = new AlertDialog.Builder(getActivity());
         dialog.setTitle("Enter the code to the quiz:");
@@ -115,6 +117,7 @@ public class Fragment_Quiz extends Fragment {
                         answer2.setVisibility(View.VISIBLE);
                         answer3.setVisibility(View.VISIBLE);
                         answer4.setVisibility(View.VISIBLE);
+                        answerCounter.setVisibility(View.VISIBLE);
                         generateQuestion(questions.get(counter));
 
                     } else if (r.getStatusCode().value() == 404) {
@@ -179,6 +182,7 @@ public class Fragment_Quiz extends Fragment {
                 answer2.setText(q.getAnswers().get(1));
                 answer3.setText(q.getAnswers().get(2));
                 answer4.setText(q.getAnswers().get(3));
+                answerCounter.setText(String.format("Pergunta %d/%d", counter, questions.size()));
 
                 counter++;
 
