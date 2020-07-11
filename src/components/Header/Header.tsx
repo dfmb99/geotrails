@@ -132,12 +132,6 @@ const Header: FC<IProps> = (props) => {
         setOpenSide(true)
     }
 
-    const notifsCallback = useCallback(
-        (size: number) => {
-
-        }, []
-    )
-
     const sidenavCallbackFunction = useCallback(
         () => {
             setOpenSide(false)

@@ -446,5 +446,9 @@ export interface Idiom {
         expiration: string
         ptJson: string
         enJson: string
+        save: string
+        dialogTitle: string
+        dialogText: string
+        understood: string
     }
 }

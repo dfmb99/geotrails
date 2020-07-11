@@ -480,6 +480,10 @@
     "androidExpiration": "Aqui pode definir quanto tempo demora uma sessão no android a expirar.",
     "expiration": "Aqui pode definir quanto tempo demora uma sessão no web a expirar.",
     "ptJson": "Aqui pode ver e alterar outputs usados para criar outputs do sistema em Português.",
-    "enJson": "Aqui pode ver e alterar outputs usados para criar outputs do sistema em Inglês."
+    "enJson": "Aqui pode ver e alterar outputs usados para criar outputs do sistema em Inglês.",
+    "save": "Guardar Alterações",
+    "dialogTitle": "Atualização do sistema",
+    "dialogText": "Tendo em conta a dimensão do sistema e para previnir custos/operações em demasia, o sistema só faz a atualização destas propriedades uma vez por dia, às 00:00h. Dito isto, é possível encontrar, às vezes, locais onde estas mudanças já tenham sido feitas. Isto deve-se ao facto de novas instãncias do sistema, fazem boot a partir das propriedades atualizadas, enquanto instãncias antigas só as atualizarão às 00:00h. Portanto estas mudanças para estarem 100% em efeito, pode demorar no máximo até 24h.",
+    "understood": "Compreendi"
   }
 }

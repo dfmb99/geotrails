@@ -38,9 +38,26 @@ input[type=number] {
     -moz-appearance: textfield;
 }
 
-.properties-wrapper .properties-type-intro {
+.properties-wrapper .properties-json-wrapper {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.properties-wrapper .properties-json-wrapper .properties-type-intro {
     font-size: large;
     font-weight: bold;
     color: #3e8e41;
     margin-top: 3vh;
+}
+
+.properties-wrapper .properties-confirm-button {
+    margin-top: 3vh;
+    font-size: larger;
+    background-color: #3e8e41;
+    color: white;
+    outline: none;
+}
+
+.properties-wrapper .properties-confirm-button:hover {
+    background-color: #58c85b;
 }

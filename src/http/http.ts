@@ -624,3 +624,11 @@ export async function getProperties(auth: string, idiom: string) {
     }
 }
 
+export async function changeProperties(auth: string, idiom: string, props: any) {
+    try {
+        const result = axios.put(server + 'system/properties', props, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
