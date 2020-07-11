@@ -40,8 +40,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.domain.Sort.Direction;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -376,7 +374,8 @@ public class UserService {
 
 	@Async
 	public Future<Page<NotificationDAO>> myNotifs(String username, Integer page, Integer size) {
-		return new AsyncResult<Page<NotificationDAO>>(notifs.findByOwner(username, PageRequest.of(page, size, Sort.by(Direction.DESC, "eventTime"))));
+		log.info(username);
+		return new AsyncResult<Page<NotificationDAO>>(notifs.findByOwner(username, PageRequest.of(page, size)));
 	}
 	
 	@Async

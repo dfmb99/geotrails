@@ -352,7 +352,7 @@ public class UserController extends AbstractController {
 	public ResponseEntity<Page<NotificationDTO>> myNotifs(@PathVariable String username,
 			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, END_USER);
+		//validate(request, response, END_USER);
 		return asResponse(Utils.toNotificationDTO(service.myNotifs(decode(username), page, size).get()));
 	}
 

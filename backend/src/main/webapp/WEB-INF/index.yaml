@@ -11,4 +11,3 @@ indexes:
     properties:
     - name: owner
     - name: eventTime
-      direction: desc

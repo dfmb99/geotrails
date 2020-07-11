@@ -25,7 +25,6 @@ public class NotificationDAO {
 	
 	private String owner;
 	
-	@Unindexed
 	private Long eventTime;
 	
 	@Unindexed
