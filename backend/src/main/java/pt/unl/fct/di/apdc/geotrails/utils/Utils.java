@@ -169,7 +169,7 @@ public class Utils {
 		if (!type.equals(request.getHeader(OS)))
 			throw new Forbidden403Exception(JWT_TYPE);
 		long end = 0;
-		if (((String) claims.get(OS)).contains("android"))
+		if (((String) claims.get(TYPE)).contains("android"))
 			end = System.currentTimeMillis() + androidExpiration();
 		else
 			end = System.currentTimeMillis() + expiration();
