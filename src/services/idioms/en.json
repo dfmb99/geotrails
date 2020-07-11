@@ -224,7 +224,8 @@
     "genStats": "Stats",
     "documentation": "Open Documentation",
     "users": "Users",
-    "logs": "Logs History"
+    "logs": "Logs History",
+    "properties": "System Properties"
   },
   "allUsers": {
     "username": "Username",

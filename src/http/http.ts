@@ -615,5 +615,12 @@ export async function oldLogs(auth: string) {
 
 }
 
-
+export async function getProperties(auth: string, idiom: string) {
+    try {
+        const result = axios.get(server + 'system/properties', requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
 

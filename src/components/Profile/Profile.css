@@ -81,21 +81,28 @@
 }
 
 .displays-flex-wrapper .update-buttons-wrapper {
-    text-align: right;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-between;
 }
 
 .displays-flex-wrapper .update-buttons-wrapper .update-button {
-    text-align: center;
+    width: 25%;
     color: black;
-    background-color: #ddd;
-    border-color: #3e8e41;
+    background-color: #3e8e41;
     transition: 0.3s;
     opacity: 1;
     font-size: 2vh;
-    margin: 0 2vw;
+    color: white;
+    margin: 0 1vw;
 }
 .displays-flex-wrapper .update-buttons-wrapper .update-button:hover{
-    background-color: #3e8e41;
+    background-color: #58c85b;
     color: white;
     opacity: 1;
     font-size: 2vh;
