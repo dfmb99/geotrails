@@ -3,6 +3,44 @@
     margin: 0 auto;
 }
 
-.properties-wrapper .textFields-wrapper {
-    margin: 3vh 0;
+.properties-wrapper .properties-flex-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+}
+
+.properties-wrapper .properties-flex-wrapper > * {
+    width: 45%;
+    margin: 2vh 0;
+}
+
+.properties-wrapper .properties-flex-wrapper .span-wrapper {
+    font-size: large;
+    font-weight: bold;
+    margin-top: 3vh;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.properties-wrapper .properties-type-intro {
+    font-size: large;
+    font-weight: bold;
+    color: #3e8e41;
+    margin-top: 3vh;
 }

@@ -460,5 +460,11 @@
     "perPage": "Quizzes per page",
     "downloadDetail": "Detailed Results",
     "error": "The quiz was not answered"
+  },
+  "properties": {
+    "androidExpiration": "Here you can select how long it will take for an android session to expire.",
+    "expiration": "Here you can select how long it will take for a web session to expire.",
+    "ptJson": "Here you can check out as well as redefine the stromgs used by the system in Portuguese.",
+    "enJson": "Here you can check out as well as redefine the stromgs used by the system in English"
   }
 }

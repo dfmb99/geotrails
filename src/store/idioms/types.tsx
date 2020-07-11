@@ -441,4 +441,10 @@ export interface Idiom {
         downloadDetail: string
         error: string
     }
+    properties: {
+        androidExpiration: string
+        expiration: string
+        ptJson: string
+        enJson: string
+    }
 }

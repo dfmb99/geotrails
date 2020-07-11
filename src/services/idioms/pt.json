@@ -475,5 +475,11 @@
     "perPage": "Quizzes por página",
     "downloadDetail": "Resultados Detalhados",
     "error": "O quiz não foi respondido"
+  },
+  "properties": {
+    "androidExpiration": "Aqui pode definir quanto tempo demora uma sessão no android a expirar.",
+    "expiration": "Aqui pode definir quanto tempo demora uma sessão no web a expirar.",
+    "ptJson": "Aqui pode ver e alterar outputs usados para criar outputs do sistema em Português.",
+    "enJson": "Aqui pode ver e alterar outputs usados para criar outputs do sistema em Inglês."
   }
 }
