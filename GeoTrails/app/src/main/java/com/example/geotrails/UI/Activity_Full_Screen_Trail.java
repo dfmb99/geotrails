@@ -558,7 +558,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
         if(spotifyFirstClick){
             spotifyFirstClick = false;
-            mSpotifyAppRemote.getPlayerApi().play("spotify:playlist:4vVPjmB6uqUMSh6x1oEKyt");
+            mSpotifyAppRemote.getPlayerApi().play("spotify:playlist:37i9dQZF1DX1adpUbAHocs");
             spotifyPlayButton.setVisibility(View.INVISIBLE);
             spotifyPauseButton.setVisibility(View.VISIBLE);
         } else if(spotifyIsPlaying){

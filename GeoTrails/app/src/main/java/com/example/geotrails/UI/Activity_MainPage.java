@@ -201,13 +201,10 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             ResponseEntity<NotificationsList> r = new RestTask<NotificationsList>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
-                createNotificationChannel();
 
                 NotificationsList notificationsList = r.getBody();
                 for (NotificationUtil notificationUtil : notificationsList.getContents())
                     createNotification(notificationUtil);
-
-                Log.d("CENAS", r.getBody().getContents()[0].toString());
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
@@ -220,19 +217,53 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     }
 
     private void createNotification(NotificationUtil notificationUtil) {
+
+        createNotificationChannel();
+
+        String notificationTitle = null;
+        String notificationText = null;
+        String people = null;
+
+        if (notificationUtil.getParams().size() > 1) {
+            people = notificationUtil.getParams().get(0)
+                    + "e outras "
+                    + (notificationUtil.getParams().size() - 2)
+                    + " pessoas";
+        } else if (notificationUtil.getParams().size() == 1)
+            people = notificationUtil.getParams().get(0);
+        else
+            people = "Voce";
+
+        switch (notificationUtil.getType()) {
+            case 0:
+                notificationTitle = "Novos Favoritos!!";
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = " deram follow ao seu trilho ";
+                else
+                    notificationText = " deu follow ao seu trilho ";
+                break;
+            case 1:
+                notificationTitle = "Novas Respostas!!!!";
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = " responderam ao seu quizz  ";
+                else
+                    notificationText = " respondeu ao seu quizz ";
+                break;
+            case 2:
+                notificationTitle = "Novos comentarios!!";
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = " comentaram o seu trilho ";
+                else
+                    notificationText = " comentou o seu trilho ";
+                break;
+        }
+
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "geoTrails_channel")
                 .setSmallIcon(R.drawable.logo_final)
-                .setContentTitle("Notificação GeoTrails")
-                .setContentText("This is a notification")
+                .setContentTitle(notificationTitle)
+                .setContentText(people + notificationText + notificationUtil.getTarget())
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
-
-        Log.d("CENAS", notificationUtil.toString());
-        Log.d("CENAS", notificationUtil.getOwner());
-        Log.d("CENAS", notificationUtil.getTarget());
-        Log.d("CENAS", notificationUtil.getParams().toString());
-        Log.d("CENAS", notificationUtil.getId().toString());
-        Log.d("CENAS", String.valueOf(notificationUtil.getType()));
 
         NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(this);
 
