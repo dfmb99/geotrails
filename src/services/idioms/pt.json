@@ -232,7 +232,8 @@
     "genStats": "Estatísticas",
     "documentation": "Abrir Documentação",
     "users": "Utilizadores",
-    "logs": "Histórico de Logins"
+    "logs": "Histórico de Logins",
+    "properties": "Propriedades do Sistema"
   },
   "allUsers": {
     "username": "Nome de Utilizador",

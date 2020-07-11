@@ -20,6 +20,7 @@ export interface Idiom {
         documentation: string
         users: string
         logs: string
+        properties: string
     }
     changepwd: {
         confirm: string
