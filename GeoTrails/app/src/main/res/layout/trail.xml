@@ -76,5 +76,4 @@
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/spotify" />
 
-
 </androidx.constraintlayout.widget.ConstraintLayout>
