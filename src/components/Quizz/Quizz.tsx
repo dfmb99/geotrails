@@ -2,16 +2,17 @@ import React, {FC, useEffect, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
-import "./Quiz.css"
+import "./Quizz.css"
 import {Button, TextField} from "@material-ui/core";
 import {Answer, Question, Quiz, QuizResult, Result} from "../../http/httpTypes";
-import {getQuestions, getQuestionsById, getQuiz, postResult} from "../../http/http";
+import {getQuestion, getQuestions, getQuestionsById, getQuiz, postResult} from "../../http/http";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 
 }
 
 const Quizz: FC<IProps> = (props) => {
+
 
     const [play, setPlay] = useState<boolean>(false);
     const [type, setType] = useState<string>("");
@@ -33,20 +34,13 @@ const Quizz: FC<IProps> = (props) => {
     }
 
 
-    const handleQuizId = (event : any) =>{
-        if (event.key === 'Enter') {
-            getProfessorQuiz();
-
-        }
-    }
-
     const changeId = (event : any) =>{
         setId(event.target.value)
 
     }
 
     const submitResult = () => {
-        console.log(result)
+
         if(result.quizz !== 0)
             postResult(props.token,result, props.idiom.idiom).then(
                 response=>{
@@ -56,29 +50,40 @@ const Quizz: FC<IProps> = (props) => {
             )
     }
 
-    const getProfessorQuizUrl =()=>{
-        getQuiz(props.token, props.match.params.id, props.idiom.idiom).then(
-            response =>{
-                setQuiz(response.data)
-                setAnswer({...answer, quizz : id})
-            },
-            err=>{
-            }
-        )
-    }
+    useEffect(()=>{
+        if(props.token !== '') {
+            getQuiz(props.token, props.match.params.id, props.idiom.idiom).then(
+                response => {
+                    setQuiz(response.data)
+                    let allQ : Question[] = []
+                    for(let i = 0; i < response.data.questions.length; i++){
+                        getQuestion(props.token,response.data.questions[i], props.idiom.idiom).then(
+                            response=>{
+                                allQ[i] = response.data
+                            },
+                            err=>{
+
+                            }
+                        )
+                    }
+                    setQuestions(allQ)
+                    console.log(allQ)
+                    setAnswer({...answer, quizz: props.match.params.id})
+                },
+                err => {
+                }
+            )
+        }
+
+    },[props.token])
+    useEffect(()=>{
+        setQuestions(questions)
+        console.log(questions)
+    },[questions])
 
 
-    const getProfessorQuiz =()=>{
-        getQuiz(props.token,id, props.idiom.idiom).then(
-            response =>{
-                setQuiz(response.data)
-                setAnswer({...answer, quizz : id})
-            },
-            err=>{
 
-            }
-        )
-    }
+
 
     const showQuestions= () =>{
         if(props.token !== undefined)
@@ -142,49 +147,16 @@ const Quizz: FC<IProps> = (props) => {
             aux[questionNum] = re
             setAnswer({...answer, result: aux})
         }
-        console.log(answer.result)
+
     }
 
 
     return (
         <div className="game-page-wrapper">
-            <h3 className="game-page-header" hidden = {type !== ""}>{props.idiom.game.title}</h3>
+            <h3 className="game-page-header" hidden = {type !== ""}>{quiz.name}</h3>
 
-            <div className="game-wrapper">
-                <Button className='play-button' onClick={handlePlay} hidden={play}>{props.idiom.game.play}</Button>
 
-                {play ?
-                    <span style={{fontSize : "large"}} hidden={type !== ""}> <b>{props.idiom.game.type}</b>
-                    <p></p>
-                    <p><Button className='play-button' onClick ={()=>handleType("professor")}>{props.idiom.game.professor}</Button></p>
-                    <p><Button className='play-button' disabled onClick ={()=>handleType("random")}>{props.idiom.game.random}</Button></p>
-                    <p><Button className='play-button' disabled onClick={()=>handleType("custom")}>{props.idiom.game.custom}</Button></p>
-                </span>
-                    : null}
-                {type === "random" ?
-                    <>
-                        <h3 className="game-page-header">{props.idiom.game.random}</h3>
-                    </>
-                    :type === "custom"?
-                        <>
-                            <h3 className="game-page-header">{props.idiom.game.custom}</h3>
-                        </>
-                        :type === "professor" && evaluation === -200?
-                            <>
-                                <h3 className="game-page-header">{props.idiom.game.professor}</h3>
-                                <p/>
-
-                                <p className='game-insert-code' hidden ={quiz.id !== 0}>{props.idiom.game.insert}</p>
-                                <TextField hidden = {quiz.id !== 0} onChange = {changeId} onKeyPress = {handleQuizId}/>
-                            </>
-
-                            :null}
-
-                <p/>
-
-            </div>
-
-            <div style={{marginTop: "6vh"}} hidden ={type === "" || evaluation !== -200}>
+            <div style={{marginTop: "6vh"}} hidden ={evaluation !== -200}>
                 {questions.map((q,index1)=>(
 
                     <>
@@ -215,7 +187,7 @@ const Quizz: FC<IProps> = (props) => {
                     :null}
             </div>
             <div hidden = {evaluation === -200}>
-                <h3 style={{textAlign : "center", marginTop:"30vh"}}>{props.idiom.game.evaluation}{evaluation}%</h3>
+                <h3 style={{textAlign : "center", marginTop:"25vh"}}>{props.idiom.game.evaluation}{evaluation}%</h3>
                 <Button className="submit-answers-buttons-wrapper"
                         onClick={submitResult} >{props.idiom.game.submit} Resultados</Button>
             </div>

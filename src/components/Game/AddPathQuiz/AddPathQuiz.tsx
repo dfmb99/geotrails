@@ -148,7 +148,7 @@ const AddPathQuiz: FC<IProps> = (props) => {
       if(props.token !== '' ) {
                 postAllQuestions(props.token, questions, props.idiom.idiom).then(
                     response => {
-                            let pathQuiz : Quiz = {id : 0, owner: props.user,name: props.clickedPath.title + " Quiz", questions: response.data,
+                            let pathQuiz : Quiz = {id : 0, owner: props.user,name: props.clickedPath.title + " Quizz", questions: response.data,
                                 path: props.clickedPath.id};
                             createQuiz(props.token, pathQuiz, props.idiom.idiom).then(
                                 response =>{

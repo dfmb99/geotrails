@@ -85,7 +85,6 @@ const Paths: FC<IProps> = (props) => {
         if (props.token !== '' && !openNewQuestion )
             getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
                 response => {
-                    console.log(response.data.content)
                     setPaths(response.data.content)
                 }
             )
@@ -243,8 +242,6 @@ const Paths: FC<IProps> = (props) => {
         if (p >= 0)
             getCloseby(props.token, p, elements, location.lat, location.lng, distance, props.idiom.idiom).then(
                 response => {
-                    console.log(location)
-                    console.log(response.data)
                     setPaths(response.data)
                     setTotal(response.data.total)
                     setPage(p)
@@ -303,7 +300,7 @@ const Paths: FC<IProps> = (props) => {
                     id: 0, owner: props.user, title: "", topics: [],
                     points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
                     completed:[]})
-                props.setFeedback({isOpen: true, type: "warning", message: 'Criação do Quiz cancelada'})
+                props.setFeedback({isOpen: true, type: "warning", message: 'Criação do Quizz cancelada'})
             } else if (callbackInfo === 'success') {
                 setOpenNewQuestion(false)
                 setClickPath({
@@ -320,11 +317,10 @@ const Paths: FC<IProps> = (props) => {
             navigator.geolocation.getCurrentPosition((position) => {
 
                     setLocation({lat:position.coords.latitude, lng:position.coords.longitude});
-                    console.log("lat: "+ position.coords.latitude)
-                    console.log("lng: "+ position.coords.longitude)
+
                 },
                 (err) =>{
-                     console.log(err)
+
                     props.setFeedback({type: "error", isOpen: true, message: props.idiom.paths.errorGeolocalization})
                     setLocation({lat:-1, lng:-1});
             }
@@ -338,7 +334,7 @@ const Paths: FC<IProps> = (props) => {
         setDistance(event.target.value)
     }
     const solvePathQuiz = (p:Path)=>{
-        props.history.push("/game")
+        props.history.push(GeneralServices.paths.quizz+"/"+p.quizId)
     }
 
     return (

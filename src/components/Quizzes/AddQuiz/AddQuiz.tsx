@@ -48,7 +48,6 @@ const AddQuiz: FC<IProps> = (props) => {
         if(activeStep === steps.length-2) {
             createQuiz(props.token, quiz , props.idiom.idiom).then(
                 response => {
-                    console.log(response.data)
                     setCode(response.data)
                     setQuiz({id :0, owner : '' ,name: "", questions:[], gen: "", total:0})
                     setCheckedQuestions([])

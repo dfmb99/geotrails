@@ -368,7 +368,6 @@ export async function getComments(auth: string, by: string | null, value: string
             query = query + '&by=' + by + '&value=' + base64url.encode(value)
         if (order !== null)
             query += '&order=' + order
-        console.log(query)
         const result = axios.get(server + 'path/comment/all' + query, requestHeaders(auth, idioms))
         return result
     } catch (err) {
@@ -462,7 +461,6 @@ export async function getPdf(auth: string, id: number, details: boolean|null, id
         if(details!== null)
             query = '?detailed=false'
         const result = axios.get(server + 'quizz/pdf/' + id + query, requestHeaders(auth, idioms))
-        console.log(result)
         return result
     } catch (err) {
         throw err.response;
