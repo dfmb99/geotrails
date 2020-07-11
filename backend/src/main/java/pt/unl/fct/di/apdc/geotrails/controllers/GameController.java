@@ -35,7 +35,7 @@ public class GameController extends AbstractController {
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<List<Long>> getGame(@PathVariable int total, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, END_USER);
+		//validate(request, response, END_USER);
 		return asResponse(service.getGame(total));
 	}
 	
