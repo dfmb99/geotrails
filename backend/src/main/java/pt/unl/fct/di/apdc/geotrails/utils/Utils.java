@@ -7,6 +7,7 @@ import static java.awt.Color.WHITE;
 import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
 import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.expiration;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.androidExpiration;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.PDF_ERR;
@@ -27,7 +28,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.lHeaders;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.student;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.titleLogs;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Reports.titleReport;
-
 import java.awt.Color;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -45,10 +45,8 @@ import java.util.List;
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -56,12 +54,10 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
-
 import com.google.cloud.language.v1.Document;
 import com.google.cloud.language.v1.Document.Type;
 import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
-
 import be.quodlibet.boxable.HorizontalAlignment;
 import be.quodlibet.boxable.VerticalAlignment;
 import ch.hsr.geohash.WGS84Point;
@@ -141,7 +137,7 @@ public class Utils {
 		String os = request.getHeader(OS);
 		long end = 0;
 		if (os.contains("android"))
-			end = Long.MAX_VALUE;
+			end = System.currentTimeMillis() + androidExpiration();
 		else
 			end = System.currentTimeMillis() + expiration();
 		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername()).claim(TYPE, os)
@@ -172,7 +168,12 @@ public class Utils {
 		String type = (String) claims.get(TYPE);
 		if (!type.equals(request.getHeader(OS)))
 			throw new Forbidden403Exception(JWT_TYPE);
-		claims.setExpiration(new Date(System.currentTimeMillis() + expiration()));
+		long end = 0;
+		if (((String) claims.get(OS)).contains("android"))
+			end = System.currentTimeMillis() + androidExpiration();
+		else
+			end = System.currentTimeMillis() + expiration();
+		claims.setExpiration(new Date(end));
 		auth = Jwts.builder().setClaims(claims).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, JUNK).compact();
 		handleHeaders("Bearer: " + auth, response);
 		return new Object[] { claims.get(NAME), theRole, claims.get(LANG) };

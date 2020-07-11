@@ -1,7 +1,8 @@
 {
     "properties": {
         "update":"false",
-        "expiration": "54000000"
+        "expiration": "54000000",
+        "androidExpiration": "2592000000"
     },
     "pt": {
         "student": "Aluno: ",

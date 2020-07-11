@@ -19,6 +19,10 @@ public class Constants {
 		return Long.parseLong(map.get("properties").get("expiration"));
 	}
 	
+	public static long androidExpiration() {
+		return Long.parseLong(map.get("properties").get("androidExpiration"));
+	}
+	
 	public static final String APP = "geotrails";
 
 	public static class Reports {

@@ -1,18 +1,24 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
+import static java.util.Optional.of;
+import static java.util.Optional.empty;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.*;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.PREMIUM;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.ROOT;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.Future;
 import javax.servlet.http.HttpServletRequest;
-import org.eclipse.collections.impl.map.mutable.UnifiedMap;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -27,6 +33,7 @@ import com.google.appengine.api.datastore.Query.FilterOperator;
 import com.google.appengine.repackaged.com.google.api.client.util.Lists;
 import com.google.cloud.monitoring.v3.MetricServiceClient;
 import com.google.cloud.monitoring.v3.MetricServiceClient.ListTimeSeriesPagedResponse;
+import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.google.monitoring.v3.Aggregation;
 import com.google.monitoring.v3.ListTimeSeriesRequest;
@@ -43,11 +50,10 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
-import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
-import pt.unl.fct.di.apdc.geotrails.utils.Constants;
-import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 
 @Service
 @Slf4j
@@ -64,7 +70,7 @@ public class SystemService {
 
 	@Autowired
 	private Gson g;
-
+	
 	private DatastoreService datastore = DatastoreServiceFactory.getDatastoreService();
 
 	@Async
@@ -130,15 +136,21 @@ public class SystemService {
 		return new AsyncResult<String>(String.format("https://storage.cloud.google.com/geotrails.appspot.com/system/staging/Logs%s.pdf", lang.toLowerCase()));
 	}
 
-	@SuppressWarnings("unchecked")
-	// @Scheduled(cron = "0 * * ? * *")
-	public void systemOverhaul() {
-		log.info("Starting daily system overhaul.");
-		String properties = new String(CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM),
-				StandardCharsets.UTF_8);
-		Map<String, Map<String, String>> props = g.fromJson(properties, UnifiedMap.class);
-		if (Boolean.valueOf(props.get("properties").get("update"))) 
-			Constants.setData(props);
+	@SuppressWarnings("serial")
+	public Optional<Map<String, Map<String, Object>>> getProperties() {
+		return of(g.fromJson(new String(CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM),
+				StandardCharsets.UTF_8), new TypeToken<Map<String, Map<String, String>>>() {}.getType()));
+	}
+	
+	@SuppressWarnings("serial") 
+	public Optional<Void> setProperties(Map<String, Map<String, Object>> map) {
+		try {
+		CloudStorage.uploadPrivate("properties.json", CloudStorageFolder.SYSTEM, null, g.toJson(map, new TypeToken<Map<String, Map<String, String>>>() {}.getType()).getBytes("UTF8"));
+		} catch(UnsupportedEncodingException e) {
+			log.error("encoding", e);
+			throw new InternalServer500Exception("");
+		}
+		return empty();
 	}
 
 	private static Map<String, Object> clean(Entity entity) {

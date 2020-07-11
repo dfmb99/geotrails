@@ -1,9 +1,10 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.ROOT;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -12,6 +13,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,7 +23,6 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
-import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
@@ -34,7 +36,7 @@ public class SystemController extends AbstractController {
 	private SystemService service;
 	
 	@GetMapping("/logs")
-	@ApiOperation(value = "Retorna os logs.", response = PathDTO.class)
+	@ApiOperation(value = "Retorna os logs.", response = LogDAO.class)
 	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os logs foram retornados."),
             @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
             @ApiResponse(code = 403, message = "O token não corresponde."),
@@ -49,7 +51,7 @@ public class SystemController extends AbstractController {
 	}
 
 	@GetMapping("/metrics/{filter}")
-	@ApiOperation(value = "Vai buscar métricas do sistema", response = PathDTO.class)
+	@ApiOperation(value = "Vai buscar métricas do sistema", response = Object.class)
 	@ApiResponses(value = {@ApiResponse(code = 200, message = "Métricas retornadas."),
             @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
             @ApiResponse(code = 403, message = "O token não corresponde."),
@@ -61,7 +63,7 @@ public class SystemController extends AbstractController {
 	}
 
 	@GetMapping("/metrics")
-	@ApiOperation(value = "Vai buscar métricas do sistema", response = PathDTO.class)
+	@ApiOperation(value = "Vai buscar métricas do sistema", response = StatsDTO.class)
 	@ApiResponses(value = {@ApiResponse(code = 200, message = "Métricas retornadas."),
             @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
             @ApiResponse(code = 403, message = "O token não corresponde."),
@@ -72,7 +74,7 @@ public class SystemController extends AbstractController {
 	}
 	
 	@GetMapping(path = "/oldLogs")
-	@ApiOperation(value = "Retorna os logs.", response = byte.class)
+	@ApiOperation(value = "Retorna os logs.", response = String.class)
 	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os logs foram retornados."),
             @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
             @ApiResponse(code = 403, message = "O token não corresponde."),
@@ -80,6 +82,26 @@ public class SystemController extends AbstractController {
 	public ResponseEntity<String> oldLogs(HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, ROOT);
 		return asResponse(service.oldLogs(request).get());
+	}
+	
+	@GetMapping(path = "/properties")
+	@ApiOperation(value = "Retorna as propriedades do sistema.", response = byte.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "As propriedades foram retornados."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	public ResponseEntity<Map<String, Map<String, Object>>> getProperties() {
+		return asResponse(service.getProperties());
+	}
+	
+	@PutMapping(path = "/properties")
+	@ApiOperation(value = "Redefine as propriedades do sistema.", response = byte.class)
+	@ApiResponses(value = {@ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
+            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+            @ApiResponse(code = 403, message = "O token não corresponde."),
+            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	public ResponseEntity<Void> setProperties(@RequestBody Map<String, Map<String, Object>> map) {
+		return asResponse(service.setProperties(map));
 	}
 	
 	@GetMapping(path = "/try", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
