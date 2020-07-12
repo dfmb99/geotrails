@@ -377,13 +377,6 @@ public class UserService {
 		notifs.deleteById(id);
 		return empty();
 	}
-
-	@Transactional
-	public Optional<Void> deleteNotifs(List<Long> ids) {
-		for(Long id : ids)
-			notifs.deleteById(id);
-		return empty();
-	}
 	
 	@Async
 	public Future<Page<NotificationDAO>> myNotifs(String username, Integer page, Integer size) {
