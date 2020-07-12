@@ -25,14 +25,16 @@
     ],
     "typesTitles": [
       "Novos Favoritos!!",
-      "Novas Respostas!!"
+      "Novas Respostas!!",
+      "Novos Comentários!!"
     ],
     "click": "Clique neste balão para abrir o seu trilho e dar uma vista de olhos!",
     "and": " e ",
     "others": " outros ",
     "noMore": "Já não tem mais notificações!",
     "notAny": "Não tem notificações novas!",
-    "del": "Apagar"
+    "del": "Apagar",
+    "delAll": "Apagar tudo"
   },
   "footer": "Powered by Geogrammers.",
   "register": {

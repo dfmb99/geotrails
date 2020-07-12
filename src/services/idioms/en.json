@@ -25,14 +25,16 @@
     ],
     "typesTitles": [
       "New Favorites!!",
-      "New Answers!!"
+      "New Answers!!",
+      "New Comments!!"
     ],
     "click": "Clique neste balão para abrir o seu trilho e dar uma vista de olhos!",
     "and": " and ",
     "others": " others ",
     "noMore": "There are no more notifications!",
     "notAny": "There are no new notifications!",
-    "del": "Delete"
+    "del": "Delete",
+    "delAll": "Delete All"
   },
   "footer": "Powered by Geogrammers.",
   "register": {

@@ -23,7 +23,7 @@ import {changeIdiom, validateAuthentication} from "../../App";
 import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
-import {getNotifications, resetPassword} from "../../http/http";
+import {deleteNotification, getNotifications, resetPassword} from "../../http/http";
 import {NotificationData} from "../../http/httpTypes";
 import {AiOutlineCloseCircle, IoIosNotificationsOutline} from "react-icons/all";
 
@@ -232,7 +232,22 @@ const Header: FC<IProps> = (props) => {
     }
 
     const deleteNotif = (index: number) => {
+        deleteNotification(props.token, notifs[index].id, props.idiom.idiom).then(
+            response => {
+                setNotifs(notifs.filter((n, i) => i !== index))
+            }
+        )
+    }
 
+    const delAll = () => {
+        let nots = notifs
+        setNotifs([])
+        for(let i = 0; i < nots.length; i++)
+            deleteNotification(props.token, nots[i].id, props.idiom.idiom).then(
+                response => {
+
+                }
+            )
     }
 
     const open = (n: NotificationData) => {
@@ -312,6 +327,11 @@ const Header: FC<IProps> = (props) => {
                         <Paper style={injectProfileMenuBackgroundStyle}>
                             <ClickAwayListener onClickAway={closeNotifs}>
                                 <div className='notifs-wrapper'>
+                                    <div className='del-all-wrapper'>
+                                        <Button onClick={delAll} className='del-all-button'>
+                                            {props.idiom.header.delAll}
+                                        </Button>
+                                    </div>
                                     {notifs.map((n, index) => (
                                         <>
                                             <div className='notif-wrapper' onClick={() => open(n)}>

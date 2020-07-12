@@ -644,7 +644,7 @@ export async function getNotifications(auth: string, username: string, idiom: st
 
 export async function deleteNotification(auth: string, id: number, idiom: string) {
     try {
-        const result = axios.delete(server + 'user/notifications', id, requestHeaders(auth, idiom))
+        const result = axios.delete(server + 'user/notifications/' + id, requestHeaders(auth, idiom))
         return result
     } catch (err) {
         throw err.response;

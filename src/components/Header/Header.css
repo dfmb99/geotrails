@@ -100,6 +100,21 @@
     scrollbar-width: none;
 }
 
+.notifs-wrapper .del-all-wrapper {
+    text-align: center;
+}
+
+.notifs-wrapper .del-all-wrapper .del-all-button {
+    color: #3e8e41;
+    font-size: small;
+    outline: none;
+    font-weight: bold;
+}
+
+.notifs-wrapper .del-all-wrapper .del-all-button:hover {
+    color: #58c85b;
+}
+
 .notifs-wrapper::-webkit-scrollbar {
     display: none;
 }

@@ -55,6 +55,7 @@ export interface Idiom {
         noMore: string
         notAny: string
         del: string
+        delAll: string
     },
     register: {
         title: string
