@@ -23,9 +23,9 @@ import {changeIdiom, validateAuthentication} from "../../App";
 import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
-import {resetPassword} from "../../http/http";
+import {deleteNotification, getNotifications, resetPassword} from "../../http/http";
 import {NotificationData} from "../../http/httpTypes";
-import {IoIosNotificationsOutline} from "react-icons/all";
+import {AiOutlineCloseCircle, IoIosNotificationsOutline} from "react-icons/all";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -56,9 +56,14 @@ const Header: FC<IProps> = (props) => {
     const [notifs, setNotifs] = useState<NotificationData[]>([])
     const prev = usePrevious(props.isLogged)
 
-    useEffect(()=>{
-        console.log(props.history)
-    })
+    useEffect(() => {
+        if (props.location.pathname === GeneralServices.paths.home && props.token !== '')
+            getNotifications(props.token, props.user, props.idiom.idiom).then(
+                response => {
+                    setNotifs(response.data.content)
+                }
+            )
+    }, [props.location.pathname, props.token])
 
     useEffect(() => {
         if (notifs.length !== 0) {
@@ -212,12 +217,49 @@ const Header: FC<IProps> = (props) => {
         setShowNotifs(true)
     }
 
-    const toString = (args: string[]) => {
+    const toString = (args: string[]): string => {
         if (args.length === 1)
-            return args[0]
+            return args[0] + ' '
         if (args.length == 2)
-            return args[0] + props.idiom.notifications.and + args[1]
+            return args[0] + props.idiom.notifications.and + args[1] + ' '
         return args[0] + ', ' + args[1] + props.idiom.header.and + (args.length - 2) + props.idiom.header.others
+    }
+
+    const target = (n: NotificationData): string => {
+        if (n.type === 0 || n.type === 2)
+            return n.targetName as string
+        return n.target
+    }
+
+    const deleteNotif = (index: number) => {
+        deleteNotification(props.token, notifs[index].id, props.idiom.idiom).then(
+            response => {
+                setNotifs(notifs.filter((n, i) => i !== index))
+            }
+        )
+    }
+
+    const delAll = () => {
+        let nots = notifs
+        setNotifs([])
+        for(let i = 0; i < nots.length; i++)
+            deleteNotification(props.token, nots[i].id, props.idiom.idiom).then(
+                response => {
+
+                }
+            )
+    }
+
+    const open = (n: NotificationData) => {
+        switch (n.type) {
+            case 0:
+            case 2:
+                props.history.push(GeneralServices.paths.map + '/' + n.target)
+                break
+            case 1:
+                props.history.push(GeneralServices.paths.quizz + '/' + n.target)
+                break
+        }
     }
 
     return (
@@ -242,7 +284,7 @@ const Header: FC<IProps> = (props) => {
                         <div>
                             <Badge style={{left: '-2vh'}} badgeContent={notifs.length} color="secondary" max={9}
                                    ref={notifsRef}
-                                   onClick={() => openNotifications()} invisible={showNotifs}>
+                                   onClick={() => openNotifications()} invisible={notifs.length === 0}>
                                 <span className='icon-button-wrapper'><IoIosNotificationsOutline/></span>
                             </Badge>
                             <span onClick={() => home(GeneralServices.paths.profile)}>{props.user}</span>
@@ -278,26 +320,39 @@ const Header: FC<IProps> = (props) => {
                     open={openNotifs} transition disablePortal>
                 {({TransitionProps, placement}: any) => (
                     <Grow {...TransitionProps}
-                          style={{transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom'}}>
+                          style={{
+                              transformOrigin: placement === 'bottom' ? 'center top' : 'center bottom',
+                              borderRadius: '15px'
+                          }}>
                         <Paper style={injectProfileMenuBackgroundStyle}>
                             <ClickAwayListener onClickAway={closeNotifs}>
                                 <div className='notifs-wrapper'>
-                                    {notifs.map((n) => (
+                                    <div className='del-all-wrapper'>
+                                        <Button onClick={delAll} className='del-all-button'>
+                                            {props.idiom.header.delAll}
+                                        </Button>
+                                    </div>
+                                    {notifs.map((n, index) => (
                                         <>
-                                            <div className='notif-wrapper'>
-                                            <span>
-                                                <b>{toString(n.params)}</b>
-                                                {props.idiom.header.types[n.type] + ' ' + n.target + '!'}
-                                                <br/>{props.idiom.header.click}
-                                            </span><br/>
-                                                <span className='timestamp-wrapper'>
+                                            <div className='notif-wrapper' onClick={() => open(n)}>
+                                                <span>
+                                                    <b>{toString(n.params)}</b>
+                                                    {props.idiom.header.types[n.type] + ' ' + target(n) + '!'}
+                                                    <br/>{props.idiom.header.click}
+                                                </span><br/>
+                                            </div>
+                                            <span className='timestamp-wrapper'>
                                                 {new Date(n.eventTime).toLocaleString()}
                                             </span>
-
-                                            </div>
+                                            <span className='delete-notif-wrapper' onClick={() => deleteNotif(index)}>
+                                                {props.idiom.header.del}
+                                            </span>
                                             <div className='divider-wrapper'/>
                                         </>
                                     ))}
+                                    <p className='no-more-notifs-wrapper'>
+                                        {notifs.length === 0 ? props.idiom.header.notAny : props.idiom.header.noMore}
+                                    </p>
                                 </div>
                             </ClickAwayListener>
                         </Paper>

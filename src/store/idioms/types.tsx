@@ -53,6 +53,10 @@ export interface Idiom {
         typesTitles: string[]
         click: string
         and: string
+        noMore: string
+        notAny: string
+        del: string
+        delAll: string
     },
     register: {
         title: string
