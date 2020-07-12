@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.util.List;
 import javax.servlet.http.HttpServletRequest;
@@ -35,7 +36,7 @@ public class GameController extends AbstractController {
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<List<Long>> getGame(@PathVariable int total, HttpServletRequest request,
 			HttpServletResponse response) {
-		//validate(request, response, END_USER);
+		validate(request, response, END_USER);
 		return asResponse(service.getGame(total));
 	}
 	
@@ -49,6 +50,6 @@ public class GameController extends AbstractController {
 	public ResponseEntity<Integer> finishGame(@PathVariable String username, @PathVariable int total, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(service.finishGame(username, total));
+		return asResponse(service.finishGame(decode(username), total));
 	}
 }
