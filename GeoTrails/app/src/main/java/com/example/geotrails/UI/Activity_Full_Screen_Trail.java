@@ -23,6 +23,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
@@ -344,6 +345,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     dialog.setPositiveButton("Sim", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
+                            View f = findViewById(R.id.fragment_container_trail);
+                            f.setVisibility(View.VISIBLE);
                             getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container_trail, new Fragment_Trail_Quiz(quizID)).commit();
                         }
                     });

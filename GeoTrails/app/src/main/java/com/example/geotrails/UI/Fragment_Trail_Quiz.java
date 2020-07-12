@@ -106,10 +106,6 @@ public class Fragment_Trail_Quiz extends Fragment {
 
             questions = r.getBody().getQuestions();
             question.setVisibility(View.VISIBLE);
-            answer1.setVisibility(View.VISIBLE);
-            answer2.setVisibility(View.VISIBLE);
-            answer3.setVisibility(View.VISIBLE);
-            answer4.setVisibility(View.VISIBLE);
             answerCounter.setVisibility(View.VISIBLE);
             generateQuestion(questions.get(counter));
 
@@ -145,14 +141,30 @@ public class Fragment_Trail_Quiz extends Fragment {
             if (r.getStatusCode().value() == 200) {
 
                 QuestionDTO q = r.getBody();
-
                 rightAnswer = q.getRight();
+                int questionsSize = q.getAnswers().size();
 
                 question.setText(q.getQuestion());
-                answer1.setText(q.getAnswers().get(0));
-                answer2.setText(q.getAnswers().get(1));
-                answer3.setText(q.getAnswers().get(2));
-                answer4.setText(q.getAnswers().get(3));
+                if (questionsSize >= 1) {
+                    answer1.setVisibility(View.VISIBLE);
+                    answer1.setText(q.getAnswers().get(0));
+                } else
+                    answer1.setVisibility(View.INVISIBLE);
+                if (questionsSize >= 2) {
+                    answer2.setVisibility(View.VISIBLE);
+                    answer2.setText(q.getAnswers().get(1));
+                } else
+                    answer2.setVisibility(View.INVISIBLE);
+                if (questionsSize >= 3) {
+                    answer3.setVisibility(View.VISIBLE);
+                    answer3.setText(q.getAnswers().get(2));
+                } else
+                    answer3.setVisibility(View.INVISIBLE);
+                if (questionsSize >= 4) {
+                    answer4.setVisibility(View.VISIBLE);
+                    answer4.setText(q.getAnswers().get(3));
+                } else
+                    answer4.setVisibility(View.INVISIBLE);
                 answerCounter.setText(String.format("Pergunta %d/%d", counter, questions.size()));
 
                 counter++;
