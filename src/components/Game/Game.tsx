@@ -151,7 +151,7 @@ const Game: FC<IProps> = (props) => {
              {play && questions.length === 0 ?
                 <span style={{fontSize : "large"}}>
                     <p></p>
-                    <p><Button className='level-button' style={{width: '40%'}} onClick={()=>getQuestions(25)}>{props.idiom.game.level4}</Button></p>
+                    <p><Button disabled  className='level-button' style={{width: '40%', backgroundColor:"dimgrey"}} onClick={()=>getQuestions(25)}>{props.idiom.game.level4}</Button></p>
                     <p><Button className='level-button' style={{width: '35%'}} onClick ={()=>getQuestions(15)}>{props.idiom.game.level3}</Button></p>
                     <p><Button className='level-button' style={{width: '30%'}} onClick ={()=>getQuestions(10)}>{props.idiom.game.level2}</Button></p>
                     <p><Button className='level-button' style={{width: '25%'}} onClick ={()=>getQuestions(5)}>{props.idiom.game.level1}</Button></p>
