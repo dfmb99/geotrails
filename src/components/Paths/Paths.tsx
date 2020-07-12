@@ -26,7 +26,7 @@ import {MdArrowBack, MdArrowForward,
         MdFavorite,MdFavoriteBorder,MdNoteAdd} from "react-icons/md";
 import {Dropdown, Form} from 'react-bootstrap';
 import ButtonGroup from "@material-ui/core/ButtonGroup";
-import AddPathQuiz from "../Game/AddPathQuiz/AddPathQuiz";
+import AddPathQuiz from "../Quizzes/AddPathQuiz/AddPathQuiz";
 import {BsPencilSquare} from "react-icons/bs";
 import Game from "../Game/Game";
 
@@ -370,8 +370,8 @@ const Paths: FC<IProps> = (props) => {
                         </div>
                     </Form.Group>
                     <b>km</b>
-                    <button onClick={() => seeNear(0)} className='distance-button-wrapper'>
-                        {props.idiom.paths.search2}</button>
+                    <Button className='distance-button-wrapper' onClick={() => seeNear(0)} variant='outlined'>
+                        {props.idiom.paths.search2}</Button>
                 </div>
                 :
                 null
@@ -488,7 +488,7 @@ const Paths: FC<IProps> = (props) => {
                     </>
                     : null}
             </div>
-            <AddPathQuiz opened={openNewQuestion} callback={newQuestionCallbackFunction} clickedPath ={clickPath}></AddPathQuiz>
+            <AddPathQuiz opened={openNewQuestion} callback={newQuestionCallbackFunction} clickedPath={clickPath}/>
         </div>
     );
 }
