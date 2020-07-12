@@ -93,7 +93,7 @@
 }
 
 .notifs-wrapper {
-    height: 35vh;
+    height: 25vh;
     width: 25vw;
     overflow-y: scroll;
     -ms-overflow-style: none;
@@ -105,16 +105,37 @@
 }
 
 .notifs-wrapper .notif-wrapper {
-    margin: 0 2%;
+    margin: 1% 2%;
     cursor: pointer;
 }
 
-.notifs-wrapper .notif-wrapper .timestamp-wrapper {
+.notifs-wrapper .timestamp-wrapper {
     font-size: small;
     color: gray;
+    margin: 0 2%;
+}
+
+.notifs-wrapper .delete-notif-wrapper {
+    font-size: small;
+    color: #3e8e41;
+    margin: 0 2%;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.notifs-wrapper .delete-notif-wrapper:hover {
+    color: #58c85b;
 }
 
 .notifs-wrapper .divider-wrapper {
     border: 1px solid black;
     margin: 1vh 0;
+}
+
+.notifs-wrapper .no-more-notifs-wrapper {
+    text-align: center;
+    font-size: large;
+    color: gray;
+    font-weight: bold;
+    margin-top: 1vh;
 }

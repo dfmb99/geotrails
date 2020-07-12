@@ -632,3 +632,21 @@ export async function changeProperties(auth: string, idiom: string, props: any) 
         throw err.response;
     }
 }
+
+export async function getNotifications(auth: string, username: string, idiom: string) {
+    try {
+        const result = axios.get(server + 'user/notifications/' + base64url.encode(username), requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function deleteNotification(auth: string, id: number, idiom: string) {
+    try {
+        const result = axios.delete(server + 'user/notifications', id, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}

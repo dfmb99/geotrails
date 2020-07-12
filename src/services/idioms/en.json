@@ -20,7 +20,8 @@
     "expired": "Your session has expired...",
     "type": [
       "just followed your trail",
-      "just answered your quiz"
+      "just answered your quiz",
+      "commented your trail"
     ],
     "typesTitles": [
       "New Favorites!!",
@@ -28,7 +29,10 @@
     ],
     "click": "Clique neste balão para abrir o seu trilho e dar uma vista de olhos!",
     "and": " and ",
-    "others": " others "
+    "others": " others ",
+    "noMore": "There are no more notifications!",
+    "notAny": "There are no new notifications!",
+    "del": "Delete"
   },
   "footer": "Powered by Geogrammers.",
   "register": {

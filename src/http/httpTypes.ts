@@ -173,5 +173,6 @@ export interface NotificationData {
     type: number
     owner: string
     target: string
+    targetName?: string
     params: string[]
 }
