@@ -4,6 +4,12 @@
     width: 20vw;
     min-height: 100vh;
     overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidenav-wrapper::-webkit-scrollbar {
+    display: none;
 }
 
 @media (max-width: 1180px)  {

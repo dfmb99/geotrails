@@ -224,7 +224,8 @@
     "genStats": "Stats",
     "documentation": "Open Documentation",
     "users": "Users",
-    "logs": "Logs History"
+    "logs": "Logs History",
+    "properties": "System Properties"
   },
   "allUsers": {
     "username": "Username",
@@ -475,5 +476,14 @@
     "perPage": "Quizzes per page",
     "downloadDetail": "Detailed Results",
     "error": "The quiz was not answered"
+  },
+  "properties": {
+    "androidExpiration": "Here you can select how long it will take for an android session to expire.",
+    "expiration": "Here you can select how long it will take for a web session to expire.",
+    "ptJson": "Here you can check out as well as redefine the stromgs used by the system in Portuguese.",
+    "enJson": "Here you can check out as well as redefine the stromgs used by the system in English",
+    "save": "Save Changes",
+    "dialogText": "Tendo em conta a dimensão do sistema e para previnir custos/operações em demasia, o sistema só faz a atualização destas propriedades uma vez por dia, às 00:00h. Dito isto, é possível encontrar, às vezes, locais onde estas mudanças já tenham sido feitas. Isto deve-se ao facto de novas instãncias do sistema, fazem boot a partir das propriedades atualizadas, enquanto instãncias antigas só as atualizarão às 00:00h. Portanto estas mudanças para estarem 100% em efeito, pode demorar no máximo até 24h.",
+    "understood": "Understood"
   }
 }

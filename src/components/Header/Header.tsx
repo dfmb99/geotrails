@@ -53,24 +53,7 @@ const Header: FC<IProps> = (props) => {
     const [username, setUsername] = useState<string>('')
     const [openNotifs, setOpenNotifs] = useState<boolean>(false)
     const [showNotifs, setShowNotifs] = useState<boolean>(false)
-    const [notifs, setNotifs] = useState<NotificationData[]>([
-        {
-            id: 4865132,
-            eventTime: new Date().getTime(),
-            type: 0,
-            owner: 'Gonçalo Condeço',
-            target: '78653143',
-            params: ['Zé Diogo Oliveira', 'Daniel Batista', 'Guilherme Ribeiro', 'Matilde Lucas']
-        },
-        {
-            id: 8954128,
-            eventTime: new Date().getTime(),
-            type: 1,
-            owner: 'Gonçalo Condeço',
-            target: '98645786',
-            params: ['Zé Diogo Oliveira', 'Daniel Batista', 'Guilherme Ribeiro', 'Matilde Lucas']
-        }
-    ])
+    const [notifs, setNotifs] = useState<NotificationData[]>([])
     const prev = usePrevious(props.isLogged)
 
     useEffect(()=>{
@@ -148,12 +131,6 @@ const Header: FC<IProps> = (props) => {
     const showSideNav = () => {
         setOpenSide(true)
     }
-
-    const notifsCallback = useCallback(
-        (size: number) => {
-
-        }, []
-    )
 
     const sidenavCallbackFunction = useCallback(
         () => {

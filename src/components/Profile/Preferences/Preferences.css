@@ -43,7 +43,7 @@
 
 .pref-buttons-wrapper {
     margin: 0 auto;
-    width: 40%;
+    width: 80%;
     display: flex;
     display: -webkit-flex;
     display: -moz-flex;
@@ -60,4 +60,9 @@
     font-size: large;
     font-weight: bold;
     margin: 2vh 0;
+    width: 25%;
+}
+
+.pref-buttons-wrapper .button-wrapper:hover {
+    background-color: #58c85b;
 }

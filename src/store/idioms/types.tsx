@@ -21,6 +21,7 @@ export interface Idiom {
         documentation: string
         users: string
         logs: string
+        properties: string
     }
     changepwd: {
         confirm: string
@@ -456,5 +457,15 @@ export interface Idiom {
         perPage: string
         downloadDetail: string
         error: string
+    }
+    properties: {
+        androidExpiration: string
+        expiration: string
+        ptJson: string
+        enJson: string
+        save: string
+        dialogTitle: string
+        dialogText: string
+        understood: string
     }
 }

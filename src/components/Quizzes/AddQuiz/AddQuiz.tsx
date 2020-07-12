@@ -48,7 +48,6 @@ const AddQuiz: FC<IProps> = (props) => {
         if(activeStep === steps.length-2) {
             createQuiz(props.token, quiz , props.idiom.idiom).then(
                 response => {
-                    console.log(response.data)
                     setCode(response.data)
                     setQuiz({id :0, owner : '' ,name: "", questions:[], gen: "", total:0})
                     setCheckedQuestions([])
@@ -196,6 +195,7 @@ const AddQuiz: FC<IProps> = (props) => {
                                                               secondary={q.answers.map((a: string, i: number) => <>{i+1 +'. '+ a}<br/></>)}/>
                                             </ListItem>
                                             <Divider />
+
                                         </>
                                     ))}
                                     <Button onClick={showQuestions} hidden={total === questions.length}>{props.idiom.game.more}</Button>
@@ -216,7 +216,9 @@ const AddQuiz: FC<IProps> = (props) => {
                         : activeStep === 3 ?
                                     <>
                                         <p/>
-                                        <h4>{props.idiom.game.showCode}{code}</h4>
+                                        <h4>{props.idiom.game.showCode}
+                                            <a href={"http://localhost:3000/quiz/"+code}>http://localhost:3000/quiz/{code}</a>
+                                        </h4>
 
                                     </>
 

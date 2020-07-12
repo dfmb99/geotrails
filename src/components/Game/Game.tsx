@@ -10,7 +10,6 @@ import Confetti from 'react-dom-confetti';
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
-
 }
 
 const Game: FC<IProps> = (props) => {
