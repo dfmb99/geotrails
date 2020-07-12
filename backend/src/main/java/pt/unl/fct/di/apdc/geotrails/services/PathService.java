@@ -152,20 +152,20 @@ public class PathService {
 
 	@Transactional
 	public Optional<CommentDAO> addComment(CommentDAO comment) {
-		users.existsById(comment.getOwner());
 		PathDAO p = doGet(comment.getPath());
 		UserDAO u = getUser(comment.getOwner());
 		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 2);
 		NotificationDAO notif;
 		if(!notification.isPresent())
-			notif = new NotificationDAO(null, u.getUsername(), System.currentTimeMillis(), new ArrayList<>(), Long.toString(p.getId()), 2);
+			notif = new NotificationDAO(null, p.getOwner(), System.currentTimeMillis(), new ArrayList<>(), Long.toString(p.getId()), p.getTitle(), 2);
 		else
 			notif = notification.get();
-		if(!u.getUsername().equals(comment.getOwner())) {
+		if(!p.getOwner().equals(comment.getOwner())) {
 			notif.setEventTime(System.currentTimeMillis());
-			notif.getParams().add(0, u.getUsername());
+			notif.getParams().add(0, comment.getOwner());
 		}
-		notifs.save(notif);
+		if(notif.getParams().size() != 0) 
+			notifs.save(notif);		
 		comments.save(comment);
 		u.setPhoto(u.getPhone());
 		log.info(created(COMMENT, comment.getId()));

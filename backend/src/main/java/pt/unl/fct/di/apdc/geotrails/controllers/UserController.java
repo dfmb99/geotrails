@@ -7,6 +7,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 
@@ -354,6 +355,34 @@ public class UserController extends AbstractController {
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
 		return asResponse(Utils.toNotificationDTO(service.myNotifs(decode(username), page, size).get()));
+	}
+	
+	@DeleteMapping("/notification")
+	@ApiOperation(value = "Apaga a notificação dum utilizador.", response = Page.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Notificação foi apagada."),
+			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O utilizador não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header."),
+			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
+			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+	public ResponseEntity<Void> deleteNotif(@RequestBody Long id, HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.deleteNotif(id));
+	}
+	
+	@DeleteMapping("/notifications")
+	@ApiOperation(value = "Apaga as notificações dum utilizador.", response = Page.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Notificações foram apagadas."),
+			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O utilizador não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header."),
+			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
+			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+	public ResponseEntity<Void> deleteNotifs(@RequestBody List<Long> ids, HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.deleteNotifs(ids));
 	}
 
 	@GetMapping("/all")

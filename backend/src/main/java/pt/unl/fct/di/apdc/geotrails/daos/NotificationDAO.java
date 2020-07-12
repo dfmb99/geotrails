@@ -31,7 +31,7 @@ public class NotificationDAO {
 	private List<String> params;
 	
 	@Unindexed
-	private String target;
+	private String target, targetName;
 	
 	@Unindexed
 	private int type;
@@ -43,6 +43,7 @@ public class NotificationDAO {
 		this.type = dto.getType();
 		this.target = dto.getTarget();
 		this.params = dto.getParams();
+		this.targetName = dto.getTargetName();
 	}
 
 	public static NotificationDAO newInstance(NotificationDTO dto) {

@@ -105,7 +105,7 @@ public class QuizzService {
 		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(result.getOwner(), 1);
 		NotificationDAO notif;
 		if(!notification.isPresent())
-			notif = new NotificationDAO(null, result.getOwner(), null, new ArrayList<String>(), q.getName(), 1);
+			notif = new NotificationDAO(null, q.getOwner(), null, new ArrayList<String>(), q.getName(), null, 1);
 		else
 			notif = notification.get();
 		notif.setEventTime(System.currentTimeMillis());

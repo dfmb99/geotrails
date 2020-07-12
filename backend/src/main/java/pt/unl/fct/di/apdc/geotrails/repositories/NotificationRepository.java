@@ -13,4 +13,6 @@ public interface NotificationRepository extends DatastoreRepository<Notification
 	Page<NotificationDAO> findByOwner(String owner, Pageable page);
 	
 	Optional<NotificationDAO> findByOwnerAndType(String owner, int type);
+	
+	void deleteAllById(Iterable<Long> ids);
 }

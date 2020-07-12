@@ -12,7 +12,7 @@ public class NotificationDTO {
 
 	private Long id, eventTime;
 	private int type;
-	private String owner, target;
+	private String owner, target, targetName;
 	private List<String> params;
 	
 	protected NotificationDTO(NotificationDAO dao) {
@@ -22,6 +22,7 @@ public class NotificationDTO {
 		this.type = dao.getType();
 		this.target = dao.getTarget();
 		this.params = dao.getParams();
+		this.targetName = dao.getTargetName();
 	}
 	
 	public static NotificationDTO newInstance(NotificationDAO dao) {

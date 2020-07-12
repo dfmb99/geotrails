@@ -353,7 +353,7 @@ public class UserService {
 		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(username, 0);
 		NotificationDAO notif;
 		if(!notification.isPresent())
-			notif = new NotificationDAO(null, p.getOwner(), null, new ArrayList<String>(), Long.toString(path), 0);
+			notif = new NotificationDAO(null, p.getOwner(), null, new ArrayList<String>(), Long.toString(path), p.getTitle(), 0);
 		else
 			notif = notification.get();
 		notif.setEventTime(System.currentTimeMillis());
@@ -371,10 +371,22 @@ public class UserService {
 		follow.delete(opt.get());
 		return empty();
 	}
+	
+	@Transactional
+	public Optional<Void> deleteNotif(Long id) {
+		notifs.deleteById(id);
+		return empty();
+	}
 
+	@Transactional
+	public Optional<Void> deleteNotifs(List<Long> ids) {
+		for(Long id : ids)
+			notifs.deleteById(id);
+		return empty();
+	}
+	
 	@Async
 	public Future<Page<NotificationDAO>> myNotifs(String username, Integer page, Integer size) {
-		log.info(username);
 		return new AsyncResult<Page<NotificationDAO>>(notifs.findByOwner(username, PageRequest.of(page, size)));
 	}
 	
