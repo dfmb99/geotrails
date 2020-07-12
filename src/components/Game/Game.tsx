@@ -29,17 +29,16 @@ const Game: FC<IProps> = (props) => {
     const config = {
         angle: 90,
         spread: 360,
-        startVelocity: 40,
-        elementCount: 70,
+        startVelocity: 30,
+        elementCount: 80,
         dragFriction: 0.12,
-        duration: 3000,
+        duration: 4000,
         stagger: 3,
         width: "10px",
         height: "10px",
         perspective: "500px",
         colors: ["#a864fd", "#29cdff", "#78ff44", "#ff718d", "#fdff6a"]
     };
-
 
 
     const handlePlay = () =>{
@@ -64,10 +63,8 @@ const Game: FC<IProps> = (props) => {
         getQuestion(props.token, questions[current], props.idiom.idiom).then(
             response =>{
                 setQuestion(response.data)
-                console.log(response.data)
                 setCurrent(current+1)
                 setOpenRules(false)
-
             }
         )
     }
@@ -101,7 +98,6 @@ const Game: FC<IProps> = (props) => {
             setWrong(true)
             setShowAnswer(true)
             setTimeout(() => {
-                console.log('wrong')
                 setWrong(false)
             }, 2000);
         }
@@ -137,10 +133,7 @@ const Game: FC<IProps> = (props) => {
                     setTimeout(() => {
                         setFinish(false)
                     }, 5000);
-
-
                 }
-
             )
     }, [finish])
 
@@ -189,7 +182,6 @@ const Game: FC<IProps> = (props) => {
                     {question.answers.map((a:string, i:number) =>(
                        <div>
                         <p/>
-                           {console.log("errada: " + wrong + "  mostrar resposta: "+ showAnswer)}
                            <Button disabled={showAnswer} style={boxColor(i)}
                                    className='answer-button' onClick={() => verifyAnswer(i)} >{a}</Button>
                        </div>
@@ -208,17 +200,13 @@ const Game: FC<IProps> = (props) => {
                         <DialogTitle style={{ color:"red"}} >{props.idiom.game.wrong}</DialogTitle>
                     </Dialog>
 
-
                     <Dialog  open={finish}  keepMounted onClose={() => setFinish(false)}>
                         <DialogTitle style={{ color:"black"}} >Parabéns! Ganhou {total} pontos</DialogTitle>
                     </Dialog>
 
-
                 </>
 
             : null}
-
-
 
         </div>
     </div>
