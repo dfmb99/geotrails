@@ -94,6 +94,7 @@ const Register: FC<IProps> = (props) => {
 
 
     const [open, setOpen] = useState<boolean>(false)
+    const [submitable, setSubmitable] = useState<boolean>(false)
     const [submitActive, setSubmitActive] = useState<boolean>(true)
     const [showPassword, setShowPassword] = useState<IShowPassword>({type: 'password', icon: <VisibilityOffIcon/>})
     const [formError, setFormError] = useState<IFormError>({
@@ -349,6 +350,7 @@ const Register: FC<IProps> = (props) => {
     }
 //validateFields
     useEffect(() => {
+        setSubmitable(true)
 
         let fieldValidationErrors = formError;
         let upd_usernameValid = formValid.usernameValid;
@@ -363,6 +365,7 @@ const Register: FC<IProps> = (props) => {
         if (validForm.username === '') {
             upd_usernameValid = false;
             fieldValidationErrors.username = props.idiom.register.needed + props.idiom.register.username;
+            setSubmitable(false)
         } else {
             upd_usernameValid = true;
             fieldValidationErrors.username = "";
@@ -376,12 +379,15 @@ const Register: FC<IProps> = (props) => {
             upd_emailValid = true;
         } else {
             upd_emailValid = false;
+            setSubmitable(false)
         }
 
         if (validForm.email === '') {
             fieldValidationErrors.email = props.idiom.register.needed + "email";
+            setSubmitable(false)
         } else if (!upd_emailValid) {
             fieldValidationErrors.email = props.idiom.register.invalidEmail;
+            setSubmitable(false)
         } else {
             fieldValidationErrors.email = "";
         }
@@ -390,6 +396,7 @@ const Register: FC<IProps> = (props) => {
         if (validForm.name === '') {
             upd_nameValid = false;
             fieldValidationErrors.name = props.idiom.register.needed + props.idiom.register.name;
+            setSubmitable(false)
         } else {
             upd_nameValid = true;
             fieldValidationErrors.name = "";
@@ -401,8 +408,11 @@ const Register: FC<IProps> = (props) => {
 
         if (validForm.password === '') {
             fieldValidationErrors.password = props.idiom.register.needed + "password";
-        } else if (res < 4)
+            setSubmitable(false)
+        } else if (res < 4) {
             fieldValidationErrors.password = props.idiom.register.weakPass;
+            setSubmitable(false)
+        }
         else {
             upd_passwordValid = true;
             fieldValidationErrors.password = props.idiom.passEval[res];
@@ -412,8 +422,10 @@ const Register: FC<IProps> = (props) => {
 
         if (validForm.confirmation === '') {
             fieldValidationErrors.confirmation = props.idiom.register.needed + props.idiom.register.conf;
+            setSubmitable(false)
         } else if (!upd_confirmationValid) {
             fieldValidationErrors.confirmation = props.idiom.register.wrongConfirmation;
+            setSubmitable(false)
         } else {
             fieldValidationErrors.confirmation = "";
         }
@@ -462,7 +474,7 @@ const Register: FC<IProps> = (props) => {
     }
 
     const onKeyPress = (event: any) => {
-        if (event.key === 'Enter' && validForm.username !== '' && validForm.name !== '' && validForm.password !== '' && validForm.email !== '')
+        if (event.key === 'Enter' && submitable && validForm.username !== '' && validForm.name !== '' && validForm.password !== '' && validForm.email !== '')
             submit()
     }
 
@@ -608,7 +620,7 @@ const Register: FC<IProps> = (props) => {
             </Modal.Body>
             <Modal.Footer>
                 <div className='register-button'>
-                    <Button onClick={submit}>{props.idiom.register.title + "!"}</Button>
+                    <Button disabled={!submitable} onClick={submit}>{props.idiom.register.title + "!"}</Button>
                 </div>
             </Modal.Footer>
         </Modal>
