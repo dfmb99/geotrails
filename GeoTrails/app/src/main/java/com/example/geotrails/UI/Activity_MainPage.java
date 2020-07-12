@@ -24,7 +24,6 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
@@ -202,6 +201,8 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
             if (r.getStatusCode().value() == 200) {
 
+                createNotificationChannel();
+
                 NotificationsList notificationsList = r.getBody();
                 for (NotificationUtil notificationUtil : notificationsList.getContents())
                     createNotification(notificationUtil);
@@ -216,9 +217,10 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         }
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private void createNotification(NotificationUtil notificationUtil) {
 
-        createNotificationChannel();
+        deleteNotification(notificationUtil.getId());
 
         String notificationTitle = null;
         String notificationText = null;
@@ -261,13 +263,15 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "geoTrails_channel")
                 .setSmallIcon(R.drawable.logo_final)
                 .setContentTitle(notificationTitle)
-                .setContentText(people + notificationText + notificationUtil.getTarget())
+                .setContentText(people + notificationText + notificationUtil.getTargetName())
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
+                .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
+                .setAutoCancel(true);
 
         NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(this);
 
         notificationManagerCompat.notify(100, builder.build());
+
     }
 
     private void createNotificationChannel() {
@@ -282,4 +286,31 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             notificationManager.createNotificationChannel(channel);
         }
     }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void deleteNotification(Long notificationId) {
+        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        MyTaskParams params = new MyTaskParams("/rest/user/notifications/" + notificationId, HttpMethod.DELETE, "", headers, Void.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+            if (r.getStatusCode().value() != 200) {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(Activity_MainPage.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+        }
+    }
 }
+

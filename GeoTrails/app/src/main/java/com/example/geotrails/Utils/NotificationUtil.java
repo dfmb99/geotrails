@@ -6,7 +6,7 @@ public class NotificationUtil {
 
     private Long id, eventTime;
     private int type;
-    private String owner, target;
+    private String owner, target, targetName;
     private List<String> params;
 
     public Long getId() {
@@ -29,11 +29,12 @@ public class NotificationUtil {
         return target;
     }
 
+    public String getTargetName() {
+        return targetName;
+    }
+
     public List<String> getParams() {
         return params;
     }
 
-    public void setTarget(String target) {
-        this.target = target;
-    }
 }
