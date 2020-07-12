@@ -90,7 +90,6 @@ const Game: FC<IProps> = (props) => {
             if(current === questions.length)
                 setFinish(true)
             setTimeout(() => {
-                console.log('correct')
                 setCorrect(false)
                 setShowAnswer(false)
                 if(current !== questions.length)
@@ -126,13 +125,20 @@ const Game: FC<IProps> = (props) => {
         if(finish)
             endGame(props.token,props.user, total, props.idiom.idiom).then(
                 response=>{
-                    setFinish(false)
                     finishGame()
-                    console.log("endgame")
+                    setTimeout(() => {
+                        setFinish(false)
+                    }, 5000);
+
                     props.setFeedback({isOpen: true, type: "error", message: props.idiom.game.win})
                 },
                 err=>{
                     finishGame()
+                    setTimeout(() => {
+                        setFinish(false)
+                    }, 5000);
+
+
                 }
 
             )
@@ -183,7 +189,8 @@ const Game: FC<IProps> = (props) => {
                     {question.answers.map((a:string, i:number) =>(
                        <div>
                         <p/>
-                           <Button disabled={wrong} style={boxColor(i)}
+                           {console.log("errada: " + wrong + "  mostrar resposta: "+ showAnswer)}
+                           <Button disabled={showAnswer} style={boxColor(i)}
                                    className='answer-button' onClick={() => verifyAnswer(i)} >{a}</Button>
                        </div>
                     ))}
@@ -199,6 +206,11 @@ const Game: FC<IProps> = (props) => {
 
                     <Dialog  open={wrong}  keepMounted onClose={() => setWrong(false)}>
                         <DialogTitle style={{ color:"red"}} >{props.idiom.game.wrong}</DialogTitle>
+                    </Dialog>
+
+
+                    <Dialog  open={finish}  keepMounted onClose={() => setFinish(false)}>
+                        <DialogTitle style={{ color:"black"}} >Parabéns! Ganhou {total} pontos</DialogTitle>
                     </Dialog>
 
 
