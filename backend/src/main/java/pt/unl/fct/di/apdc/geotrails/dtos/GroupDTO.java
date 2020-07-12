@@ -10,15 +10,16 @@ import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
 public class GroupDTO {
 
 	private Long id;
-
 	private String owner;
-	
 	private List<String> users;
+	private List<Long> paths, quizzes;
 	
 	protected GroupDTO(GroupDAO dao) {
 		this.id = dao.getId();
 		this.owner = dao.getOwner();
 		this.users = dao.getUsers();
+		this.paths = dao.getPaths();
+		this.quizzes = dao.getQuizzes();
 	}
 
 	public static GroupDTO newInstance(GroupDAO group) {

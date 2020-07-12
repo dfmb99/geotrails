@@ -1,19 +1,19 @@
 {
   "files": {
-    "main.css": "/static/css/main.7bdcec5d.chunk.css",
-    "main.js": "/static/js/main.3821258a.chunk.js",
-    "main.js.map": "/static/js/main.3821258a.chunk.js.map",
+    "main.css": "/static/css/main.2912c6ad.chunk.css",
+    "main.js": "/static/js/main.56016165.chunk.js",
+    "main.js.map": "/static/js/main.56016165.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.6ff46e2f.js",
     "runtime-main.js.map": "/static/js/runtime-main.6ff46e2f.js.map",
     "static/css/2.9522b9fe.chunk.css": "/static/css/2.9522b9fe.chunk.css",
-    "static/js/2.8e966399.chunk.js": "/static/js/2.8e966399.chunk.js",
-    "static/js/2.8e966399.chunk.js.map": "/static/js/2.8e966399.chunk.js.map",
+    "static/js/2.5ff732a4.chunk.js": "/static/js/2.5ff732a4.chunk.js",
+    "static/js/2.5ff732a4.chunk.js.map": "/static/js/2.5ff732a4.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.f9d29bf69e2155daa2db75f159a14f69.js": "/precache-manifest.f9d29bf69e2155daa2db75f159a14f69.js",
+    "precache-manifest.232d5e865aa213e2e0068d780290e390.js": "/precache-manifest.232d5e865aa213e2e0068d780290e390.js",
     "service-worker.js": "/service-worker.js",
     "static/css/2.9522b9fe.chunk.css.map": "/static/css/2.9522b9fe.chunk.css.map",
-    "static/css/main.7bdcec5d.chunk.css.map": "/static/css/main.7bdcec5d.chunk.css.map",
-    "static/js/2.8e966399.chunk.js.LICENSE.txt": "/static/js/2.8e966399.chunk.js.LICENSE.txt",
+    "static/css/main.2912c6ad.chunk.css.map": "/static/css/main.2912c6ad.chunk.css.map",
+    "static/js/2.5ff732a4.chunk.js.LICENSE.txt": "/static/js/2.5ff732a4.chunk.js.LICENSE.txt",
     "static/media/CaboSardao.jpg": "/static/media/CaboSardao.2093c79c.jpg",
     "static/media/Logotipo.svg": "/static/media/Logotipo.114b56e6.svg",
     "static/media/arrabida.jpg": "/static/media/arrabida.e7ea44d0.jpg",
@@ -26,8 +26,8 @@
   "entrypoints": [
     "static/js/runtime-main.6ff46e2f.js",
     "static/css/2.9522b9fe.chunk.css",
-    "static/js/2.8e966399.chunk.js",
-    "static/css/main.7bdcec5d.chunk.css",
-    "static/js/main.3821258a.chunk.js"
+    "static/js/2.5ff732a4.chunk.js",
+    "static/css/main.2912c6ad.chunk.css",
+    "static/js/main.56016165.chunk.js"
   ]
 }

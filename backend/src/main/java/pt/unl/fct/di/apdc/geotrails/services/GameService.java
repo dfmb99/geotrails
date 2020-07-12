@@ -41,7 +41,10 @@ public class GameService {
 	@Transactional
 	public Optional<Integer> finishGame(String username, int total) {
 		UserDAO user = getUser(username);
-		user.setScore(user.getScore() + total);
+		if(user.getScore() == null)	
+			user.setScore(total);
+		else
+			user.setScore(user.getScore() + total);
 		users.save(user);
 		return Optional.of(user.getScore());
 	}

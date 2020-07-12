@@ -27,11 +27,16 @@ public class GroupDAO implements DAO {
 
 	@Unindexed
 	private List<String> users;
+	
+	@Unindexed
+	private List<Long> paths, quizzes;
 
 	protected GroupDAO(GroupDTO dto) {
 		this.id = null;
 		this.owner = dto.getOwner();
 		this.users = dto.getUsers();
+		this.paths = dto.getPaths();
+		this.quizzes = dto.getQuizzes();
 	}
 
 	public static GroupDAO newInstance(GroupDTO group) {
