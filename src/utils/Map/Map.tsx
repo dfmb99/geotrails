@@ -274,12 +274,13 @@ const Map : FC<IProps> = (props) => {
                 </Marker>
 
             ))}
+            {points.length > 1 &&
             <DirectionsRenderer
-                defaultOptions={{suppressMarkers:true, preserveViewport: props.editPath}}
+                defaultOptions={{suppressMarkers: true, preserveViewport: props.editPath}}
                 directions={directions}
             />
 
-
+            }
         </GoogleMap>
     )
 }
