@@ -145,7 +145,8 @@
     "invalidMail": "Invalid email",
     "areYouSure": "Are you sure you want to delete your account?",
     "areYouSureText": "By changing your email your account will be temporarily blocked. An email will be sent to the new email address to confirm it. After the confirmation your account will be available again.",
-    "settings": "Preferences"
+    "settings": "Preferences",
+    "edited": "Account edited successfuly!"
   },
   "path": {
     "title": "Title",

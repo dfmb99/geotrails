@@ -118,7 +118,10 @@ const Header: FC<IProps> = (props) => {
             } else if (callbackInfo === "400") {
                 props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notFilled})
                 setOpenRegister(true)
+            } else {
+                setOpenRegister(false)
             }
+
         }, []
     )
 

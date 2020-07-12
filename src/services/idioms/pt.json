@@ -147,7 +147,8 @@
     "invalidMail": "Email inválido",
     "areYouSure": "Tem a certeza que quer alterar o email?",
     "areYouSureText": "Ao alterar o seu email a sua conta ficará temporariamente bloqueada. Irá ser enviado um email para o novo endereço eletrónico para confirmar o mesmo. Após confirmação a sua conta fica novamente disponível.",
-    "settings": "Prefências"
+    "settings": "Prefências",
+    "edited": "Conta editada com sucesso!"
   },
   "path": {
     "title": "Título",

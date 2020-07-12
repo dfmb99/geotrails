@@ -224,6 +224,7 @@ const Register: FC<IProps> = (props) => {
                 console.log(200)
             },
             err => {
+               // close(err.status.toString())
                 props.callback(err.status.toString())
                 console.log(400)
             }
@@ -417,7 +418,6 @@ const Register: FC<IProps> = (props) => {
             fieldValidationErrors.confirmation = "";
         }
 
-        console.log("-"+validForm.dateOfBirth+"-")
 
         let d = new Date(validForm.dateOfBirth)
         let d1 = new Date('01-01-1900')

@@ -126,7 +126,7 @@ const Game: FC<IProps> = (props) => {
                         setFinish(false)
                     }, 5000);
 
-                    props.setFeedback({isOpen: true, type: "error", message: props.idiom.game.win})
+                    props.setFeedback({isOpen: true, type: "success", message: props.idiom.game.win})
                 },
                 err=>{
                     finishGame()

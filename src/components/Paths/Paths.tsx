@@ -96,18 +96,18 @@ const Paths: FC<IProps> = (props) => {
 
     }
 
-
-
     useEffect(() => {
         if (props.token !== ''){
             getLocation()
         }
     }, [props.token])
 
+
+
     useEffect(() => {
         if (props.token !== ''){
             if(location.lat === -1 && location.lng === -1)
-                seeMine(0)
+                seeAll(0)
             else
                 seeNear(0)
         }
