@@ -1,5 +1,6 @@
 import {Form} from "react-bootstrap";
 import React from "react";
+import useScrollTrigger from "@material-ui/core/useScrollTrigger";
 
 export const SET_IDIOM = "SET_IDIOM"
 
@@ -376,6 +377,22 @@ export interface Idiom {
         warnRight: string
         warnDif: string
         warnAnswers: string
+        rulesTitle: string
+        rules1: string
+        rules2: string
+        rules3: string
+        rules4: string
+        rulesCancel: string
+        rulesStart: string
+        right: string
+        wrong: string
+        exit: string
+        have: string
+        level1: string
+        level2: string
+        level3: string
+        level4: string
+        win: string
     }
     report: {
         intro: string

@@ -25,7 +25,6 @@ import GetReport from "./components/Reports/GetReport/GetReport";
 import AddQuiz from "./components/Quizzes/AddQuiz/AddQuiz";
 import Preferences from "./components/Profile/Preferences/Preferences";
 import Quizzes from "./components/Quizzes/Quizzes";
-import Quiz from "./components/Quiz/Quiz";
 import Quizz from "./components/Quiz/Quiz";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {

@@ -1,12 +1,12 @@
  .game-page-wrapper {
-     margin: 5vh auto;
+     margin: 10vh auto;
      min-height: 65vh;
-
 }
 
- .game-page-wrapper .game-page-header{
+ .game-page-wrapper .game-page-header {
     color: #3e8e41;
      text-align: center;
+     margin-top: 5vh;
 }
 
  .game-page-wrapper .game-wrapper{
@@ -23,6 +23,19 @@
      outline :none;
  }
 
+ .game-page-wrapper .game-wrapper .level-button{
+     background-color: #3e8e41;
+     color: white;
+     font-size: 18px;
+     width: 25%;
+     text-align: center;
+     outline :none;
+ }
+
+ .game-page-wrapper .game-wrapper .level-button:hover{
+     transform: scale(1.2);
+ }
+
 
  .game-page-wrapper.game-wrapper .play-button:hover{
      background-color: #3e8e41;
@@ -32,5 +45,43 @@
 
 
  .game-page-wrapper .game-wrapper .play-button:disabled {
-    background-color: dimgrey;
+    background-color: rgba(105, 105, 105, 1);
+ }
+
+
+.rules-content-wrapper {
+     text-align: justify;
+ }
+
+ .game-page-wrapper .game-wrapper .game-question-wrapper {
+     width: 80%;
+     margin-left: 10% ;
+     text-align: center;
+ }
+
+ .game-page-wrapper .game-wrapper .game-question-wrapper .question-wrapper {
+     font-size: larger;
+ }
+
+ .game-page-wrapper .game-wrapper .game-question-wrapper .answer-wrapper{
+     margin-top: 5vh;
+ }
+
+ .game-page-wrapper .game-wrapper .game-question-wrapper .answer-wrapper .answer-button{
+     width: 50%;
+     text-align: center;
+     outline :none;
+     font-size: small;
+ }
+ .game-page-wrapper .game-wrapper .game-question-wrapper .answer-wrapper .answer-button:hover{
+     transform: scale(1.05);
+
+ }
+
+ .game-page-wrapper .game-wrapper .game-question-wrapper .exit-button {
+     width: 15%;
+     text-align: center;
+     outline :none;
+     font-size: medium;
+     margin-top: 7vh;
  }

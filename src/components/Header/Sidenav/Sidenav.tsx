@@ -16,6 +16,7 @@ import {FaHome, FaTools, FaGamepad} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
 import GeneralServices from './../../../services/GeneralServices.json'
 import AddQuestion from "../../Quizzes/AddQuestion/AddQuestion";
+import {GiGraduateCap} from "react-icons/all";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -90,7 +91,7 @@ const Sidenav: FC<IProps> = (props) => {
                             <span className='list-item-text'>{props.idiom.sidenav.game}</span>
                         </ListItem>
                         <ListItem button onClick={() => goto(GeneralServices.paths.quizz)}>
-                            <ListItemIcon className='list-item-icon'><FaGamepad/></ListItemIcon>
+                            <ListItemIcon className='list-item-icon'><GiGraduateCap/></ListItemIcon>
                             <span className='list-item-text'>Quiz</span>
                         </ListItem>
                         </>

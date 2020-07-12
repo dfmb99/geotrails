@@ -500,7 +500,30 @@ export async function getQuizzes(auth: string, page: number, size: number, by: s
 }
 
 
+//pedidos jogo
 
+
+export async function getGameQuestions(auth: string, total: number, idioms: string) {
+    try {
+        console.log('game/' + total)
+        const result = axios.get(server + 'game/' + total, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+
+
+export async function endGame(auth: string, user:string, total: number, idioms: string) {
+    try {
+        const user64 = base64url.encode(user)
+        const result = axios.put(server + 'game/'+user64+'/'+total,total, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
 
 
 //pedidos reports
