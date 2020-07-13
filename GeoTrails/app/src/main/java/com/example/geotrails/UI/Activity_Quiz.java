@@ -6,9 +6,11 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -45,8 +47,6 @@ public class Activity_Quiz extends AppCompatActivity {
 
     private String retrievedToken, actualUser;
 
-    AlertDialog.Builder dialog;
-
     private Button answer1, answer2, answer3, answer4;
     private TextView question, answerCounter;
     Gson g;
@@ -60,8 +60,6 @@ public class Activity_Quiz extends AppCompatActivity {
         SharedPreferences sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         actualUser = sharedPref.getString("USER", "");
         retrievedToken = sharedPref.getString("TOKEN", "");
-
-        dialog = new AlertDialog.Builder(this);
 
         counter = correctAnswers = wrongAnswers = 0;
 
@@ -187,11 +185,66 @@ public class Activity_Quiz extends AppCompatActivity {
         }
     }
 
+    @SuppressLint("ResourceType")
+    private void eventListeners() {
+
+        answer1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                blockAllAnswers();
+                isCorrect(answer1, 0);
+                nextQuestion();
+            }
+        });
+
+        answer2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                blockAllAnswers();
+                isCorrect(answer2, 1);
+                nextQuestion();
+            }
+        });
+
+        answer3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                blockAllAnswers();
+                isCorrect(answer3, 2);
+                nextQuestion();
+            }
+        });
+
+        answer4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                blockAllAnswers();
+                isCorrect(answer4, 3);
+                nextQuestion();
+            }
+        });
+    }
+
     private void blockAllAnswers() {
         TimerTask.blockButton(answer1, 2000);
         TimerTask.blockButton(answer2, 2000);
         TimerTask.blockButton(answer3, 2000);
         TimerTask.blockButton(answer4, 2000);
+    }
+
+    private void isCorrect(Button answer, int i) {
+        if (rightAnswer == i) {
+            final MediaPlayer correctAnswer = MediaPlayer.create(this, R.raw.correct_answer);
+            correctAnswer.start();
+            Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.rightAnswer), Toast.LENGTH_LONG).show();
+            correctAnswers++;
+        } else {
+            final MediaPlayer wrongAnswer = MediaPlayer.create(this, R.raw.wrong_answer);
+            wrongAnswer.start();
+            answer.setBackground(getDrawable(R.drawable.button_round_red));
+            wrongAnswers++;
+            Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
+        }
     }
 
     private void recolorButtons() {
@@ -201,109 +254,22 @@ public class Activity_Quiz extends AppCompatActivity {
         answer4.setBackground(getDrawable(R.drawable.button_round_green));
     }
 
-    @SuppressLint("ResourceType")
-    private void eventListeners() {
-
-        answer1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                blockAllAnswers();
-                if (rightAnswer == 0) {
-                    Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.rightAnswer), Toast.LENGTH_LONG).show();
-                    correctAnswers++;
-                } else {
-                    answer1.setBackground(getDrawable(R.drawable.button_round_red));
-                    wrongAnswers++;
-                    Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
-                }
-                nextQuestion();
-            }
-        });
-
-        answer2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                blockAllAnswers();
-                if (rightAnswer == 1) {
-                    Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.rightAnswer), Toast.LENGTH_LONG).show();
-                    correctAnswers++;
-                } else {
-                    answer2.setBackground(getDrawable(R.drawable.button_round_red));
-                    wrongAnswers++;
-                    Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
-                }
-                nextQuestion();
-            }
-        });
-
-        answer3.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                blockAllAnswers();
-                if (rightAnswer == 2) {
-                    Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.rightAnswer), Toast.LENGTH_LONG).show();
-                    correctAnswers++;
-                } else {
-                    answer3.setBackground(getDrawable(R.drawable.button_round_red));
-                    wrongAnswers++;
-                    Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
-                }
-                nextQuestion();
-            }
-        });
-
-        answer4.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                blockAllAnswers();
-                if (rightAnswer == 3) {
-                    Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.rightAnswer), Toast.LENGTH_LONG).show();
-                    correctAnswers++;
-                } else {
-                    answer4.setBackground(getDrawable(R.drawable.button_round_red));
-                    wrongAnswers++;
-                    Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
-                }
-                nextQuestion();
-            }
-        });
-    }
-
     private void nextQuestion() {
         Handler handler = new Handler();
 
         handler.postDelayed(new Runnable() {
             public void run() {
-
                 if (counter < questions.size())
                     generateQuestion(questions.get(counter));
                 else
                     endOfQuiz();
             }
-        }, 2000);   //2 seconds
+        }, 2000);
     }
 
     private void endOfQuiz() {
-        View quizView = getLayoutInflater().inflate(R.layout.dialog_quiz_end, null);
-        TextView score = quizView.findViewById(R.id.quiz_result);
-        score.setText(getString(R.string.quizzfinalResults, correctAnswers, wrongAnswers));
-
-        dialog.setView(quizView)
-                .setPositiveButton("Ok", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                    }
-                })
-                .setOnDismissListener(new DialogInterface.OnDismissListener() {
-                    @Override
-                    public void onDismiss(DialogInterface dialog) {
-                        dialog.dismiss();
-                    }
-                });
-
-        AlertDialog quizDialog = dialog.create();
-        quizDialog.show();
+        for (int i = 0; i < 3; i++)
+            Toast.makeText(this, getString(R.string.quizzfinalResults, correctAnswers, wrongAnswers), Toast.LENGTH_LONG).show();
 
         Activity_Quiz.this.finish();
     }
