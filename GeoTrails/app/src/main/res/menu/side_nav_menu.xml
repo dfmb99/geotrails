@@ -34,11 +34,6 @@
             android:title="@string/favorite_trails" />
 
         <item
-            android:id="@+id/quiz_button"
-            android:icon="@drawable/ic_videogame_asset_black_24dp"
-            android:title="@string/quizz" />
-
-        <item
             android:id="@+id/game_button"
             android:icon="@drawable/ic_videogame_asset_black_24dp"
             android:title="@string/game_title" />

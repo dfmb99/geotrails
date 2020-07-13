@@ -124,7 +124,6 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 dialog.setTitle("Enter your username to reset your password.");
 
                 View mView = getLayoutInflater().inflate(R.layout.dialog_pwd_forgot, null);
-
                 final EditText emailBoxValue = mView.findViewById(R.id.emailBox);
 
                 dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {

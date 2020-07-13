@@ -55,7 +55,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.drawer_layout);
+        setContentView(R.layout.side_nav);
         // Construct a FusedLocationProviderClient.
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
@@ -114,9 +114,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 break;
             case R.id.favorite_trails:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Favourites_Trails()).commit();
-                break;
-            case R.id.quiz_button:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Quiz()).commit();
                 break;
             case R.id.game_button:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Game()).commit();

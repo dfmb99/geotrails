@@ -75,14 +75,32 @@
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+
                 <data
                     android:host="geotrails.oa.r.appspot.com"
                     android:pathPrefix="/map"
                     android:scheme="https" />
             </intent-filter>
-
         </activity>
+        <activity
+            android:name=".UI.Activity_Quiz"
+            android:label="Quiz"
+            android:parentActivityName=".UI.Activity_MainPage"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.ActionBar.FullScreen">
 
+            <intent-filter android:label="GeoTrails">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="geotrails.oa.r.appspot.com"
+                    android:pathPrefix="/quiz"
+                    android:scheme="https" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".UI.Activity_Full_Screen_Trail"
             android:screenOrientation="portrait" />

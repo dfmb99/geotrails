@@ -98,7 +98,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         Intent intentLink = getIntent();
         boolean isLink = String.valueOf(intentLink.getData()).toLowerCase().contains("geotrails.oa.r.appspot.com/map");
-        if (intentLink != null && actualUser != "" && isLink) {
+        if (actualUser != "" && isLink) {
             Long trailId = Long.parseLong(String.valueOf(intentLink.getData()).split("/")[4]);
             trail = getTrail(trailId);
             initializeTrail();

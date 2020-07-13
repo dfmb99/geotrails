@@ -23,7 +23,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
@@ -79,6 +78,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
     private static final int MAX_DISTANCE = 50;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
+    private static final int QUIZZ_ACTIVITY = 1;
 
     private static final String SPOTIFY_CLIENT_ID = "42957e6dab3642e08730b862af63929d";
     private static final String SPOTIFY_CLIENT_SECRET = "cef4ecb842c640aea3b73893ddc4bff1";
@@ -287,7 +287,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         int pageNum = 0;
         int totalPages = 0;
 
-        do{
+        do {
             MyTaskParams params = new MyTaskParams("/rest/quizz/all", HttpMethod.GET, String.format("?page=%d", pageNum++), headers, QuizList.class);
             try {
                 ResponseEntity<QuizList> r = new RestTask<QuizList>().execute(params).get();
@@ -298,7 +298,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     totalPages = (int) quizzes.getTotalPages();
 
                     for (QuizzDTO q : quizzes.getContents()) {
-                        if(trail.getId().equals(q.getPath()))
+                        if (trail.getId().equals(q.getPath()))
                             return q.getId();
                     }
 
@@ -310,7 +310,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
             } catch (Exception e) {
                 Log.e("Exception", e.toString());
             }
-        } while(pageNum < totalPages);
+        } while (pageNum < totalPages);
         return -1l;
     }
 
@@ -345,9 +345,9 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     dialog.setPositiveButton("Sim", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            View f = findViewById(R.id.fragment_container_trail);
-                            f.setVisibility(View.VISIBLE);
-                            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container_trail, new Fragment_Trail_Quiz(quizID)).commit();
+                            Intent quizIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_Quiz.class);
+                            quizIntent.putExtra("QUIZZ_ID", quizID);
+                            startActivityForResult(quizIntent, QUIZZ_ACTIVITY);
                         }
                     });
                     dialog.setNegativeButton("Não", new DialogInterface.OnClickListener() {
@@ -690,5 +690,12 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 mSpotifyAppRemote.getPlayerApi().skipPrevious();
             }
         });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == QUIZZ_ACTIVITY)
+            Activity_Full_Screen_Trail.this.finish();
     }
 }
