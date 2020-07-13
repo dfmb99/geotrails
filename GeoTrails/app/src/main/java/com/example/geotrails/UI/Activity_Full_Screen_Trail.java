@@ -348,6 +348,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                             Intent quizIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_Quiz.class);
                             quizIntent.putExtra("QUIZZ_ID", quizID);
                             startActivityForResult(quizIntent, QUIZZ_ACTIVITY);
+                            Activity_Full_Screen_Trail.this.finish();
                         }
                     });
                     dialog.setNegativeButton("Não", new DialogInterface.OnClickListener() {

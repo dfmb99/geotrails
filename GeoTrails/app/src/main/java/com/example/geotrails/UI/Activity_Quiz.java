@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -302,7 +303,6 @@ public class Activity_Quiz extends AppCompatActivity {
     }
 
     private void endOfQuiz() {
-
         View quizView = getLayoutInflater().inflate(R.layout.dialog_quiz_end, null);
         TextView score = quizView.findViewById(R.id.quiz_result);
         score.setText(getString(R.string.quizzfinalResults, correctAnswers, wrongAnswers));
