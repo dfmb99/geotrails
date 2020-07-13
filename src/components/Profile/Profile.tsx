@@ -31,6 +31,7 @@ import {MdAccountBox} from "react-icons/md";
 import './Profile.css'
 import VisibilityOffIcon from "@material-ui/icons/VisibilityOff";
 import VisibilityOutlinedIcon from "@material-ui/icons/VisibilityOutlined";
+import AreYouSure from "../../utils/AreYouSure";
 
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
@@ -116,8 +117,7 @@ const Profile: FC<IProps> = (props) => {
     const [showPassword, setShowPassword] = useState<IShowPassword>({ type: 'password', icon: <VisibilityOffIcon /> })
     const [sureDialog, setSureDialog] = useState<boolean>(false)
     const [mail, setMail] = useState<MailUpdate>({email:'', username:''})
-
-    const [deletedInfo, setDeletedInfo] = useState<boolean>(false)
+    const [youSure, setYouSure] = useState<boolean>(false)
 
     const snackbarCallbackFunction = useCallback(
         () => {
@@ -192,21 +192,7 @@ const Profile: FC<IProps> = (props) => {
     }
 
     const delHandler = () => {
-        if (deletedInfo) setDeletedInfo(false)
-        else setDeletedInfo(true)
-    }
-
-    const delProfile = () => {
-        if (props.token !== '')
-            deleteUser(props.token, props.user, props.idiom.idiom).then(
-                response => {
-                    setSnackbar({...snackbar, isOpen: true, type: "success", message: props.idiom.profile.deleted})
-                    setDeletedInfo(true)
-                    localStorage.clear()
-                    props.logout()
-                    props.history.push('/')
-                }
-            )
+        setYouSure(true)
     }
 
     const update = () => {
@@ -360,6 +346,21 @@ const Profile: FC<IProps> = (props) => {
         setUpdateMail({...updateMail, open:false})
     }
 
+    const sureCallbackFunction = useCallback(
+        (sure: boolean) => {
+            setYouSure(false)
+            if (props.token !== '' && sure)
+                deleteUser(props.token, props.user, props.idiom.idiom).then(
+                    response => {
+                        setSnackbar({...snackbar, isOpen: true, type: "success", message: props.idiom.profile.deleted})
+                        localStorage.clear()
+                        props.logout()
+                        props.history.push('/')
+                    }
+                )
+        }, [props.token]
+    )
+
     return (
         <div className='my-profile-wrapper'>
             <div>
@@ -399,18 +400,6 @@ const Profile: FC<IProps> = (props) => {
                             <ListItem button onClick={delHandler}>
                                 <span className='buttons-text'>{props.idiom.profile.delete}</span>
                             </ListItem>
-
-
-                            {deletedInfo  ?
-                                <div className='confirm-delete-buttons'>
-                                    <>{props.idiom.profile.sure}
-                                        <button type='reset' className="delete-button"
-                                                onClick={delProfile}>{props.idiom.profile.confDelete}</button>
-                                        <button className="delete-button"
-                                                onClick={delHandler}>{props.idiom.profile.cancel}</button>
-                                    </>
-                                </div>
-                                : null}
                         </div>
                     </List>
                 </div>
@@ -549,6 +538,8 @@ const Profile: FC<IProps> = (props) => {
                 </div>
             </div>
             <AutoSnackbar callback={snackbarCallbackFunction} {...snackbar}/>
+            <AreYouSure open={youSure} message={props.idiom.sure.message} yes={props.idiom.sure.yes}
+                        no={props.idiom.sure.no} callback={sureCallbackFunction}/>
         </div>
     );
 }

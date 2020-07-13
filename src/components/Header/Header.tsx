@@ -25,7 +25,7 @@ import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
 import {deleteNotification, getNotifications, resetPassword} from "../../http/http";
 import {NotificationData} from "../../http/httpTypes";
-import {AiOutlineCloseCircle, IoIosNotificationsOutline} from "react-icons/all";
+import {IoIosNotificationsOutline} from "react-icons/all";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -54,7 +54,7 @@ const Header: FC<IProps> = (props) => {
     const [openNotifs, setOpenNotifs] = useState<boolean>(false)
     const [showNotifs, setShowNotifs] = useState<boolean>(false)
     const [notifs, setNotifs] = useState<NotificationData[]>([])
-    const prev = usePrevious(props.isLogged)
+    let prev = usePrevious(props.isLogged)
 
     useEffect(() => {
         if (props.location.pathname === GeneralServices.paths.home && props.token !== '')
@@ -63,7 +63,7 @@ const Header: FC<IProps> = (props) => {
                     setNotifs(response.data.content)
                 }
             )
-    }, [props.location.pathname, props.token])
+    }, [props.location.pathname, props.token, props.isLogged])
 
     useEffect(() => {
         if (notifs.length !== 0) {
@@ -85,12 +85,13 @@ const Header: FC<IProps> = (props) => {
         if (props.location.pathname !== GeneralServices.paths.home) {
             validateAuthentication(props.location.pathname, props.isLogged, props.role,
                 () => {
-                    if (!localStorage.getItem("token") && prev === props.isLogged)
+                    if(!localStorage.getItem(GeneralServices.localStorage.token))
                         props.history.push(GeneralServices.paths.home)
-                    if (prev === props.isLogged)
+                    if(!localStorage.getItem(GeneralServices.localStorage.token) && prev !== true)
                         setOpenLogin(true)
                 }, () => {
                     props.history.push(GeneralServices.paths.home)
+                    props.setFeedback({type: 'warning', isOpen: true, message: props.idiom.header.notAllowed})
                 })
         }
     }, [props.isLogged, props.location.pathname, props.role])
@@ -121,7 +122,6 @@ const Header: FC<IProps> = (props) => {
             } else {
                 setOpenRegister(false)
             }
-
         }, []
     )
 
@@ -245,7 +245,7 @@ const Header: FC<IProps> = (props) => {
     const delAll = () => {
         let nots = notifs
         setNotifs([])
-        for(let i = 0; i < nots.length; i++)
+        for (let i = 0; i < nots.length; i++)
             deleteNotification(props.token, nots[i].id, props.idiom.idiom).then(
                 response => {
 

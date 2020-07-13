@@ -65,7 +65,7 @@
 }
 
 .header-wrapper .buttons-wrapper .icon-button-wrapper > * {
-    transform: scale(2);
+    font-size: 2vmax;
 }
 
 .header-wrapper .regLog-buttons-wrapper {

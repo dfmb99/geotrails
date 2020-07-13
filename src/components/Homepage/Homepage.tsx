@@ -73,7 +73,7 @@ const Homepage: FC<IProps> = (props) => {
                 <span className='img-title-wrapper'>{props.idiom.homepage.slideTitle[index]}</span>
                 <span className='img-description-wrapper'>{props.idiom.homepage.slideText[index]}</span>
                 <div className='flex-wrapper'>
-                    {imgs.map((img, i) => <div onClick={() => select(i)}/>)}
+                    {imgs.map((img, i) => <div style={i === index ? {backgroundColor: 'black'} : undefined} onClick={() => select(i)}/>)}
                 </div>
             </div>
         </Animated>

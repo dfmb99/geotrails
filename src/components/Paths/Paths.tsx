@@ -1,10 +1,10 @@
 import React, {FC, useCallback, useEffect, useState} from 'react';
 import "./Paths.css";
-import {feedbackToProps, StateProps, stateToProps} from "../../../src/store/appStore";
+import {dispatchToProps, feedbackToProps, StateProps, stateToProps, StoreProps} from "../../../src/store/appStore";
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import {Path} from "../../http/httpTypes";
-import {addFav, delPath, getCloseby, getFavs, getPaths, removeFav} from "../../http/http";
+import {addFav, deleteUser, delPath, getCloseby, getFavs, getPaths, removeFav} from "../../http/http";
 import Logotipo from "../../assets/Logotipo.svg"
 import {
     Avatar,
@@ -20,17 +20,19 @@ import {
     Tooltip
 } from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
-import {MdArrowBack, MdArrowForward,
-        MdDelete, MdExplore,
-        MdExpandMore,MdExpandLess,
-        MdFavorite,MdFavoriteBorder,MdNoteAdd} from "react-icons/md";
+import {
+    MdArrowBack, MdArrowForward,
+    MdDelete, MdExplore,
+    MdExpandMore, MdExpandLess,
+    MdFavorite, MdFavoriteBorder, MdNoteAdd
+} from "react-icons/md";
 import {Dropdown, Form} from 'react-bootstrap';
 import ButtonGroup from "@material-ui/core/ButtonGroup";
 import AddPathQuiz from "../Quizzes/AddPathQuiz/AddPathQuiz";
 import {BsPencilSquare} from "react-icons/bs";
-import Game from "../Game/Game";
+import AreYouSure from "../../utils/AreYouSure";
 
-interface IProps extends RouteComponentProps<any>, StateProps {
+interface IProps extends RouteComponentProps<any>, StoreProps {
 
 }
 
@@ -39,18 +41,7 @@ export interface ICard {
     title: string
 }
 
-export interface IDiff {
-    dif: string
-    title: string
-}
-
-export interface IFollow {
-    id: number
-    path: number
-    title: string
-}
-
-export interface ICoords{
+export interface ICoords {
     lat: number
     lng: number
 }
@@ -71,18 +62,18 @@ const Paths: FC<IProps> = (props) => {
     const [total, setTotal] = useState<number>(0)
     const [get, setGet] = useState<string>(MINE)
     const [elements, setElements] = useState<number>(9)
-    const [favorites, setFavorites] =useState<any>([])
-
     const [openNewQuestion, setOpenNewQuestion] = useState<boolean>(false);
     const [clickPath, setClickPath] = useState<Path>({
         id: 0, owner: props.user, title: "", topics: [],
         points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
-        completed:[]});
+        completed: []
+    });
     const [location, setLocation] = useState<ICoords>({lat: -1, lng: -1})
     const [distance, setDistance] = useState<number>(20)
+    const [youSure, setYouSure] = useState<boolean>(false)
 
     useEffect(() => {
-        if (props.token !== '' && !openNewQuestion )
+        if (props.token !== '' && !openNewQuestion)
             getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
@@ -90,35 +81,30 @@ const Paths: FC<IProps> = (props) => {
             )
     }, [props.token, openNewQuestion])
 
-    const newQuestion = (p:Path) => {
+    const newQuestion = (p: Path) => {
         setOpenNewQuestion(true)
         setClickPath(p);
 
     }
 
     useEffect(() => {
-        if (props.token !== ''){
+        if (props.token !== '') {
             getLocation()
         }
     }, [props.token])
 
-
-
     useEffect(() => {
-        if (props.token !== ''){
-            if(location.lat === -1 && location.lng === -1)
+        if (props.token !== '') {
+            if (location.lat === -1 && location.lng === -1)
                 seeAll(0)
             else if(paths.length === 0)
                 seeNear(0)
         }
     }, [location])
 
-
-
     const handleTextfield = (event: any) => {
         setSearch(event.target.value)
     }
-
 
     const handleSearch = () => {
         if (search !== '' && search !== undefined)
@@ -130,34 +116,19 @@ const Paths: FC<IProps> = (props) => {
         else seeAll(0)
     }
 
-
     const handleButton = (id: number) => {
         props.history.push(GeneralServices.paths.map + "/" + id)
     }
-
 
     const createNew = () => {
         props.history.push(GeneralServices.paths.map)
     }
 
-
-    const deletePath = (id: number, index: number) => {
-        if (props.token !== '')
-            delPath(props.token, id, props.idiom.idiom).then(
-                response => {
-                    setDeleted(index)
-                    props.setFeedback({type: "success", isOpen: true, message: props.idiom.paths.deleted})
-                },
-                err => {
-                }
-            )
+    const deletePath = (index: number) => {
+        setYouSure(true)
+        setDeleted(index)
+        console.log(props)
     }
-
-    useEffect(() => {
-        paths.splice(deleted, 1)
-        setDeleted(-1)
-    }, [deleted])
-
 
     const addFavorite = (id: number, i: number) => {
         if (props.token !== '')
@@ -173,7 +144,6 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
-
     const delFavorite = (id: number, i: number) => {
         if (props.token !== '')
             removeFav(props.token, props.user, id, props.idiom.idiom).then(
@@ -181,7 +151,7 @@ const Paths: FC<IProps> = (props) => {
                     let p = [...paths]
                     p[i].favourite = false
                     setPaths(p)
-                    if(get===FAVS)
+                    if (get === FAVS)
                         setDeleted(i)
                     props.setFeedback({type: "success", isOpen: true, message: props.idiom.path.delFav})
                 },
@@ -193,11 +163,11 @@ const Paths: FC<IProps> = (props) => {
     const seeMine = (p: number) => {
         setGet(MINE)
         if (p >= 0)
-        getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
-            response => {
-                setPaths(response.data.content)
-            }
-        )
+            getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
+                response => {
+                    setPaths(response.data.content)
+                }
+            )
     }
 
     const seeAll = (p: number) => {
@@ -216,7 +186,7 @@ const Paths: FC<IProps> = (props) => {
     const seeTop = (p: number) => {
         setGet(TOP)
         if (p >= 0)
-            getPaths(props.token, null, '', 'rating','DESC', p, elements, props.idiom.idiom).then(
+            getPaths(props.token, null, '', 'rating', 'DESC', p, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)
                     setTotal(response.data.total)
@@ -249,11 +219,9 @@ const Paths: FC<IProps> = (props) => {
             )
     }
 
-
     const handleExpandClick = (t: string) => {
         setExpanded({expand: !expanded.expand, title: t});
     };
-
 
     const getDiff = (diff: number) => {
         switch (diff) {
@@ -267,17 +235,17 @@ const Paths: FC<IProps> = (props) => {
         }
     }
 
-    const asString = (array: string[]) : string => {
-        let result : string = ''
-        array.forEach( (s) => {
+    const asString = (array: string[]): string => {
+        let result: string = ''
+        array.forEach((s) => {
             result += s + ', '
         })
-        result = result.substring(0, result.length-2)
+        result = result.substring(0, result.length - 2)
         return result
     }
 
-    const changePage = (p:number) => {
-        switch(get){
+    const changePage = (p: number) => {
+        switch (get) {
             case MINE:
                 seeMine(p)
                 break;
@@ -292,6 +260,7 @@ const Paths: FC<IProps> = (props) => {
                 break;
         }
     }
+
     const newQuestionCallbackFunction = useCallback(
         (callbackInfo: any) => {
             if (callbackInfo === 'forgot') {
@@ -299,31 +268,30 @@ const Paths: FC<IProps> = (props) => {
                 setClickPath({
                     id: 0, owner: props.user, title: "", topics: [],
                     points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
-                    completed:[]})
+                    completed: []
+                })
                 props.setFeedback({isOpen: true, type: "warning", message: 'Criação do Quizz cancelada'})
             } else if (callbackInfo === 'success') {
                 setOpenNewQuestion(false)
                 setClickPath({
                     id: 0, owner: props.user, title: "", topics: [],
                     points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
-                    completed:[]})
+                    completed: []
+                })
             } else
                 setOpenNewQuestion(true)
         }, [openNewQuestion])
 
 
-    const getLocation = () =>{
+    const getLocation = () => {
         if (!!navigator.geolocation) {
             navigator.geolocation.getCurrentPosition((position) => {
-
-                    setLocation({lat:position.coords.latitude, lng:position.coords.longitude});
-
+                    setLocation({lat: position.coords.latitude, lng: position.coords.longitude});
                 },
-                (err) =>{
-
+                (err) => {
                     props.setFeedback({type: "error", isOpen: true, message: props.idiom.paths.errorGeolocalization})
-                    setLocation({lat:-1, lng:-1});
-            }
+                    setLocation({lat: -1, lng: -1});
+                }
             );
         } else {
             props.setFeedback({type: "error", isOpen: true, message: props.idiom.paths.noGeolocalization})
@@ -333,9 +301,27 @@ const Paths: FC<IProps> = (props) => {
     const changeSearchDist = (event: any) => {
         setDistance(event.target.value)
     }
-    const solvePathQuiz = (p:Path)=>{
-        props.history.push(GeneralServices.paths.quizz+"/"+p.quizId)
+
+    const solvePathQuiz = (p: Path) => {
+        props.history.push(GeneralServices.paths.quizz + "/" + p.quizId)
     }
+
+    const sureCallbackFunction = useCallback(
+        (sure: boolean) => {
+            setYouSure(false)
+            if (props.token !== '' && sure) {
+                delPath(props.token, paths[deleted].id, props.idiom.idiom).then(
+                    response => {
+                        props.setFeedback({type: "success", isOpen: true, message: props.idiom.paths.deleted})
+                    },
+                    err => {
+                    }
+                )
+                setPaths(paths.filter((p, i) => i !== deleted))
+                setDeleted(-1)
+            }
+        }, [props.token]
+    )
 
     return (
         <div className="paths-wrapper">
@@ -346,7 +332,7 @@ const Paths: FC<IProps> = (props) => {
                 <Button onClick={handleSearch} className='button-input-wrapper'>{props.idiom.paths.doSearch}</Button>
 
                 <Dropdown as={ButtonGroup}>
-                    <Dropdown.Toggle id="dropdown-item-button"  className='drop-menu-wrapper'>{get}</Dropdown.Toggle>
+                    <Dropdown.Toggle id="dropdown-item-button" className='drop-menu-wrapper'>{get}</Dropdown.Toggle>
                     <Dropdown.Menu className='drop-menu-buttons'>
                         <Dropdown.Item as="button" onClick={() => seeMine(0)}>{props.idiom.paths.mine}</Dropdown.Item>
                         <Dropdown.Item as="button" onClick={() => seeNear(0)}>{props.idiom.paths.near}</Dropdown.Item>
@@ -360,13 +346,13 @@ const Paths: FC<IProps> = (props) => {
             </div>
 
             {get === NEAR ?
-                <div  className='distance-wrapper'>
-                    <Form.Label >{props.idiom.paths.searchDist} </Form.Label>
+                <div className='distance-wrapper'>
+                    <Form.Label>{props.idiom.paths.searchDist} </Form.Label>
                     <Form.Group className='distance-input-form' controlId="distance">
-                        <div  style={{width:"7vw", height:"5%", marginTop:"-1vh"}}>
-                        <Form.Control type ="number"  min="1" value={distance}
-                                      onChange={(event:any) => changeSearchDist(event)}
-                                      />
+                        <div style={{width: "7vw", height: "5%", marginTop: "-1vh"}}>
+                            <Form.Control type="number" min="1" value={distance}
+                                          onChange={(event: any) => changeSearchDist(event)}
+                            />
                         </div>
                     </Form.Group>
                     <b>km</b>
@@ -383,7 +369,8 @@ const Paths: FC<IProps> = (props) => {
 
                         <CardHeader
                             avatar={
-                                <Avatar aria-label="recipe" className='card-header-avatar-wrapper' style={{backgroundColor: "#3e8e41"}}>
+                                <Avatar aria-label="recipe" className='card-header-avatar-wrapper'
+                                        style={{backgroundColor: "#3e8e41"}}>
                                     {p.owner.charAt(0)}
                                 </Avatar>
                             }
@@ -394,75 +381,79 @@ const Paths: FC<IProps> = (props) => {
                             }
                             subheader={p.owner}
 
-                                    action ={
-                                           <>
-                                               {props.user === p.owner && p.quizId === undefined?
-                                                   <Tooltip title={props.idiom.paths.quiz}>
-                                                        <Button className={'fav-button'} onClick={()=>newQuestion(p)}><MdNoteAdd></MdNoteAdd></Button>
-                                                   </Tooltip>
-                                               : p.quizId !== undefined && props.user !== p.owner ?
-                                                       <Tooltip title={props.idiom.paths.answer}>
-                                                           <Button className={'fav-button'} onClick={()=>solvePathQuiz(p)}><BsPencilSquare></BsPencilSquare></Button>
-                                                       </Tooltip>
-                                               :null}
-                                             <Button className='fav-button'>
-                                                 { !p.favourite ?
-                                                <MdFavoriteBorder className='icon-button' onClick={() => addFavorite(p.id, index)}/>
-                                                :
-                                                <MdFavorite className='icon-button' style={{color: "red"}}
-                                                            onClick={() => delFavorite(p.id, index)}/>
-                                                 }
-                                                 </Button>
-                                            </>
-                                    }
+                            action={
+                                <>
+                                    {props.user === p.owner && p.quizId === undefined ?
+                                        <Tooltip title={props.idiom.paths.quiz}>
+                                            <Button className={'fav-button'}
+                                                    onClick={() => newQuestion(p)}><MdNoteAdd></MdNoteAdd></Button>
+                                        </Tooltip>
+                                        : p.quizId !== undefined && props.user !== p.owner ?
+                                            <Tooltip title={props.idiom.paths.answer}>
+                                                <Button className={'fav-button'}
+                                                        onClick={() => solvePathQuiz(p)}><BsPencilSquare></BsPencilSquare></Button>
+                                            </Tooltip>
+                                            : null}
+                                    <Button className='fav-button'>
+                                        {!p.favourite ?
+                                            <MdFavoriteBorder className='icon-button'
+                                                              onClick={() => addFavorite(p.id, index)}/>
+                                            :
+                                            <MdFavorite className='icon-button' style={{color: "red"}}
+                                                        onClick={() => delFavorite(p.id, index)}/>
+                                        }
+                                    </Button>
+                                </>
+                            }
                         >
                         </CardHeader>
                         <CardMedia className='card-media' title={p.title}
                                    image={p.photos !== undefined ? p.photos[0] : Logotipo}/>
                         <CardContent className='card-content-wrapper'>
-                                <b>{props.idiom.path.distance}: </b>
-                                {p.euclidean !== undefined ?
-                                    <>
-                                        {p.euclidean.toFixed(2)} km
-                                    </>
-                                    :
-                                    null}<p/>
+                            <b>{props.idiom.path.distance}: </b>
+                            {p.euclidean !== undefined ?
+                                <>
+                                    {p.euclidean.toFixed(2)} km
+                                </>
+                                :
+                                null}<p/>
 
-                                <b>{props.idiom.path.rating}: </b> {p.rating !== undefined ? p.rating : '-'} <p/>
-                                <div className='card-topics-wrapper'>
-                                     <b>{props.idiom.path.topics}: </b>
-                                            {asString(p.topics)}<p/>
-                                 </div>
+                            <b>{props.idiom.path.rating}: </b> {p.rating !== undefined ? p.rating : '-'} <p/>
+                            <div className='card-topics-wrapper'>
+                                <b>{props.idiom.path.topics}: </b>
+                                {asString(p.topics)}<p/>
+                            </div>
 
-                                <Collapse in={expanded.expand && expanded.title === p.title}
-                                           unmountOnExit>
-                                    <CardContent>
-                                        <div className='card-details-wrapper'>{p.description}</div><p/>
-                                        <div className='card-diff-wrapper'><b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/></div>
-                                    </CardContent>
-                                </Collapse>
-                                <IconButton className='card-content-collapse-button'
-                                            onClick={() => handleExpandClick(p.title)}
-                                            aria-expanded={expanded.expand}
-                                            aria-label="show more">
-                                    {expanded.expand && expanded.title === p.title ? <MdExpandLess/> : <MdExpandMore/>}
-                                </IconButton>
+                            <Collapse in={expanded.expand && expanded.title === p.title}
+                                      unmountOnExit>
+                                <CardContent>
+                                    <div className='card-details-wrapper'>{p.description}</div>
+                                    <p/>
+                                    <div className='card-diff-wrapper'>
+                                        <b>{props.idiom.path.difficulty}: </b> {getDiff(p.diff)}<p/></div>
+                                </CardContent>
+                            </Collapse>
+                            <IconButton className='card-content-collapse-button'
+                                        onClick={() => handleExpandClick(p.title)}
+                                        aria-expanded={expanded.expand}
+                                        aria-label="show more">
+                                {expanded.expand && expanded.title === p.title ? <MdExpandLess/> : <MdExpandMore/>}
+                            </IconButton>
                         </CardContent>
                         <CardActions disableSpacing className='card-actions-wrapper'>
+                            <Button className='go-button-wrapper'
+                                    onClick={() => handleButton(p.id)}><MdExplore className='icon-button'/>
+                                {props.idiom.path.open}</Button>
+                            {props.user === p.owner ?
                                 <Button className='go-button-wrapper'
-                                        onClick={() => handleButton(p.id)}><MdExplore className='icon-button'/>
-                                    {props.idiom.path.open}</Button>
-                                {props.user === p.owner ?
-                                    <Button className='go-button-wrapper'
-                                            onClick={() => deletePath(p.id, index)}><MdDelete className='icon-button'/>
-                                        {props.idiom.path.delete}</Button>
-                                    :null}
+                                        onClick={() => deletePath(index)}><MdDelete className='icon-button'/>
+                                    {props.idiom.path.delete}</Button>
+                                : null}
 
                         </CardActions>
                     </Card>
                 ))}
             </div>
-
             <div className='paging-wrapper'>
                 {total > elements ?
                     <>
@@ -471,7 +462,7 @@ const Paths: FC<IProps> = (props) => {
                                 <MdArrowBack className='icon-button'/> {props.idiom.path.back} </Button>
                             : null}
 
-                        {total > (page + 1) * elements && page !== 0?
+                        {total > (page + 1) * elements && page !== 0 ?
                             <>
                                 <Button className='page-wrapper' onClick={() => changePage(page - 1)}>
                                     <MdArrowBack className='icon-button'/> {props.idiom.path.back} </Button>
@@ -479,18 +470,20 @@ const Paths: FC<IProps> = (props) => {
                                     {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
                             </>
                             : total > (page + 1) * elements && page === 0 ?
-                            <>
-                                <Button className='page-wrapper' onClick={() => changePage(page + 1)}>
-                                    {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
-                            </>
-                            :
-                            null}
+                                <>
+                                    <Button className='page-wrapper' onClick={() => changePage(page + 1)}>
+                                        {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
+                                </>
+                                :
+                                null}
                     </>
                     : null}
             </div>
             <AddPathQuiz opened={openNewQuestion} callback={newQuestionCallbackFunction} clickedPath={clickPath}/>
+            <AreYouSure open={youSure} message={props.idiom.sure.message} yes={props.idiom.sure.yes}
+                        no={props.idiom.sure.no} callback={sureCallbackFunction}/>
         </div>
     );
 }
 
-export default connect(stateToProps, feedbackToProps)(Paths)
+export default connect(stateToProps, dispatchToProps)(Paths)

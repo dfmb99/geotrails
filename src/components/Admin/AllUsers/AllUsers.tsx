@@ -31,6 +31,7 @@ import {GoTriangleDown, GoSearch} from "react-icons/go";
 import {GiArrowCursor} from "react-icons/gi";
 import TextField from "@material-ui/core/TextField";
 import TablePaginationActions from "../../../utils/Utils";
+import AreYouSure from "../../../utils/AreYouSure";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -142,13 +143,9 @@ const AllUsers: FC<IProps> = (props) => {
             )
     }, [page, props.token, change, nElements, order])
 
-
-
     const orderHandler = (event: any, neworder:string, newby:string, newvalue:string) => {
         setOrder({by: newby, value: newvalue, order: neworder})
     }
-
-
 
     return (
         <div>
@@ -263,8 +260,6 @@ const AllUsers: FC<IProps> = (props) => {
                 </DialogActions>
             </Dialog>
         </Paper>
-
-
         </div>
     )
 }

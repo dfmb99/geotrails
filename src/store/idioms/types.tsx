@@ -57,6 +57,7 @@ export interface Idiom {
         notAny: string
         del: string
         delAll: string
+        notAllowed: string
     },
     register: {
         title: string
@@ -183,6 +184,7 @@ export interface Idiom {
         delFav: string
         help: string
         helpInfo: string
+        openPics: string
     }
 
     forgot: string
@@ -473,5 +475,10 @@ export interface Idiom {
         dialogTitle: string
         dialogText: string
         understood: string
+    }
+    sure: {
+        message: string
+        yes: string
+        no: string
     }
 }
