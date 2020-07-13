@@ -44,11 +44,12 @@ public class Activity_Quiz extends AppCompatActivity {
 
     private String retrievedToken, actualUser;
 
+    AlertDialog.Builder dialog;
+
     private Button answer1, answer2, answer3, answer4;
     private TextView question, answerCounter;
     Gson g;
 
-    @Nullable
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,6 +59,8 @@ public class Activity_Quiz extends AppCompatActivity {
         SharedPreferences sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         actualUser = sharedPref.getString("USER", "");
         retrievedToken = sharedPref.getString("TOKEN", "");
+
+        dialog = new AlertDialog.Builder(Activity_Quiz.this);
 
         counter = correctAnswers = wrongAnswers = 0;
 
@@ -307,7 +310,6 @@ public class Activity_Quiz extends AppCompatActivity {
         TextView score = quizView.findViewById(R.id.quiz_result);
         score.setText(getString(R.string.quizzfinalResults, correctAnswers, wrongAnswers));
 
-        AlertDialog.Builder dialog = new AlertDialog.Builder(Activity_Quiz.this);
         dialog.setView(quizView)
                 .setPositiveButton("Ok", new DialogInterface.OnClickListener() {
                     @Override
