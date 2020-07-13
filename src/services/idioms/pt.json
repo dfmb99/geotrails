@@ -242,6 +242,7 @@
     "documentation": "Abrir Documentação",
     "users": "Utilizadores",
     "logs": "Histórico de Logins",
+    "sentiment": "Avaliação de Texto",
     "properties": "Propriedades do Sistema"
   },
   "allUsers": {
