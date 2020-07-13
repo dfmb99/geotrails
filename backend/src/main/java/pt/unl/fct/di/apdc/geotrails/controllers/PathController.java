@@ -132,7 +132,7 @@ public class PathController extends AbstractController {
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO comment, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, END_USER);
+		//validate(request, response, END_USER);
 		return asResponse(CommentDTO.newInstance(service.addComment(CommentDAO.newInstance(comment)).get()));
 	}
 

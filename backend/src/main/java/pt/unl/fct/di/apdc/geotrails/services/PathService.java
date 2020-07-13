@@ -15,15 +15,14 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Future;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -34,8 +33,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.google.cloud.language.v1.Sentiment;
 import com.google.common.collect.Lists;
-
 import ch.hsr.geohash.WGS84Point;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
@@ -43,6 +42,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.SentimentAnalysisDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
@@ -55,9 +55,11 @@ import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.RatingRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.SentimentAnalysisRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
+import pt.unl.fct.di.apdc.geotrails.utils.types.BadSentiment;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Slf4j
@@ -81,7 +83,10 @@ public class PathService {
 
 	@Autowired
 	private NotificationRepository notifs;
-	
+
+	@Autowired
+	private SentimentAnalysisRepository sentiments;
+
 	// PATHS
 
 	@Transactional
@@ -92,6 +97,10 @@ public class PathService {
 		getUser(path.getOwner());
 		paths.save(path);
 		log.info(created(PATH, path.getTitle()));
+		sentiment(path.getOwner(), PATH, path.getTitle());
+		path.getTopics().forEach(t -> sentiment(path.getOwner(), t));
+		path.getPoints().forEach(m -> sentiment(path.getOwner(), m.getTitle(), m.getText()));
+		path.getRiskZones().forEach(r -> sentiment(path.getOwner(), r.getTitle(), r.getText()));
 		return of(path);
 	}
 
@@ -136,6 +145,13 @@ public class PathService {
 	public Optional<PathDAO> editPath(PathDTO path) {
 		PathDAO p = doGet(path.getId());
 		p.merge(path);
+		sentiment(path.getOwner(), PATH, path.getTitle());
+		if(path.getTopics()!= null)
+			path.getTopics().forEach(t -> sentiment(path.getOwner(), t));
+		if(path.getPoints() != null)
+			path.getPoints().forEach(m -> sentiment(path.getOwner(), m.getTitle(), m.getText()));
+		if(path.getRiskZones() != null)
+			path.getRiskZones().forEach(r -> sentiment(path.getOwner(), r.getTitle(), r.getText()));
 		paths.save(p);
 		return of(p);
 	}
@@ -156,17 +172,19 @@ public class PathService {
 		UserDAO u = getUser(comment.getOwner());
 		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 2);
 		NotificationDAO notif;
-		if(!notification.isPresent())
-			notif = new NotificationDAO(null, p.getOwner(), System.currentTimeMillis(), new ArrayList<>(), Long.toString(p.getId()), p.getTitle(), 2);
+		if (!notification.isPresent())
+			notif = new NotificationDAO(null, p.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
+					Long.toString(p.getId()), p.getTitle(), 2);
 		else
 			notif = notification.get();
-		if(!p.getOwner().equals(comment.getOwner())) {
+		if (!p.getOwner().equals(comment.getOwner())) {
 			notif.setEventTime(System.currentTimeMillis());
 			notif.getParams().add(0, comment.getOwner());
 		}
-		if(notif.getParams().size() != 0) 
-			notifs.save(notif);		
+		if (notif.getParams().size() != 0)
+			notifs.save(notif);
 		comments.save(comment);
+		sentiment(comment.getOwner(), COMMENT, comment.getText());
 		u.setPhoto(u.getPhone());
 		log.info(created(COMMENT, comment.getId()));
 		return of(comment);
@@ -199,7 +217,7 @@ public class PathService {
 		existsById(rating.getPath());
 		UserDAO user = getUser(rating.getOwner());
 		PathDAO path = doGet(rating.getPath());
-		if(rating.getRating() == -1) {
+		if (rating.getRating() == -1) {
 			path.getFollowers().add(user.getUsername());
 			paths.save(path);
 			log.info(modified(PATH, path.getId()));
@@ -295,7 +313,7 @@ public class PathService {
 			break;
 		}
 		p.getContent().forEach(c -> c.setProfilePic(getUser(c.getOwner()).getPhoto()));
-		log.info(""+p.getContent().size());
+		log.info("" + p.getContent().size());
 		return new AsyncResult<Page<CommentDAO>>(p);
 	}
 
@@ -318,15 +336,15 @@ public class PathService {
 	public Future<List<PathDAO>> findCloseby(Double latitude, Double longitude, int distance) {
 		List<PathDAO> paths = Lists.newArrayList(this.paths.findAll());
 		WGS84Point point = new WGS84Point(latitude, longitude);
-		for(int i = 0; i < paths.size(); ) {
-			if(!Utils.isClose(point , paths.get(i).getPoints(), distance))
+		for (int i = 0; i < paths.size();) {
+			if (!Utils.isClose(point, paths.get(i).getPoints(), distance))
 				paths.remove(i);
 			else
 				i++;
 		}
 		return new AsyncResult<List<PathDAO>>(paths);
 	}
-	
+
 	private Page<PathDAO> withFavourites(Page<PathDAO> page, String username) {
 		List<PathDAO> paths = page.getContent();
 		List<PathFollowerDAO> followers = follow.findByUsername(username);
@@ -340,7 +358,7 @@ public class PathService {
 	}
 
 	// PATH COMMENTS
-	
+
 	private UserDAO getUser(String username) {
 		Optional<UserDAO> user = users.findById(username);
 		if (user.isPresent()) {
@@ -365,5 +383,22 @@ public class PathService {
 	private void existsById(Long path) {
 		if (!paths.existsById(path))
 			throw new FailedDependency424Exception(missing(PATH, path));
+	}
+
+	private void sentiment(String owner, final String type, String... text) {
+		Optional<SentimentAnalysisDAO> opt = sentiments.findByOwner(owner);
+		SentimentAnalysisDAO sentiment = null;
+		for (String s : text) {
+			if (s != null) {
+				Sentiment sent = Utils.evaluate(s);
+				if (sent.getScore() < 0f) {
+					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, Arrays.asList());
+					sentiment.getOccurrences()
+							.add(new BadSentiment(System.currentTimeMillis(), s, type, sent.getScore()));
+				}
+			}
+		}
+		if (sentiment != null)
+			sentiments.save(sentiment);
 	}
 }

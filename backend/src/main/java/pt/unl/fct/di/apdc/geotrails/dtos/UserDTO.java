@@ -9,7 +9,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 public class UserDTO {
 
 	private String username, name, email, password, phone, cellPhone, city, district, address, dateOfBirth, start, photo;
-	private int role;
+	private int role, score;
 	private boolean[] preferences;
 	
 	protected UserDTO(UserDAO dao) {
@@ -18,6 +18,7 @@ public class UserDTO {
 		this.email = dao.getEmail();
 		this.password = null;
 		this.phone = dao.getPhone();
+		this.score = dao.getScore();
 		this.cellPhone = dao.getCellPhone();
 		this.city = dao.getCity();
 		this.district = dao.getDistrict();

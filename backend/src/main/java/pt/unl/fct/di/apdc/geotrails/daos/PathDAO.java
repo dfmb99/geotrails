@@ -1,7 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.evaluate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -15,7 +14,6 @@ import lombok.Setter;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
-import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 import pt.unl.fct.di.apdc.geotrails.utils.types.Marker;
 
 @Getter
@@ -28,7 +26,7 @@ public class PathDAO implements DAO {
 
 	@Id
 	private Long id;
-	
+
 	private Long quizId;
 
 	private String owner, title;
@@ -39,7 +37,7 @@ public class PathDAO implements DAO {
 	private Double euclidean, rating;
 
 	private Integer diff;
-	
+
 	@Transient
 	private boolean favourite;
 
@@ -74,39 +72,28 @@ public class PathDAO implements DAO {
 		if (owner == null || title == null || topics == null || topics.size() == 0 || points == null
 				|| points.size() < 2)
 			throw new BadRequest400Exception(BAD_REQUEST);
-		topics.forEach(Utils::evaluate);
-		points.forEach(p -> {
-			evaluate(p.getText());
-			evaluate(p.getTitle());
-		});
-		if (riskZones != null)
-			riskZones.forEach(r -> {
-				evaluate(r.getText());
-				evaluate(r.getTitle());
-			});
-		evaluate(description);
-		evaluate(title);
+		
 	}
 
 	public void merge(PathDTO path) {
 		String param = path.getTitle();
-		if(param != null)
-			setTitle(evaluate(param));
+		if (param != null)
+			setTitle(param);
 		param = path.getDescription();
-		if(param != null)
-			setDescription(evaluate(param));
+		if (param != null)
+			setDescription(param);
 		Double d = path.getEuclidean();
-		if(d != null)
+		if (d != null)
 			setEuclidean(d);
 		d = path.getRating();
-		if(d != null)
+		if (d != null)
 			setRating(d);
 		Integer diff = path.getDiff();
-		if(diff != null)
+		if (diff != null)
 			setDiff(diff);
-		if(path.getPoints() != null)
+		if (path.getPoints() != null)
 			setPoints(path.getPoints());
-		if(path.getRiskZones() != null)
+		if (path.getRiskZones() != null)
 			setRiskZones(path.getRiskZones());
 	}
 }

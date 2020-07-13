@@ -8,8 +8,8 @@ import org.springframework.data.annotation.Id;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import pt.unl.fct.di.apdc.geotrails.dtos.GroupDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
+import pt.unl.fct.di.apdc.geotrails.dtos.GroupDTO;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Getter
@@ -27,7 +27,7 @@ public class GroupDAO implements DAO {
 
 	@Unindexed
 	private List<String> users;
-	
+
 	@Unindexed
 	private List<Long> paths, quizzes;
 

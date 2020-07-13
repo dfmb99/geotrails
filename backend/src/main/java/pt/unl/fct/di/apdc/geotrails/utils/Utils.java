@@ -6,8 +6,8 @@ import static java.awt.Color.BLACK;
 import static java.awt.Color.WHITE;
 import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_BOLD;
 import static org.apache.pdfbox.pdmodel.font.PDType1Font.TIMES_ROMAN;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.expiration;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.androidExpiration;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.expiration;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.PDF_ERR;
@@ -67,6 +67,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.GeoPointDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
@@ -78,6 +79,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.GeoPointDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GroupDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.NotificationDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
@@ -89,7 +91,6 @@ import pt.unl.fct.di.apdc.geotrails.dtos.ReportDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Forbidden403Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapot418Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
@@ -252,30 +253,32 @@ public class Utils {
 		return new PageImpl<NotificationDTO>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
+	public static List<GeoPointDTO> toPointDTO(List<GeoPointDAO> daos) {
+		List<GeoPointDTO> points = new ArrayList<GeoPointDTO>(daos.size());
+		daos.forEach(d -> points.add(GeoPointDTO.newInstance(d)));
+		return points;
+	}
+	
 	/**
 	 * Google Cloud Natural Language
 	 */
 
-	public static String evaluate(String text) {
+	public static Sentiment evaluate(String text) {
 		if (text == null || text.isEmpty())
-			return text;
+			return null;
 		try (LanguageServiceClient client = LanguageServiceClient.create()) {
 			Document document = Document.newBuilder().setContent(text).setType(Type.PLAIN_TEXT).build();
-			Sentiment sentiment = client.analyzeSentiment(document).getDocumentSentiment();
-			if (sentiment.getScore() < -0.5f) {
-				throw new ImATeapot418Exception("That is offensive!!");
-			}
-			return text;
+			return client.analyzeSentiment(document).getDocumentSentiment();
 		} catch (IOException e) {
 			throw new InternalServer500Exception(UNKNOWN);
 		}
 	}
-
+	
 	/**
 	 * Pageables
 	 */
 
-	private static final List<String> users = Arrays.asList("username", "name", "role");
+	private static final List<String> users = Arrays.asList("username", "name", "role", "score");
 	private static final List<String> logs = Arrays.asList("key", "username");
 	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
 	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean", "rating");
@@ -357,6 +360,11 @@ public class Utils {
 		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 1000);
 		LatLng p = points.get(0).getPoint();
 		return query.contains(new WGS84Point(p.getLat(), p.getLng()));
+	}
+	
+	public static boolean isClose(WGS84Point point, LatLng location, int distance) {
+		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 1000);
+		return query.contains(new WGS84Point(location.getLat(), location.getLng()));
 	}
 	
 	/**

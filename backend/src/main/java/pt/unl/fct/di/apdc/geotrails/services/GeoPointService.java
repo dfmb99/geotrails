@@ -1,0 +1,68 @@
+package pt.unl.fct.di.apdc.geotrails.services;
+
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.GEOPOINT;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+import static java.util.Optional.empty;
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.Future;
+import javax.jdo.annotations.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.scheduling.annotation.AsyncResult;
+import org.springframework.stereotype.Service;
+import com.google.common.collect.Lists;
+import ch.hsr.geohash.WGS84Point;
+import lombok.extern.slf4j.Slf4j;
+import pt.unl.fct.di.apdc.geotrails.daos.GeoPointDAO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
+import pt.unl.fct.di.apdc.geotrails.repositories.GeoPointRepository;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+
+@Slf4j
+@Service
+public class GeoPointService {
+	
+	@Autowired
+	private GeoPointRepository repository;
+	
+	@Transactional
+	public Optional<Void> createPoint(GeoPointDAO point) {
+		if(repository.existsByTitle(point.getTitle()))
+			throw new Conflict409Exception("");
+		repository.save(point);
+		return empty();
+	}
+	
+	public GeoPointDAO getPoint(Long id) {
+		Optional<GeoPointDAO> opt = repository.findById(id);
+		if(opt.isPresent()) {
+			log.info(got(GEOPOINT, id));
+			return opt.get();
+		}
+		throw new NotFound404Exception(notFound(GEOPOINT, id));
+	}
+	
+	@Transactional
+	public Optional<Void> deletePoint(Long id) {
+		GeoPointDAO point = getPoint(id);
+		repository.delete(point);
+		log.info(deleted(GEOPOINT, id));
+		return empty();
+	}
+
+	@Async
+	public Future<List<GeoPointDAO>> findCloseby(Double latitude, Double longitude, int distance) {
+		List<GeoPointDAO> points = Lists.newArrayList(repository.findAll());
+		WGS84Point point = new WGS84Point(latitude, longitude);
+		for(int i = 0; i < points.size(); )
+			if(!Utils.isClose(point, points.get(i).getPoint(), distance)) 
+				points.remove(i);
+			else
+				i++;
+		return new AsyncResult<List<GeoPointDAO>>(points);
+	}
+}

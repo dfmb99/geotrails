@@ -27,6 +27,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -45,6 +46,7 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import com.google.cloud.language.v1.Sentiment;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
@@ -52,6 +54,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathFollowerDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.SentimentAnalysisDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CredentialsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.EmailChangeDTO;
@@ -70,16 +73,18 @@ import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.SentimentAnalysisRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+import pt.unl.fct.di.apdc.geotrails.utils.types.BadSentiment;
 
 @Slf4j
 @Service
 public class UserService {
-	
+
 	@Autowired
 	private UserRepository repository;
 
@@ -91,20 +96,24 @@ public class UserService {
 
 	@Autowired
 	private PathRepository paths;
-	
+
 	@Autowired
 	private NotificationRepository notifs;
+
+	@Autowired
+	private SentimentAnalysisRepository sentiments;
 
 	@Transactional
 	public Optional<Void> register(UserDAO user, HttpServletRequest request) {
 		doRegisterCheck(request);
-		if(repository.existsById(user.getUsername()) || repository.existsByEmail(user.getEmail()))
+		if (repository.existsById(user.getUsername()) || repository.existsByEmail(user.getEmail()))
 			throw new Conflict409Exception("");
 		String lang = request.getHeader(LANG);
 		user.setLang(lang);
 		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), lang);
 		repository.save(user);
 		log.info(created(USER, user.getUsername()));
+		sentiment(user.getUsername(), user.getUsername(), user.getName());
 		return empty();
 	}
 
@@ -142,6 +151,7 @@ public class UserService {
 		String token = buildToken(me, uuid, request);
 		handleHeaders("Bearer: " + token, response);
 		repository.save(me);
+		sentiment(username, username, name);
 		return me.getPhoto() == null ? empty() : of(me.getPhoto());
 	}
 
@@ -207,7 +217,7 @@ public class UserService {
 		repository.save(user);
 		return of(user);
 	}
-	
+
 	public Optional<Void> changeLanguage(String username, String lang) {
 		UserDAO user = getUser(username);
 		user.setLang(lang);
@@ -269,7 +279,7 @@ public class UserService {
 		Notifications.resetEmail(username, user.getEmail(), request.getHeader(LANG));
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<Void> deleteUser(String username) {
 		UserDAO me = getUser(username);
@@ -325,7 +335,7 @@ public class UserService {
 		repository.save(user);
 		return of(url);
 	}
-	
+
 	@Transactional
 	public Optional<Void> setPreferences(String username, boolean[] preferences) {
 		UserDAO user = getUser(username);
@@ -334,7 +344,7 @@ public class UserService {
 		repository.save(user);
 		return empty();
 	}
-	
+
 	private PathDAO getPath(Long id) {
 		Optional<PathDAO> path = paths.findById(id);
 		if (path.isPresent()) {
@@ -343,7 +353,7 @@ public class UserService {
 		} else
 			throw new FailedDependency424Exception(missing(PATH, id));
 	}
-	
+
 	@Transactional
 	public Optional<Void> followPath(String username, Long path) {
 		PathDAO p = getPath(path);
@@ -352,8 +362,9 @@ public class UserService {
 			throw new Conflict409Exception("");
 		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(username, 0);
 		NotificationDAO notif;
-		if(!notification.isPresent())
-			notif = new NotificationDAO(null, p.getOwner(), null, new ArrayList<String>(), Long.toString(path), p.getTitle(), 0);
+		if (!notification.isPresent())
+			notif = new NotificationDAO(null, p.getOwner(), null, new ArrayList<String>(), Long.toString(path),
+					p.getTitle(), 0);
 		else
 			notif = notification.get();
 		notif.setEventTime(System.currentTimeMillis());
@@ -371,34 +382,37 @@ public class UserService {
 		follow.delete(opt.get());
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<Void> deleteNotif(Long id) {
 		notifs.deleteById(id);
 		return empty();
 	}
-	
+
 	@Async
 	public Future<Page<NotificationDAO>> myNotifs(String username, Integer page, Integer size) {
 		return new AsyncResult<Page<NotificationDAO>>(notifs.findByOwner(username, PageRequest.of(page, size)));
 	}
-	
+
 	@Async
 	public Future<Page<PathDAO>> followed(String username, Integer page, Integer size) {
-		Page<PathFollowerDAO> followed = follow.findByUsername(username, Utils.followsPage(page, "username", size, "title", "ASC"));
+		Page<PathFollowerDAO> followed = follow.findByUsername(username,
+				Utils.followsPage(page, "username", size, "title", "ASC"));
 		List<PathDAO> paths = new ArrayList<>(followed.getNumberOfElements());
-		for(PathFollowerDAO p : followed) {
+		for (PathFollowerDAO p : followed) {
 			PathDAO path = this.paths.findById(p.getPath()).get();
 			path.setFavourite(true);
 			paths.add(path);
 		}
-		return new AsyncResult<Page<PathDAO>>(new PageImpl<>(paths, followed.getPageable(), followed.getTotalElements()));
+		return new AsyncResult<Page<PathDAO>>(
+				new PageImpl<>(paths, followed.getPageable(), followed.getTotalElements()));
 	}
-	
+
 	/**/
 
 	@Async
-	public Future<Page<UserDAO>> find(String by, String value, Integer page, Integer size, String order, String orderDir) {
+	public Future<Page<UserDAO>> find(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
 		Pageable pageable = Utils.usersPage(by, page, size, order, orderDir);
 		switch (by) {
 		case "username":
@@ -423,8 +437,25 @@ public class UserService {
 		return repository.findById(username);
 	}
 
-	void existsById(String owner) {
+	private void existsById(String owner) {
 		if (!repository.existsById(owner))
 			throw new FailedDependency424Exception(missing(USER, owner));
+	}
+
+	private void sentiment(String owner, String... text) {
+		Optional<SentimentAnalysisDAO> opt = sentiments.findByOwner(owner);
+		SentimentAnalysisDAO sentiment = null;
+		for (String s : text) {
+			if (s != null) {
+				Sentiment sent = Utils.evaluate(s);
+				if (sent.getScore() < 0f) {
+					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, Arrays.asList());
+					sentiment.getOccurrences()
+							.add(new BadSentiment(System.currentTimeMillis(), s, USER, sent.getScore()));
+				}
+			}
+		}
+		if (sentiment != null)
+			sentiments.save(sentiment);
 	}
 }

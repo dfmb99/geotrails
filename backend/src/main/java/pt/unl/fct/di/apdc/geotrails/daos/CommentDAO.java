@@ -1,12 +1,10 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
-import static pt.unl.fct.di.apdc.geotrails.utils.Utils.evaluate;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
-
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -53,6 +51,5 @@ public class CommentDAO implements DAO {
 	public void validOrThrow() {
 		if(text == null || owner == null || path == null)
 			throw new BadRequest400Exception(BAD_REQUEST);
-		evaluate(text);
 	}
 }

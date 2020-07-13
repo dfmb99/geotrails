@@ -168,6 +168,8 @@ public class Constants {
 		public static final String GAME = "game";
 		public static final String NOTIFICATION = "notification";
 		public static final String GROUP = "group";
+		public static final String GEOPOINT = "geoPoint";
+		public static final String SENTIMENT = "sentiment";
 		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT, REPORT, NOTIFICATION);
 	}
 	
@@ -188,6 +190,7 @@ public class Constants {
 		public static final String REPORT = "rest/report";
 		public static final String GAME = "rest/game";
 		public static final String GROUP = "rest/group";
+		public static final String GEOPOINT = "rest/geopoint";
 	}
 
 	public static class Headers {

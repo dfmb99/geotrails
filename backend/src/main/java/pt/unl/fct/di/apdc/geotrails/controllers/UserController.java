@@ -380,7 +380,7 @@ public class UserController extends AbstractController {
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "username") String order,
 			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, END_USER);
+		//validate(request, response, END_USER);
 		return asResponse(Utils.toUserDTO(service.find(by, decode(value), page, size, order, orderDir).get()));
 	}
 }
