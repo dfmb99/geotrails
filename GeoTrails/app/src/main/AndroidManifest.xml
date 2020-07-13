@@ -6,7 +6,7 @@
     <supports-screens
         android:largeScreens="true"
         android:normalScreens="true"
-        android:smallScreens="true"/>
+        android:smallScreens="true" />
 
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -25,8 +25,8 @@
         android:roundIcon="@drawable/logo_final"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
-        tools:ignore="LockedOrientationActivity"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true"
+        tools:ignore="LockedOrientationActivity">
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -43,7 +43,7 @@
             android:value="@string/map_key" />
         <uses-library
             android:name="org.apache.http.legacy"
-            android:required="false"/>
+            android:required="false" />
 
         <activity
             android:name=".UI.Activity_Login"
@@ -56,39 +56,45 @@
         </activity>
         <activity
             android:name=".UI.Activity_Regist"
-            android:screenOrientation="portrait">
-        </activity>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".UI.Activity_CompleteRegist"
-            android:screenOrientation="portrait">
-        </activity>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".UI.Activity_MainPage"
-            android:screenOrientation="portrait">
-        </activity>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".UI.Activity_TrailDetails"
             android:label="TrailDetails"
             android:parentActivityName=".UI.Activity_MainPage"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.ActionBar.FullScreen">
+
+            <intent-filter android:label="GeoTrails">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="geotrails.oa.r.appspot.com"
+                    android:pathPrefix="/map"
+                    android:scheme="https" />
+            </intent-filter>
+
         </activity>
+
         <activity
             android:name=".UI.Activity_Full_Screen_Trail"
-            android:screenOrientation="portrait">
-        </activity>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".UI.Activity_TrailPhotos"
-            android:screenOrientation="portrait">
-        </activity>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".UI.Activity_Meteorology"
-            android:screenOrientation="portrait">
-        </activity>
+            android:screenOrientation="portrait" />
         <activity
             android:name=".UI.Activity_TrailComments"
-            android:screenOrientation="portrait">
-        </activity>
+            android:screenOrientation="portrait" />
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
@@ -113,7 +119,6 @@
 
     </application>
 
-    <uses-permission android:name="android.permission.CALL_PHONE">
-    </uses-permission>
+    <uses-permission android:name="android.permission.CALL_PHONE"></uses-permission>
 
 </manifest>

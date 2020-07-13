@@ -1,6 +1,8 @@
 package com.example.geotrails.UI;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
@@ -22,10 +24,14 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
 import com.example.geotrails.Network.FetchURL;
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.PhotoRequest;
+import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.GeoTrailsMarker;
 import com.example.geotrails.Utils.Trail;
+import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdate;
@@ -40,11 +46,25 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.common.io.ByteStreams;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.Serializable;
+import java.util.Base64;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable, TaskLoadedCallback {
 
@@ -60,6 +80,9 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     Trail trail;
     Gson g;
 
+    String actualUser = null;
+    String retrievedToken = null;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -69,11 +92,28 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         // Construct a FusedLocationProviderClient.
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
-        if (getIntent().hasExtra("trail"))
-            trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
-        else
-            Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
+        SharedPreferences sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
 
+        Intent intentLink = getIntent();
+        boolean isLink = String.valueOf(intentLink.getData()).toLowerCase().contains("geotrails.oa.r.appspot.com/map");
+        if (intentLink != null && actualUser != null && isLink) {
+            Long trailId = Long.parseLong(String.valueOf(intentLink.getData()).split("/")[4]);
+            trail = getTrail(trailId);
+            initializeTrail();
+        } else if (actualUser == null) {
+            startActivityForResult(new Intent(this, Activity_Login.class), 0);
+        } else {
+            if (getIntent().hasExtra("trail")) {
+                trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
+                initializeTrail();
+            } else
+                Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void initializeTrail() {
         ImageView background = findViewById(R.id.backgroud);
         switch (trail.getDiff()) {
             case 2:
@@ -109,6 +149,32 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                 startActivityForResult(myIntent, 0);
             }
         });
+    }
+
+    private Trail getTrail(Long trailId) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        try {
+
+            MyTaskParams params = new MyTaskParams("/rest/path/" + trailId, HttpMethod.GET, "", headers, Trail.class);
+
+            ResponseEntity<Trail> r = new RestTask<Trail>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200)
+                return r.getBody();
+            else if (r.getStatusCode().value() == 404)
+                Toast.makeText(this, String.format("Esse percurso nao existe"), Toast.LENGTH_LONG).show();
+            else
+                Toast.makeText(this, String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_LONG).show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     @Override
@@ -296,12 +362,11 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                             mMap.getUiSettings().setMyLocationButtonEnabled(true);
                             // Set the map's camera position to the current location of the device.
                             mLastKnownLocation = (Location) task.getResult();
-                        } else if (task.getResult() == null){
-                            for (int i=0; i < 2; i++)
+                        } else if (task.getResult() == null) {
+                            for (int i = 0; i < 2; i++)
                                 Toast.makeText(Activity_TrailDetails.this, "Não conseguimos aceder à sua localização", Toast.LENGTH_LONG).show();
                             startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
-                        }
-                        else {
+                        } else {
                             Log.d(LOG_TAG, "Current location is null. Using defaults.");
                             Log.e(LOG_TAG, "Exception: %s", task.getException());
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);
