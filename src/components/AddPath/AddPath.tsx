@@ -32,9 +32,8 @@ import {
 } from "react-icons/ti";
 
 import Comments from "../Comments/Comments";
-import {pathToFileURL} from "url";
 import {MdFavorite, MdFavoriteBorder, MdMyLocation} from "react-icons/md";
-import {AiOutlineInfoCircle} from "react-icons/ai";
+import Lightbox from "react-image-lightbox";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -86,7 +85,8 @@ const AddPath: FC<IProps> = (props) => {
     const [editPath, setEditPath] = useState<boolean>(false)
     const [danger, setDanger] = useState<boolean>(false);
     const [showLatLng, setShowLatLng] = useState<boolean>(false)
-
+    const [open, setOpen] = useState<boolean>(false)
+    const [index, setIndex] = useState<number>(0)
 
     const today = new Date()
 
@@ -431,7 +431,6 @@ const AddPath: FC<IProps> = (props) => {
                                             onClick={() => delFavorite(path.id)}/>
                             }
                         </Button>
-
                     </div>
                     :
                     <Form.Group controlId={TITLE}>
@@ -442,7 +441,6 @@ const AddPath: FC<IProps> = (props) => {
                         />
                     </Form.Group>
                 }
-
                 <div className='weather-wrapper'>
                     {(forecast !== [] && openWeather) ?
                         <>
@@ -478,7 +476,6 @@ const AddPath: FC<IProps> = (props) => {
                         </>
                         : null}
                 </div>
-
                 {id !== undefined ?
                     <p className='intro-text-wrapper'>{props.idiom.path.mapText}</p>
                     :
@@ -489,7 +486,6 @@ const AddPath: FC<IProps> = (props) => {
                             <Switch onChange={dangerPoint}/>
                             <span>{props.idiom.path.showLatLng}</span>
                             <Switch onChange={showLatLngFunction}/>
-
                             <Tooltip title={props.idiom.path.helpInfo} leaveDelay ={2000} placement={'bottom-start'}>
                                 <Button style={{marginLeft:"85vw", outline:"none", border:"none",background:"transparent"}} disabled>
                                     <GrCircleQuestion style={{width: "4vw", height:"4vh"}}/>
@@ -507,7 +503,6 @@ const AddPath: FC<IProps> = (props) => {
                         </Form.Group>
                     </>
                 }
-
                 <Map markers={path.points} dangerMarkers={path.riskZones} dangerMarkerHandler={handleDangerMarker}
                      googleMapURL={GeneralServices.apiKeys.mapsJs} onClick={handleClick}
                      containerElement={<div
@@ -516,9 +511,7 @@ const AddPath: FC<IProps> = (props) => {
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                      callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}
                      editPath={editPath}/>
-
                 <b>{props.idiom.path.distance}: {path.euclidean.toFixed(2)} km</b>
-
                 {id === undefined && path.points.length > 0 ?
                     <div className='point-reorder'>
                         <p>{props.idiom.path.reorder}</p>
@@ -529,7 +522,6 @@ const AddPath: FC<IProps> = (props) => {
                         </Reorder>
                     </div>
                     : null}
-
                 <Form.Group controlId={TOPICS}>
                     <Form.Label>{props.idiom.path.topics}</Form.Label>
                     <Form.Control style={{resize: 'none'}} placeholder={props.idiom.path.topicsBar}
@@ -586,30 +578,17 @@ const AddPath: FC<IProps> = (props) => {
                     {props.idiom.path.cancel}
                 </Button>
             </div>
-
-            <div className="carousel-wrapper">
-                {(path.photos !== undefined) ?
-                    <Carousel indicators={slides.indicator} interval={slides.interval}
-                              controls={slides.controls} fade={slides.fade} wrap={slides.loop}>
-                        {path.photos.map((p: string) => (
-                            <Carousel.Item>
-                                <div className='image-wrapper'>
-                                    <img src={p} className='image'
-                                         style={{display: "block", marginLeft: "auto", marginRight: "auto"}}
-                                         alt="alternate"/>
-                                </div>
-                            </Carousel.Item>
-                        ))}
-                    </Carousel>
-                    : null
-                }
-            </div>
-
-
+            <p className="open-pics-wrapper" onClick={() => setOpen(true)}>{props.idiom.path.openPics}</p>
             {id !== undefined ?
                 <Comments path={id} {...props} callback={callbackComments}/>
                 : null}
-
+            {open && path.photos !== undefined &&
+            <Lightbox mainSrc={path.photos[index]} onCloseRequest={() => setOpen(false)}
+                      nextSrc={path.photos[(index + 1) % path.photos.length]}
+                      prevSrc={path.photos[(index + path.photos.length - 1) % path.photos.length]}
+                      onMovePrevRequest={() => setIndex((index + path.photos!.length - 1) % path.photos!.length)}
+                      onMoveNextRequest={() => setIndex((index + 1) % path.photos!.length)}/>
+            }
         </div>
     );
 }

@@ -141,10 +141,12 @@
     background-color: red;
 }
 
-.add-path-wrapper .carousel-wrapper .image-wrapper >* {
-    margin-top: 3vh;
-    max-height: 60vh;
-    max-width: 60vw;
+.add-path-wrapper .open-pics-wrapper {
+    color: #3e8e41;
+    font-size: larger;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
 }
 
 .weather-icon{

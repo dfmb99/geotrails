@@ -3,6 +3,7 @@
   "header": {
     "title": "GeoTrails",
     "login": "Login",
+    "notAllowed": "You are not allowed to do that!",
     "register": "Register",
     "loggedIn": "Logged in successfully!",
     "regSuccess": "Registered successfully! You will receive an email to confirm your account!",
@@ -189,7 +190,8 @@
     "addFav": "Added to Favorites!",
     "delFav": "Removed from Favorites!",
     "help": "Help",
-    "helpInfo" :"Insert the markers with the left button, remove them with the right button."
+    "helpInfo" :"Insert the markers with the left button, remove them with the right button.",
+    "openPics": "Check picture of this trail"
   },
   "confirm": "Thank you for confirming your email! Now you can Log In ",
   "passEval": [
@@ -492,5 +494,10 @@
     "save": "Save Changes",
     "dialogText": "Tendo em conta a dimensão do sistema e para previnir custos/operações em demasia, o sistema só faz a atualização destas propriedades uma vez por dia, às 00:00h. Dito isto, é possível encontrar, às vezes, locais onde estas mudanças já tenham sido feitas. Isto deve-se ao facto de novas instãncias do sistema, fazem boot a partir das propriedades atualizadas, enquanto instãncias antigas só as atualizarão às 00:00h. Portanto estas mudanças para estarem 100% em efeito, pode demorar no máximo até 24h.",
     "understood": "Understood"
+  },
+  "sure": {
+    "message": "Are you sure you want to delete?",
+    "yes": "Yes",
+    "no": "No"
   }
 }

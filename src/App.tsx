@@ -47,9 +47,7 @@ export function changeIdiom(lang: string): Idiom {
 export function validateAuthentication(path: string, logged: boolean, role: number, action1: Function, action2: Function) {
     if (!logged && path !== GeneralServices.paths.home)
         action1()
-    else if (logged && path.includes(GeneralServices.paths.admin) && role < 3)
-        action2()
-    else if(logged && path.includes(GeneralServices.paths.backoffice) && role < 2)
+    else if (logged && ((path.includes(GeneralServices.paths.admin) && role < 3) || (path.includes(GeneralServices.paths.backoffice) && role < 2)))
         action2()
 }
 
