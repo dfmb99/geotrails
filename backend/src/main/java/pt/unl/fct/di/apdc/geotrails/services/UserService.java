@@ -27,7 +27,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.buildToken;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.handleHeaders;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -449,9 +448,9 @@ public class UserService {
 			if (s != null) {
 				Sentiment sent = Utils.evaluate(s);
 				if (sent.getScore() < 0f) {
-					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, Arrays.asList());
+					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, new ArrayList<BadSentiment>());
 					sentiment.getOccurrences()
-							.add(new BadSentiment(System.currentTimeMillis(), s, USER, sent.getScore()));
+							.add(new BadSentiment(System.currentTimeMillis(), s, USER, (double)sent.getScore()));
 				}
 			}
 		}

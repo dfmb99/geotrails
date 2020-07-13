@@ -23,9 +23,11 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.SentimentAnalysisDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
 import pt.unl.fct.di.apdc.geotrails.services.SystemService;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @RestController
 @RequestMapping(Constants.Rest.SYSTEM)
@@ -34,28 +36,28 @@ public class SystemController extends AbstractController {
 
 	@Autowired
 	private SystemService service;
-	
+
 	@GetMapping("/logs")
 	@ApiOperation(value = "Retorna os logs.", response = LogDAO.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os logs foram retornados."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Os logs foram retornados."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<LogDAO>> findLogs(@RequestParam(defaultValue = "key") String by,
-			@RequestParam(defaultValue = "") String value, Integer page,
+			@RequestParam(defaultValue = "") String value, @RequestParam Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "key") String order,
-			@RequestParam(defaultValue = "ASC") String orderDir,
-			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(service.findLogs(by, decode(value), page, size, order, orderDir).get());
 	}
 
 	@GetMapping("/metrics/{filter}")
 	@ApiOperation(value = "Vai buscar métricas do sistema", response = Object.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Métricas retornadas."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Métricas retornadas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Object> getMetrics(@PathVariable String filter, @RequestParam(defaultValue = "10") Long start,
 			@RequestParam(defaultValue = "1") Long merge, HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, BACK_OFFICE);
@@ -64,48 +66,66 @@ public class SystemController extends AbstractController {
 
 	@GetMapping("/metrics")
 	@ApiOperation(value = "Vai buscar métricas do sistema", response = StatsDTO.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Métricas retornadas."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Métricas retornadas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<StatsDTO> getMetrics(HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(service.simpleStats());
 	}
-	
+
 	@GetMapping(path = "/oldLogs")
 	@ApiOperation(value = "Retorna os logs.", response = String.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Os logs foram retornados."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
-	public ResponseEntity<String> oldLogs(HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Os logs foram retornados."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<String> oldLogs(HttpServletRequest request, HttpServletResponse response)
+			throws InterruptedException, ExecutionException {
 		validate(request, response, ROOT);
 		return asResponse(service.oldLogs(request).get());
 	}
-	
+
 	@GetMapping(path = "/properties")
 	@ApiOperation(value = "Retorna as propriedades do sistema.", response = byte.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "As propriedades foram retornados."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
-	public ResponseEntity<Map<String, Map<String, Object>>> getProperties() {
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram retornados."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<Map<String, Map<String, Object>>> getProperties(HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
 		return asResponse(service.getProperties());
 	}
-	
+
 	@PutMapping(path = "/properties")
-	@ApiOperation(value = "Redefine as propriedades do sistema.", response = byte.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
-	public ResponseEntity<Void> setProperties(@RequestBody Map<String, Map<String, Object>> map) {
+	@ApiOperation(value = "Redefine as propriedades do sistema.", response = Void.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<Void> setProperties(@RequestBody Map<String, Map<String, Object>> map,
+			HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
 		return asResponse(service.setProperties(map));
 	}
-	
+
+	@GetMapping(path = "/sentiments/{username}")
+	@ApiOperation(value = "Vai buscar os bad sentiments dum user.", response = Page.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<Page<SentimentAnalysisDTO>> sentiments(@PathVariable String username,
+			@RequestParam Integer page, @RequestParam(defaultValue = "10") Integer size, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(Utils.toSentimentDTO(service.sentiments(decode(username), page, size).get()));
+	}
+
 	@GetMapping(path = "/try", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 	public void trystuff() throws InterruptedException, ExecutionException {
-		
+
 	}
 }

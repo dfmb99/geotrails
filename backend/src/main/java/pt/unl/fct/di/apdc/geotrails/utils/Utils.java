@@ -77,6 +77,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.RatingDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.SentimentAnalysisDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GeoPointDTO;
@@ -88,6 +89,7 @@ import pt.unl.fct.di.apdc.geotrails.dtos.QuizzDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.QuizzResultsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.RatingDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.ReportDTO;
+import pt.unl.fct.di.apdc.geotrails.dtos.SentimentAnalysisDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.UserDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Forbidden403Exception;
@@ -257,6 +259,12 @@ public class Utils {
 		List<GeoPointDTO> points = new ArrayList<GeoPointDTO>(daos.size());
 		daos.forEach(d -> points.add(GeoPointDTO.newInstance(d)));
 		return points;
+	}
+	
+	public static Page<SentimentAnalysisDTO> toSentimentDTO(Page<SentimentAnalysisDAO> page) {
+		List<SentimentAnalysisDTO> dtos = new ArrayList<SentimentAnalysisDTO>(page.getNumberOfElements());
+		page.get().forEach((obj) -> dtos.add(SentimentAnalysisDTO.newInstance(obj)));
+		return new PageImpl<SentimentAnalysisDTO>(dtos, page.getPageable(), page.getTotalElements());
 	}
 	
 	/**

@@ -16,5 +16,5 @@ public class BadSentiment {
 	
 	private Long timestamp;
 	private String text, type;
-	private Float score;
+	private Double score;
 }

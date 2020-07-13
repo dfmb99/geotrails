@@ -1,7 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
-import static java.util.Optional.of;
 import static java.util.Optional.empty;
+import static java.util.Optional.of;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
@@ -9,6 +9,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.PREMIUM;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.ROOT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
+
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
@@ -18,13 +19,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.Future;
+
 import javax.servlet.http.HttpServletRequest;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
+
 import com.google.appengine.api.datastore.DatastoreService;
 import com.google.appengine.api.datastore.DatastoreServiceFactory;
 import com.google.appengine.api.datastore.Entity;
@@ -41,19 +46,22 @@ import com.google.monitoring.v3.ProjectName;
 import com.google.monitoring.v3.TimeInterval;
 import com.google.protobuf.Duration;
 import com.google.protobuf.util.Timestamps;
+
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.SentimentAnalysisDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetricsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.SentimentAnalysisRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
-import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
-import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
 @Slf4j
@@ -69,12 +77,16 @@ public class SystemService {
 	private PathRepository paths;
 
 	@Autowired
+	private SentimentAnalysisRepository sentiments;
+
+	@Autowired
 	private Gson g;
-	
+
 	private DatastoreService datastore = DatastoreServiceFactory.getDatastoreService();
 
 	@Async
-	public Future<Page<LogDAO>> findLogs(String by, String value, Integer page, Integer size, String order, String orderDir) {
+	public Future<Page<LogDAO>> findLogs(String by, String value, Integer page, Integer size, String order,
+			String orderDir) {
 		Pageable pageable = Utils.logsPage(page, by, size, order, orderDir);
 		switch (by) {
 		case "key":
@@ -127,30 +139,41 @@ public class SystemService {
 				users.countByRole(ROOT), paths.countByDiff(0), paths.countByDiff(1), paths.countByDiff(2),
 				paths.countByDiff(3));
 	}
-	
+
 	@Async
 	public Future<String> oldLogs(HttpServletRequest request) {
 		String lang = request.getHeader(LANG);
 		if (lang == null)
 			throw new NotAcceptable406Exception(noHeader(LANG));
-		return new AsyncResult<String>(String.format("https://storage.cloud.google.com/geotrails.appspot.com/system/staging/Logs%s.pdf", lang.toLowerCase()));
+		return new AsyncResult<String>(
+				String.format("https://storage.cloud.google.com/geotrails.appspot.com/system/staging/Logs%s.pdf",
+						lang.toLowerCase()));
 	}
 
 	@SuppressWarnings("serial")
 	public Optional<Map<String, Map<String, Object>>> getProperties() {
 		return of(g.fromJson(new String(CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM),
-				StandardCharsets.UTF_8), new TypeToken<Map<String, Map<String, String>>>() {}.getType()));
+				StandardCharsets.UTF_8), new TypeToken<Map<String, Map<String, String>>>() {
+				}.getType()));
 	}
-	
-	@SuppressWarnings("serial") 
+
+	@SuppressWarnings("serial")
 	public Optional<Void> setProperties(Map<String, Map<String, Object>> map) {
 		try {
-		CloudStorage.uploadPrivate("properties.json", CloudStorageFolder.SYSTEM, null, g.toJson(map, new TypeToken<Map<String, Map<String, String>>>() {}.getType()).getBytes("UTF8"));
-		} catch(UnsupportedEncodingException e) {
+			CloudStorage.uploadPrivate("properties.json", CloudStorageFolder.SYSTEM, null,
+					g.toJson(map, new TypeToken<Map<String, Map<String, String>>>() {
+					}.getType()).getBytes("UTF8"));
+		} catch (UnsupportedEncodingException e) {
 			log.error("encoding", e);
 			throw new InternalServer500Exception("");
 		}
 		return empty();
+	}
+
+	@Async
+	public Future<Page<SentimentAnalysisDAO>> sentiments(String username, Integer page, Integer size) {
+		return new AsyncResult<Page<SentimentAnalysisDAO>>(
+				sentiments.findAllByOwner(username, PageRequest.of(page, size)));
 	}
 
 	private static Map<String, Object> clean(Entity entity) {

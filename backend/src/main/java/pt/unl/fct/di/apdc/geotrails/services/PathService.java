@@ -16,7 +16,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -32,7 +31,6 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
 import com.google.cloud.language.v1.Sentiment;
 import com.google.common.collect.Lists;
 import ch.hsr.geohash.WGS84Point;
@@ -391,14 +389,17 @@ public class PathService {
 		for (String s : text) {
 			if (s != null) {
 				Sentiment sent = Utils.evaluate(s);
+				System.out.println(sent.getScore());
 				if (sent.getScore() < 0f) {
-					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, Arrays.asList());
+					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, new ArrayList<BadSentiment>());
 					sentiment.getOccurrences()
-							.add(new BadSentiment(System.currentTimeMillis(), s, type, sent.getScore()));
+							.add(new BadSentiment(System.currentTimeMillis(), s, type, (double)sent.getScore()));
 				}
 			}
 		}
-		if (sentiment != null)
+		if (sentiment != null) {
 			sentiments.save(sentiment);
+			log.info("SENTIMENT SAVED");
+		}
 	}
 }
