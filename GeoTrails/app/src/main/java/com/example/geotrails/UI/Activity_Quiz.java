@@ -61,7 +61,7 @@ public class Activity_Quiz extends AppCompatActivity {
         actualUser = sharedPref.getString("USER", "");
         retrievedToken = sharedPref.getString("TOKEN", "");
 
-        dialog = new AlertDialog.Builder(Activity_Quiz.this);
+        dialog = new AlertDialog.Builder(this);
 
         counter = correctAnswers = wrongAnswers = 0;
 
@@ -74,10 +74,10 @@ public class Activity_Quiz extends AppCompatActivity {
 
         Intent intentLink = getIntent();
         boolean isLink = String.valueOf(intentLink.getData()).toLowerCase().contains("geotrails.oa.r.appspot.com/quiz");
-        if (actualUser != "" && isLink) {
+        if (!actualUser.equals("") && isLink) {
             quizCode = Long.parseLong(String.valueOf(intentLink.getData()).split("/")[4]);
             loadQuiz();
-        } else if (actualUser == "") {
+        } else if (actualUser.equals("")) {
             startActivityForResult(new Intent(this, Activity_Login.class), 0);
         } else {
             if (getIntent().hasExtra("QUIZZ_ID")) {
@@ -124,9 +124,7 @@ public class Activity_Quiz extends AppCompatActivity {
                 this.finish();
             }
 
-        } catch (ExecutionException e) {
-            e.printStackTrace();
-        } catch (InterruptedException e) {
+        } catch (ExecutionException | InterruptedException e) {
             e.printStackTrace();
         }
     }
@@ -206,8 +204,6 @@ public class Activity_Quiz extends AppCompatActivity {
     @SuppressLint("ResourceType")
     private void eventListeners() {
 
-        final Handler handler = new Handler();
-
         answer1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -220,15 +216,7 @@ public class Activity_Quiz extends AppCompatActivity {
                     wrongAnswers++;
                     Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
                 }
-
-                handler.postDelayed(new Runnable() {
-                    public void run() {
-                        if (counter < questions.size())
-                            generateQuestion(questions.get(counter));
-                        else
-                            endOfQuiz();
-                    }
-                }, 2000);   //5 seconds
+                nextQuestion();
             }
         });
 
@@ -244,15 +232,7 @@ public class Activity_Quiz extends AppCompatActivity {
                     wrongAnswers++;
                     Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
                 }
-
-                handler.postDelayed(new Runnable() {
-                    public void run() {
-                        if (counter < questions.size())
-                            generateQuestion(questions.get(counter));
-                        else
-                            endOfQuiz();
-                    }
-                }, 2000);   //5 seconds
+                nextQuestion();
             }
         });
 
@@ -268,15 +248,7 @@ public class Activity_Quiz extends AppCompatActivity {
                     wrongAnswers++;
                     Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
                 }
-
-                handler.postDelayed(new Runnable() {
-                    public void run() {
-                        if (counter < questions.size())
-                            generateQuestion(questions.get(counter));
-                        else
-                            endOfQuiz();
-                    }
-                }, 2000);   //5 seconds
+                nextQuestion();
             }
         });
 
@@ -292,17 +264,23 @@ public class Activity_Quiz extends AppCompatActivity {
                     wrongAnswers++;
                     Toast.makeText(Activity_Quiz.this, getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
                 }
-
-                handler.postDelayed(new Runnable() {
-                    public void run() {
-                        if (counter < questions.size())
-                            generateQuestion(questions.get(counter));
-                        else
-                            endOfQuiz();
-                    }
-                }, 2000);   //5 seconds
+                nextQuestion();
             }
         });
+    }
+
+    private void nextQuestion() {
+        Handler handler = new Handler();
+
+        handler.postDelayed(new Runnable() {
+            public void run() {
+
+                if (counter < questions.size())
+                    generateQuestion(questions.get(counter));
+                else
+                    endOfQuiz();
+            }
+        }, 2000);   //2 seconds
     }
 
     private void endOfQuiz() {
