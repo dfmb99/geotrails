@@ -413,7 +413,9 @@
     "level2": "Play for 10 Points",
     "level3": "Play for 15 Points",
     "level4": "Play for 25 Points",
-    "win": "Congratulations! You won this round"
+    "win": "Congratulations! You won this round",
+    "win1": "Congratulations! You won ",
+    "win2": "points "
   },
   "report": {
     "intro": "Welcome to the GeoTrails report's page",

@@ -125,7 +125,6 @@ const Game: FC<IProps> = (props) => {
                     setTimeout(() => {
                         setFinish(false)
                     }, 5000);
-
                     props.setFeedback({isOpen: true, type: "success", message: props.idiom.game.win})
                 },
                 err=>{
@@ -201,7 +200,7 @@ const Game: FC<IProps> = (props) => {
                     </Dialog>
 
                     <Dialog  open={finish}  keepMounted onClose={() => setFinish(false)}>
-                        <DialogTitle style={{ color:"black"}} >Parabéns! Ganhou {total} pontos</DialogTitle>
+                        <DialogTitle style={{ color:"black"}} >{props.idiom.game.win1} {total} {props.idiom.game.win2}</DialogTitle>
                     </Dialog>
 
                 </>

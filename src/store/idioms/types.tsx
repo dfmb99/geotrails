@@ -398,6 +398,8 @@ export interface Idiom {
         level3: string
         level4: string
         win: string
+        win1: string
+        win2: string
     }
     report: {
         intro: string

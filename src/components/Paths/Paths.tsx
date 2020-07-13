@@ -108,7 +108,7 @@ const Paths: FC<IProps> = (props) => {
         if (props.token !== ''){
             if(location.lat === -1 && location.lng === -1)
                 seeAll(0)
-            else
+            else if(paths.length === 0)
                 seeNear(0)
         }
     }, [location])
