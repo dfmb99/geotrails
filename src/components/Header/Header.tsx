@@ -85,10 +85,10 @@ const Header: FC<IProps> = (props) => {
         if (props.location.pathname !== GeneralServices.paths.home) {
             validateAuthentication(props.location.pathname, props.isLogged, props.role,
                 () => {
-                    if(!localStorage.getItem(GeneralServices.localStorage.token)) {
+                    if(!localStorage.getItem(GeneralServices.localStorage.token))
                         props.history.push(GeneralServices.paths.home)
+                    if(!localStorage.getItem(GeneralServices.localStorage.token) && prev !== true)
                         setOpenLogin(true)
-                    }
                 }, () => {
                     props.history.push(GeneralServices.paths.home)
                     props.setFeedback({type: 'warning', isOpen: true, message: props.idiom.header.notAllowed})
@@ -122,7 +122,6 @@ const Header: FC<IProps> = (props) => {
             } else {
                 setOpenRegister(false)
             }
-
         }, []
     )
 
