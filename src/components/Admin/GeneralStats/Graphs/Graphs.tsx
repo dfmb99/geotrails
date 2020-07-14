@@ -11,6 +11,7 @@ interface IProps extends StateProps {
     values: string[]
     queries: string[]
     defValue: string
+    display: boolean
 }
 
 const timestamps: number[] = [3600000, 21600000, 43200000, 86400000, 604800000, 2592000000, 15552000000, 31556952000, 63113904000]
@@ -32,7 +33,6 @@ const Graphs: FC<IProps> = (props: IProps) => {
         stats(props.token, 'pt', type, Date.now() - time).then(
             res => {
                 setData(res.data)
-                console.log(res.data)
             }
         )
         setClick(false)

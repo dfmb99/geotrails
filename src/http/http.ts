@@ -676,7 +676,7 @@ export async function deleteNotification(auth: string, id: number, idiom: string
 
 export async function getSentiments(auth: string, idiom: string, username: string, page?: number, size?: number) {
     try {
-        let url = server + 'system/sentiments/' + base64url.encode(username)
+        let url = server + 'system/sentiments'
         if(page !== undefined) {
             url += '?page=' + page
             if(size !== undefined)

@@ -187,5 +187,5 @@ export interface BadSentiment {
 export interface Sentiments {
     id: number
     owner: string
-    sentiments: BadSentiment[]
+    occurrences: BadSentiment[]
 }

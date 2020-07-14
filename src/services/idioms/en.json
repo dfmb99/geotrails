@@ -504,8 +504,11 @@
     "no": "No"
   },
   "sentiment": {
+    "actions": "Actions",
     "username": "Username",
     "id": "ID",
-    "average": "Score average"
+    "average": "Score average",
+    "decide": "Decide...",
+    "text": ""
   }
 }

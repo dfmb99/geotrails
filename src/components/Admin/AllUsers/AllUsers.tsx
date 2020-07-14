@@ -31,6 +31,7 @@ import TextField from "@material-ui/core/TextField";
 import TablePaginationActions from "../../../utils/Utils";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
+    display: boolean
 }
 
 interface DeleteDialog {
@@ -54,6 +55,11 @@ const AllUsers: FC<IProps> = (props) => {
     const [promoteDialog, setPromoteDialog] = useState<PromoteDialog>({open: false, index: -1, newRole: -1})
     const [change, setChange] = useState<boolean>(false)
     const [order, setOrder] = useState<AllUsersOrder>({by:'', value:'', order:''})
+    const [display, setDisplay] = useState<boolean>(props.display)
+
+    useEffect(() => {
+        setDisplay(props.display)
+    }, [props.display])
 
     const changePageSize = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setNElements(parseInt(event.target.value, 10))
@@ -131,14 +137,14 @@ const AllUsers: FC<IProps> = (props) => {
     }
 
     useEffect(() => {
-        if (props.token !== '')
+        if (props.token !== '' && display)
             getUsers(props.token, page, nElements,order, props.idiom.idiom).then(
                 response => {
                     setRows(response.data.content)
                     setTotal(response.data.total)
                 }
             )
-    }, [page, props.token, change, nElements, order])
+    }, [page, props.token, change, nElements, order, display])
 
     const orderHandler = (event: any, neworder:string, newby:string, newvalue:string) => {
         setOrder({by: newby, value: newvalue, order: neworder})

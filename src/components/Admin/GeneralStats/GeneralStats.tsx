@@ -10,6 +10,7 @@ import Graphs from "./Graphs/Graphs";
 import Stats from "./Stats/Stats";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
+    display: boolean
 }
 
 const appEngine : string[] = ['GAE_MEM', 'GAE_CPU', 'GAE_BILL', 'GAE_INST', 'GAE_IN', 'GAE_OUT']
@@ -18,6 +19,11 @@ const cloudStorage : string[] = ['GCS_OBJ_COUNT', 'GCS_TOT_BYTES']
 const GeneralStats: FC<IProps> = (props: IProps) => {
 
     const [set, setSet] = useState<number>(-1)
+    const [display, setDisplay] = useState<boolean>(props.display)
+
+    useEffect(() => {
+        setDisplay(props.display)
+    }, [props.display])
 
     const swapComponent = (index: number) => {
         setSet(index)
@@ -45,7 +51,7 @@ const GeneralStats: FC<IProps> = (props: IProps) => {
             </div>
             <div className='display-wrapper'>
                 {set === -1 ?
-                    <Stats {...props}/>
+                    <Stats display={display && set === -1} {...props}/>
                     : set === 0 ?
                     <Datastore selected={set === 0} {...props}/>
                     : set === 1 ?

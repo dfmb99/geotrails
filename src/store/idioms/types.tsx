@@ -483,8 +483,11 @@ export interface Idiom {
         no: string
     }
     sentiment: {
+        actions: string
         username: string
         id: number
         average: number
+        decide: string
+        text: string
     }
 }
