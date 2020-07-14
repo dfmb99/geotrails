@@ -47,6 +47,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
 
     SharedPreferences sharedPref;
     String actualUser, retrievedToken;
+
     Map<Long, Trail> downloadedTrails;
 
     Gson g;
@@ -64,7 +65,14 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
         sharedPref = context.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         actualUser = sharedPref.getString("USER", "");
         retrievedToken = sharedPref.getString("TOKEN", "");
-        downloadedTrails = new HashMap<>();
+
+        String downloadedMapsString = sharedPref.getString(DOWNLOADED_MAPS, "");
+        if (downloadedMapsString == "") {
+            downloadedTrails = new HashMap<>();
+        } else {
+            downloadedTrails = g.fromJson(downloadedMapsString, new TypeToken<Map<Long, Trail>>() {
+            }.getType());
+        }
 
         LayoutInflater inflater = LayoutInflater.from(context);
         View view = inflater.inflate(R.layout.main_row, parent, false);
@@ -84,8 +92,8 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
         else
             holder.coracao.setImageResource(R.drawable.ic_coracao_empty);
 
-        if (trails.get(position).isDownloaded())
-            holder.download.setVisibility(View.INVISIBLE);
+        if (isDownloaded(trails.get(position).getId()))
+            holder.download.setImageResource(R.drawable.ic_remove);
 
         if (trailPhotos != null)
             Picasso.get()
@@ -177,21 +185,28 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
         holder.download.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                trails.get(position).setDownloaded(true);
-                holder.download.setVisibility(View.INVISIBLE);
                 Long trailID = trails.get(position).getId();
-                String sharedPrefsString = sharedPref.getString(DOWNLOADED_MAPS, "");
-                if (sharedPrefsString == "") {
-                    downloadedTrails.put(trailID, trails.get(position));
-                    sharedPref.edit().putString(DOWNLOADED_MAPS, g.toJson(downloadedTrails));
+                if (isDownloaded(trailID)) {
+                    holder.download.setImageResource(R.drawable.ic_download);
+                    downloadedTrails.remove(trailID);
+                    Toast.makeText(context, "Percurso removido dos percursos guardados", Toast.LENGTH_LONG).show();
                 } else {
-                    downloadedTrails = g.fromJson(sharedPrefsString, new TypeToken<Map<Long, Trail>>() {
-                    }.getType());
+                    holder.download.setImageResource(R.drawable.ic_remove);
                     downloadedTrails.put(trailID, trails.get(position));
-                    sharedPref.edit().putString(DOWNLOADED_MAPS, g.toJson(downloadedTrails));
+                    Toast.makeText(context, "Percurso guardado. Pode aceder ao mesmo offline", Toast.LENGTH_LONG).show();
                 }
+                sharedPref.edit().putString(DOWNLOADED_MAPS, g.toJson(downloadedTrails)).commit();
             }
         });
+    }
+
+    private boolean isDownloaded(Long id) {
+        String downloadedMapString = sharedPref.getString(DOWNLOADED_MAPS, "");
+        if (downloadedMapString == "")
+            return false;
+        Map<Long, Trail> downloadedMap = g.fromJson(downloadedMapString, new TypeToken<Map<Long, Trail>>() {
+        }.getType());
+        return downloadedMap.containsKey(id);
     }
 
     @Override

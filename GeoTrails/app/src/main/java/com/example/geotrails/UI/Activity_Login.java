@@ -24,6 +24,7 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.Utils.TimerTask;
+import com.example.geotrails.Utils.Trail;
 import com.facebook.AccessToken;
 import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
@@ -71,6 +72,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
     String emailValue;
     GoogleSignInClient mGoogleSignInClient;
     CallbackManager callbackManager;
+
+    Gson g = new Gson();
 
     private long backPressedTime;
 
@@ -386,8 +389,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
                 String user = new String(Base64.getDecoder().decode(token.split("\\.")[1].getBytes()), StandardCharsets.UTF_8);
 
-                Gson g = new Gson();
-                Map<String, Object> loginMap = g.fromJson(user, new TypeToken<Map<String, Object>>() {}.getType());
+                Map<String, Object> loginMap = g.fromJson(user, new TypeToken<Map<String, Object>>() {
+                }.getType());
 
                 SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 preferences.edit().putString("TOKEN", token).commit();
@@ -403,9 +406,9 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             }
         } catch (ExecutionException | InterruptedException e) {
             Log.e("Exception", e.toString());
-        } catch (ApiException e){
+        } catch (ApiException e) {
             Toast.makeText(getApplicationContext(), "Sign in failed: " + e.getStatusCode()
                     , Toast.LENGTH_LONG).show();
-            }
         }
+    }
 }

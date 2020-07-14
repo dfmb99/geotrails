@@ -16,7 +16,7 @@ public class Trail implements Serializable {
     private List<GeoTrailsMarker> riskZones;
     private List<String> photos;
     private List<String> completed;
-    private boolean favourite, isDownloaded;
+    private boolean favourite;
 
     public Trail() {
         completed = new LinkedList<>();
@@ -30,14 +30,6 @@ public class Trail implements Serializable {
 
     public void setFavourite(boolean favourite) {
         this.favourite = favourite;
-    }
-
-    public boolean isDownloaded() {
-        return isDownloaded;
-    }
-
-    public void setDownloaded(boolean downloaded) {
-        isDownloaded = downloaded;
     }
 
     public Integer getDiff() {
