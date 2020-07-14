@@ -22,6 +22,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Forbidden403Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapot418Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
@@ -64,6 +65,11 @@ public class ExceptionHandlers extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(SignatureException.class)
 	public ResponseEntity<Object> handleSignatureException(SignatureException ex, WebRequest request) {
 		return handleException(ex, new HttpHeaders(), HttpStatus.FORBIDDEN, request);
+	}
+	
+	@ExceptionHandler(ImATeapot418Exception.class)
+	public ResponseEntity<Object> handleTeapotException(ImATeapot418Exception ex, WebRequest request) {
+		return handleException(ex, new HttpHeaders(), HttpStatus.I_AM_A_TEAPOT, request);
 	}
 
 	@ExceptionHandler(BadRequest400Exception.class)
