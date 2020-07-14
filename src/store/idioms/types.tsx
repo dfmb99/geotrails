@@ -59,6 +59,7 @@ export interface Idiom {
         del: string
         delAll: string
         notAllowed: string
+        banTitle: string
     },
     register: {
         title: string

@@ -78,7 +78,9 @@ const App: FC<IProps> = (props) => {
                         })
                     },
                     error => {
-                        props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.expired})
+                        if(error.status === 401) {
+                            props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.expired})
+                        }
                     }
                 )
             } catch (e) {

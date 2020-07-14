@@ -35,7 +35,8 @@
     "noMore": "There are no more notifications!",
     "notAny": "There are no new notifications!",
     "del": "Delete",
-    "delAll": "Delete All"
+    "delAll": "Delete All",
+    "banTitle": "You account has been banned"
   },
   "footer": "Powered by Geogrammers.",
   "register": {

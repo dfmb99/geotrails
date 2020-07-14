@@ -24,7 +24,7 @@ import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
 import {deleteNotification, getNotifications, resetPassword} from "../../http/http";
-import {NotificationData} from "../../http/httpTypes";
+import {NotificationData, Sentiments} from "../../http/httpTypes";
 import {IoIosNotificationsOutline} from "react-icons/all";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
@@ -53,7 +53,9 @@ const Header: FC<IProps> = (props) => {
     const [username, setUsername] = useState<string>('')
     const [openNotifs, setOpenNotifs] = useState<boolean>(false)
     const [showNotifs, setShowNotifs] = useState<boolean>(false)
+    const [banned, setBanned] = useState<boolean>(false)
     const [notifs, setNotifs] = useState<NotificationData[]>([])
+    const [reasons, setReasons] = useState<Sentiments | undefined>(undefined)
     let prev = usePrevious(props.isLogged)
 
     useEffect(() => {
@@ -85,9 +87,9 @@ const Header: FC<IProps> = (props) => {
         if (props.location.pathname !== GeneralServices.paths.home) {
             validateAuthentication(props.location.pathname, props.isLogged, props.role,
                 () => {
-                    if(!localStorage.getItem(GeneralServices.localStorage.token))
+                    if (!localStorage.getItem(GeneralServices.localStorage.token))
                         props.history.push(GeneralServices.paths.home)
-                    if(!localStorage.getItem(GeneralServices.localStorage.token) && prev !== true)
+                    if (!localStorage.getItem(GeneralServices.localStorage.token) && prev !== true)
                         setOpenLogin(true)
                 }, () => {
                     props.history.push(GeneralServices.paths.home)
@@ -177,6 +179,9 @@ const Header: FC<IProps> = (props) => {
                     } else if (callbackInfo === "404") {
                         props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notExists})
                         setOpenLogin(true)
+                    } else if (callbackInfo === "418") {
+
+                        setBanned(true)
                     }
                 } else {
                     setOpenLogin(false)
@@ -318,6 +323,12 @@ const Header: FC<IProps> = (props) => {
                     <Button onClick={() => didntForget(true)} color="primary"
                             autoFocus>{props.idiom.header.forgotCancel}</Button>
                 </DialogActions>
+            </Dialog>
+            <Dialog open={true}>
+                <DialogTitle>{props.idiom.header.banTitle}</DialogTitle>
+                <DialogContent>
+
+                </DialogContent>
             </Dialog>
             <Popper style={{'zIndex': 1000, 'marginTop': '2vh', 'marginLeft': '-0.5em'}} anchorEl={notifsRef.current}
                     open={openNotifs} transition disablePortal>
