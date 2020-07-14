@@ -1,11 +1,15 @@
 package com.example.geotrails.UI;
 
+import android.app.AlertDialog;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.RingtoneManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -51,12 +55,20 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     private DrawerLayout drawer;
     private long backPressedTime;
 
+    SharedPreferences sharedPref;
+    String actualUser;
+    String photo;
+    String retrievedToken;
+
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.side_nav);
-        // Construct a FusedLocationProviderClient.
+
+        if (!isInternetConnected())
+            showLimitationsAlert();
+
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -66,9 +78,10 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
 
-        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String photo = sharedPref.getString("PHOTO", "");
+        sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        photo = sharedPref.getString("PHOTO", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
 
         checkNotifications();
 
@@ -76,7 +89,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         TextView navUsername = headerView.findViewById(R.id.header_username);
         navUsername.setText(actualUser);
         ImageView navAvatar = headerView.findViewById(R.id.header_avatar);
-        if (photo == "")
+        if (photo.equals(""))
             navAvatar.setImageDrawable(getDrawable(R.drawable.ic_account_circle_black_24dp));
         else
             Picasso.get().load(photo).into(navAvatar);
@@ -90,7 +103,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     @Override
     public void onResume() {
         super.onResume();
-        //getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -143,9 +155,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void doLogOut() {
 
-        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -159,8 +168,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
             if (r.getStatusCode().value() == 200) {
 
-                SharedPreferences preferences = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                preferences.edit().clear().commit();
+                sharedPref.edit().clear().commit();
 
                 Toast.makeText(Activity_MainPage.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
 
@@ -179,9 +187,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void checkNotifications() {
-        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-        String username = sharedPref.getString("USER", "");
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -189,7 +194,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         headers.add("User-Agent", "android");
         headers.add("Authorization", retrievedToken);
 
-        String userEncoded = Base64.getUrlEncoder().encodeToString(username.getBytes());
+        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
         MyTaskParams params = new MyTaskParams("/rest/user/notifications/", HttpMethod.GET, userEncoded, headers, NotificationsList.class);
 
@@ -221,7 +226,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
         String notificationTitle = null;
         String notificationText = null;
-        String people = null;
+        String people;
 
         if (notificationUtil.getParams().size() > 1) {
             people = notificationUtil.getParams().get(0)
@@ -286,9 +291,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void deleteNotification(Long notificationId) {
-        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -299,15 +301,33 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
         try {
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
-
             if (r.getStatusCode().value() != 200) {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 Toast.makeText(Activity_MainPage.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
-
         } catch (Exception e) {
             Log.e("Exception", e.toString());
         }
     }
-}
 
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
+    }
+
+    private void showLimitationsAlert() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(getString(R.string.offlineTitle))
+                .setMessage(getString(R.string.offlineMessage))
+                .setPositiveButton("Compreendo", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                    }
+                })
+                .create().show();
+    }
+
+}

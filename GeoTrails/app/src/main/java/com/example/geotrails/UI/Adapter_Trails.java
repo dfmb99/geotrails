@@ -50,12 +50,11 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
 
     Map<Long, Trail> downloadedTrails;
 
-    Gson g;
+    Gson g = new Gson();
 
     public Adapter_Trails(Context context, ArrayList<Trail> trails) {
         this.context = context;
         this.trails = trails;
-        this.g = new Gson();
     }
 
     @NonNull
