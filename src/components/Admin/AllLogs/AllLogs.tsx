@@ -24,6 +24,7 @@ import TablePaginationActions from "../../../utils/Utils";
 import AreYouSure from "../../../utils/AreYouSure";
 
 interface IProps extends StateProps {
+    display: boolean
 }
 
 const AllLogs: FC<IProps> = (props) => {
@@ -34,6 +35,11 @@ const AllLogs: FC<IProps> = (props) => {
     const [total, setTotal] = useState<number>(0)
     const [searchDialog, setSearchDialog] = useState<boolean>(false)
     const [order, setOrder] = useState<AllUsersOrder>({by: '', value: '', order: ''})
+    const [display, setDisplay] = useState<boolean>(props.display)
+
+    useEffect(() => {
+        setDisplay(props.display)
+    }, [props.display])
 
     const changePageSize = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setNElements(parseInt(event.target.value, 10))
@@ -61,14 +67,14 @@ const AllLogs: FC<IProps> = (props) => {
 
 
     useEffect(() => {
-        if (props.token !== '')
+        if (props.token !== '' && display)
             getLogs(props.token, page, nElements, order, props.idiom.idiom).then(
                 response => {
                     setRows(response.data.content)
                     setTotal(response.data.total)
                 }
             )
-    }, [page, props.token, nElements, order])
+    }, [page, props.token, nElements, order, display])
 
     const downloadPdf = () => {
         oldLogs(props.token).then(
@@ -115,7 +121,6 @@ const AllLogs: FC<IProps> = (props) => {
                                 </Button>
                             </TableCell>
                             <TableCell>{props.idiom.allLogs.ip}</TableCell>
-                            {/* <TableCell>{props.idiom.allLogs.host}</TableCell>*/}
                             <TableCell>{props.idiom.allLogs.latlong}</TableCell>
                             <TableCell>{props.idiom.allLogs.city}</TableCell>
                             <TableCell>{props.idiom.allLogs.country}</TableCell>
@@ -131,7 +136,6 @@ const AllLogs: FC<IProps> = (props) => {
                                     <TableRow className='general-table-cell-wrapper'>
                                         <TableCell>{row.username}</TableCell>
                                         <TableCell>{row.ip}</TableCell>
-                                        {/*  <TableCell>{row.host}</TableCell>*/}
                                         <TableCell>{row.loginLatLon}</TableCell>
                                         <TableCell>{row.city}</TableCell>
                                         <TableCell>{row.country}</TableCell>

@@ -1,0 +1,14 @@
+.sentiments-wrapper {
+    margin: 1vh auto;
+    width:90%;
+    overflow-x: auto;
+}
+
+.sentiments-wrapper .sentiments-cells-wrapper > * {
+    background-color: #3e8e41;
+    color: white;
+}
+
+.sentiments-wrapper .sentiments-cell-wrapper > * {
+    background-color: white;
+}

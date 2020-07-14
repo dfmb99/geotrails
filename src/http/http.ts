@@ -162,6 +162,33 @@ export async function getUsers(auth: string, page: number, elements: number, val
     }
 }
 
+
+export async function getUsersDir(auth: string, page: number, elements: number, value: AllUsersOrder, orderDir:string, idioms: string) {
+    try {
+        let path = 'page=' + page + '&orderDir=' + orderDir;
+
+        if (elements !== 0 && elements !== undefined)
+            path = path + '&size=' + elements;
+
+        if (value.by !== '') {
+            let value64;
+            if (value.value > 0 && value.value < 5)
+                value64 = value.value
+            else
+                value64 = base64url.encode(value.value)
+
+            path = path + '&by=' + value.by + '&value=' + value64;
+        }
+        if (value.order !== '')
+            path = path + '&order=' + value.order;
+
+        const result = axios.get(server + 'user/all?' + path, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response
+    }
+}
+
 export async function getLogs(auth: string, page: number, elements: number, value: AllUsersOrder, idioms: string) {
     try {
         let path = 'page=' + page;
@@ -668,6 +695,23 @@ export async function getNotifications(auth: string, username: string, idiom: st
 export async function deleteNotification(auth: string, id: number, idiom: string) {
     try {
         const result = axios.delete(server + 'user/notifications/' + id, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function getSentiments(auth: string, idiom: string, username: string, page?: number, size?: number) {
+    try {
+        let url = server + 'system/sentiments'
+        if(page !== undefined) {
+            url += '?page=' + page
+            if(size !== undefined)
+                url += '&size=' + size
+        } else if(size !== undefined) {
+            url += '?size=' + size
+        }
+        const result = axios.get(url, requestHeaders(auth, idiom))
         return result
     } catch (err) {
         throw err.response;

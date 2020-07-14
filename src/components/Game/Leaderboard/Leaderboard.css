@@ -1,0 +1,113 @@
+.leaderboard-title-wrapper{
+    text-align: center;
+    color:#3e8e41;
+    margin-bottom: 4vh;
+    margin-top: 4vh;
+}
+
+.podium {
+    text-align: center;
+    margin-top: 15vh;
+}
+
+.podium .podium-avatar-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+    text-align: center;
+    width: 66%;
+    margin-left: 18%;
+    vertical-align: top;
+}
+
+.podium .podium-place-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+    text-align: center;
+    width: 58%;
+    margin-left: 15%;
+    font-weight: bolder;
+    font-size: 25px;
+    font-family: "Courier New";
+    margin-bottom: -3vh;
+
+
+}
+
+.podium .podium-avatar-wrapper> * {
+    text-align: center;
+    vertical-align: bottom;
+}
+
+.podium .podium-avatar-wrapper .podium-names {
+    margin-top: 70px;
+    color:#3e8e41;
+    font-weight: bold;
+
+}
+
+.podium .podium-avatar-wrapper .avatar {
+    margin: 0 auto;
+    vertical-align: bottom;
+}
+
+.podium .podium-icon {
+    margin-left: 2%;
+    margin-top: 8vh;
+}
+.leaderboard-table-title-wrapper{
+    text-align: center;
+    color:#3e8e41;
+    margin-bottom: 4vh;
+    margin-top: 12vh;
+}
+
+.wrapper-all-users {
+    width:60%;
+    margin-left: 20%;
+    overflow-x: auto;
+    margin-top: 3vh;
+}
+
+.wrapper-all-users .table-users-head-cells-wrapper > * {
+    background-color: #3e8e41;
+    color: white;
+
+}
+
+.click-cell > *{
+    color: white ;
+    font-weight: bold;
+}
+
+.wrapper-all-users .table-users-head-cells-wrapper .users-flex-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.wrapper-all-users .general-users-table-cell-wrapper {
+    background-color: white;
+}

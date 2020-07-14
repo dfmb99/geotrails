@@ -520,5 +520,12 @@
     "message": "Tem a certeza que quer apagar?",
     "yes": "Sim",
     "no": "Não"
+  },
+  "sentiment": {
+    "actions": "Ações",
+    "username": "Nome do utilizador",
+    "id": "ID",
+    "average": "Média de scores",
+    "decide": "Decidir..."
   }
 }

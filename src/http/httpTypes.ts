@@ -12,6 +12,7 @@ export interface User {
     photo?: string
     start?: string
     role?: number
+    score?:number
 }
 
 
@@ -175,4 +176,17 @@ export interface NotificationData {
     target: string
     targetName?: string
     params: string[]
+}
+
+export interface BadSentiment {
+    timestamp: number
+    text: string
+    type: string
+    score: number
+}
+
+export interface Sentiments {
+    id: number
+    owner: string
+    occurrences: BadSentiment[]
 }

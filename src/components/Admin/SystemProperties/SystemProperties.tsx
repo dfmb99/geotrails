@@ -15,21 +15,27 @@ import {
 import ReactJson from "react-json-view";
 
 interface IProps extends StateProps {
+    display: boolean
 }
 
 const SystemProperties: FC<IProps> = (props) => {
 
     const [properties, setProperties] = useState()
     const [show, setShow] = useState<boolean>(false)
+    const [display, setDisplay] = useState<boolean>(props.display)
 
     useEffect(() => {
-        if (props.token !== '')
+        setDisplay(props.display)
+    }, [props.display])
+
+    useEffect(() => {
+        if (props.token !== '' && display)
             getProperties(props.token, props.idiom.idiom).then(
                 response => {
                     setProperties(response.data)
                 }
             )
-    }, [props.token])
+    }, [props.token, display])
 
     const handleChange = (event: any) => {
         event.preventDefault()

@@ -28,7 +28,7 @@ const TabStyle : CSSProperties = {
 
 const Admin: FC<IProps> = (props) => {
 
-    const [tab, setTab] = useState<number>(0)
+    const [tab, setTab] = useState<number>(4)
 
     const tabProps = (index: number) => {
         return {
@@ -46,11 +46,11 @@ const Admin: FC<IProps> = (props) => {
         return (
             <Typography component='div' role='tabpanel' aria-labelledby={`scrollable-prevent-tab-${index}`}
                         id={`scrollable-prevent-tabpanel-${index}`} hidden={value !== index} {...other}>
-                {index === 0 ? <GeneralStats {...props}/> : null}
-                {index === 1 ? <AllUsers {...props}/> : null}
-                {index === 2 ? <AllLogs {...props}/> : null}
-                {index === 3 ? <SystemProperties {...props}/> : null}
-                {index === 4 ? <Sentiment {...props}/> : null}
+                {index === 0 ? <GeneralStats display={tab === 0} {...props}/> : null}
+                {index === 1 ? <AllUsers display={tab === 1} {...props}/> : null}
+                {index === 2 ? <AllLogs display={tab === 2} {...props}/> : null}
+                {index === 3 ? <SystemProperties display={tab === 3} {...props}/> : null}
+                {index === 4 ? <Sentiment display={tab === 4} {...props}/> : null}
             </Typography>
         )
     }

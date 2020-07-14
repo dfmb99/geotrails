@@ -502,5 +502,13 @@
     "message": "Are you sure you want to delete?",
     "yes": "Yes",
     "no": "No"
+  },
+  "sentiment": {
+    "actions": "Actions",
+    "username": "Username",
+    "id": "ID",
+    "average": "Score average",
+    "decide": "Decide...",
+    "text": ""
   }
 }
