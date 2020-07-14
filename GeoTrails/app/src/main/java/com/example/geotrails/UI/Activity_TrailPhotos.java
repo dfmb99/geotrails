@@ -57,6 +57,9 @@ public class Activity_TrailPhotos extends AppCompatActivity {
     Uri imageURI;
     long trailID;
 
+    ViewPager viewPager;
+    ViewPagerAdapter adapter;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -65,8 +68,8 @@ public class Activity_TrailPhotos extends AppCompatActivity {
         imageUrls = (List<String>) getIntent().getSerializableExtra("trailPhotos");
         trailID = getIntent().getLongExtra("trailId", -1);
 
-        ViewPager viewPager = findViewById(R.id.view_pager);
-        ViewPagerAdapter adapter = new ViewPagerAdapter(this, imageUrls);
+        viewPager = findViewById(R.id.view_pager);
+        adapter = new ViewPagerAdapter(this, imageUrls);
         viewPager.setAdapter(adapter);
 
         ImageView addButton = findViewById(R.id.addButton);
@@ -124,6 +127,7 @@ public class Activity_TrailPhotos extends AppCompatActivity {
                 ResponseEntity<Void> r = new PhotoRequest<Void>().execute(params).get();
 
                 if (r.getStatusCode().value() == 200) {
+                    adapter.addImage(imageURI.toString());
                     Toast.makeText(this, "Photo uploaded!", Toast.LENGTH_SHORT).show();
                 } else
                     Toast.makeText(this, String.format("Error: Photo not uploaded"), Toast.LENGTH_SHORT).show();

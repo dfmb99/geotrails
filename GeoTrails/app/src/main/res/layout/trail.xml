@@ -76,4 +76,11 @@
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/spotify" />
 
+    <FrameLayout
+        android:visibility="invisible"
+        android:id="@+id/fragment_container_trail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

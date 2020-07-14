@@ -23,6 +23,11 @@ public class ViewPagerAdapter extends PagerAdapter {
         this.imageUrls = imageUrls;
     }
 
+    public void addImage(String imageUrl){
+        this.imageUrls.add(imageUrl);
+        notifyDataSetChanged();
+    }
+
     @Override
     public int getCount() {
         return imageUrls.size();

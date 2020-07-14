@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -35,8 +34,9 @@ import java.util.concurrent.ExecutionException;
 
 public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHolder> {
 
-    private static final String DOWNLOAD_APP = "Vem conhecer este trail fantástico que encontrei na nova app GeoTrails! " +
-            "Chama-se %s.\nDescarrega já a app em https://geotrails.oa.r.appspot.com";
+    private static final String SHARE_MESSAGE = "Vem conhecer este trail fantástico que encontrei na nova app GeoTrails!" +
+            "\n\n%s" +
+            "\nhttps://geotrails.oa.r.appspot.com/map/%d";
 
     ArrayList<Trail> trails;
     Context context;
@@ -95,7 +95,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
             public void onClick(View v) {
                 Intent myIntent = new Intent(Intent.ACTION_SEND);
                 myIntent.setType("text/plain");
-                String shareBody = String.format(DOWNLOAD_APP, trails.get(position).getTitle());
+                String shareBody = String.format(SHARE_MESSAGE, trails.get(position).getTitle(), trails.get(position).getId());
                 myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
                 v.getContext().startActivity(myIntent);
             }

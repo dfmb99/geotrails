@@ -24,7 +24,6 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
@@ -56,7 +55,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.drawer_layout);
+        setContentView(R.layout.side_nav);
         // Construct a FusedLocationProviderClient.
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
@@ -115,9 +114,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 break;
             case R.id.favorite_trails:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Favourites_Trails()).commit();
-                break;
-            case R.id.quiz_button:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Quiz()).commit();
                 break;
             case R.id.game_button:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Game()).commit();
@@ -201,14 +197,12 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             ResponseEntity<NotificationsList> r = new RestTask<NotificationsList>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
+
                 createNotificationChannel();
 
                 NotificationsList notificationsList = r.getBody();
                 for (NotificationUtil notificationUtil : notificationsList.getContents())
                     createNotification(notificationUtil);
-
-                Log.d("CENAS", "TESTE");
-                Log.d("CENAS", r.getBody().getContents()[0].toString());
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
@@ -220,24 +214,61 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         }
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private void createNotification(NotificationUtil notificationUtil) {
+
+        deleteNotification(notificationUtil.getId());
+
+        String notificationTitle = null;
+        String notificationText = null;
+        String people = null;
+
+        if (notificationUtil.getParams().size() > 1) {
+            people = notificationUtil.getParams().get(0)
+                    + "e outras "
+                    + (notificationUtil.getParams().size() - 2)
+                    + " pessoas";
+        } else if (notificationUtil.getParams().size() == 1)
+            people = notificationUtil.getParams().get(0);
+        else
+            people = "Voce";
+
+        switch (notificationUtil.getType()) {
+            case 0:
+                notificationTitle = "Novos Favoritos!!";
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = " deram follow ao seu trilho ";
+                else
+                    notificationText = " deu follow ao seu trilho ";
+                break;
+            case 1:
+                notificationTitle = "Novas Respostas!!!!";
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = " responderam ao seu quizz  ";
+                else
+                    notificationText = " respondeu ao seu quizz ";
+                break;
+            case 2:
+                notificationTitle = "Novos comentarios!!";
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = " comentaram o seu trilho ";
+                else
+                    notificationText = " comentou o seu trilho ";
+                break;
+        }
+
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "geoTrails_channel")
                 .setSmallIcon(R.drawable.logo_final)
-                .setContentTitle("Notificação GeoTrails")
-                .setContentText("This is a notification")
+                .setContentTitle(notificationTitle)
+                .setContentText(people + notificationText + notificationUtil.getTargetName())
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
-
-        Log.d("CENAS", notificationUtil.toString());
-        Log.d("CENAS", notificationUtil.getOwner());
-        Log.d("CENAS", notificationUtil.getTarget());
-        Log.d("CENAS", notificationUtil.getParams().toString());
-        Log.d("CENAS", notificationUtil.getId().toString());
-        Log.d("CENAS", String.valueOf(notificationUtil.getType()));
+                .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
+                .setAutoCancel(true);
 
         NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(this);
 
         notificationManagerCompat.notify(100, builder.build());
+
     }
 
     private void createNotificationChannel() {
@@ -252,4 +283,31 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             notificationManager.createNotificationChannel(channel);
         }
     }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void deleteNotification(Long notificationId) {
+        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        MyTaskParams params = new MyTaskParams("/rest/user/notifications/" + notificationId, HttpMethod.DELETE, "", headers, Void.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+            if (r.getStatusCode().value() != 200) {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(Activity_MainPage.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+        }
+    }
 }
+

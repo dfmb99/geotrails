@@ -124,7 +124,6 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 dialog.setTitle("Enter your username to reset your password.");
 
                 View mView = getLayoutInflater().inflate(R.layout.dialog_pwd_forgot, null);
-
                 final EditText emailBoxValue = mView.findViewById(R.id.emailBox);
 
                 dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
@@ -239,7 +238,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                             facebookSignIn.put("email", email);
                             facebookSignIn.put("photo", photo);
                             facebookSignIn.put("id", id);
-                            facebookSignIn.put("type", "facebook");
+                            facebookSignIn.put("type", "Facebook");
 
                             HttpHeaders headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -380,32 +379,32 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
             MyTaskParams params = new MyTaskParams("/rest/user/with", HttpMethod.POST, "", googleSignIn, headers, String.class);
 
-                ResponseEntity<String> r = new RestTask<String>().execute(params).get();
-                if (r.getStatusCode().value() == 200) {
+            ResponseEntity<String> r = new RestTask<String>().execute(params).get();
+            if (r.getStatusCode().value() == 200) {
 
-                    String token = r.getHeaders().get("Authorization").get(0);
+                String token = r.getHeaders().get("Authorization").get(0);
 
-                    String user = new String(Base64.getDecoder().decode(token.split("\\.")[1].getBytes()), StandardCharsets.UTF_8);
+                String user = new String(Base64.getDecoder().decode(token.split("\\.")[1].getBytes()), StandardCharsets.UTF_8);
 
-                    Gson g = new Gson();
-                    Map<String, Object> loginMap = g.fromJson(user, new TypeToken<Map<String, Object>>() {
-                    }.getType());
+                Gson g = new Gson();
+                Map<String, Object> loginMap = g.fromJson(user, new TypeToken<Map<String, Object>>() {
+                }.getType());
 
-                    SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                    preferences.edit().putString("TOKEN", token).commit();
-                    preferences.edit().putString("USER", loginMap.get("username").toString()).commit();
-                    preferences.edit().putString("PHOTO", r.getBody()).commit();
-                    
-                    Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", googleSignIn.get("username")), Toast.LENGTH_SHORT).show();
+                SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+                preferences.edit().putString("TOKEN", token).commit();
+                preferences.edit().putString("USER", loginMap.get("username").toString()).commit();
+                preferences.edit().putString("PHOTO", r.getBody()).commit();
 
-                    Intent myIntent = new Intent(this, Activity_MainPage.class);
-                    startActivityForResult(myIntent, 0);
-                } else {
-                    Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
-                }
-            } catch (ExecutionException | InterruptedException e) {
-                Log.e("Exception", e.toString());
-            } catch (ApiException e){
+                Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", googleSignIn.get("username")), Toast.LENGTH_SHORT).show();
+
+                Intent myIntent = new Intent(this, Activity_MainPage.class);
+                startActivityForResult(myIntent, 0);
+            } else {
+                Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
+            }
+        } catch (ExecutionException | InterruptedException e) {
+            Log.e("Exception", e.toString());
+        } catch (ApiException e){
             Toast.makeText(getApplicationContext(), "Sign in failed: " + e.getStatusCode()
                     , Toast.LENGTH_LONG).show();
             }

@@ -3,7 +3,6 @@ package com.example.geotrails.UI;
 import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.util.Log;
@@ -23,7 +22,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -32,8 +30,6 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.ReportUtil;
 import com.example.geotrails.Utils.TrailComment;
-import com.example.geotrails.Utils.TrailCommentList;
-import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
@@ -45,11 +41,8 @@ import org.springframework.http.ResponseEntity;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.Date;
-import java.util.List;
 
 public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailComments.MyViewHolder> implements AdapterView.OnItemSelectedListener {
 
@@ -125,7 +118,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
             public void onClick(View v) {
 
                 final Dialog dialog = new Dialog(context);
-                dialog.setContentView(R.layout.bug_report);
+                dialog.setContentView(R.layout.dialog_bug_report);
                 dialog.setTitle("Preencha os dados do Report");
 
                 final Spinner reportType = dialog.findViewById(R.id.reportType);
