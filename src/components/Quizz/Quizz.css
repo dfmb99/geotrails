@@ -58,6 +58,9 @@
 .game-page-wrapper .answers-wrapper{
     margin-left: 20vw;
 }
+.game-page-wrapper .answers-wrapper .options-wrapper{
+    display: inline-block;
+}
 .game-page-wrapper .submit-answers-buttons-wrapper {
     display: flex;
     display: -webkit-flex;
@@ -75,7 +78,7 @@
     outline: none;
     user-select: none;
     margin-left: 15vw;
-    margin-top:30vh;
+    margin-top:15vh;
 }
 
 

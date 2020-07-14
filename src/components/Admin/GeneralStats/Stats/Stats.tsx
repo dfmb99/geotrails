@@ -7,6 +7,7 @@ import {Cell, Legend, Pie, PieChart, PieLabelRenderProps} from "recharts";
 import './Stats.css'
 
 interface IProps extends StateProps {
+    display: boolean
 }
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
@@ -19,9 +20,14 @@ interface Key {
 const Stats: FC<IProps> = (props: IProps) => {
 
     const [genStats, setGenStats] = useState()
+    const [display, setDisplay] = useState<boolean>(props.display)
 
     useEffect(() => {
-        if (props.token !== '')
+        setDisplay(props.display)
+    }, [props.display])
+
+    useEffect(() => {
+        if (props.token !== '' && display)
             stats(props.token, 'pt').then(
                 res => {
                     let data: Statistics = res.data
@@ -37,7 +43,6 @@ const Stats: FC<IProps> = (props: IProps) => {
                         {name: '3', value: data.diff3Path}
                     ]
                     setGenStats([userStats, pathStats])
-                    console.log([userStats, pathStats])
                 }
             )
     }, [props.token])

@@ -270,7 +270,7 @@ const Paths: FC<IProps> = (props) => {
                     points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
                     completed: []
                 })
-                props.setFeedback({isOpen: true, type: "warning", message: 'Criação do Quizz cancelada'})
+                props.setFeedback({isOpen: true, type: "warning", message: props.idiom.paths.quizCancel})
             } else if (callbackInfo === 'success') {
                 setOpenNewQuestion(false)
                 setClickPath({
@@ -278,6 +278,7 @@ const Paths: FC<IProps> = (props) => {
                     points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
                     completed: []
                 })
+                props.setFeedback({isOpen: true, type: "success", message: props.idiom.paths.quizSuccess})
             } else
                 setOpenNewQuestion(true)
         }, [openNewQuestion])

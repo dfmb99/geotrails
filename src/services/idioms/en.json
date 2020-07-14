@@ -504,14 +504,23 @@
     "no": "No"
   },
   "sentiment": {
+    "actions": "Actions",
     "username": "Username",
     "id": "ID",
-    "average": "Score average"
+    "average": "Score average",
+    "decide": "Decide...",
+    "text": "Decide now what to do about this case.",
+    "cause": "Causes",
+    "decision": "Decision",
+    "ban": "Would you like to ban the user?",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
   },
   "leaderboard": {
     "scoresTitle": "Scores:",
     "place": "Place",
     "user": "User",
     "scores": "Points"
+
   }
 }

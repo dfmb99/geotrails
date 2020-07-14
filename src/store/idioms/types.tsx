@@ -483,9 +483,17 @@ export interface Idiom {
         no: string
     }
     sentiment: {
+        actions: string
         username: string
         id: number
         average: number
+        decide: string
+        text: string
+        cause: string
+        decision: string
+        ban: string
+        confirm: string
+        cancel: string
     }
     leaderboard:{
         scoresTitle: string

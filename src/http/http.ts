@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz, Question, Answer, Report, QuizResult
+    Quiz, Question, Answer, Report, QuizResult, Warning
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -703,7 +703,7 @@ export async function deleteNotification(auth: string, id: number, idiom: string
 
 export async function getSentiments(auth: string, idiom: string, username: string, page?: number, size?: number) {
     try {
-        let url = server + 'system/sentiments/' + base64url.encode(username)
+        let url = server + 'system/sentiments'
         if(page !== undefined) {
             url += '?page=' + page
             if(size !== undefined)
@@ -712,6 +712,15 @@ export async function getSentiments(auth: string, idiom: string, username: strin
             url += '?size=' + size
         }
         const result = axios.get(url, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
+export async function handle(auth: string, idiom: string, data: Warning) {
+    try {
+        const result = axios.put(server + 'system/sentiments/warn', data, requestHeaders(auth, idiom))
         return result
     } catch (err) {
         throw err.response;

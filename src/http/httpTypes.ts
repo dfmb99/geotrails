@@ -188,5 +188,12 @@ export interface BadSentiment {
 export interface Sentiments {
     id: number
     owner: string
-    sentiments: BadSentiment[]
+    occurrences: BadSentiment[]
+}
+
+export interface Warning {
+    username: string
+    cause: string
+    decision: string
+    banned: boolean
 }

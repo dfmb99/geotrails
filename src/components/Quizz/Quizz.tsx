@@ -153,10 +153,14 @@ const Quizz: FC<IProps> = (props) => {
 
     return (
         <div className="game-page-wrapper">
-            <h3 className="game-page-header" hidden = {type !== ""}>{quiz.name}</h3>
+            <h3 className="game-page-header" style = {{marginTop: "10vh"}} hidden = {type !== ""}>{quiz.name}</h3>
+            <div hidden = {evaluation === -200}>
+                <h3 style={{textAlign : "center", marginTop:"15vh"}}>{props.idiom.game.evaluation}{Math.round(evaluation*10)/10}%</h3>
+
+            </div>
 
 
-            <div style={{marginTop: "6vh"}} hidden ={evaluation !== -200}>
+            <div style={{marginTop: "10vh"}} >
                 {questions.map((q,index1)=>(
 
                     <>
@@ -169,10 +173,26 @@ const Quizz: FC<IProps> = (props) => {
 
                             <div className = "answers-wrapper">
                                 <p/>
-                                <input type="radio" name={"answer_"+q.question} id = {"option_"+String.fromCharCode(97 + index2)} value ={String.fromCharCode(97 + index2)}
-                                       onClick={() =>makeAnswered(index1,index2)} checked ={answer.result[index1] !== undefined && answer.result[index1].given === index2}/>
+                                <input type="radio" disabled = {evaluation !== -200} name={"answer_"+q.question} id = {"option_"+String.fromCharCode(97 + index2)} value ={String.fromCharCode(97 + index2)}
+                                       onClick={() =>makeAnswered(index1,index2)} checked ={answer.result[index1] !== undefined && answer.result[index1].given === index2}
+                                />
                                 <span style={{fontWeight : "bold"}}>  {String.fromCharCode(97 + index2)}. </span>
-                                <span>{a}</span>
+                                {evaluation !== -200 ?
+                                    <>
+                                    {answer.result[index1] !== undefined && answer.result[index1].given === index2 && answer.result[index1].given !== answer.result[index1].expected ?
+                                        <div className = "options-wrapper" style ={{"backgroundColor" :"#F08080"}}>
+                                            <span>{a}</span>
+                                        </div>
+                                        : questions[index1].right === index2 ?
+                                            <div className = "options-wrapper" style ={{"backgroundColor" :"lightGreen"}}>
+                                                <span>{a}</span>
+                                            </div>
+
+                                    : <span>{a}</span>}
+                                        </>
+                                    :
+                                    <span>{a}</span>
+                                }
                             </div>
 
                         ))}
@@ -185,12 +205,12 @@ const Quizz: FC<IProps> = (props) => {
                             className="submit-answers-buttons-wrapper"
                             onClick = {submitAnswers}> {props.idiom.game.submit}</Button>
                     :null}
+                    <div hidden = {evaluation === -200}>
+                        <Button className="submit-answers-buttons-wrapper"
+                            onClick={submitResult} >{props.idiom.game.submit} Resultados</Button>
+                    </div>
             </div>
-            <div hidden = {evaluation === -200}>
-                <h3 style={{textAlign : "center", marginTop:"25vh"}}>{props.idiom.game.evaluation}{evaluation}%</h3>
-                <Button className="submit-answers-buttons-wrapper"
-                        onClick={submitResult} >{props.idiom.game.submit} Resultados</Button>
-            </div>
+
         </div>
     );
 }

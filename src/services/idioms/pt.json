@@ -199,7 +199,9 @@
     "addFav": "Adicionado aos Favoritos!",
     "delFav": "Removido dos Favoritos",
     "help": "Ajuda",
-    "helpInfo" :"Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito."
+    "helpInfo" :"Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito.",
+    "quizSuccess": "Quiz criado com sucesso!",
+    "quizCancel": "Criação do Quizz cancelada"
   },
   "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
   "passEval": [
@@ -520,14 +522,23 @@
     "no": "Não"
   },
   "sentiment": {
+    "actions": "Ações",
     "username": "Nome do utilizador",
     "id": "ID",
-    "average": "Média de scores"
+    "average": "Média de scores",
+    "decide": "Decidir...",
+    "text": "Decida agora o que fazer sobre este caso",
+    "cause": "Causa",
+    "decision": "Decisão",
+    "ban": "Quer banir o utilizador?",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar"
   },
   "leaderboard": {
     "scoresTitle": "Pontuações:",
     "place": "Lugar",
     "user": "Utilizador",
     "scores": "Pontos"
+
   }
 }
