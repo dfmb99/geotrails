@@ -29,6 +29,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.google.appengine.api.datastore.DatastoreService;
 import com.google.appengine.api.datastore.DatastoreServiceFactory;
@@ -50,8 +51,10 @@ import com.google.protobuf.util.Timestamps;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.SentimentAnalysisDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GCPMetricsDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.StatsDTO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
@@ -61,6 +64,7 @@ import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
+import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
@@ -174,6 +178,26 @@ public class SystemService {
 	public Future<Page<SentimentAnalysisDAO>> sentiments(String username, Integer page, Integer size) {
 		return new AsyncResult<Page<SentimentAnalysisDAO>>(
 				sentiments.findAllByOwner(username, PageRequest.of(page, size)));
+	}
+
+	@Transactional
+	@SuppressWarnings("serial")
+	public Optional<Void> warn(String username, String cause, String decision, boolean banned, HttpServletRequest request) {
+		Optional<UserDAO> user = users.findById(username);
+		String lang = request.getHeader(LANG);
+		if (lang == null)
+			throw new NotAcceptable406Exception(noHeader(LANG));
+		if (!user.isPresent())
+			throw new FailedDependency424Exception("");
+		UserDAO u = user.get();
+		List<SentimentAnalysisDAO> it = Lists.newArrayList(sentiments.findAllByOwner(username));
+		Notifications.warnEmail(u.getEmail(), username, lang, g.toJson(it, new TypeToken<List<SentimentAnalysisDAO>>() {
+		}.getType()), cause, decision);
+		if(banned) {
+			u.setBanned(banned);
+			users.save(u);
+		}
+		return empty();
 	}
 
 	private static Map<String, Object> clean(Entity entity) {

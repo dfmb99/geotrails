@@ -83,6 +83,10 @@ public class Constants {
 		public static String feedback(String lang) {
 			return map.get(lang).get("report-feedback");
 		}
+		
+		public static String warn(String lang) {
+			return map.get(lang).get("warn");
+		}
 	}
 
 	public static class Success {

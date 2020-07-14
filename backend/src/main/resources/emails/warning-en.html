@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<link rel="stylesheet" href="http://cdnjs.cloudflare.com/ajax/libs/pure/0.6.2/pure-min.css"/>
+        <style type="text/css">
+            .nav-wrapper {
+				background-image: linear-gradient(lightgrey, white);
+				height: 12vh;
+				text-align: center;
+				width: 90%;
+			}
+
+            .nav-wrapper .nav-title {
+				color: black;
+				font-family: "Times New Roman", Times, serif;
+				font-size: 6vh;
+				padding-top: 2vh;
+				text-align: center;
+			}
+
+            .body-wrapper {
+				padding-top: 2vh;
+				width: 90%;
+			}
+
+			.body-wrapper .body-wrapper-style {
+				width: 80%;
+				margin: 0 auto;
+			}
+
+            .body-wrapper .body-wrapper-style .body-img {
+				display: block;
+				margin-left: auto;
+				margin-right: auto;
+				margin-top: 4vh;
+				margin-bottom: 4vh;
+			}
+
+            .body-wrapper .body-wrapper-style .body-intro {
+                color: red;
+                font-size: 3vh;
+                font-weight: bold;
+                text-align: center;
+            }
+
+            .body-wrapper .body-wrapper-style .body-text {
+                font-size: large;
+                text-align: center;
+                width: 90%;
+                margin: 0 auto;
+                margin-bottom: 5vh;
+            }
+
+            .body-wrapper .body-wrapper-style .decision-wrapper {
+                color: red;
+                text-align: center;
+                font-size: 2vh;
+                font-weight: bold;
+            }
+
+            .footer-wrapper {
+				width: 90%;
+				padding-top: 2vh;
+   				height: 10vh;
+    			background-image: linear-gradient(white,lightgrey);
+    			text-align: center;
+    			font-family: Courier;
+			}
+        </style>
+        <script type="text/javascript">
+            window.onload = function() {
+                let array = $data
+                let parent = document.getElementById("proof-wrapper")
+                for(let i = 0; i < array.length; i++) {
+                    let current = array[i]
+                    let p = document.createElement("span")
+                    p.setAttribute("style", "width: 25px; height: 25px; font-size: large;")
+                    p.innerHTML = '___'
+                    p.style.backgroundColor = current.score > -0.3 ? 'yellow' : current.score > -0.7 ? 'orange' : 'red'
+                    p.style.color = current.score > -0.3 ? 'yellow' : current.score > -0.7 ? 'orange' : 'red'
+                    parent.appendChild(p)
+                    p = document.createElement("span")
+                    const date = new Date(current.timestamp)
+                    p.innerHTML = "On: " + date.toLocaleDateString() + " at: " + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                    p.setAttribute("style", "margin-left: 1vw;  font-size: large;")
+                    parent.appendChild(p)
+                    p = document.createElement("span")
+                    p.setAttribute("style", "font-size: large;")
+                    p.innerHTML = " you wrote: " + current.text
+                    parent.appendChild(p)
+                    parent.appendChild(document.createElement("br"))
+                    parent.appendChild(document.createElement("br"))
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div class="nav-wrapper">
+			<span class="nav-title">GeoTrails</span>
+        </div>
+        <div class="body-wrapper">
+            <div class="body-wrapper-style">
+                <img class="body-img" src="https://storage.googleapis.com/geotrails.appspot.com/system/logopng.png"/>
+                <br/>
+                <p class="body-intro">You are receiving this email due to the use of $cause in our website.</p>
+                <p class="body-text">We now present to you a detailed list of all the ocasions that we detected the use of said inapropriate language. You will be able to see what you've said as well as what the exact day and time in which happened.</p>
+                <div id="proof-wrapper"></div>
+                <p class="decision-wrapper">$decision</p>
+            </div>
+        </div>
+        <div class="footer-wrapper">
+			Powered by Geogrammers.
+		</div>
+    </body>   
+</html> 

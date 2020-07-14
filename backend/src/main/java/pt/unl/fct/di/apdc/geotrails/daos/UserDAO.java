@@ -43,7 +43,7 @@ public class UserDAO implements DAO {
 	private boolean[] preferences;
 	
 	@Unindexed
-	private Boolean confirmed, blocked;
+	private Boolean confirmed, blocked, banned;
 	
 	protected UserDAO(UserDTO dto, String external) {
 		this.username = (dto.getUsername());
@@ -62,6 +62,7 @@ public class UserDAO implements DAO {
 		this.photo = null;
 		this.confirmed = false;
 		this.blocked = false;
+		this.banned = false;
 		this.favPaths = new HashSet<>();
 	}
 	

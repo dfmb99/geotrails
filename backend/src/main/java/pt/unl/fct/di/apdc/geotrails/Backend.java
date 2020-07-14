@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails;
 
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -9,10 +10,16 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.stereotype.Component;
+
+import com.google.common.collect.Lists;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
+
+import pt.unl.fct.di.apdc.geotrails.daos.SentimentAnalysisDAO;
+import pt.unl.fct.di.apdc.geotrails.repositories.SentimentAnalysisRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
@@ -38,6 +45,9 @@ public class Backend {
 		@Autowired
 		Gson g;
 		
+		@Autowired
+		private SentimentAnalysisRepository repo;
+		
 		@Override
 		@SuppressWarnings("serial")
 		public void run(String... args) throws Exception {
@@ -46,6 +56,10 @@ public class Backend {
 					new TypeToken<Map<String, Map<String, String>>>() {
 					}.getType());
 			Constants.setData(data);
+			List<SentimentAnalysisDAO> it = Lists.newArrayList(repo.findAll(PageRequest.of(0, 25)));
+			System.out.println(g.toJson(it, new TypeToken<List<SentimentAnalysisDAO>>() {
+			}.getType()));
+			
 		}
 	}
 }

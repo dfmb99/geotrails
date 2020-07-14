@@ -63,6 +63,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Forbidden403Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.ImATeapot418Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
@@ -203,6 +204,8 @@ public class UserService {
 				throw new Locked423Exception(CONFIRM);
 			if (u.getBlocked())
 				throw new UpdateRequired426Exception(RESETPWD);
+			if(u.getBanned())
+				throw new ImATeapot418Exception("");
 			return u;
 		} else
 			throw new NotFound404Exception(notFound(USER, username));

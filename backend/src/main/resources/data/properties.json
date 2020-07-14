@@ -16,7 +16,8 @@
         "reset": "Trocar de email.",
         "reset-pwd": "Trocar de password.",
         "report-answer": "O seu ticket foi registado!",
-        "report-feedback": "Resposta ao seu ticket."
+        "report-feedback": "Resposta ao seu ticket.",
+        "warn": "Aviso de comportamento"
     },
     "en": {
         "student": "Student: ",
@@ -30,6 +31,7 @@
         "reset": "Email reset.",
         "reset-pwd": "Change Password.",
         "report-answer": "Your ticket was registered!",
-        "report-feedback": "Feedback on your ticket."
+        "report-feedback": "Feedback on your ticket.",
+        "warn": "Behaviour warning"
     }
 }
