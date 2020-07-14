@@ -33,12 +33,16 @@ import com.facebook.GraphResponse;
 import com.facebook.login.LoginResult;
 import com.facebook.login.widget.LoginButton;
 import com.google.android.gms.auth.api.Auth;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.auth.api.signin.GoogleSignInResult;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.SignInButton;
+import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.tasks.Task;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -65,7 +69,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
     private static final int FACEBOOK_SIGN_IN = 2;
 
     String emailValue;
-    private GoogleApiClient googleApiClient;
+    GoogleSignInClient mGoogleSignInClient;
     CallbackManager callbackManager;
 
     private long backPressedTime;
@@ -84,10 +88,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestEmail()
                 .build();
-        googleApiClient = new GoogleApiClient.Builder(this)
-                .enableAutoManage(this, this)
-                .addApi(Auth.GOOGLE_SIGN_IN_API, gso)
-                .build();
+        mGoogleSignInClient = GoogleSignIn.getClient(this, gso);
 
         callbackManager = CallbackManager.Factory.create();
 
@@ -208,8 +209,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
         googleButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = Auth.GoogleSignInApi.getSignInIntent(googleApiClient);
-                startActivityForResult(intent, GOOGLE_SIGN_IN);
+                Intent signInIntent = mGoogleSignInClient.getSignInIntent();
+                startActivityForResult(signInIntent, GOOGLE_SIGN_IN);
             }
         });
 
@@ -343,16 +344,20 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == GOOGLE_SIGN_IN) {
-            GoogleSignInResult result = Auth.GoogleSignInApi.getSignInResultFromIntent(data);
-            handleSignInResult(result);
+            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+            try {
+                handleSignInResult(task);
+            } catch (ApiException e) {
+                e.printStackTrace();
+            }
         } else if (requestCode == FACEBOOK_SIGN_IN)
             callbackManager.onActivityResult(requestCode, resultCode, data);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    private void handleSignInResult(GoogleSignInResult result) {
-        if (result.isSuccess()) {
-            GoogleSignInAccount gsa = result.getSignInAccount();
+    private void handleSignInResult(Task<GoogleSignInAccount> completedTask) throws ApiException {
+        try {
+            GoogleSignInAccount gsa = completedTask.getResult(ApiException.class);
 
             Map<String, String> googleSignIn = new HashMap<>();
 
@@ -375,7 +380,6 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
             MyTaskParams params = new MyTaskParams("/rest/user/with", HttpMethod.POST, "", googleSignIn, headers, String.class);
 
-            try {
                 ResponseEntity<String> r = new RestTask<String>().execute(params).get();
                 if (r.getStatusCode().value() == 200) {
 
@@ -401,11 +405,9 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 }
             } catch (ExecutionException | InterruptedException e) {
                 Log.e("Exception", e.toString());
-            }
-
-        } else {
-            Toast.makeText(getApplicationContext(), "Sign in failed: " + result.getStatus().getStatusCode()
+            } catch (ApiException e){
+            Toast.makeText(getApplicationContext(), "Sign in failed: " + e.getStatusCode()
                     , Toast.LENGTH_LONG).show();
+            }
         }
-    }
 }
