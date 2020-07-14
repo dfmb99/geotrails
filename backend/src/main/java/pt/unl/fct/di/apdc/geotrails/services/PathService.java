@@ -96,9 +96,12 @@ public class PathService {
 		paths.save(path);
 		log.info(created(PATH, path.getTitle()));
 		sentiment(path.getOwner(), PATH, path.getTitle());
-		path.getTopics().forEach(t -> sentiment(path.getOwner(), t));
-		path.getPoints().forEach(m -> sentiment(path.getOwner(), m.getTitle(), m.getText()));
-		path.getRiskZones().forEach(r -> sentiment(path.getOwner(), r.getTitle(), r.getText()));
+		if (path.getTopics() != null)
+			path.getTopics().forEach(t -> sentiment(path.getOwner(), t));
+		if (path.getPoints() != null)
+			path.getPoints().forEach(m -> sentiment(path.getOwner(), m.getTitle(), m.getText()));
+		if (path.getRiskZones() != null)
+			path.getRiskZones().forEach(r -> sentiment(path.getOwner(), r.getTitle(), r.getText()));
 		return of(path);
 	}
 
@@ -144,11 +147,11 @@ public class PathService {
 		PathDAO p = doGet(path.getId());
 		p.merge(path);
 		sentiment(path.getOwner(), PATH, path.getTitle());
-		if(path.getTopics()!= null)
+		if (path.getTopics() != null)
 			path.getTopics().forEach(t -> sentiment(path.getOwner(), t));
-		if(path.getPoints() != null)
+		if (path.getPoints() != null)
 			path.getPoints().forEach(m -> sentiment(path.getOwner(), m.getTitle(), m.getText()));
-		if(path.getRiskZones() != null)
+		if (path.getRiskZones() != null)
 			path.getRiskZones().forEach(r -> sentiment(path.getOwner(), r.getTitle(), r.getText()));
 		paths.save(p);
 		return of(p);
@@ -387,14 +390,12 @@ public class PathService {
 		Optional<SentimentAnalysisDAO> opt = sentiments.findByOwner(owner);
 		SentimentAnalysisDAO sentiment = null;
 		for (String s : text) {
-			if (s != null) {
-				Sentiment sent = Utils.evaluate(s);
-				System.out.println(sent.getScore());
-				if (sent.getScore() < 0f) {
-					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, new ArrayList<BadSentiment>());
-					sentiment.getOccurrences()
-							.add(new BadSentiment(System.currentTimeMillis(), s, type, (double)sent.getScore()));
-				}
+			Sentiment sent = Utils.evaluate(s);
+			if (sent != null && sent.getScore() < 0f) {
+				sentiment = opt.isPresent() ? opt.get()
+						: new SentimentAnalysisDAO(null, owner, new ArrayList<BadSentiment>());
+				sentiment.getOccurrences()
+						.add(new BadSentiment(System.currentTimeMillis(), s, type, (double) sent.getScore()));
 			}
 		}
 		if (sentiment != null) {
