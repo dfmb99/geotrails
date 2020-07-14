@@ -673,3 +673,5 @@ export async function deleteNotification(auth: string, id: number, idiom: string
         throw err.response;
     }
 }
+
+export async function getSentiments(auth: string, )

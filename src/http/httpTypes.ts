@@ -176,3 +176,16 @@ export interface NotificationData {
     targetName?: string
     params: string[]
 }
+
+export interface BadSentiment {
+    timestamp: number
+    text: string
+    type: string
+    score: number
+}
+
+export interface Sentiments {
+    id: number
+    owner: string
+    sentiments: BadSentiment[]
+}
