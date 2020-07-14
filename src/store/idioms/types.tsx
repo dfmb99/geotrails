@@ -489,5 +489,10 @@ export interface Idiom {
         average: number
         decide: string
         text: string
+        cause: string
+        decision: string
+        ban: string
+        confirm: string
+        cancel: string
     }
 }

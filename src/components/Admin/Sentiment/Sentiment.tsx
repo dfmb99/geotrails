@@ -1,20 +1,21 @@
-import React, {FC, useEffect, useState} from 'react';
+import React, {CSSProperties, FC, useEffect, useState} from 'react';
 import {dispatchToProps, StateProps, stateToProps} from "../../../store/appStore";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import {BadSentiment, Sentiments} from "../../../http/httpTypes";
-import {getSentiments} from "../../../http/http";
+import {getSentiments, handle} from "../../../http/http";
 import './Sentiment.css'
 import {
-    Dialog,
-    DialogContent, DialogContentText,
+    Button,
+    Dialog, DialogActions,
+    DialogContent,
     DialogTitle,
-    Paper,
+    Paper, Switch,
     Table,
     TableBody,
     TableCell,
     TableHead,
-    TableRow
+    TableRow, TextField
 } from "@material-ui/core";
 import {AiOutlineMail} from "react-icons/all";
 
@@ -22,11 +23,16 @@ interface IProps extends StateProps, RouteComponentProps<any> {
     display: boolean
 }
 
+const buttonStyle : CSSProperties = {backgroundColor: '#3e8e41', color: 'white', outline: 'none'}
+
 const Sentiment: FC<IProps> = (props) => {
 
     const [sentiments, setSentiment] = useState<Sentiments[]>([])
     const [open, setOpen] = useState<boolean>(false)
     const [display, setDisplay] = useState<boolean>(props.display)
+    const [cause, setCause] = useState<string>('')
+    const [decision, setDecision] = useState<string>('')
+    const [ban, setBan] = useState<boolean>(false)
 
     useEffect(() => {
         setDisplay(props.display)
@@ -54,6 +60,30 @@ const Sentiment: FC<IProps> = (props) => {
 
     const closeModal = () => {
         setOpen(false)
+        setCause('')
+        setDecision('')
+        setBan(false)
+    }
+
+    const changeCause = (event: any) => {
+        setCause(event.target.value)
+    }
+
+    const changeDecision = (event: any) => {
+        setDecision(event.target.value)
+    }
+
+    const changeBan = () => {
+        setBan(!ban)
+    }
+
+    const submit = () => {
+        if(props.token !== '')
+            handle(props.token, props.idiom.idiom, {banned: ban, cause: cause, decision: decision, username: props.user}).then(
+                response => {
+                    closeModal()
+                }
+            )
     }
 
     return (
@@ -82,11 +112,19 @@ const Sentiment: FC<IProps> = (props) => {
                     </TableBody>
                 </Table>
             </Paper>
-            <Dialog open={open} onClose={closeModal}>
+            <Dialog open={open} onClose={closeModal} fullWidth>
                 <DialogTitle>{props.idiom.sentiment.decide}</DialogTitle>
                 <DialogContent>
-                    <DialogContentText>{props.idiom.sentiment.text}</DialogContentText>
+                    <p>{props.idiom.sentiment.text}</p>
+                    <TextField style={{marginBottom: '2vh'}} label={props.idiom.sentiment.cause} fullWidth onChange={changeCause}/>
+                    <TextField style={{marginBottom: '2vh'}} label={props.idiom.sentiment.decision} fullWidth onChange={changeDecision}/>
+                    <span>{props.idiom.sentiment.ban}</span>
+                    <Switch value={ban} onChange={changeBan}/>
                 </DialogContent>
+                <DialogActions>
+                    <Button style={buttonStyle} onClick={submit}>{props.idiom.sentiment.confirm}</Button>
+                    <Button style={buttonStyle} onClick={closeModal}>{props.idiom.sentiment.cancel}</Button>
+                </DialogActions>
             </Dialog>
         </>
     )

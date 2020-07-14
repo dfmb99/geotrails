@@ -190,3 +190,10 @@ export interface Sentiments {
     owner: string
     occurrences: BadSentiment[]
 }
+
+export interface Warning {
+    username: string
+    cause: string
+    decision: string
+    banned: boolean
+}

@@ -509,6 +509,11 @@
     "id": "ID",
     "average": "Score average",
     "decide": "Decide...",
-    "text": ""
+    "text": "Decide now what to do about this case.",
+    "cause": "Causes",
+    "decision": "Decision",
+    "ban": "Would you like to ban the user?",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
   }
 }

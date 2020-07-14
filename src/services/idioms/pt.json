@@ -524,6 +524,12 @@
     "username": "Nome do utilizador",
     "id": "ID",
     "average": "Média de scores",
-    "decide": "Decidir..."
+    "decide": "Decidir...",
+    "text": "Decida agora o que fazer sobre este caso",
+    "cause": "Causa",
+    "decision": "Decisão",
+    "ban": "Quer banir o utilizador?",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar"
   }
 }
