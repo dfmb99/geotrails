@@ -7,6 +7,8 @@ import {Button, Dialog, DialogActions, DialogContent, DialogTitle} from "@materi
 import {Question} from "../../http/httpTypes";
 import {endGame, getGameQuestions, getQuestion} from "../../http/http";
 import Confetti from 'react-dom-confetti';
+import {IoMdTrophy} from "react-icons/all";
+import GeneralServices from "../../services/GeneralServices.json";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -136,6 +138,10 @@ const Game: FC<IProps> = (props) => {
             )
     }, [finish])
 
+    const goto = (url: string) => {
+        props.history.push(url)
+    }
+
     return (
     <div className="game-page-wrapper">
         <h1 className="game-page-header">{props.idiom.game.title}</h1>
@@ -145,7 +151,9 @@ const Game: FC<IProps> = (props) => {
         </div>
 
         <div className="game-wrapper">
-            <Button className='play-button' onClick={handlePlay} hidden={play}>{props.idiom.game.play}</Button>
+            <Button className='play-button' onClick={handlePlay} hidden={play}>{props.idiom.game.play}</Button><p/>
+            <Button className='play-button' onClick={()=>goto(GeneralServices.paths.leaderboard)} hidden={play}><IoMdTrophy/> Leaderboard <IoMdTrophy/></Button>
+
 
              {play && questions.length === 0 ?
                 <span style={{fontSize : "large"}}>

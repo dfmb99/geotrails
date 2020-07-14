@@ -12,6 +12,7 @@ export interface User {
     photo?: string
     start?: string
     role?: number
+    score?:number
 }
 
 
