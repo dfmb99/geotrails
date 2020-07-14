@@ -242,6 +242,7 @@
     "documentation": "Abrir Documentação",
     "users": "Utilizadores",
     "logs": "Histórico de Logins",
+    "sentiment": "Avaliação de Texto",
     "properties": "Propriedades do Sistema"
   },
   "allUsers": {
@@ -517,5 +518,10 @@
     "message": "Tem a certeza que quer apagar?",
     "yes": "Sim",
     "no": "Não"
+  },
+  "sentiment": {
+    "username": "Nome do utilizador",
+    "id": "ID",
+    "average": "Média de scores"
   }
 }

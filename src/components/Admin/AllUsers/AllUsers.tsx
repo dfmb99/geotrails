@@ -1,4 +1,4 @@
-import React, {FC, useCallback, useEffect, useState} from 'react';
+import React, {FC, useEffect, useState} from 'react';
 import {dispatchToProps, StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import {
@@ -19,19 +19,16 @@ import {
     TableHead,
     TablePagination,
     TableRow
-
 } from "@material-ui/core";
 import {AllUsersOrder, RegisterForm} from "../../../http/httpTypes";
 import {deleteUser, getUsers, promoteUser} from "../../../http/http";
 import {MdDelete, MdSecurity, } from 'react-icons/md'
 import './AllUsers.css'
-import AutoSnackbar, {AutoSnackbarProps} from "../../../utils/AutoSnackbar";
-import {RouteComponentProps, withRouter} from "react-router";
+import {RouteComponentProps} from "react-router";
 import {GoTriangleDown, GoSearch} from "react-icons/go";
 import {GiArrowCursor} from "react-icons/gi";
 import TextField from "@material-ui/core/TextField";
 import TablePaginationActions from "../../../utils/Utils";
-import AreYouSure from "../../../utils/AreYouSure";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -264,4 +261,4 @@ const AllUsers: FC<IProps> = (props) => {
     )
 }
 
-export default connect(stateToProps, dispatchToProps)(withRouter(AllUsers));
+export default connect(stateToProps, dispatchToProps)(AllUsers)

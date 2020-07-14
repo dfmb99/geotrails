@@ -115,7 +115,6 @@ const AllLogs: FC<IProps> = (props) => {
                                 </Button>
                             </TableCell>
                             <TableCell>{props.idiom.allLogs.ip}</TableCell>
-                            {/* <TableCell>{props.idiom.allLogs.host}</TableCell>*/}
                             <TableCell>{props.idiom.allLogs.latlong}</TableCell>
                             <TableCell>{props.idiom.allLogs.city}</TableCell>
                             <TableCell>{props.idiom.allLogs.country}</TableCell>
@@ -131,7 +130,6 @@ const AllLogs: FC<IProps> = (props) => {
                                     <TableRow className='general-table-cell-wrapper'>
                                         <TableCell>{row.username}</TableCell>
                                         <TableCell>{row.ip}</TableCell>
-                                        {/*  <TableCell>{row.host}</TableCell>*/}
                                         <TableCell>{row.loginLatLon}</TableCell>
                                         <TableCell>{row.city}</TableCell>
                                         <TableCell>{row.country}</TableCell>

@@ -700,3 +700,20 @@ export async function deleteNotification(auth: string, id: number, idiom: string
         throw err.response;
     }
 }
+
+export async function getSentiments(auth: string, idiom: string, username: string, page?: number, size?: number) {
+    try {
+        let url = server + 'system/sentiments/' + base64url.encode(username)
+        if(page !== undefined) {
+            url += '?page=' + page
+            if(size !== undefined)
+                url += '&size=' + size
+        } else if(size !== undefined) {
+            url += '?size=' + size
+        }
+        const result = axios.get(url, requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}

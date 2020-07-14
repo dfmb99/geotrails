@@ -22,6 +22,7 @@ export interface Idiom {
         users: string
         logs: string
         properties: string
+        sentiment: string
     }
     changepwd: {
         confirm: string
@@ -480,5 +481,10 @@ export interface Idiom {
         message: string
         yes: string
         no: string
+    }
+    sentiment: {
+        username: string
+        id: number
+        average: number
     }
 }

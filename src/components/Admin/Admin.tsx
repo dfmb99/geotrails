@@ -4,11 +4,12 @@ import {dispatchToProps, StoreProps, stateToProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import {Button, Tab, Tabs, Typography} from "@material-ui/core";
 import GeneralStats from "./GeneralStats/GeneralStats";
-import {IoMdStats, TiDocument, FaUsersCog, AiFillProfile, BsGear} from "react-icons/all";
+import {IoMdStats, TiDocument, FaUsersCog, AiFillProfile, BsGear, MdSentimentNeutral} from "react-icons/all";
 import './Admin.css'
 import AllLogs from "./AllLogs/AllLogs";
 import AllUsers from "./AllUsers/AllUsers";
 import SystemProperties from "./SystemProperties/SystemProperties";
+import Sentiment from "./Sentiment/Sentiment";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -49,6 +50,7 @@ const Admin: FC<IProps> = (props) => {
                 {index === 1 ? <AllUsers {...props}/> : null}
                 {index === 2 ? <AllLogs {...props}/> : null}
                 {index === 3 ? <SystemProperties {...props}/> : null}
+                {index === 4 ? <Sentiment {...props}/> : null}
             </Typography>
         )
     }
@@ -62,8 +64,8 @@ const Admin: FC<IProps> = (props) => {
             <div className='center-container'>
                 <h2 className='welcome-container'>{props.idiom.admin.welcome}</h2>
                 <Button onClick={openDocs} className='center-button'>{props.idiom.admin.documentation}</Button>
-                <Tabs value={tab} onChange={changeTab} variant='fullWidth' indicatorColor='primary'
-                      TabIndicatorProps={{style: {backgroundColor: "black"}}}
+                <Tabs value={tab} onChange={changeTab} variant='fullWidth'
+                      indicatorColor='primary' TabIndicatorProps={{style: {backgroundColor: "black"}}} centered
                       textColor='primary' className='tabs-wrapper'>
                     <Tab style={TabStyle} label={props.idiom.admin.genStats}
                          icon={<IoMdStats style={{transform: 'scale(1.6)'}}/>} {...tabProps(0)}/>
@@ -73,11 +75,14 @@ const Admin: FC<IProps> = (props) => {
                          icon={<AiFillProfile style={{transform: 'scale(1.6)'}}/>} {...tabProps(2)}/>
                     <Tab style={TabStyle} label={props.idiom.admin.properties}
                          icon={<BsGear style={{transform: 'scale(1.6)'}}/>} {...tabProps(3)}/>
+                    <Tab style={TabStyle} label={props.idiom.admin.sentiment}
+                         icon={<MdSentimentNeutral style={{transform: 'scale(1.6)'}}/>} {...tabProps(2)}/>
                 </Tabs>
                 {tabPanel({index: 0, value: tab})}
                 {tabPanel({index: 1, value: tab})}
                 {tabPanel({index: 2, value: tab})}
                 {tabPanel({index: 3, value: tab})}
+                {tabPanel({index: 4, value: tab})}
             </div>
         </div>
     );
