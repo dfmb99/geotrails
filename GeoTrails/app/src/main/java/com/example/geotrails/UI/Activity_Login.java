@@ -387,8 +387,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 String user = new String(Base64.getDecoder().decode(token.split("\\.")[1].getBytes()), StandardCharsets.UTF_8);
 
                 Gson g = new Gson();
-                Map<String, Object> loginMap = g.fromJson(user, new TypeToken<Map<String, Object>>() {
-                }.getType());
+                Map<String, Object> loginMap = g.fromJson(user, new TypeToken<Map<String, Object>>() {}.getType());
 
                 SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                 preferences.edit().putString("TOKEN", token).commit();

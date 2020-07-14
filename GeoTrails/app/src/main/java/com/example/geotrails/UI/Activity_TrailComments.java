@@ -10,8 +10,6 @@ import android.view.View;
 import android.widget.AbsListView;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -36,10 +34,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
-import java.text.AttributedCharacterIterator;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.Date;
@@ -85,7 +80,7 @@ public class Activity_TrailComments extends AppCompatActivity {
         profilePicture = sharedPref.getString("PHOTO", "");
 
         ImageView profilePicView = findViewById(R.id.profilePicture);
-        if(profilePicture == "")
+        if (profilePicture == "")
             profilePicView.setImageDrawable(this.getDrawable(R.drawable.ic_account_circle_black_24dp));
         else
             Picasso.get().load(profilePicture).into(profilePicView);
@@ -115,9 +110,7 @@ public class Activity_TrailComments extends AppCompatActivity {
                 scrollOutItems = manager.findFirstCompletelyVisibleItemPosition();
 
                 if (isScrolling && (currentItems + scrollOutItems == totalItems)) {
-                    if (pageNum == totalPages)
-                        Toast.makeText(Activity_TrailComments.this, "Todos os comentarios carregados", Toast.LENGTH_LONG).show();
-                    else {
+                    if (pageNum != totalPages) {
                         Toast.makeText(Activity_TrailComments.this, "A carregar mais comentarios", Toast.LENGTH_LONG).show();
                         isScrolling = false;
                         new Handler().postDelayed(new Runnable() {
@@ -178,7 +171,6 @@ public class Activity_TrailComments extends AppCompatActivity {
                 headers.setContentType(MediaType.APPLICATION_JSON);
                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
                 headers.add("User-Agent", "android");
-
                 headers.add("Authorization", retrievedToken);
 
                 EditText tv2 = findViewById(R.id.add_comment);
