@@ -13,13 +13,17 @@ import pt.unl.fct.di.apdc.geotrails.utils.types.BadSentiment;
 public class SentimentAnalysisDTO {
 
 	private Long id;
-	private String owner;
+	private String owner, cause, decision;
+	private Boolean warningOrBan;
 	private List<BadSentiment> occurrences;
 	
 	protected SentimentAnalysisDTO(SentimentAnalysisDAO dao) {
 		this.id = dao.getId();
 		this.owner = dao.getOwner();
 		this.occurrences = dao.getOccurrences();
+		this.cause = dao.getCause();
+		this.decision = dao.getDecision();
+		this.warningOrBan = dao.getWarningOrBan();
 	}
 	
 	public static SentimentAnalysisDTO newInstance(SentimentAnalysisDAO dao) {

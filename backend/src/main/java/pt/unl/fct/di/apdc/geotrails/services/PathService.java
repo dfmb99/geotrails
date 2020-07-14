@@ -393,7 +393,7 @@ public class PathService {
 			Sentiment sent = Utils.evaluate(s);
 			if (sent != null && sent.getScore() < 0f) {
 				sentiment = opt.isPresent() ? opt.get()
-						: new SentimentAnalysisDAO(null, owner, new ArrayList<BadSentiment>());
+						: new SentimentAnalysisDAO(null, owner, null, null, null, new ArrayList<BadSentiment>());
 				sentiment.getOccurrences()
 						.add(new BadSentiment(System.currentTimeMillis(), s, type, (double) sent.getScore()));
 			}

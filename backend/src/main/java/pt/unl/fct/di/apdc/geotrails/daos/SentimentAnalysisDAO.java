@@ -26,12 +26,21 @@ public class SentimentAnalysisDAO {
 	private String owner;
 	
 	@Unindexed
+	private String cause, decision;
+	
+	@Unindexed
+	private Boolean warningOrBan;
+	
+	@Unindexed
 	private List<BadSentiment> occurrences;
 	
 	protected SentimentAnalysisDAO(SentimentAnalysisDTO dto) {
 		this.id = null;
 		this.owner = dto.getOwner();
 		this.occurrences = dto.getOccurrences();
+		this.cause = null;
+		this.decision = null;
+		this.warningOrBan = null;
 	}
 	
 	public static SentimentAnalysisDAO newInstance(SentimentAnalysisDTO dto) {

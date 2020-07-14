@@ -175,7 +175,7 @@ public class SystemService {
 	}
 
 	@Transactional
-	public Optional<Void> warn(String username, String cause, String decision, boolean banned, HttpServletRequest request) {
+	public Optional<Void> warn(String username, String cause, String decision, HttpServletRequest request) {
 		Optional<UserDAO> user = users.findById(username);
 		String lang = request.getHeader(LANG);
 		if (lang == null)
@@ -183,10 +183,8 @@ public class SystemService {
 		if (!user.isPresent())
 			throw new FailedDependency424Exception("");
 		UserDAO u = user.get();
-		if(banned) {
-			u.setBanned(banned);
-			users.save(u);
-		}
+		u.setBanned(true);
+		users.save(u);
 		return empty();
 	}
 	

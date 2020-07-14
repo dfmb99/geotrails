@@ -451,7 +451,7 @@ public class UserService {
 			if (s != null) {
 				Sentiment sent = Utils.evaluate(s);
 				if (sent.getScore() < 0f) {
-					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, new ArrayList<BadSentiment>());
+					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, null, null, null, new ArrayList<BadSentiment>());
 					sentiment.getOccurrences()
 							.add(new BadSentiment(System.currentTimeMillis(), s, USER, (double)sent.getScore()));
 				}

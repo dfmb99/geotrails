@@ -137,8 +137,7 @@ public class SystemController extends AbstractController {
 	public ResponseEntity<Void> warn(@RequestBody WarningDTO warning, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, ROOT);
-		return asResponse(service.warn(warning.getUsername(), warning.getCause(), warning.getDecision(),
-				warning.isBanned(), request));
+		return asResponse(service.warn(warning.getUsername(), warning.getCause(), warning.getDecision(), request));
 
 	}
 	

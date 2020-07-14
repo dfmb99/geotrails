@@ -332,7 +332,7 @@ public class UserController extends AbstractController {
 	public ResponseEntity<Page<PathDTO>> followed(@PathVariable String username,
 			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, END_USER);
+		//validate(request, response, END_USER);
 		return asResponse(Utils.toPathDTO(service.followed(decode(username), page, size).get()));
 	}
 
