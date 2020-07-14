@@ -16,8 +16,9 @@ import {
 } from "@material-ui/core";
 import TablePaginationActions from "../../../utils/Utils";
 import {getUsersDir} from "../../../http/http";
-import {GiPodium, IoIosPodium, IoMdPodium, IoMdTrophy} from "react-icons/all";
+import {FaCrown, GiPodium, IoIosPodium, IoMdPodium, IoMdTrophy} from "react-icons/all";
 import Moment from "react-moment";
+import Badge from "@material-ui/core/Badge";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -65,15 +66,24 @@ const Leaderboard: FC<IProps> = (props) => {
 
             <div className='podium-avatar-wrapper'>
                 <div>
-                    <Avatar className='avatar' style={{ transform:"scale(4)"}}  src={users[0].photo}/>
+                    <Badge style={{ transform:"scale(4)"}}
+                        overlap="circle"
+                        anchorOrigin={{
+                            vertical: 'top',
+                            horizontal: 'right',
+                        }}
+                        badgeContent={<FaCrown className='first-place-icon'/>}
+                    >
+                        <Avatar  src={users[0].photo} />
+                    </Badge>
                     <p className='podium-names'>{users[0].username}</p>
                 </div>
                 <div>
-                    <Avatar className='avatar' style={{transform:"scale(3)"}}  src={users[1].photo}/>
+                    <Avatar className='avatar' src={users[1].photo}/>
                     <p className='podium-names'>{users[1].username}</p>
                 </div>
                 <div>
-                    <Avatar className='avatar' style={{transform:"scale(3)"}}  src={users[2].photo}/>
+                    <Avatar className='avatar' src={users[2].photo}/>
                     <p className='podium-names'>{users[2].username}</p>
                 </div>
             </div>
@@ -84,24 +94,24 @@ const Leaderboard: FC<IProps> = (props) => {
         :null}
 
 
-        <h4  className='leaderboard-table-title-wrapper'>Pontuação:</h4>
+        <h4  className='leaderboard-table-title-wrapper'>{props.idiom.leaderboard.scoresTitle}</h4>
         <Paper className='wrapper-all-users'>
             <Table stickyHeader>
                 <TableHead>
                     <TableRow className='table-users-head-cells-wrapper'>
-                        <TableCell style={{minWidth: '5%'}}>Lugar</TableCell>
-                        <TableCell>Utilizador</TableCell>
-                        <TableCell>Pontos</TableCell>
+                        <TableCell style={{minWidth: '5%'}}>{props.idiom.leaderboard.place}</TableCell>
+                        <TableCell>{props.idiom.leaderboard.user}</TableCell>
+                        <TableCell>{props.idiom.leaderboard.scores}</TableCell>
 
                     </TableRow>
                 </TableHead>
                 <TableBody>
                     {users.map((u:User, i:number) =>(
                         <TableRow className='general-users-table-cell-wrapper'>
-                            <TableCell>{i +1}</TableCell>
+                            <TableCell>{i +1}º</TableCell>
                             <TableCell>
                                 <TableCell style={{borderBottom:"none"}}><Avatar  className='profile-icon' src={u.photo}/></TableCell>
-                                <TableCell style={{borderBottom:"none"}}>{u.username}</TableCell>
+                                <TableCell style={{borderBottom:"none", fontSize:"15px"}}>{u.username}</TableCell>
                             </TableCell>
 
                             <TableCell><b>{u.score}</b></TableCell>

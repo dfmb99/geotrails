@@ -487,4 +487,10 @@ export interface Idiom {
         id: number
         average: number
     }
+    leaderboard:{
+        scoresTitle: string
+        place: string
+        user: string
+        scores: string
+    }
 }

@@ -507,5 +507,11 @@
     "username": "Username",
     "id": "ID",
     "average": "Score average"
+  },
+  "leaderboard": {
+    "scoresTitle": "Scores:",
+    "place": "Place",
+    "user": "User",
+    "scores": "Points"
   }
 }

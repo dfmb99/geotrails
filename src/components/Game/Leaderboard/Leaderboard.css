@@ -23,8 +23,8 @@
     -ms-flex-wrap: wrap;
     -webkit-flex-wrap: wrap;
     text-align: center;
-    width: 66%;
-    margin-left: 18%;
+    width: 70%;
+    margin-left: 16%;
     vertical-align: top;
 }
 
@@ -41,8 +41,8 @@
     -ms-flex-wrap: wrap;
     -webkit-flex-wrap: wrap;
     text-align: center;
-    width: 58%;
-    margin-left: 15%;
+    width: 63%;
+    margin-left: 11%;
     font-weight: bolder;
     font-size: 25px;
     font-family: "Courier New";
@@ -65,13 +65,15 @@
 
 .podium .podium-avatar-wrapper .avatar {
     margin: 0 auto;
-    vertical-align: bottom;
+    transform: scale(3);
 }
 
-.podium .podium-icon {
-    margin-left: 2%;
-    margin-top: 8vh;
+.podium .podium-avatar-wrapper .first-place-icon {
+    transform: rotate(37deg) scale(1.2);
+    color: #fdcc42;
+    margin-top: -9.5px
 }
+
 .leaderboard-table-title-wrapper{
     text-align: center;
     color:#3e8e41;
@@ -97,6 +99,11 @@
     font-weight: bold;
 }
 
+.wrapper-all-users .table-users-head-cells-wrapper >*{
+    font-size: 18px;
+
+}
+
 .wrapper-all-users .table-users-head-cells-wrapper .users-flex-wrapper {
     display: flex;
     display: -webkit-flex;
@@ -109,5 +116,13 @@
 }
 
 .wrapper-all-users .general-users-table-cell-wrapper {
-    background-color: white;
+    background-color: #fcfaf7;
+}
+
+.wrapper-all-users .general-users-table-cell-wrapper>* {
+    font-size: 15px;
+}
+
+.wrapper-all-users .general-users-table-cell-wrapper .profile-icon{
+    transform:scale(1.1)
 }

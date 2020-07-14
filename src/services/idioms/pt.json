@@ -523,5 +523,11 @@
     "username": "Nome do utilizador",
     "id": "ID",
     "average": "Média de scores"
+  },
+  "leaderboard": {
+    "scoresTitle": "Pontuações:",
+    "place": "Lugar",
+    "user": "Utilizador",
+    "scores": "Pontos"
   }
 }
