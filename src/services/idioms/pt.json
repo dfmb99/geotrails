@@ -36,7 +36,13 @@
     "notAny": "Não tem notificações novas!",
     "del": "Apagar",
     "delAll": "Apagar tudo",
-    "banTitle": "A sua conta foi banida"
+    "banTitle": "A sua conta foi banida",
+    "reason": "Razões: ",
+    "decision": "Decisão: ",
+    "date": "No dia: ",
+    "occurrences": "Aqui listamos as ocorrências detetadas:",
+    "time": ", às: ",
+    "said": ", disse: "
   },
   "footer": "Powered by Geogrammers.",
   "register": {
@@ -531,8 +537,8 @@
     "text": "Decida agora o que fazer sobre este caso",
     "cause": "Causa",
     "decision": "Decisão",
-    "ban": "Quer banir o utilizador?",
-    "confirm": "Confirmar",
+    "confirm": "Banir",
+    "proof": "Aqui apresenta-se as ocorrências detetadas",
     "cancel": "Cancelar"
   },
   "leaderboard": {

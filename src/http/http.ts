@@ -726,3 +726,12 @@ export async function handle(auth: string, idiom: string, data: Warning) {
         throw err.response;
     }
 }
+
+export async function getReasons(username: string, idiom: string) {
+    try {
+        const result = axios.get(server + 'system/sentiments/reasons/' + base64url.encode(username), requestHeaders(null, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}

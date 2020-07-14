@@ -13,17 +13,17 @@ import {
     Paper, Switch,
     Table,
     TableBody,
-    TableCell,
-    TableHead,
+    TableCell, TableFooter,
+    TableHead, TablePagination,
     TableRow, TextField
 } from "@material-ui/core";
 import {AiOutlineMail} from "react-icons/all";
+import TablePaginationActions from "../../../utils/Utils";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
     display: boolean
 }
 
-const buttonStyle : CSSProperties = {backgroundColor: '#3e8e41', color: 'white', outline: 'none'}
 
 const Sentiment: FC<IProps> = (props) => {
 
@@ -32,7 +32,10 @@ const Sentiment: FC<IProps> = (props) => {
     const [display, setDisplay] = useState<boolean>(props.display)
     const [cause, setCause] = useState<string>('')
     const [decision, setDecision] = useState<string>('')
-    const [ban, setBan] = useState<boolean>(false)
+    const [index, setIndex] = useState<number>(-1)
+    const [page, setPage] = useState<number>(0)
+    const [nElements, setNElements] = useState<number>(10)
+    const [total, setTotal] = useState<number>(0)
 
     useEffect(() => {
         setDisplay(props.display)
@@ -54,15 +57,16 @@ const Sentiment: FC<IProps> = (props) => {
         return (avg / sents.length).toFixed(3)
     }
 
-    const openModal = () => {
+    const openModal = (index: number) => {
         setOpen(true)
+        setIndex(index)
     }
 
     const closeModal = () => {
         setOpen(false)
         setCause('')
         setDecision('')
-        setBan(false)
+        setIndex(-1)
     }
 
     const changeCause = (event: any) => {
@@ -73,17 +77,21 @@ const Sentiment: FC<IProps> = (props) => {
         setDecision(event.target.value)
     }
 
-    const changeBan = () => {
-        setBan(!ban)
-    }
-
     const submit = () => {
         if(props.token !== '')
-            handle(props.token, props.idiom.idiom, {banned: ban, cause: cause, decision: decision, username: props.user}).then(
+            handle(props.token, props.idiom.idiom, {banned: true, cause: cause, decision: decision, username: props.user}).then(
                 response => {
                     closeModal()
                 }
             )
+    }
+
+    const changePageSize = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setNElements(parseInt(event.target.value, 10))
+    }
+
+    const changePage = (event: React.MouseEvent<HTMLButtonElement> | null, page: number) => {
+        setPage(page)
     }
 
     return (
@@ -99,9 +107,9 @@ const Sentiment: FC<IProps> = (props) => {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {sentiments.map((s) => (
+                        {sentiments.map((s, index) => (
                             <TableRow className='sentiments-cell-wrapper'>
-                                <TableCell onClick={openModal} style={{fontSize: '2vmax', cursor: 'pointer'}}>
+                                <TableCell onClick={() => openModal(index)} style={{fontSize: '2vmax', cursor: 'pointer'}}>
                                     <AiOutlineMail/>
                                 </TableCell>
                                 <TableCell>{s.owner}</TableCell>
@@ -110,22 +118,44 @@ const Sentiment: FC<IProps> = (props) => {
                             </TableRow>
                         ))}
                     </TableBody>
+                    <TableFooter>
+                        <TableRow className='table-head-cells-wrapper'>
+                            <TablePagination onChangePage={changePage} count={total} rowsPerPage={nElements} page={page}
+                                             rowsPerPageOptions={[10, 20, 25]} onChangeRowsPerPage={changePageSize}
+                                             labelRowsPerPage={props.idiom.allLogs.rowsPerPage} colSpan={7}
+                                             ActionsComponent={TablePaginationActions}/>
+                        </TableRow>
+                    </TableFooter>
                 </Table>
             </Paper>
-            <Dialog open={open} onClose={closeModal} fullWidth>
+            {sentiments.length !== 0 && index !== -1 && <Dialog open={open} onClose={closeModal} fullWidth>
                 <DialogTitle>{props.idiom.sentiment.decide}</DialogTitle>
                 <DialogContent>
+                    <p>{props.idiom.sentiment.proof}</p>
+                    {sentiments[index].occurrences?.map((o) => (
+                        <div style={{marginLeft: '2vmax'}}>
+                            <span>
+                                <b>{props.idiom.header.date}</b>
+                                {new Date(o.timestamp).toLocaleDateString()}
+                                <b>{props.idiom.header.time}</b>
+                                {new Date(o.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                            </span>
+                            <span className='banned-p-style'>
+                                <b>{props.idiom.header.said}</b>
+                                {o.text}
+                            </span>
+                            <p/>
+                        </div>
+                    ))}
                     <p>{props.idiom.sentiment.text}</p>
                     <TextField style={{marginBottom: '2vh'}} label={props.idiom.sentiment.cause} fullWidth onChange={changeCause}/>
                     <TextField style={{marginBottom: '2vh'}} label={props.idiom.sentiment.decision} fullWidth onChange={changeDecision}/>
-                    <span>{props.idiom.sentiment.ban}</span>
-                    <Switch value={ban} onChange={changeBan}/>
                 </DialogContent>
                 <DialogActions>
-                    <Button style={buttonStyle} onClick={submit}>{props.idiom.sentiment.confirm}</Button>
-                    <Button style={buttonStyle} onClick={closeModal}>{props.idiom.sentiment.cancel}</Button>
+                    <Button style={{backgroundColor: 'red', color: 'white', outline: 'none'}} onClick={submit}>{props.idiom.sentiment.confirm}</Button>
+                    <Button style={{backgroundColor: '#3e8e41', color: 'white', outline: 'none'}} onClick={closeModal}>{props.idiom.sentiment.cancel}</Button>
                 </DialogActions>
-            </Dialog>
+            </Dialog>}
         </>
     )
 }

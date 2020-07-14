@@ -36,7 +36,13 @@
     "notAny": "There are no new notifications!",
     "del": "Delete",
     "delAll": "Delete All",
-    "banTitle": "You account has been banned"
+    "banTitle": "You account has been banned",
+    "reason": "Reasons: ",
+    "decision": "Decision: ",
+    "date": "On the: ",
+    "occurrences": "Here we list the occurrences detected:",
+    "time": ", at: ",
+    "said": ", you said "
   },
   "footer": "Powered by Geogrammers.",
   "register": {
@@ -513,8 +519,8 @@
     "text": "Decide now what to do about this case.",
     "cause": "Causes",
     "decision": "Decision",
-    "ban": "Would you like to ban the user?",
-    "confirm": "Confirm",
+    "proof": "Here are the detected occurrences",
+    "confirm": "Ban",
     "cancel": "Cancel"
   },
   "leaderboard": {

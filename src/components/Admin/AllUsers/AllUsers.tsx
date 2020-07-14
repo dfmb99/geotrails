@@ -168,8 +168,8 @@ const AllUsers: FC<IProps> = (props) => {
                      </DialogActions>
             </Dialog>
         </div>
-        <Paper className='wrapper-all-users'>
-            <Table stickyHeader>
+        <Paper className='wrapper-all-users-table'>
+            <Table >
                 <TableHead>
                     <TableRow className='table-users-head-cells-wrapper'>
                         <TableCell style={{minWidth: '96px'}}>{props.idiom.allUsers.actions}</TableCell>
@@ -229,7 +229,6 @@ const AllUsers: FC<IProps> = (props) => {
                                          ActionsComponent={TablePaginationActions}/>
 
                     </TableRow>
-
                 </TableFooter>
             </Table>
             <Dialog open={deleteDialog.open} keepMounted onClose={() => closeDeleteDialog(false)}>

@@ -52,7 +52,7 @@ const Login: FC<IProps> = (props) => {
                     close(response.headers.authorization, "")
             },
             err => {
-                props.callback(err.status.toString())
+                props.callback(err.status.toString(), validForm.username)
             }
         )
     }

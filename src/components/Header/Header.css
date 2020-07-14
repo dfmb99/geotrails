@@ -154,3 +154,18 @@
     font-weight: bold;
     margin-top: 1vh;
 }
+
+.occurrences-style {
+    font-size: large;
+    color: red;
+    font-weight: bold;
+}
+
+.banned-p-style {
+    font-size: large;
+}
+
+.banned-p-style .banned-span-style {
+    font-weight: bold;
+    color: red;
+}

@@ -28,7 +28,7 @@ const TabStyle : CSSProperties = {
 
 const Admin: FC<IProps> = (props) => {
 
-    const [tab, setTab] = useState<number>(4)
+    const [tab, setTab] = useState<number>(0)
 
     const tabProps = (index: number) => {
         return {
@@ -76,7 +76,7 @@ const Admin: FC<IProps> = (props) => {
                     <Tab style={TabStyle} label={props.idiom.admin.properties}
                          icon={<BsGear style={{transform: 'scale(1.6)'}}/>} {...tabProps(3)}/>
                     <Tab style={TabStyle} label={props.idiom.admin.sentiment}
-                         icon={<MdSentimentNeutral style={{transform: 'scale(1.6)'}}/>} {...tabProps(2)}/>
+                         icon={<MdSentimentNeutral style={{transform: 'scale(1.6)'}}/>} {...tabProps(4)}/>
                 </Tabs>
                 {tabPanel({index: 0, value: tab})}
                 {tabPanel({index: 1, value: tab})}

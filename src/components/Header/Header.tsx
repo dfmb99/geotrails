@@ -23,7 +23,7 @@ import {changeIdiom, validateAuthentication} from "../../App";
 import GeneralServices from '../../services/GeneralServices.json'
 import {connect} from "react-redux";
 import Logotipo from "../../assets/Logotipo.svg"
-import {deleteNotification, getNotifications, resetPassword} from "../../http/http";
+import {deleteNotification, getNotifications, getReasons, resetPassword} from "../../http/http";
 import {NotificationData, Sentiments} from "../../http/httpTypes";
 import {IoIosNotificationsOutline} from "react-icons/all";
 
@@ -148,6 +148,10 @@ const Header: FC<IProps> = (props) => {
         }, []
     )
 
+    useEffect(()=>{
+        console.log(reasons)
+    }, [reasons])
+
     const loginCallbackFunction = useCallback(
         (callbackInfo: any, data: string) => {
             if (callbackInfo === 'forgot') {
@@ -180,7 +184,12 @@ const Header: FC<IProps> = (props) => {
                         props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.notExists})
                         setOpenLogin(true)
                     } else if (callbackInfo === "418") {
-
+                        setOpenLogin(false)
+                        getReasons(data, props.idiom.idiom).then(
+                            response => {
+                                setReasons(response.data[0])
+                            }
+                        )
                         setBanned(true)
                     }
                 } else {
@@ -194,6 +203,11 @@ const Header: FC<IProps> = (props) => {
         props.history.push(path)
     }
 
+    const closeBanned = () => {
+        setReasons(undefined)
+        setBanned(false)
+    }
+
     const didntForget = (didntForget: boolean) => {
         if (!didntForget) {
             resetPassword(username).then(
@@ -201,7 +215,7 @@ const Header: FC<IProps> = (props) => {
                     props.setFeedback({isOpen: true, type: "info", message: props.idiom.header.mailSent})
                 },
                 err => {
-                    alert(err.code)
+
                 }
             )
         }
@@ -291,8 +305,7 @@ const Header: FC<IProps> = (props) => {
                     <div className='buttons-wrapper'>
                         <div>
                             <Badge style={{left: '-2vh'}} badgeContent={notifs.length} color="secondary" max={9}
-                                   ref={notifsRef}
-                                   onClick={() => openNotifications()} invisible={notifs.length === 0}>
+                                   ref={notifsRef} onClick={() => openNotifications()} invisible={notifs.length === 0}>
                                 <span className='icon-button-wrapper'><IoIosNotificationsOutline/></span>
                             </Badge>
                             <span onClick={() => home(GeneralServices.paths.profile)}>{props.user}</span>
@@ -324,10 +337,33 @@ const Header: FC<IProps> = (props) => {
                             autoFocus>{props.idiom.header.forgotCancel}</Button>
                 </DialogActions>
             </Dialog>
-            <Dialog open={true}>
+            <Dialog open={banned} onClose={closeBanned} fullWidth maxWidth='md'>
                 <DialogTitle>{props.idiom.header.banTitle}</DialogTitle>
                 <DialogContent>
-
+                    <p className='banned-p-style'>
+                        <span className='banned-span-style'>{props.idiom.header.reason}</span>
+                        {reasons?.cause}
+                    </p>
+                    <p className='occurrences-style'>{props.idiom.header.occurrences}</p>
+                    {reasons?.occurrences.map((o) => (
+                        <div style={{marginLeft: '2vmax'}}>
+                            <span className='banned-p-style'>
+                                <b>{props.idiom.header.date}</b>
+                                {new Date(o.timestamp).toLocaleDateString()}
+                                <b>{props.idiom.header.time}</b>
+                                {new Date(o.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                            </span>
+                            <span className='banned-p-style'>
+                                <b>{props.idiom.header.said}</b>
+                                {o.text}
+                            </span>
+                            <p/>
+                        </div>
+                    ))}
+                    <p className='banned-p-style'>
+                        <span className='banned-span-style'>{props.idiom.header.decision}</span>
+                        {reasons?.decision}
+                    </p>
                 </DialogContent>
             </Dialog>
             <Popper style={{'zIndex': 1000, 'marginTop': '2vh', 'marginLeft': '-0.5em'}} anchorEl={notifsRef.current}

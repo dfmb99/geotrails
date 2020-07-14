@@ -60,6 +60,12 @@ export interface Idiom {
         delAll: string
         notAllowed: string
         banTitle: string
+        reason: string
+        decision: string
+        occurrences: string
+        date: string
+        time: string
+        said: string
     },
     register: {
         title: string
@@ -492,9 +498,9 @@ export interface Idiom {
         text: string
         cause: string
         decision: string
-        ban: string
         confirm: string
         cancel: string
+        proof: string
     }
     leaderboard:{
         scoresTitle: string
