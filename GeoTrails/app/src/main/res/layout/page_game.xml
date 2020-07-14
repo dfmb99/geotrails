@@ -149,7 +149,7 @@
             tools:ignore="MissingConstraints" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!--<LinearLayout
+    <LinearLayout
          android:id="@+id/linearlayout"
          android:layout_width="fill_parent"
          android:layout_height="fill_parent"
@@ -157,7 +157,7 @@
          app:layout_constraintEnd_toEndOf="parent"
          app:layout_constraintHorizontal_bias="0.5"
          app:layout_constraintStart_toStartOf="parent"
-         tools:ignore="MissingConstraints"></LinearLayout>-->
+         tools:ignore="MissingConstraints"></LinearLayout>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
