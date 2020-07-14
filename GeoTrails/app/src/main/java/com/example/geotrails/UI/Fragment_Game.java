@@ -24,6 +24,8 @@ import com.example.geotrails.Utils.Game.QuestionDTO;
 import com.example.geotrails.Utils.TimerTask;
 import com.example.geotrails.Utils.TrailComment;
 import com.example.geotrails.Utils.TrailCommentList;
+import com.example.geotrails.Utils.UserUtil;
+import com.example.geotrails.Utils.UserUtilList;
 import com.example.geotrails.Utils.Weather.Sys;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -47,17 +49,24 @@ public class Fragment_Game extends Fragment {
     LinearLayout linearLayout;
     private List<Long> questions;
     private Button answer1, answer2, answer3, answer4;
-    private TextView question, answerCounter;
+    private TextView question, answerCounter, player1, player1_score, player2, player2_score, player3, player3_score;
     private int counter, rightAnswer, correctAnswers, wrongAnswers;
 
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         mView = inflater.inflate(R.layout.page_game, container, false);
+        counter = correctAnswers = wrongAnswers = 0;
         playGame = mView.findViewById(R.id.play_game);
         linearLayout = mView.findViewById(R.id.linearlayout);
-        counter = correctAnswers = wrongAnswers = 0;
+        player1 = mView.findViewById(R.id.player1);
+        player1_score = mView.findViewById(R.id.player1_score);
+        player2 = mView.findViewById(R.id.player2);
+        player2_score = mView.findViewById(R.id.player2_score);
+        player3 = mView.findViewById(R.id.player3);
+        player3_score = mView.findViewById(R.id.player3_score);
         playGameListener();
+        getUsersScore();
         return mView;
     }
 
@@ -65,7 +74,7 @@ public class Fragment_Game extends Fragment {
         playGame.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                playGame.setEnabled(false);
+                hideLeaderboard();
                 getGame();
             }
         });
@@ -93,7 +102,9 @@ public class Fragment_Game extends Fragment {
             ResponseEntity<List<Long>> r = new RestTask<List<Long>>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
+                counter = 0;
                 questions = r.getBody();
+                linearLayout.removeView(mView);
                 mView = getLayoutInflater().inflate(R.layout.quiz, null);
                 linearLayout.addView(mView);
                 question = mView.findViewById(R.id.question);
@@ -290,27 +301,52 @@ public class Fragment_Game extends Fragment {
         });
     }
 
-    private void hideQuiz() {
-        question.setVisibility(View.INVISIBLE);
-        answer1.setVisibility(View.INVISIBLE);
-        answer2.setVisibility(View.INVISIBLE);
-        answer3.setVisibility(View.INVISIBLE);
-        answer4.setVisibility(View.INVISIBLE);
-        answerCounter.setVisibility(View.INVISIBLE);
-    }
-
     private void hideLeaderboard() {
         playGame.setEnabled(false);
     }
 
     private void showLeaderboard() {
         playGame.setEnabled(true);
+        getUsersScore();
+    }
+
+    private void getUsersScore() {
+        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        String retrievedToken = sharedPref.getString("TOKEN", "");
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        MyTaskParams params = new MyTaskParams("/rest/user/all", HttpMethod.GET, "?order=score&orderDir=DESC", headers, UserUtilList.class);
+        try {
+            ResponseEntity<UserUtilList> r = new RestTask<UserUtilList>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+                UserUtil[] listUsers = r.getBody().getContents();
+
+                player1.setText(listUsers[0].getUsername());
+                player2.setText(listUsers[1].getUsername());
+                player3.setText(listUsers[2].getUsername());
+                player1_score.setText(String.valueOf(listUsers[0].getScore()));
+                player2_score.setText(String.valueOf(listUsers[1].getScore()));
+                player3_score.setText(String.valueOf(listUsers[2].getScore()));
+            } else {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                if (!obj.isJsonNull())
+                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+            System.exit(1);
+        }
     }
 
 
     private void finishGame() {
-        hideQuiz();
-        showLeaderboard();
+        linearLayout.removeView(mView);
+        mView = getLayoutInflater().inflate(R.layout.page_game, null);
     }
 
 }

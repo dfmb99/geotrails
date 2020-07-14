@@ -16,7 +16,7 @@ public class UserUtil implements Serializable {
     private String photo;
     private String type;
     private long start;
-    private int role;
+    private int role, score;
 
     public UserUtil(String username) {
         this.username = username;
@@ -35,6 +35,19 @@ public class UserUtil implements Serializable {
         this.email = email;
         this.photo = photo;
         this.type = type;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public UserUtil(String username, String name, String email, String photo, String type, int score) {
+        this.username = username;
+        this.name = name;
+        this.email = email;
+        this.photo = photo;
+        this.type = type;
+        this.score = score;
     }
 
     public void setEmail(String email) {
