@@ -149,7 +149,6 @@ public class SystemController extends AbstractController {
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<List<SentimentAnalysisDTO>> reasons(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, END_USER);
 		return asResponse(Utils.toSentimentDTO(service.reasons(decode(username)).get()));
 	}
 
