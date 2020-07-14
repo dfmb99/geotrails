@@ -112,19 +112,19 @@ public class SystemController extends AbstractController {
 		return asResponse(service.setProperties(map));
 	}
 
-	@GetMapping(path = "/sentiments/{username}")
+	@GetMapping(path = "/sentiments")
 	@ApiOperation(value = "Vai buscar os bad sentiments dum user.", response = Page.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
-	public ResponseEntity<Page<SentimentAnalysisDTO>> sentiments(@PathVariable String username,
-			@RequestParam Integer page, @RequestParam(defaultValue = "10") Integer size, HttpServletRequest request,
-			HttpServletResponse response) throws InterruptedException, ExecutionException {
+	public ResponseEntity<Page<SentimentAnalysisDTO>> sentiments(@RequestParam Integer page,
+			@RequestParam(defaultValue = "10") Integer size, HttpServletRequest request, HttpServletResponse response)
+			throws InterruptedException, ExecutionException {
 		validate(request, response, ROOT);
-		return asResponse(Utils.toSentimentDTO(service.sentiments(decode(username), page, size).get()));
+		return asResponse(Utils.toSentimentDTO(service.sentiments(page, size).get()));
 	}
-	
+
 	@PutMapping(path = "/sentiments/warn")
 	@ApiOperation(value = "Vai buscar os bad sentiments dum user.", response = Page.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
@@ -134,8 +134,9 @@ public class SystemController extends AbstractController {
 	public ResponseEntity<Void> warn(@RequestBody WarningDTO warning, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, ROOT);
-		return asResponse(service.warn(warning.getUsername(), warning.getCause(), warning.getDecision(), warning.isBanned(), request));
-		
+		return asResponse(service.warn(warning.getUsername(), warning.getCause(), warning.getDecision(),
+				warning.isBanned(), request));
+
 	}
 
 	@GetMapping(path = "/try", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

@@ -175,9 +175,9 @@ public class SystemService {
 	}
 
 	@Async
-	public Future<Page<SentimentAnalysisDAO>> sentiments(String username, Integer page, Integer size) {
+	public Future<Page<SentimentAnalysisDAO>> sentiments(Integer page, Integer size) {
 		return new AsyncResult<Page<SentimentAnalysisDAO>>(
-				sentiments.findAllByOwner(username, PageRequest.of(page, size)));
+				sentiments.findAll(PageRequest.of(page, size)));
 	}
 
 	@Transactional
