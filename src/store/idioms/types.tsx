@@ -482,4 +482,9 @@ export interface Idiom {
         yes: string
         no: string
     }
+    sentiment: {
+        username: string
+        id: number
+        average: number
+    }
 }
