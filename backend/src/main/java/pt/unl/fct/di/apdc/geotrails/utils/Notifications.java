@@ -61,14 +61,6 @@ public class Notifications {
 		send(email, name, feedback(lang), html);
 	}
 	
-	public static void warnEmail(String email, String name, String lang, String data, String cause, String decision) {
-		String html = getHTML(format("warning-%s.html", lang))
-				.replaceAll(quote("$data"), data)
-				.replaceAll(quote("$cause"), cause)
-				.replaceAll(quote("$decision"), decision);
-		send(email, name, warn(lang), html);
-	}
-	
 	private static void send(String email, String name, String subject, String data) {
 		Session session = Session.getDefaultInstance(new Properties(), null);
 		try {

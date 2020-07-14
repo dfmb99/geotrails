@@ -1,9 +1,12 @@
 package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.ROOT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
+
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import javax.servlet.http.HttpServletRequest;
@@ -137,6 +140,18 @@ public class SystemController extends AbstractController {
 		return asResponse(service.warn(warning.getUsername(), warning.getCause(), warning.getDecision(),
 				warning.isBanned(), request));
 
+	}
+	
+	@GetMapping(path = "/sentiments/reasons/{username}")
+	@ApiOperation(value = "Vai buscar as razões da ban.", response = Page.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<List<SentimentAnalysisDTO>> reasons(@PathVariable String username, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(Utils.toSentimentDTO(service.reasons(decode(username)).get()));
 	}
 
 	@GetMapping(path = "/try", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

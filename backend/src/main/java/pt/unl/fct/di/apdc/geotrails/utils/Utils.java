@@ -145,8 +145,7 @@ public class Utils {
 			end = System.currentTimeMillis() + expiration();
 		return Jwts.builder().claim(ROLE, user.getRole()).claim(NAME, user.getUsername()).claim(TYPE, os)
 				.claim(ID, uuid).setIssuedAt(new Date(System.currentTimeMillis())).setExpiration(new Date(end))
-				.claim(LANG, request.getHeader(LANG)).setSubject(SUBJECT)
-				.signWith(SignatureAlgorithm.HS512, JUNK)
+				.claim(LANG, request.getHeader(LANG)).setSubject(SUBJECT).signWith(SignatureAlgorithm.HS512, JUNK)
 				.compact();
 	}
 
@@ -202,7 +201,7 @@ public class Utils {
 	public static Page<PathDTO> toPathDTO(Page<PathDAO> page) {
 		return new PageImpl<>(toPathDTO(page.getContent()), page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static List<PathDTO> toPathDTO(List<PathDAO> paths) {
 		List<PathDTO> dtos = new ArrayList<>(paths.size());
 		paths.forEach((obj) -> dtos.add(PathDTO.newInstance(obj)));
@@ -242,13 +241,13 @@ public class Utils {
 		page.get().forEach((obj) -> dtos.add(ReportDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static Page<GroupDTO> toGroupDTO(Page<GroupDAO> page) {
 		List<GroupDTO> dtos = new ArrayList<GroupDTO>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(GroupDTO.newInstance(obj)));
 		return new PageImpl<GroupDTO>(dtos, page.getPageable(), page.getTotalElements());
 	}
-	
+
 	public static Page<NotificationDTO> toNotificationDTO(Page<NotificationDAO> page) {
 		List<NotificationDTO> dtos = new ArrayList<NotificationDTO>(page.getNumberOfElements());
 		page.get().forEach((obj) -> dtos.add(NotificationDTO.newInstance(obj)));
@@ -260,13 +259,18 @@ public class Utils {
 		daos.forEach(d -> points.add(GeoPointDTO.newInstance(d)));
 		return points;
 	}
-	
+
 	public static Page<SentimentAnalysisDTO> toSentimentDTO(Page<SentimentAnalysisDAO> page) {
-		List<SentimentAnalysisDTO> dtos = new ArrayList<SentimentAnalysisDTO>(page.getNumberOfElements());
-		page.get().forEach((obj) -> dtos.add(SentimentAnalysisDTO.newInstance(obj)));
-		return new PageImpl<SentimentAnalysisDTO>(dtos, page.getPageable(), page.getTotalElements());
+		return new PageImpl<SentimentAnalysisDTO>(toSentimentDTO(page.getContent()), page.getPageable(),
+				page.getTotalElements());
 	}
-	
+
+	public static List<SentimentAnalysisDTO> toSentimentDTO(List<SentimentAnalysisDAO> list) {
+		List<SentimentAnalysisDTO> dtos = new ArrayList<SentimentAnalysisDTO>(list.size());
+		list.forEach(s -> dtos.add(SentimentAnalysisDTO.newInstance(s)));
+		return dtos;
+	}
+
 	/**
 	 * Google Cloud Natural Language
 	 */
@@ -281,7 +285,7 @@ public class Utils {
 			throw new InternalServer500Exception(UNKNOWN);
 		}
 	}
-	
+
 	/**
 	 * Pageables
 	 */
@@ -342,7 +346,7 @@ public class Utils {
 	public static Pageable reportsPage(Integer page, String by, Integer size, String order, String orderDir) {
 		return verifyPage(reports, by, page, size, order, orderDir);
 	}
-	
+
 	public static Pageable groupsPage(Integer page, String by, Integer size, String order, String orderDir) {
 		return verifyPage(groups, by, page, size, order, orderDir);
 	}
@@ -359,22 +363,22 @@ public class Utils {
 			throw new BadRequest400Exception("OrderDir must be ASC or DESC only.");
 		return PageRequest.of(page, size, Sort.by(Direction.valueOf(orderDir.toUpperCase()), order));
 	}
-	
+
 	/**
 	 * Geo-hash
 	 */
-	
+
 	public static boolean isClose(WGS84Point point, List<Marker> points, int distance) {
 		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 1000);
 		LatLng p = points.get(0).getPoint();
 		return query.contains(new WGS84Point(p.getLat(), p.getLng()));
 	}
-	
+
 	public static boolean isClose(WGS84Point point, LatLng location, int distance) {
 		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 1000);
 		return query.contains(new WGS84Point(location.getLat(), location.getLng()));
 	}
-	
+
 	/**
 	 * Pdf
 	 */
@@ -438,7 +442,8 @@ public class Utils {
 			pdf.drawTable(table);
 			pdf.drawPagination();
 			pdf.create(stream);
-			return CloudStorage.uploadPublic("report.pdf", CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
+			return CloudStorage.uploadPublic("report.pdf", CloudStorageFolder.SYSTEM_STAGING, null,
+					stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception(PDF_ERR);
 		}
@@ -484,7 +489,8 @@ public class Utils {
 			}
 			pdf.drawPagination();
 			pdf.create(stream);
-			return CloudStorage.uploadPublic("report.pdf", CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
+			return CloudStorage.uploadPublic("report.pdf", CloudStorageFolder.SYSTEM_STAGING, null,
+					stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception(PDF_ERR);
 		}
@@ -508,13 +514,15 @@ public class Utils {
 				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 				list.add(formatter.format(date));
 				list.add(log.getType().equalsIgnoreCase("android") ? "android" : "web");
-				table.addStyledRow(list, new CellStyle(null, new Color(62, 142, 65, 222).brighter().brighter().brighter(),
-						BLACK, 10f, null, CENTER, MIDDLE, TIMES_ROMAN));
+				table.addStyledRow(list,
+						new CellStyle(null, new Color(62, 142, 65, 222).brighter().brighter().brighter(), BLACK, 10f,
+								null, CENTER, MIDDLE, TIMES_ROMAN));
 			}
 			pdf.drawTable(table);
 			pdf.drawPagination();
 			pdf.create(stream);
-			CloudStorage.uploadPublic(String.format("Logs%s.pdf", lang), CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
+			CloudStorage.uploadPublic(String.format("Logs%s.pdf", lang), CloudStorageFolder.SYSTEM_STAGING, null,
+					stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception(PDF_ERR);
 		}
@@ -558,7 +566,8 @@ public class Utils {
 								((char) (66 + result.getResults().size())) + "" + number++ });
 			}
 			excel.create(stream);
-			return CloudStorage.uploadPublic("report.xlsx", CloudStorageFolder.SYSTEM_STAGING, null, stream.toByteArray());
+			return CloudStorage.uploadPublic("report.xlsx", CloudStorageFolder.SYSTEM_STAGING, null,
+					stream.toByteArray());
 		} catch (IOException e) {
 			throw new InternalServer500Exception("Excel Error");
 		}

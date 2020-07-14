@@ -9,7 +9,6 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.PREMIUM;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.ROOT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.ENTITIES;
-
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
@@ -19,9 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.Future;
-
 import javax.servlet.http.HttpServletRequest;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -30,7 +27,6 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com.google.appengine.api.datastore.DatastoreService;
 import com.google.appengine.api.datastore.DatastoreServiceFactory;
 import com.google.appengine.api.datastore.Entity;
@@ -47,7 +43,6 @@ import com.google.monitoring.v3.ProjectName;
 import com.google.monitoring.v3.TimeInterval;
 import com.google.protobuf.Duration;
 import com.google.protobuf.util.Timestamps;
-
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.SentimentAnalysisDAO;
@@ -64,7 +59,6 @@ import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants.Stats;
-import pt.unl.fct.di.apdc.geotrails.utils.Notifications;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
@@ -181,7 +175,6 @@ public class SystemService {
 	}
 
 	@Transactional
-	@SuppressWarnings("serial")
 	public Optional<Void> warn(String username, String cause, String decision, boolean banned, HttpServletRequest request) {
 		Optional<UserDAO> user = users.findById(username);
 		String lang = request.getHeader(LANG);
@@ -190,14 +183,16 @@ public class SystemService {
 		if (!user.isPresent())
 			throw new FailedDependency424Exception("");
 		UserDAO u = user.get();
-		List<SentimentAnalysisDAO> it = Lists.newArrayList(sentiments.findAllByOwner(username));
-		Notifications.warnEmail(u.getEmail(), username, lang, g.toJson(it, new TypeToken<List<SentimentAnalysisDAO>>() {
-		}.getType()), cause, decision);
 		if(banned) {
 			u.setBanned(banned);
 			users.save(u);
 		}
 		return empty();
+	}
+	
+	@Async
+	public Future<List<SentimentAnalysisDAO>> reasons(String username) {
+		return new AsyncResult<List<SentimentAnalysisDAO>>(sentiments.findAllByOwner(username));
 	}
 
 	private static Map<String, Object> clean(Entity entity) {
