@@ -578,7 +578,9 @@ const AddPath: FC<IProps> = (props) => {
                     {props.idiom.path.cancel}
                 </Button>
             </div>
-            <p className="open-pics-wrapper" onClick={() => setOpen(true)}>{props.idiom.path.openPics}</p>
+            {id !== undefined ?
+                <p className="open-pics-wrapper" onClick={() => setOpen(true)}>{props.idiom.path.openPics}</p>
+            :null}
             {id !== undefined ?
                 <Comments path={id} {...props} callback={callbackComments}/>
                 : null}

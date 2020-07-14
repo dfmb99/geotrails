@@ -199,7 +199,9 @@
     "addFav": "Adicionado aos Favoritos!",
     "delFav": "Removido dos Favoritos",
     "help": "Ajuda",
-    "helpInfo" :"Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito."
+    "helpInfo" :"Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito.",
+    "quizSuccess": "Quiz criado com sucesso!",
+    "quizCancel": "Criação do Quizz cancelada"
   },
   "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
   "passEval": [
