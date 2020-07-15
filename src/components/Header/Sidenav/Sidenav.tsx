@@ -12,11 +12,13 @@ import {
     MdKeyboardArrowRight,
     MdKeyboardArrowDown
 } from "react-icons/md";
+import {GrGroup} from "react-icons/gr"
 import {FaHome, FaTools, FaGamepad} from 'react-icons/fa'
 import {RouteComponentProps} from "react-router";
 import GeneralServices from './../../../services/GeneralServices.json'
 import AddQuestion from "../../Quizzes/AddQuestion/AddQuestion";
 import {GiGraduateCap} from "react-icons/all";
+import CreateGroup from "../../Groups/CreateGroup/CreateGroup";
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -34,6 +36,8 @@ const Sidenav: FC<IProps> = (props) => {
     const [openCollapse, setOpenCollapse] = useState<boolean>(false)
     const [openNewQuestion, setOpenNewQuestion] = useState<boolean>(false);
     const [openCollapseQuiz, setOpenCollapseQuiz] = useState<boolean>(false)
+    const [openCollapseGroup, setOpenCollapseGroup] = useState<boolean>(false)
+    const [openNewGroup, setOpenNewGroup] = useState<boolean>(false);
 
     useEffect(() => {
         setOpen(props.open)
@@ -41,6 +45,9 @@ const Sidenav: FC<IProps> = (props) => {
 
     const close = () => {
         setOpen(false)
+        setOpenCollapseGroup(false)
+        setOpenCollapseQuiz(false)
+        setOpenCollapse(false)
         props.callback()
     }
 
@@ -53,6 +60,10 @@ const Sidenav: FC<IProps> = (props) => {
         setOpenNewQuestion(true)
         close()
     }
+    const newGroup = () =>{
+        setOpenNewGroup(true)
+        close()
+    }
 
     const newQuestionCallbackFunction = useCallback(
         (callbackInfo: any) => {
@@ -63,6 +74,17 @@ const Sidenav: FC<IProps> = (props) => {
                 setOpenNewQuestion(false)
             } else
                 setOpenNewQuestion(true)
+        }, [])
+
+    const newGroupCallbackFunction = useCallback(
+        (callbackInfo: any) => {
+            if (callbackInfo === 'forgot') {
+                setOpenNewGroup(false)
+                props.setFeedback({isOpen: true, type: "warning", message: props.idiom.groups.cancelGroup})
+            } else if (callbackInfo === 'success') {
+                setOpenNewGroup(false)
+            } else
+                setOpenNewGroup(true)
         }, [])
 
 
@@ -84,6 +106,23 @@ const Sidenav: FC<IProps> = (props) => {
                         <ListItemIcon className='list-item-icon'><MdExplore/></ListItemIcon>
                         <span className='list-item-text'>{props.idiom.sidenav.paths}</span>
                     </ListItem>
+                    <ListItem button onClick={()=> setOpenCollapseGroup(!openCollapseGroup)}>
+                        <ListItemIcon className='list-item-icon' >
+                            <span className="dot"><GrGroup style={{"marginBottom":"1.15vh","transform":"scale(0.9)"}}/></span></ListItemIcon>
+                        <span className='list-item-text'>{props.idiom.sidenav.groups}</span>
+                    </ListItem>
+                    <Collapse in={openCollapseGroup} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding>
+                            <ListItem button style={{paddingLeft: '3vw'}} >
+                                <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
+                                <span className='list-item-text'>{props.idiom.sidenav.myGroups}</span>
+                            </ListItem>
+                            <ListItem button style={{paddingLeft: '3vw'}} onClick ={newGroup}>
+                                <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
+                                <span className='list-item-text'>{props.idiom.sidenav.newGroup}</span>
+                            </ListItem>
+                        </List>
+                    </Collapse>
                     {props.role < 4 ?
                         <>
                         <ListItem button onClick={() => goto(GeneralServices.paths.game)}>
@@ -145,6 +184,7 @@ const Sidenav: FC<IProps> = (props) => {
                 </List>
             </div>
         </Drawer>
+            <CreateGroup opened = {openNewGroup} callback={newGroupCallbackFunction}/>
             <AddQuestion opened={openNewQuestion} callback={newQuestionCallbackFunction}/>
         </div>
     );

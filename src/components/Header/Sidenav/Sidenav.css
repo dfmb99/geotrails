@@ -6,6 +6,7 @@
     overflow-y: scroll;
     -ms-overflow-style: none;
     scrollbar-width: none;
+    z-index:-2;
 }
 
 .sidenav-wrapper::-webkit-scrollbar {
@@ -46,6 +47,15 @@
     margin: 0 0 0 3vh;
     color: white;
     transform: scale(1.6);
+
+}
+.sidenav-wrapper .sidenav-list-wrapper .dot {
+    height: 16px;
+    width: 16px;
+    background-color: white;
+    border-radius: 50%;
+    display: inline-block;
+    z-index:-2;
 }
 
 .sidenav-wrapper .sidenav-list-wrapper .list-item-text {

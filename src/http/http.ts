@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz, Question, Answer, Report, QuizResult, Warning
+    Quiz, Question, Answer, Report, QuizResult, Warning, Group
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -732,6 +732,14 @@ export async function getReasons(username: string, idiom: string) {
         const result = axios.get(server + 'system/sentiments/reasons/' + base64url.encode(username), requestHeaders(null, idiom))
         return result
     } catch (err) {
+        throw err.response;
+    }
+}
+export async function createGroup(auth: string, group: Group, idiom: string){
+    try{
+        const result = axios.post(server+'group/',group, requestHeaders(auth,idiom));
+        return result;
+    }catch(err){
         throw err.response;
     }
 }

@@ -114,7 +114,10 @@
     "reports": "Reports",
     "quizzes" : "Os Meus Quizzes",
     "newQuiz": "Criar Quiz",
-    "newQuestion": "Criar Questão"
+    "newQuestion": "Criar Questão",
+    "groups" : "Grupos",
+    "newGroup": "Criar um Grupo",
+    "myGroups": "Os Meus Grupos"
   },
   "profile": {
     "username": "Nome de Utilizador",
@@ -547,5 +550,12 @@
     "user": "Utilizador",
     "scores": "Pontos"
 
+  },
+  "groups": {
+    "insertTitle": "Insira um título para o grupo",
+    "emptyTitle" : "Tem que inserir um título",
+    "cancelGroup": "Foi cancelada a criação deste grupo",
+    "submitTitle" : "Submeter título",
+    "inviteLink": "Link de Convite para o Grupo"
   }
 }

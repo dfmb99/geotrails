@@ -217,7 +217,7 @@ const AddQuiz: FC<IProps> = (props) => {
                                     <>
                                         <p/>
                                         <h4>{props.idiom.game.showCode}
-                                            <a href={"http://localhost:3000/quiz/"+code}>http://localhost:3000/quiz/{code}</a>
+                                            <a href={"https://geotrails.oa.r.appspot.com/quiz/"+code}>https://geotrails.oa.r.appspot.com/quiz/{code}</a>
                                         </h4>
 
                                     </>

@@ -207,6 +207,9 @@ export interface Idiom {
         quizzes: string
         newQuiz: string
         newQuestion: string
+        groups : string
+        myGroups:string
+        newGroup:string
     },
     profile: {
         username: string
@@ -507,5 +510,12 @@ export interface Idiom {
         place: string
         user: string
         scores: string
+    }
+    groups:{
+        inviteLink:string
+        insertTitle: string
+        emptyTitle: string
+        cancelGroup :string
+        submitTitle : string
     }
 }

@@ -199,3 +199,11 @@ export interface Warning {
     decision: string
     banned: boolean
 }
+export interface Group{
+    id : number
+    name:string
+    owner : string
+    users : string[]
+    paths : Path[]
+    quizzes : Quiz[]
+}
