@@ -120,7 +120,7 @@ const Leaderboard: FC<IProps> = (props) => {
                     <p className='podium-names'>{users[1].username}</p>
                 </div>
                 <div>
-                    <Avatar className='avatar'  style={{ transform:"scale(3)", marginLeft: "25%"}} src={users[2].photo}/>
+                    <Avatar className='avatar'  style={{ transform:"scale(2.5)", marginLeft: "25%"}} src={users[2].photo}/>
                     <p className='podium-names' style={{marginLeft: "-15%"}}>{users[2].username}</p>
                 </div>
             </div>
