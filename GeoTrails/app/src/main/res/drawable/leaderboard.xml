@@ -13,7 +13,7 @@
         android:bottom="-80dp"
         android:left="-100dp"
         android:right="-100dp"
-        android:top="350dp">
+        android:top="500dp">
         <shape android:shape="oval">
             <solid android:color="@color/white"/>
         </shape>

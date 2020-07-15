@@ -83,4 +83,7 @@
     <string name="confirm">Confirmo</string>
     <string name="gameWin">Parabéns chegou ao fim do jogo!</string>
     <string name="numberOfQuestion">Pergunta %d/%d</string>
+    <string name="rankings_do_jogo">Rankings do jogo</string>
+    <string name="jogadores">Jogadores</string>
+    <string name="pontua_o">Pontuação</string>
 </resources>

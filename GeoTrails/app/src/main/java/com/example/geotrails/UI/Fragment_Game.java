@@ -89,6 +89,7 @@ public class Fragment_Game extends Fragment {
     }
 
     private void playGameListener() {
+
         playGame.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -96,6 +97,7 @@ public class Fragment_Game extends Fragment {
                 getGame();
             }
         });
+
     }
 
 
