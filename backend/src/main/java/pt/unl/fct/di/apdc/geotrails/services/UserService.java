@@ -36,6 +36,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -195,6 +196,7 @@ public class UserService {
 		return empty();
 	}
 
+	@Cacheable("users")
 	public UserDAO getUser(String username) {
 		Optional<UserDAO> user = doGet(username);
 		if (user.isPresent()) {

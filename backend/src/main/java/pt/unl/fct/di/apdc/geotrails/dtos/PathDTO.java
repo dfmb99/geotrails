@@ -15,7 +15,7 @@ public class PathDTO {
 	private String owner, title, description;
 	private Double euclidean, rating;
 	private Integer diff;
-	private boolean favourite;
+	private boolean favourite, isOfTheDay;
 	private Set<String> topics, photos, completed;
 	private List<Marker> points, riskZones;
 	
@@ -34,6 +34,7 @@ public class PathDTO {
 		this.riskZones = path.getRiskZones();
 		this.completed = path.getFollowers();
 		this.quizId = path.getQuizId();
+		this.isOfTheDay = path.getIsOfTheDay();
 	}
 	
 	public static PathDTO newInstance(PathDAO path) {

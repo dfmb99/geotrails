@@ -141,6 +141,12 @@ public class PathService {
 		log.info(got(PATH, id));
 		return p;
 	}
+	
+	public PathDAO getPathOfTheDay() {
+		PathDAO p = paths.findByIsOfTheDay(true).get();
+		log.info(got(PATH, p.getId()));
+		return p;
+	}
 
 	@Transactional
 	public Optional<PathDAO> editPath(PathDTO path) {

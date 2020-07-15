@@ -96,6 +96,18 @@ public class PathController extends AbstractController {
 		Object[] obj = validate(request, response, END_USER);
 		return asResponse(PathDTO.newInstance(service.getPath(id, (String) obj[0])));
 	}
+	
+	@GetMapping("/daily")
+	@ApiOperation(value = "Vai buscar o trilho do dia.", response = PathDTO.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O trilho foi retornado."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O trilho não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<PathDTO> getPathOfTheDay(HttpServletRequest request,
+			HttpServletResponse response) {
+		return asResponse(PathDTO.newInstance(service.getPathOfTheDay()));
+	}
 
 	@PutMapping
 	@ApiOperation(value = "Edita o trilho.", response = PathDTO.class)

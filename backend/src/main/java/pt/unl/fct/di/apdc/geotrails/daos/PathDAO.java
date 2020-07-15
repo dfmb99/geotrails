@@ -46,6 +46,8 @@ public class PathDAO implements DAO {
 
 	@Unindexed
 	private List<Marker> points, riskZones;
+	
+	private Boolean isOfTheDay;
 
 	protected PathDAO(PathDTO path) {
 		this.owner = path.getOwner();
@@ -59,6 +61,7 @@ public class PathDAO implements DAO {
 		this.points = path.getPoints();
 		this.riskZones = path.getRiskZones();
 		this.followers = new HashSet<>();
+		this.isOfTheDay = false;
 	}
 
 	public static PathDAO newInstance(PathDTO path) {

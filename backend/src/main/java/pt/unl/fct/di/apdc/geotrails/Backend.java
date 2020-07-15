@@ -2,6 +2,7 @@ package pt.unl.fct.di.apdc.geotrails;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -11,8 +12,10 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.stereotype.Component;
-import com.google.common.reflect.TypeToken;
+
 import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
@@ -39,7 +42,6 @@ public class Backend {
 		Gson g;
 		
 		@Override
-		@SuppressWarnings("serial")
 		public void run(String... args) throws Exception {
 			byte[] bytes = CloudStorage.getPrivate("properties.json", CloudStorageFolder.SYSTEM);
 			Map<String, Map<String, String>> data = g.fromJson(new String(bytes, StandardCharsets.UTF_8),

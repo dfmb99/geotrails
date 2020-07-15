@@ -187,7 +187,6 @@ public class Utils {
 
 	public static Page<UserDTO> toUserDTO(Page<UserDAO> page) {
 		List<UserDTO> dtos = new ArrayList<>(page.getNumberOfElements());
-		log.info(Long.toString(page.get().count()));
 		page.get().forEach((obj) -> dtos.add(UserDTO.newInstance(obj)));
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
