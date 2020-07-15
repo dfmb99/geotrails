@@ -25,7 +25,6 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.LoginUtil;
 import com.example.geotrails.Utils.TimerTask;
-import com.example.geotrails.Utils.Trail;
 import com.facebook.AccessToken;
 import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
@@ -34,12 +33,10 @@ import com.facebook.GraphRequest;
 import com.facebook.GraphResponse;
 import com.facebook.login.LoginResult;
 import com.facebook.login.widget.LoginButton;
-import com.google.android.gms.auth.api.Auth;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.GoogleSignInResult;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.SignInButton;
 import com.google.android.gms.common.api.ApiException;
@@ -356,6 +353,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             callbackManager.onActivityResult(requestCode, resultCode, data);
     }
 
+    @SuppressLint("StringFormatMatches")
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void handleSignInResult(Task<GoogleSignInAccount> completedTask) throws ApiException {
         try {
