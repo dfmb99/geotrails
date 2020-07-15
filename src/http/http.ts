@@ -182,6 +182,7 @@ export async function getUsersDir(auth: string, page: number, elements: number, 
         if (value.order !== '')
             path = path + '&order=' + value.order;
 
+        console.log('user/all?' + path)
         const result = axios.get(server + 'user/all?' + path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
@@ -735,6 +736,7 @@ export async function getReasons(username: string, idiom: string) {
         throw err.response;
     }
 }
+
 export async function createGroup(auth: string, group: Group, idiom: string){
     try{
         const result = axios.post(server+'group/',group, requestHeaders(auth,idiom));
@@ -743,3 +745,4 @@ export async function createGroup(auth: string, group: Group, idiom: string){
         throw err.response;
     }
 }
+

@@ -510,6 +510,11 @@ export interface Idiom {
         place: string
         user: string
         scores: string
+        name: string
+        email: string
+        score: string
+        close: string
+        search: string
     }
     groups:{
         inviteLink:string
