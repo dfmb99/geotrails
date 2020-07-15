@@ -82,6 +82,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     Trail trail;
     Gson g;
 
+    SharedPreferences sharedPref;
     String actualUser = null;
     String retrievedToken = null;
 
@@ -94,7 +95,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         // Construct a FusedLocationProviderClient.
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
-        SharedPreferences sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         actualUser = sharedPref.getString("USER", "");
         retrievedToken = sharedPref.getString("TOKEN", "");
 
@@ -144,7 +145,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         else
             rating.setText(R.string.trail_not_rated);
         description.setText(trail.getDescription());
-        completed.setText(String.format("Percurso completado por %d pessoas", trail.getCompleted()));
+        completed.setText(String.format(getString(R.string.trailCompletedBy), trail.getCompleted()));
         distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
 
         if (isInternetConnected()) {
@@ -193,7 +194,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             if (r.getStatusCode().value() == 200)
                 return r.getBody();
             else if (r.getStatusCode().value() == 404)
-                Toast.makeText(this, String.format("Esse percurso nao existe"), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, String.format(getString(R.string.trailNotExist)), Toast.LENGTH_LONG).show();
             else
                 Toast.makeText(this, String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_LONG).show();
 
@@ -375,10 +376,9 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                             mLastKnownLocation = (Location) task.getResult();
                         } else if (task.getResult() == null) {
                             for (int i = 0; i < 2; i++)
-                                Toast.makeText(Activity_TrailDetails.this, "Não conseguimos aceder à sua localização", Toast.LENGTH_LONG).show();
+                                Toast.makeText(Activity_TrailDetails.this, getString(R.string.cantGetYourLocation), Toast.LENGTH_LONG).show();
                             startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
                         } else {
-                            Log.d(LOG_TAG, "Current location is null. Using defaults.");
                             Log.e(LOG_TAG, "Exception: %s", task.getException());
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);
                         }

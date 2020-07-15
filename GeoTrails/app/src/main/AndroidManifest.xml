@@ -102,6 +102,21 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".UI.Activity_Geologic_Element"
+            android:screenOrientation="portrait">
+            <intent-filter android:label="GeoTrails">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="geotrails.oa.r.appspot.com"
+                    android:pathPrefix="/element"
+                    android:scheme="https" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".UI.Activity_Full_Screen_Trail"
             android:screenOrientation="portrait" />
         <activity

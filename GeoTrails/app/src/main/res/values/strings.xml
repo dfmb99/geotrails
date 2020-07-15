@@ -86,4 +86,8 @@
     <string name="rankings_do_jogo">Rankings do jogo</string>
     <string name="jogadores">Jogadores</string>
     <string name="pontua_o">Pontuação</string>
+    <string name="elementNotExist">Esse elemento nao existe</string>
+    <string name="trailCompletedBy">Percurso completado por %d pessoas</string>
+    <string name="trailNotExist">Esse percurso nao existe</string>
+    <string name="cantGetYourLocation">Não conseguimos aceder à sua localização</string>
 </resources>
