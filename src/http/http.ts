@@ -182,6 +182,7 @@ export async function getUsersDir(auth: string, page: number, elements: number, 
         if (value.order !== '')
             path = path + '&order=' + value.order;
 
+        console.log('user/all?' + path)
         const result = axios.get(server + 'user/all?' + path, requestHeaders(auth, idioms))
         return result
     } catch (err) {
