@@ -61,6 +61,9 @@ public class Fragment_EditProfile extends Fragment {
     View mView;
     private static final int RESULT_LOAD_IMAGE = 1;
 
+    SharedPreferences sharedPref;
+    String actualUser, retrievedToken;
+
     ImageView avatar;
     TextView username;
     EditText email;
@@ -216,10 +219,6 @@ public class Fragment_EditProfile extends Fragment {
                         "Sim",
                         new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
-                                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                                String actualUser = sharedPref.getString("USER", "");
-                                String retrievedToken = sharedPref.getString("TOKEN", "");
-
                                 HttpHeaders headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -235,8 +234,7 @@ public class Fragment_EditProfile extends Fragment {
 
                                     if (r.getStatusCode().value() == 200) {
 
-                                        SharedPreferences preferences = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                                        preferences.edit().clear().commit();
+                                        sharedPref.edit().clear().commit();
 
                                         Toast.makeText(getContext(), String.format("Successfully deleted account"), Toast.LENGTH_SHORT).show();
 
@@ -272,9 +270,11 @@ public class Fragment_EditProfile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void showUserDetails() {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
+        sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
+
+        username.setText(actualUser);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -356,10 +356,6 @@ public class Fragment_EditProfile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void changePassword(String oldPwd, String newPwd) {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -406,10 +402,6 @@ public class Fragment_EditProfile extends Fragment {
                 avatar.setImageURI(avatarUri);
 
                 //***************Send image to server***************
-                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                String actualUser = sharedPref.getString("USER", "");
-                String retrievedToken = sharedPref.getString("TOKEN", "");
-
                 HttpHeaders headers = new HttpHeaders();
                 headers.add("User-Agent", "android");
                 headers.add("Authorization", retrievedToken);

@@ -7,6 +7,8 @@ import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.location.Location;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -115,6 +117,15 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
     private void initializeTrail() {
         ImageView background = findViewById(R.id.backgroud);
+        TextView title = findViewById(R.id.trailTitle);
+        TextView rating = findViewById(R.id.ratingValue);
+        TextView description = findViewById(R.id.description);
+        TextView completed = findViewById(R.id.followersValue);
+        TextView distance = findViewById(R.id.distanceValue);
+        TextView tv = findViewById(R.id.viewComments);
+        ImageView startButton = findViewById(R.id.startButton);
+        TextView startText = findViewById(R.id.start_text);
+
         switch (trail.getDiff()) {
             case 2:
                 background.setImageResource(R.drawable.background_trail_medium);
@@ -127,28 +138,43 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                 break;
         }
 
-        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
-        mapFragment.getMapAsync(this);
+        title.setText(trail.getTitle());
+        if (trail.getRating() != null)
+            rating.setText(trail.getRating().toString() + " ★");
+        else
+            rating.setText(R.string.trail_not_rated);
+        description.setText(trail.getDescription());
+        completed.setText(String.format("Percurso completado por %d pessoas", trail.getCompleted()));
+        distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
 
-        TextView tv = findViewById(R.id.viewComments);
-        tv.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailComments.class);
-                myIntent.putExtra("trail", g.toJson(trail));
-                startActivityForResult(myIntent, 0);
-            }
-        });
+        if (isInternetConnected()) {
+            SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
+            mapFragment.getMapAsync(this);
 
-        ImageView startButton = findViewById(R.id.startButton);
-        startButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_Full_Screen_Trail.class);
-                myIntent.putExtra("trail", g.toJson(trail));
-                startActivityForResult(myIntent, 0);
-            }
-        });
+            tv.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailComments.class);
+                    myIntent.putExtra("trail", g.toJson(trail));
+                    startActivityForResult(myIntent, 0);
+                }
+            });
+
+            startButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_Full_Screen_Trail.class);
+                    myIntent.putExtra("trail", g.toJson(trail));
+                    startActivityForResult(myIntent, 0);
+                }
+            });
+
+        } else {
+            tv.setVisibility(View.INVISIBLE);
+            startButton.setVisibility(View.INVISIBLE);
+            startText.setVisibility(View.INVISIBLE);
+        }
+
     }
 
     private Trail getTrail(Long trailId) {
@@ -220,21 +246,6 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         // Get the current location of the device and set the position of the map.
         getDeviceLocation();
-
-        TextView title = findViewById(R.id.trailTitle);
-        TextView rating = findViewById(R.id.ratingValue);
-        TextView description = findViewById(R.id.description);
-        TextView completed = findViewById(R.id.followersValue);
-        TextView distance = findViewById(R.id.distanceValue);
-
-        title.setText(trail.getTitle());
-        if (trail.getRating() != null)
-            rating.setText(trail.getRating().toString() + " ★");
-        else
-            rating.setText(R.string.trail_not_rated);
-        description.setText(trail.getDescription());
-        completed.setText(String.format("Percurso completado por %d pessoas", trail.getCompleted()));
-        distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
 
         MarkerOptions last = null;
         polylineOptions = new PolylineOptions();
@@ -377,5 +388,13 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         } catch (SecurityException e) {
             Log.e("Exception: %s", e.getMessage());
         }
+    }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
     }
 }

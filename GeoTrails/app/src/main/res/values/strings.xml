@@ -75,4 +75,12 @@
     <string name="game">Play game!</string>
     <string name="offlineTitle">Aviso Modo Offline</string>
     <string name="offlineMessage">Parece que entrou no modo Offline da nossa App.\nNeste modo, a sua experiência será limitada. Não podendo interagir diretamente com os outros utilizadores nem com a maioria dos percursos.\nPoderá apenas visualizar os dados de uma seleção limitada de percursos previamente descarregados\nPara usufruir totalmente da experiência GeoTrails, por favor verifique a sua ligação à Internet.</string>
+    <string name="recursoIndisponivel">Recurso indisponível</string>
+    <string name="mensagemRecursoIndisponivel">Para aceder a este recurso, terá de ter acesso à Internet.</string>
+    <string name="compreendo">Compreendo</string>
+    <string name="endOfQuiz">Errou uma resposta, jogo acabou!</string>
+    <string name="gamePontuacao">Pontuação do jogo: %d</string>
+    <string name="confirm">Confirmo</string>
+    <string name="gameWin">Parabéns chegou ao fim do jogo!</string>
+    <string name="numberOfQuestion">Pergunta %d/%d</string>
 </resources>

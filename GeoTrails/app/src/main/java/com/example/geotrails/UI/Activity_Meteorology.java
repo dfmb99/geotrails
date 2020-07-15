@@ -1,13 +1,17 @@
 package com.example.geotrails.UI;
 
 import android.Manifest;
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.pm.PackageManager;
 import android.location.Criteria;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
@@ -97,8 +101,10 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
         Location location = getLastKnownLocation();
         if (location == null)
             Log.e("TAG", "No Location");
-        else
+        else if (isInternetConnected())
             new GetWeather().execute(Common.apiRequest(String.valueOf(location.getLatitude()), String.valueOf(location.getLongitude())));
+        else
+            recursoIndisponivel();
     }
 
     private Location getLastKnownLocation() {
@@ -242,5 +248,26 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                     .load(Common.getImage(openWeatherMap.getWeather().get(0).getIcon()))
                     .into(weatherImage);
         }
+    }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
+    }
+
+    private void recursoIndisponivel() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(getString(R.string.recursoIndisponivel))
+                .setMessage(getString(R.string.mensagemRecursoIndisponivel))
+                .setPositiveButton(getString(R.string.compreendo), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        Activity_Meteorology.this.finish();
+                    }
+                })
+                .create().show();
     }
 }

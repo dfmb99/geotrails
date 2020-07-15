@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.media.MediaPlayer;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -65,18 +67,24 @@ public class Fragment_Game extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         if (mView != null)
             return mView;
-        mView = inflater.inflate(R.layout.page_game, container, false);
-        dialog = new AlertDialog.Builder(getActivity());
-        playGame = mView.findViewById(R.id.play_game);
-        linearLayout = mView.findViewById(R.id.linearlayout);
-        player1 = mView.findViewById(R.id.player1);
-        player1_score = mView.findViewById(R.id.player1_score);
-        player2 = mView.findViewById(R.id.player2);
-        player2_score = mView.findViewById(R.id.player2_score);
-        player3 = mView.findViewById(R.id.player3);
-        player3_score = mView.findViewById(R.id.player3_score);
-        playGameListener();
-        getUsersScore();
+
+        if (!isInternetConnected()) {
+            recursoIndisponivel();
+        } else {
+
+            mView = inflater.inflate(R.layout.page_game, container, false);
+            dialog = new AlertDialog.Builder(getActivity());
+            playGame = mView.findViewById(R.id.play_game);
+            linearLayout = mView.findViewById(R.id.linearlayout);
+            player1 = mView.findViewById(R.id.player1);
+            player1_score = mView.findViewById(R.id.player1_score);
+            player2 = mView.findViewById(R.id.player2);
+            player2_score = mView.findViewById(R.id.player2_score);
+            player3 = mView.findViewById(R.id.player3);
+            player3_score = mView.findViewById(R.id.player3_score);
+            playGameListener();
+            getUsersScore();
+        }
         return mView;
     }
 
@@ -88,13 +96,6 @@ public class Fragment_Game extends Fragment {
                 getGame();
             }
         });
-    /*
-        playGame.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                playGame.setEnabled(true);
-            }
-        }, 5000);*/
     }
 
 
@@ -178,7 +179,7 @@ public class Fragment_Game extends Fragment {
                     answer4.setText(q.getAnswers().get(3));
                 } else
                     answer4.setVisibility(View.INVISIBLE);
-                answerCounter.setText(String.format("Pergunta %d/%d", counter + 1, questions.size()));
+                answerCounter.setText(String.format(getString(R.string.numberOfQuestion), counter + 1, questions.size()));
 
                 counter++;
 
@@ -224,10 +225,10 @@ public class Fragment_Game extends Fragment {
 
                     if (counter == questions.size()) {
                         if (counter == questions.size()) {
-                            dialog.setTitle("Parabéns chegou ao fim do jogo!");
+                            dialog.setTitle(getString(R.string.gameWin));
                             View v = getLayoutInflater().inflate(R.layout.dialog_game_finish, null);
                             TextView msg = v.findViewById(R.id.error_message);
-                            msg.setText(String.format("Pontuação do jogo: %d", correctAnswers));
+                            msg.setText(String.format(getString(R.string.gamePontuacao), correctAnswers));
                             dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                                 @RequiresApi(api = Build.VERSION_CODES.O)
                                 @Override
@@ -248,11 +249,11 @@ public class Fragment_Game extends Fragment {
                     wrongAnswers++;
                     Toast.makeText(getActivity(), getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
 
-                    dialog.setTitle("Errou uma resposta, jogo acabou!");
+                    dialog.setTitle(getString(R.string.endOfQuiz));
                     View v = getLayoutInflater().inflate(R.layout.dialog_game_finish, null);
                     TextView msg = v.findViewById(R.id.error_message);
-                    msg.setText(String.format("Pontuação do jogo: %d", correctAnswers));
-                    dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                    msg.setText(String.format(getString(R.string.gamePontuacao), correctAnswers));
+                    dialog.setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
                         @RequiresApi(api = Build.VERSION_CODES.O)
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
@@ -369,6 +370,27 @@ public class Fragment_Game extends Fragment {
         playGame.setEnabled(true);
         // updates user scores
         getUsersScore();
+    }
+
+    private void recursoIndisponivel() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+        builder.setTitle(getString(R.string.recursoIndisponivel))
+                .setMessage(getString(R.string.mensagemRecursoIndisponivel))
+                .setPositiveButton(getString(R.string.compreendo), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                    }
+                })
+                .create().show();
+    }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
     }
 
 }
