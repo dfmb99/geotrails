@@ -1,5 +1,6 @@
 package com.example.geotrails.UI;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -124,24 +125,24 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder dialog = new AlertDialog.Builder(Activity_Login.this);
-                dialog.setTitle("Enter your username to reset your password.");
+                dialog.setTitle(getString(R.string.enterYourUsernameResetPwd));
 
                 View mView = getLayoutInflater().inflate(R.layout.dialog_pwd_forgot, null);
                 final EditText emailBoxValue = mView.findViewById(R.id.emailBox);
 
-                dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                dialog.setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
                     @RequiresApi(api = Build.VERSION_CODES.O)
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         emailValue = emailBoxValue.getText().toString();
 
                         if (emailValue.isEmpty()) {
-                            Toast.makeText(Activity_Login.this, "Error: Some required fields are empty\n", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(Activity_Login.this, getString(R.string.someFiledsEmpty), Toast.LENGTH_SHORT).show();
                         }
                         sendEmail(emailValue);
                     }
                 });
-                dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                dialog.setNegativeButton(getString(R.string.cancel), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         dialog.cancel();
@@ -187,7 +188,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                             preferences.edit().putString("USER", loginData.getUsername()).commit();
                             preferences.edit().putString("PHOTO", r.getBody()).commit();
 
-                            Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", loginData.getUsername()), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(Activity_Login.this, String.format(getString(R.string.logginSuccessfulAs), loginData.getUsername()), Toast.LENGTH_SHORT).show();
 
                             Intent myIntent = new Intent(view.getContext(), Activity_MainPage.class);
                             startActivityForResult(myIntent, 0);
@@ -201,7 +202,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                         Log.e("Exception", e.toString());
                     }
                 } else {
-                    Toast.makeText(Activity_Login.this, "Empty field", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_Login.this, getString(R.string.emptyFiled), Toast.LENGTH_SHORT).show();
                     loading.setVisibility(View.INVISIBLE);
                     loginButton.setVisibility(View.VISIBLE);
                 }
@@ -223,6 +224,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 final AccessToken authToken = loginResult.getAccessToken();
 
                 GraphRequest request = GraphRequest.newMeRequest(authToken, new GraphRequest.GraphJSONObjectCallback() {
+                    @SuppressLint("StringFormatMatches")
                     @Override
                     public void onCompleted(JSONObject object, GraphResponse response) {
                         Map<String, String> facebookSignIn = new HashMap<>();
@@ -259,12 +261,12 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                                 SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
                                 preferences.edit().putString("TOKEN", token).commit();
                                 preferences.edit().putString("USER", facebookSignIn.get("username")).commit();
-                                Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", facebookSignIn.get("username")), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(Activity_Login.this, String.format(getString(R.string.logginSuccessfulAs), facebookSignIn.get("username")), Toast.LENGTH_SHORT).show();
 
                                 Intent myIntent = new Intent(Activity_Login.this, Activity_MainPage.class);
                                 startActivityForResult(myIntent, FACEBOOK_SIGN_IN);
                             } else {
-                                Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(Activity_Login.this, String.format(getString(R.string.errorOccurred), r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
                             }
                         } catch (ExecutionException | InterruptedException e) {
                             Log.e("Exception", e.toString());
@@ -281,14 +283,12 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
             @Override
             public void onCancel() {
-                Log.d("CENAS", "entrou3");
-                Toast.makeText(Activity_Login.this, "Login attempt canceled", Toast.LENGTH_SHORT).show();
+                Toast.makeText(Activity_Login.this, getString(R.string.canceledLoginAttempt), Toast.LENGTH_SHORT).show();
             }
 
             @Override
             public void onError(FacebookException error) {
-                Log.d("CENAS", "entrou2");
-                Toast.makeText(Activity_Login.this, "Login attempt failed", Toast.LENGTH_SHORT).show();
+                Toast.makeText(Activity_Login.this, getString(R.string.failedLoginAttempt), Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -298,7 +298,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
         if (backPressedTime + 2000 > System.currentTimeMillis()) {
             this.finishAffinity();
         } else {
-            Toast.makeText(Activity_Login.this, "Pressione novamente para sair", Toast.LENGTH_SHORT).show();
+            Toast.makeText(Activity_Login.this, getString(R.string.pressAgainToExit), Toast.LENGTH_SHORT).show();
         }
         backPressedTime = System.currentTimeMillis();
     }
@@ -324,7 +324,7 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(this, "Email sent to you email address", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.emailSent), Toast.LENGTH_SHORT).show();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 Toast.makeText(this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
@@ -397,18 +397,15 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 preferences.edit().putString("USER", loginMap.get("username").toString()).commit();
                 preferences.edit().putString("PHOTO", r.getBody()).commit();
 
-                Toast.makeText(Activity_Login.this, String.format("Logged in successfully as: %s", googleSignIn.get("username")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(Activity_Login.this, String.format(getString(R.string.logginSuccessfulAs), googleSignIn.get("username")), Toast.LENGTH_SHORT).show();
 
                 Intent myIntent = new Intent(this, Activity_MainPage.class);
                 startActivityForResult(myIntent, 0);
             } else {
-                Toast.makeText(Activity_Login.this, String.format("Ocorreu um erro: %s", r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
+                Toast.makeText(Activity_Login.this, String.format(getString(R.string.errorOccurred), r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
             }
-        } catch (ExecutionException | InterruptedException e) {
+        } catch (ExecutionException | InterruptedException | ApiException e) {
             Log.e("Exception", e.toString());
-        } catch (ApiException e) {
-            Toast.makeText(getApplicationContext(), "Sign in failed: " + e.getStatusCode()
-                    , Toast.LENGTH_LONG).show();
         }
     }
 }

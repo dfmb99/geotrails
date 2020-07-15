@@ -35,11 +35,11 @@ public class Activity_Regist extends Activity {
                 String confirm = confirmPwdBox.getText().toString();
 
                 if (name.isEmpty() || username.isEmpty() || email.isEmpty() || pwd.isEmpty() || confirm.isEmpty()) {
-                    Toast.makeText(Activity_Regist.this, "Error: Some required fields are empty\n", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_Regist.this, getString(R.string.someFiledsEmpty), Toast.LENGTH_SHORT).show();
                 } else if (!pwd.equals(confirm)) {
-                    Toast.makeText(Activity_Regist.this, "Error: Passwords don't match\n", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_Regist.this, getString(R.string.passwordsUnMatch), Toast.LENGTH_SHORT).show();
                 } else if (!isValid(pwd)) {
-                    Toast.makeText(Activity_Regist.this, "Error: password must have at least:\n.Six or more characters\n.One or more uppercase characters\n.One or more lowercase characters\n.One or more numbers", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_Regist.this, getString(R.string.invalidPassword), Toast.LENGTH_SHORT).show();
                 } else {
                     UserUtil newProfile = new UserUtil(username, name, email, pwd);
 

@@ -61,7 +61,7 @@ public class Activity_Geologic_Element extends AppCompatActivity {
                 element = g.fromJson(getIntent().getStringExtra("trail"), GeoElement.class);
                 displayData();
             } else
-                Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
         }
     }
 

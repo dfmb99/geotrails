@@ -34,10 +34,12 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.NotificationUtil;
 import com.example.geotrails.Utils.NotificationsList;
+import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.material.navigation.NavigationView;
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
@@ -59,6 +61,8 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     String actualUser;
     String photo;
     String retrievedToken;
+
+    Gson g = new Gson();
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -116,6 +120,10 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_EditProfile()).commit();
                 break;
             case R.id.daily_trail:
+                Trail trail = getDailyTrail();
+                Intent dailyTrailIntent = new Intent(this, Activity_TrailDetails.class);
+                dailyTrailIntent.putExtra("trail", g.toJson(trail));
+                startActivity(dailyTrailIntent);
                 break;
             case R.id.metereologia:
                 Intent newAct = new Intent(this, Activity_Meteorology.class);
@@ -147,7 +155,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         if (backPressedTime + 2000 > System.currentTimeMillis()) {
             this.finishAffinity();
         } else {
-            Toast.makeText(Activity_MainPage.this, "Pressione novamente para sair", Toast.LENGTH_SHORT).show();
+            Toast.makeText(Activity_MainPage.this, getString(R.string.pressAgainToExit), Toast.LENGTH_SHORT).show();
         }
         backPressedTime = System.currentTimeMillis();
     }
@@ -170,7 +178,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
                 sharedPref.edit().clear().commit();
 
-                Toast.makeText(Activity_MainPage.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
+                Toast.makeText(Activity_MainPage.this, getString(R.string.logOutSuccessful), Toast.LENGTH_SHORT).show();
 
                 Intent myIntent = new Intent(this, Activity_Login.class);
                 startActivity(myIntent);
@@ -230,35 +238,35 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
         if (notificationUtil.getParams().size() > 1) {
             people = notificationUtil.getParams().get(0)
-                    + "e outras "
+                    + getString(R.string.andOthers)
                     + (notificationUtil.getParams().size() - 2)
-                    + " pessoas";
+                    + getString(R.string.people);
         } else if (notificationUtil.getParams().size() == 1)
             people = notificationUtil.getParams().get(0);
         else
-            people = "Voce";
+            people = getString(R.string.you);
 
         switch (notificationUtil.getType()) {
             case 0:
-                notificationTitle = "Novos Favoritos!!";
+                notificationTitle = getString(R.string.newFavourites);
                 if (notificationUtil.getParams().size() > 1)
-                    notificationText = " deram follow ao seu trilho ";
+                    notificationText = getString(R.string.followYourTrailPlural);
                 else
-                    notificationText = " deu follow ao seu trilho ";
+                    notificationText = getString(R.string.followYourTrailSingular);
                 break;
             case 1:
-                notificationTitle = "Novas Respostas!!!!";
+                notificationTitle = getString(R.string.newAnswers);
                 if (notificationUtil.getParams().size() > 1)
-                    notificationText = " responderam ao seu quizz  ";
+                    notificationText = getString(R.string.answeredYourQuizPlural);
                 else
-                    notificationText = " respondeu ao seu quizz ";
+                    notificationText = getString(R.string.answeredYourQuizSingular);
                 break;
             case 2:
-                notificationTitle = "Novos comentarios!!";
+                notificationTitle = getString(R.string.newComments);
                 if (notificationUtil.getParams().size() > 1)
-                    notificationText = " comentaram o seu trilho ";
+                    notificationText = getString(R.string.commentYourTrailPlural);
                 else
-                    notificationText = " comentou o seu trilho ";
+                    notificationText = getString(R.string.commentYourTrailSingular);
                 break;
         }
 
@@ -322,12 +330,32 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle(getString(R.string.offlineTitle))
                 .setMessage(getString(R.string.offlineMessage))
-                .setPositiveButton("Compreendo", new DialogInterface.OnClickListener() {
+                .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                     }
                 })
                 .create().show();
+    }
+
+    private Trail getDailyTrail() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        MyTaskParams params = new MyTaskParams("/rest/path/daily", HttpMethod.GET, "", headers, Trail.class);
+
+        try {
+            ResponseEntity<Trail> r = new RestTask<Trail>().execute(params).get();
+            if (r.getStatusCode().value() != 200) {
+                return r.getBody();
+            }
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+        }
+        return null;
     }
 
 }

@@ -77,7 +77,7 @@ public class Activity_CompleteRegist extends Activity {
                 try {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
-                        Toast.makeText(Activity_CompleteRegist.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Activity_CompleteRegist.this, String.format(getString(R.string.registoCompletado), newProfile.getUsername()), Toast.LENGTH_SHORT).show();
                         Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
                         startActivity(myIntent);
                     } else {
@@ -106,7 +106,7 @@ public class Activity_CompleteRegist extends Activity {
                 try {
                     ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
                     if (r.getStatusCode().value() == 200) {
-                        Toast.makeText(Activity_CompleteRegist.this, String.format("Register successfully as: %s", newProfile.getUsername()), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Activity_CompleteRegist.this, String.format(getString(R.string.registoCompletado), newProfile.getUsername()), Toast.LENGTH_SHORT).show();
                         Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
                         startActivity(myIntent);
                     } else {

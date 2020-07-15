@@ -120,7 +120,7 @@ public class Activity_Quiz extends AppCompatActivity {
                 this.finish();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                 this.finish();
             }
 
@@ -172,7 +172,7 @@ public class Activity_Quiz extends AppCompatActivity {
                     answer4.setText(q.getAnswers().get(3));
                 } else
                     answer4.setVisibility(View.INVISIBLE);
-                answerCounter.setText(String.format("Pergunta %d/%d", counter + 1, questions.size()));
+                answerCounter.setText(String.format(getString(R.string.numberOfQuestion), counter + 1, questions.size()));
 
                 counter++;
 
@@ -180,7 +180,7 @@ public class Activity_Quiz extends AppCompatActivity {
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());

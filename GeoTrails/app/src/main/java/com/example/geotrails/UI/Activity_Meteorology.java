@@ -15,8 +15,6 @@ import android.net.NetworkInfo;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.Menu;
-import android.view.MenuInflater;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -38,7 +36,7 @@ import java.util.List;
 public class Activity_Meteorology extends AppCompatActivity implements LocationListener {
 
     TextView location, description, tempVal, humVal, uvVal, windVal;
-    ImageView weatherImage, backgroud;
+    ImageView weatherImage, background;
 
     LocationManager locationManager;
     String provider;
@@ -65,7 +63,7 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
         humVal = findViewById(R.id.humidadeValue);
         windVal = findViewById(R.id.ventoValue);
         weatherImage = findViewById(R.id.weather_image);
-        backgroud = findViewById(R.id.backgroud);
+        background = findViewById(R.id.backgroud);
 
         Calendar c = Calendar.getInstance();
         int timeOfDay = c.get(Calendar.HOUR_OF_DAY);
@@ -75,25 +73,25 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                     .load("https://i.ibb.co/TM5yFTb/U-60-351897432330-EC-0654-Venetian-Causeway-FL.jpg")
                     .fit()
                     .centerCrop()
-                    .into(backgroud);
+                    .into(background);
         else if (timeOfDay >= 12 && timeOfDay < 16)  //afternoon
             Picasso.get()
                     .load("https://i.ibb.co/HD89f7G/nc8WgYs.jpg")
                     .fit()
                     .centerCrop()
-                    .into(backgroud);
+                    .into(background);
         else if (timeOfDay >= 16 && timeOfDay < 21)  //evening
             Picasso.get()
                     .load("https://i.ibb.co/d6Wj4P8/unnamed.jpg")
                     .fit()
                     .centerCrop()
-                    .into(backgroud);
+                    .into(background);
         else if (timeOfDay < 6 || timeOfDay >= 21 && timeOfDay < 24)  //night
             Picasso.get()
                     .load("https://i.ibb.co/hX5xJNR/4b15899f40161f78d27d52619911a631.jpg")
                     .fit()
                     .centerCrop()
-                    .into(backgroud);
+                    .into(background);
 
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         provider = locationManager.getBestProvider(new Criteria(), false);
@@ -209,7 +207,7 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
         protected void onPreExecute() {
 
             super.onPreExecute();
-            pd.setTitle("Please wait...");
+            pd.setTitle(getString(R.string.pleaseWait));
             pd.show();
         }
 
