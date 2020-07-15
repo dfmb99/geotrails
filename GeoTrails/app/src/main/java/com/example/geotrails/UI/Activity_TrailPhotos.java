@@ -128,17 +128,11 @@ public class Activity_TrailPhotos extends AppCompatActivity {
 
                 if (r.getStatusCode().value() == 200) {
                     adapter.addImage(imageURI.toString());
-                    Toast.makeText(this, "Photo uploaded!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.photoUploaded), Toast.LENGTH_SHORT).show();
                 } else
-                    Toast.makeText(this, String.format("Error: Photo not uploaded"), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, String.format(getString(R.string.photoNotUploaded)), Toast.LENGTH_SHORT).show();
 
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            } catch (ExecutionException e) {
+            } catch (IOException | InterruptedException | ExecutionException e) {
                 e.printStackTrace();
             }
 

@@ -39,15 +39,11 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
 
-import org.apache.http.entity.mime.HttpMultipartMode;
-import org.apache.http.entity.mime.MultipartEntityBuilder;
-import org.apache.http.entity.mime.content.FileBody;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -82,6 +78,10 @@ public class Fragment_EditProfile extends Fragment {
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
         mView = inflater.inflate(R.layout.profile_edit, container, false);
+
+        sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
 
         avatar = mView.findViewById(R.id.userAvatar);
         username = mView.findViewById(R.id.username);
@@ -128,7 +128,6 @@ public class Fragment_EditProfile extends Fragment {
                 action.findItem(R.id.menu_save).setVisible(true);
                 return true;
             case R.id.menu_save:
-                // Update user
                 action.findItem(R.id.menu_edit).setVisible(true);
                 action.findItem(R.id.menu_save).setVisible(false);
 
@@ -162,7 +161,7 @@ public class Fragment_EditProfile extends Fragment {
                 Intent intent = new Intent();
                 intent.setType("image/*");
                 intent.setAction(Intent.ACTION_GET_CONTENT);
-                startActivityForResult(Intent.createChooser(intent, "Pick a picture"), RESULT_LOAD_IMAGE);
+                startActivityForResult(Intent.createChooser(intent, getString(R.string.pickPicture)), RESULT_LOAD_IMAGE);
             }
         });
 
@@ -170,7 +169,7 @@ public class Fragment_EditProfile extends Fragment {
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder dialog = new AlertDialog.Builder(getActivity());
-                dialog.setTitle("Choose your new password");
+                dialog.setTitle(getString(R.string.choosePwd));
 
                 View mView = getLayoutInflater().inflate(R.layout.dialog_change_password, null);
 
@@ -178,7 +177,7 @@ public class Fragment_EditProfile extends Fragment {
                 final EditText newPwdBox = mView.findViewById(R.id.newPwdBox);
                 final EditText conPwdBox = mView.findViewById(R.id.conPwdBox);
 
-                dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                dialog.setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         oldPwd = oldPwdBox.getText().toString();
@@ -186,16 +185,16 @@ public class Fragment_EditProfile extends Fragment {
                         conPwd = conPwdBox.getText().toString();
 
                         if (oldPwd.isEmpty() || newPwd.isEmpty() || conPwd.isEmpty()) {
-                            Toast.makeText(getActivity(), "Error: Some required fields are empty\n", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getActivity(), getString(R.string.someFiledsEmpty), Toast.LENGTH_SHORT).show();
                         } else if (!newPwd.equals(conPwd)) {
-                            Toast.makeText(getActivity(), "Error: Passwords don't match\n", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getActivity(), getString(R.string.pwdsUnMatch), Toast.LENGTH_SHORT).show();
                         } else if (!isValid(newPwd)) {
-                            Toast.makeText(getActivity(), "Error: password must have at least:\n.Six or more characters\n.One or more uppercase characters\n.One or more lowercase characters\n.One or more numbers", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getActivity(), getString(R.string.invalidPassword), Toast.LENGTH_SHORT).show();
                         }
                         changePassword(oldPwd, newPwd);
                     }
                 });
-                dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                dialog.setNegativeButton(getString(R.string.cancel), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         dialog.cancel();
@@ -212,11 +211,11 @@ public class Fragment_EditProfile extends Fragment {
             public void onClick(final View v) {
 
                 AlertDialog.Builder builder1 = new AlertDialog.Builder(getActivity());
-                builder1.setMessage("Tem a certeza que pretende apagar a sua conta?");
+                builder1.setMessage(getString(R.string.sureDeleteAccount));
                 builder1.setCancelable(true);
 
                 builder1.setPositiveButton(
-                        "Sim",
+                        getString(R.string.yes),
                         new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
                                 HttpHeaders headers = new HttpHeaders();
@@ -236,14 +235,14 @@ public class Fragment_EditProfile extends Fragment {
 
                                         sharedPref.edit().clear().commit();
 
-                                        Toast.makeText(getContext(), String.format("Successfully deleted account"), Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(getContext(), String.format(getString(R.string.deletedAccount)), Toast.LENGTH_SHORT).show();
 
                                         Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
                                         startActivityForResult(myIntent, 0);
 
                                     } else {
                                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                                        Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                                     }
 
                                 } catch (Exception e) {
@@ -253,7 +252,7 @@ public class Fragment_EditProfile extends Fragment {
                         });
 
                 builder1.setNegativeButton(
-                        "Não",
+                        getString(R.string.no),
                         new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
                                 dialog.cancel();
@@ -270,10 +269,6 @@ public class Fragment_EditProfile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void showUserDetails() {
-        sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        actualUser = sharedPref.getString("USER", "");
-        retrievedToken = sharedPref.getString("TOKEN", "");
-
         username.setText(actualUser);
 
         HttpHeaders headers = new HttpHeaders();
@@ -302,15 +297,15 @@ public class Fragment_EditProfile extends Fragment {
                 address.setText(u.getAddress());
 
                 long timestamp = u.getStart();
-                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                SimpleDateFormat sdf = new SimpleDateFormat(getString(R.string.dateFormat));
                 String dateStr = sdf.format(timestamp);
 
                 memberSince.setText(dateStr);
             } else if (r.getBody() != null) {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             } else
-                Toast.makeText(getActivity(), String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorOccurred), r.getStatusCode()), Toast.LENGTH_SHORT).show();
 
 
         } catch (Exception e) {
@@ -320,10 +315,6 @@ public class Fragment_EditProfile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void editProfile() {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -342,11 +333,11 @@ public class Fragment_EditProfile extends Fragment {
         try {
             ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.editedProfile), Toast.LENGTH_SHORT).show();
                 showUserDetails();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
 
         } catch (Exception e) {
@@ -369,12 +360,12 @@ public class Fragment_EditProfile extends Fragment {
         try {
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(getActivity(), "Password alterada com sucesso!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.pwdChanged), Toast.LENGTH_SHORT).show();
             } else if (r.getStatusCode().value() == 403) {
-                Toast.makeText(getActivity(), "Password antiga incorreta!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.oldPwdIncorrect), Toast.LENGTH_SHORT).show();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
 
         } catch (Exception e) {
@@ -416,20 +407,14 @@ public class Fragment_EditProfile extends Fragment {
                     ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
 
                     if (r.getStatusCode().value() == 200) {
-                        Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), getString(R.string.editedProfile), Toast.LENGTH_SHORT).show();
                         showUserDetails();
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody()).getAsJsonObject();
-                        Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                     }
 
-                } catch (FileNotFoundException e) {
-                    e.printStackTrace();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                } catch (ExecutionException e) {
+                } catch (InterruptedException | ExecutionException | IOException e) {
                     e.printStackTrace();
                 }
             }

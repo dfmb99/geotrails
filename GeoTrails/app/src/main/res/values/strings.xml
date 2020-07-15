@@ -100,7 +100,7 @@
     <string name="no">Não</string>
     <string name="cantStartTrail">Não foi possível iniciar o percurso</string>
     <string name="somethingWentBadTryingToConnect">Algo correu mal ao tentar conectar</string>
-    <string name="noData">No Data</string>
+    <string name="noData">Sem dados</string>
     <string name="enterYourUsernameResetPwd">Insira o seu username para recuperar a Palavra-Passe</string>
     <string name="someFiledsEmpty">Alguns campos obrigatórios estão vazios</string>
     <string name="logginSuccessfulAs">Logged in como: %s</string>
@@ -126,6 +126,25 @@
     <string name="understand">Compreendo</string>
     <string name="pleaseWait">Por favor aguarde</string>
     <string name="errorMessage">Erro: %s \n Mensagem: %s</string>
-    <string name="passwordsUnMatch">As Palavras-Passe não coincidem</string>
+    <string name="pwdsUnMatch">As Palavras-Passe não coincidem</string>
     <string name="invalidPassword">A Palavra-Passe deverá ter pelo menos:\n.6 ou mais caracteres\n.1 maiúscula\n.1 minúscula\n.1 número</string>
+    <string name="photoUploaded">Fotografia carregada</string>
+    <string name="photoNotUploaded">Fotografia não carregada</string>
+    <string name="reportTitle">Preencha os dados do Report</string>
+    <string name="dateTimeFormat">dd/MM/yyyy HH:mm:ss</string>
+    <string name="fillOblicatoryFields">Preencha os campos obrigatórios</string>
+    <string name="successRport">Report submetido com sucesso</string>
+    <string name="failedRport">Falha ao submeter o report</string>
+    <string name="deletedComment">Comentário apagado com sucesso</string>
+    <string name="shareMessage">Vem conhecer este trail fantástico que encontrei na nova app GeoTrails!\n\n%s\nhttps://geotrails.oa.r.appspot.com/map/%d</string>
+    <string name="downloadedTrailRemoved">Percurso removido dos percursos guardados</string>
+    <string name="downloadedTrailSaved">Percurso guardado. Pode aceder ao mesmo offline</string>
+    <string name="editedProfile">Perfil editado</string>
+    <string name="oldPwdIncorrect">Password antiga incorreta</string>
+    <string name="pwdChanged">Password alterada com sucesso</string>
+    <string name="pickPicture">Escolha uma fotografia</string>
+    <string name="choosePwd">Escolha a sua nova Palavra-Passe</string>
+    <string name="sureDeleteAccount">Tem a certeza que pretende apagar a sua conta?</string>
+    <string name="deletedAccount">Conta apagada com sucesso</string>
+    <string name="dateFormat">dd/MM/yyyy</string>
 </resources>

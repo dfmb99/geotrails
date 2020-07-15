@@ -72,7 +72,7 @@ public class Activity_TrailComments extends AppCompatActivity {
         if (getIntent().hasExtra("trail"))
             pathID = g.fromJson(getIntent().getStringExtra("trail"), Trail.class).getId();
         else
-            Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
 
         SharedPreferences sharedPref = Activity_TrailComments.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", "");
@@ -111,7 +111,6 @@ public class Activity_TrailComments extends AppCompatActivity {
 
                 if (isScrolling && (currentItems + scrollOutItems == totalItems)) {
                     if (pageNum != totalPages) {
-                        Toast.makeText(Activity_TrailComments.this, "A carregar mais comentarios", Toast.LENGTH_LONG).show();
                         isScrolling = false;
                         new Handler().postDelayed(new Runnable() {
                             @Override

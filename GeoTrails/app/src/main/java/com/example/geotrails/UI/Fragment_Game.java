@@ -131,7 +131,7 @@ public class Fragment_Game extends Fragment {
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
@@ -188,7 +188,7 @@ public class Fragment_Game extends Fragment {
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
@@ -225,21 +225,20 @@ public class Fragment_Game extends Fragment {
                     correctAnswers++;
 
                     if (counter == questions.size()) {
-                        if (counter == questions.size()) {
-                            dialog.setTitle(getString(R.string.gameWin));
-                            View v = getLayoutInflater().inflate(R.layout.dialog_game_finish, null);
-                            TextView msg = v.findViewById(R.id.error_message);
-                            msg.setText(String.format(getString(R.string.gamePontuacao), correctAnswers));
-                            dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
-                                @RequiresApi(api = Build.VERSION_CODES.O)
-                                @Override
-                                public void onClick(DialogInterface dialog, int which) {
-                                    finishGame();
-                                }
-                            });
-                            dialog.setView(v);
-                            dialog.show();
-                        }
+                        questions.size();
+                        dialog.setTitle(getString(R.string.gameWin));
+                        View v = getLayoutInflater().inflate(R.layout.dialog_game_finish, null);
+                        TextView msg = v.findViewById(R.id.error_message);
+                        msg.setText(String.format(getString(R.string.gamePontuacao), correctAnswers));
+                        dialog.setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
+                            @RequiresApi(api = Build.VERSION_CODES.O)
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                finishGame();
+                            }
+                        });
+                        dialog.setView(v);
+                        dialog.show();
                     } else {
                         generateQuestion(Long.parseLong(String.format("%.0f", Double.parseDouble(String.valueOf(questions.get(counter))))));
                     }
@@ -269,11 +268,8 @@ public class Fragment_Game extends Fragment {
 
     }
 
-
     @SuppressLint("ResourceType")
     private void eventListeners() {
-
-
         answer1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -331,7 +327,7 @@ public class Fragment_Game extends Fragment {
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
@@ -362,7 +358,7 @@ public class Fragment_Game extends Fragment {
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
@@ -380,7 +376,6 @@ public class Fragment_Game extends Fragment {
                 .setPositiveButton(getString(R.string.compreendo), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-
                     }
                 })
                 .create().show();
@@ -393,5 +388,4 @@ public class Fragment_Game extends Fragment {
             return true;
         return false;
     }
-
 }

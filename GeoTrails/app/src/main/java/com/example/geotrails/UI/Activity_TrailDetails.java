@@ -112,7 +112,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                 trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
                 initializeTrail();
             } else
-                Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -196,7 +196,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             else if (r.getStatusCode().value() == 404)
                 Toast.makeText(this, String.format(getString(R.string.trailNotExist)), Toast.LENGTH_LONG).show();
             else
-                Toast.makeText(this, String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, String.format(getString(R.string.errorOccurred), r.getStatusCode()), Toast.LENGTH_LONG).show();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -239,13 +239,8 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
     @Override
     public void onMapReady(GoogleMap mMap) {
-        // Do other setup activities here too, as described elsewhere in this tutorial.
         this.mMap = mMap;
-
-        // Turn on the My Location layer and the related control on the map.
         updateLocationUI();
-
-        // Get the current location of the device and set the position of the map.
         getDeviceLocation();
 
         MarkerOptions last = null;

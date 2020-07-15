@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.Toast;
 
 import com.example.geotrails.Utils.UserUtil;
@@ -37,7 +36,7 @@ public class Activity_Regist extends Activity {
                 if (name.isEmpty() || username.isEmpty() || email.isEmpty() || pwd.isEmpty() || confirm.isEmpty()) {
                     Toast.makeText(Activity_Regist.this, getString(R.string.someFiledsEmpty), Toast.LENGTH_SHORT).show();
                 } else if (!pwd.equals(confirm)) {
-                    Toast.makeText(Activity_Regist.this, getString(R.string.passwordsUnMatch), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_Regist.this, getString(R.string.pwdsUnMatch), Toast.LENGTH_SHORT).show();
                 } else if (!isValid(pwd)) {
                     Toast.makeText(Activity_Regist.this, getString(R.string.invalidPassword), Toast.LENGTH_SHORT).show();
                 } else {

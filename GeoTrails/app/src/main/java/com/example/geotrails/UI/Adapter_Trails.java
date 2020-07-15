@@ -37,9 +37,6 @@ import java.util.concurrent.ExecutionException;
 
 public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHolder> {
 
-    private static final String SHARE_MESSAGE = "Vem conhecer este trail fantástico que encontrei na nova app GeoTrails!" +
-            "\n\n%s" +
-            "\nhttps://geotrails.oa.r.appspot.com/map/%d";
     private static final String DOWNLOADED_MAPS = "DOWNLOADED_MAPS";
 
     ArrayList<Trail> trails;
@@ -66,7 +63,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
         retrievedToken = sharedPref.getString("TOKEN", "");
 
         String downloadedMapsString = sharedPref.getString(DOWNLOADED_MAPS, "");
-        if (downloadedMapsString == "") {
+        if (downloadedMapsString.equals("")) {
             downloadedTrails = new HashMap<>();
         } else {
             downloadedTrails = g.fromJson(downloadedMapsString, new TypeToken<Map<Long, Trail>>() {
@@ -117,7 +114,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
             public void onClick(View v) {
                 Intent myIntent = new Intent(Intent.ACTION_SEND);
                 myIntent.setType("text/plain");
-                String shareBody = String.format(SHARE_MESSAGE, trails.get(position).getTitle(), trails.get(position).getId());
+                String shareBody = String.format(context.getString(R.string.shareMessage), trails.get(position).getTitle(), trails.get(position).getId());
                 myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
                 v.getContext().startActivity(myIntent);
             }
@@ -188,11 +185,11 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
                 if (isDownloaded(trailID)) {
                     holder.download.setImageResource(R.drawable.ic_download);
                     downloadedTrails.remove(trailID);
-                    Toast.makeText(context, "Percurso removido dos percursos guardados", Toast.LENGTH_LONG).show();
+                    Toast.makeText(context, context.getString(R.string.downloadedTrailRemoved), Toast.LENGTH_LONG).show();
                 } else {
                     holder.download.setImageResource(R.drawable.ic_remove);
                     downloadedTrails.put(trailID, trails.get(position));
-                    Toast.makeText(context, "Percurso guardado. Pode aceder ao mesmo offline", Toast.LENGTH_LONG).show();
+                    Toast.makeText(context, context.getString(R.string.downloadedTrailSaved), Toast.LENGTH_LONG).show();
                 }
                 sharedPref.edit().putString(DOWNLOADED_MAPS, g.toJson(downloadedTrails)).commit();
             }
@@ -201,7 +198,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
 
     private boolean isDownloaded(Long id) {
         String downloadedMapString = sharedPref.getString(DOWNLOADED_MAPS, "");
-        if (downloadedMapString == "")
+        if (downloadedMapString.equals(""))
             return false;
         Map<Long, Trail> downloadedMap = g.fromJson(downloadedMapString, new TypeToken<Map<Long, Trail>>() {
         }.getType());

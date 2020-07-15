@@ -82,7 +82,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
         final Long comentId = comments.get(position).getId();
 
         holder.owner.setText(comments.get(position).getOwner());
-        SimpleDateFormat formatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+        SimpleDateFormat formatter = new SimpleDateFormat(context.getString(R.string.dateTimeFormat));
         String dateString = formatter.format(new Date(Long.parseLong(comments.get(position).getInstant())));
         holder.instant.setText(dateString);
         holder.comment.setText(comments.get(position).getText());
@@ -97,9 +97,6 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
         holder.mainlayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //Intent intent = new Intent(context, Activity_TrailDetails.class);
-                //intent.putExtra("trail", g.toJson(trails[position]));
-                //context.startActivity(intent);
             }
         });
 
@@ -119,7 +116,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
 
                 final Dialog dialog = new Dialog(context);
                 dialog.setContentView(R.layout.dialog_bug_report);
-                dialog.setTitle("Preencha os dados do Report");
+                dialog.setTitle(context.getString(R.string.reportTitle));
 
                 final Spinner reportType = dialog.findViewById(R.id.reportType);
                 @SuppressLint("ResourceType") ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(context, R.array.ReportType, android.R.layout.simple_spinner_dropdown_item);
@@ -149,7 +146,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
 
                         if (typeText.trim().isEmpty() ||
                                 descriptionText.trim().isEmpty())
-                            Toast.makeText(context, "Preencha os campos obrigatorios", Toast.LENGTH_LONG);
+                            Toast.makeText(context, context.getString(R.string.fillOblicatoryFields), Toast.LENGTH_LONG);
                         else {
 
                             SharedPreferences sharedPref = context.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
@@ -203,9 +200,9 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(context, String.format("GOOD"), Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, String.format(context.getString(R.string.successRport)), Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(context, String.format("BAD"), Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, String.format(context.getString(R.string.failedRport)), Toast.LENGTH_SHORT).show();
             }
 
         } catch (Exception e) {
@@ -227,11 +224,11 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(context, "Comentário apagado com sucesso", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getString(R.string.deletedComment), Toast.LENGTH_SHORT).show();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
-                    Toast.makeText(context, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, String.format(context.getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
