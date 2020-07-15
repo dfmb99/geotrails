@@ -56,7 +56,7 @@
 
         <TextView
             android:id="@+id/player1"
-            android:layout_width="wrap_content"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:layout_marginTop="50dp"
@@ -81,7 +81,7 @@
 
         <TextView
             android:id="@+id/player2"
-            android:layout_width="wrap_content"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="50dp"
             android:text="player2"
@@ -104,7 +104,7 @@
 
         <TextView
             android:id="@+id/player3"
-            android:layout_width="wrap_content"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="50dp"
             android:text="player3"
@@ -129,6 +129,7 @@
             android:id="@+id/imageView"
             android:layout_width="30dp"
             android:layout_height="30dp"
+            app:layout_constraintBottom_toBottomOf="@+id/player1"
             app:layout_constraintStart_toStartOf="@+id/players"
             app:layout_constraintTop_toTopOf="@+id/player1"
             app:srcCompat="@drawable/ic_medal_gold" />
@@ -137,6 +138,7 @@
             android:id="@+id/imageView2"
             android:layout_width="30dp"
             android:layout_height="30dp"
+            app:layout_constraintBottom_toBottomOf="@+id/player2"
             app:layout_constraintStart_toStartOf="@+id/imageView"
             app:layout_constraintTop_toTopOf="@+id/player2"
             app:srcCompat="@drawable/ic_medal_silver" />
@@ -145,6 +147,7 @@
             android:id="@+id/imageView5"
             android:layout_width="30dp"
             android:layout_height="30dp"
+            app:layout_constraintBottom_toBottomOf="@+id/player3"
             app:layout_constraintStart_toStartOf="@+id/imageView2"
             app:layout_constraintTop_toTopOf="@+id/player3"
             app:srcCompat="@drawable/ic_medal_bronze" />
@@ -163,7 +166,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="25dp"
         android:layout_marginEnd="25dp"
-        android:layout_marginBottom="100dp"
+        android:layout_marginBottom="50dp"
         android:background="@drawable/button_round_green"
         android:text="@string/game"
         android:textColor="#FFFFFF"
