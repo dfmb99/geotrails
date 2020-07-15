@@ -178,7 +178,7 @@ const Leaderboard: FC<IProps> = (props) => {
                 <DialogTitle>{props.idiom.allUsers.searchUser}</ DialogTitle>
                 <DialogContent>
                     <DialogContentText>{props.idiom.allUsers.nameSearch}</ DialogContentText>
-                    <TextField id='user' label="Insira o nome de utilizador" onChange={(event: any) => searchInputHandler(event)}></TextField>
+                    <TextField id='user' label={props.idiom.leaderboard.search} onChange={(event: any) => searchInputHandler(event)}></TextField>
                 </DialogContent>
                 <DialogActions>
                     <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
@@ -192,14 +192,14 @@ const Leaderboard: FC<IProps> = (props) => {
             <DialogContent style={{ marginTop:"1vh"}} className='user-dialog-content-wrapper'>
                 <Avatar src={user.photo} variant="rounded" className='user-dialog-avatar-wrapper' />
                 <div>
-                    <b>Nome: </b>{user.name}<p/>
-                    <b>Email: </b>{user.email}<p/>
-                    <b>Pontuação: </b>{user.score}<p/>
+                    <b>{props.idiom.leaderboard.name}: </b>{user.name}<p/>
+                    <b>{props.idiom.leaderboard.email}: </b>{user.email}<p/>
+                    <b>{props.idiom.leaderboard.score}: </b>{user.score}<p/>
                 </div>
             </DialogContent>
             <DialogActions>
                 <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
-                        onClick={() => setUserDialog(false)}>Fechar</Button>
+                        onClick={() => setUserDialog(false)}>{props.idiom.leaderboard.close}</Button>
             </DialogActions>
         </Dialog>
 

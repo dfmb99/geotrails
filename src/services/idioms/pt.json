@@ -545,7 +545,12 @@
     "scoresTitle": "Pontuações:",
     "place": "Lugar",
     "user": "Utilizador",
-    "scores": "Pontos"
+    "scores": "Pontos",
+    "name": "Nome",
+    "email": "Email",
+    "score": "Pontuação",
+    "close": "Fechar",
+    "search": "Pesquise pelo Nome de Utilizador"
 
   }
 }

@@ -527,7 +527,13 @@
     "scoresTitle": "Scores:",
     "place": "Place",
     "user": "User",
-    "scores": "Points"
+    "scores": "Points",
+    "name": "Name",
+    "email": "Email",
+    "score": "Score",
+    "close": "Close",
+    "search": "Search for the Username"
+
 
   }
 }
