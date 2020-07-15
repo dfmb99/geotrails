@@ -349,7 +349,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
         try {
             ResponseEntity<Trail> r = new RestTask<Trail>().execute(params).get();
-            if (r.getStatusCode().value() != 200) {
+            if (r.getStatusCode().value() == 200) {
                 return r.getBody();
             }
         } catch (Exception e) {
