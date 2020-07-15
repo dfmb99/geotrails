@@ -98,7 +98,7 @@ const CreateGroup: FC<IProps> = (props) => {
                 <div className='add-question-wrapper'>
 
                     <Form.Group className='question-input' >
-                        <Form.Control type ="text" 
+                        <Form.Control type ="text"
                                       value={ title !== "" ? title : ''}
                                       onChange={(event:any) => titleHandler(event)} onKeyPress={(event:any)=>handleKeyGroup(event)}/>
                     </Form.Group>
