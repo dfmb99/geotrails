@@ -41,6 +41,8 @@ import java.util.concurrent.ExecutionException;
 
 public class Activity_Quiz extends AppCompatActivity {
 
+    private static final int BLOCKED_TIME = 1000;
+
     private long quizCode;
     private List<Long> questions;
     private int counter, rightAnswer, correctAnswers, wrongAnswers;
@@ -226,10 +228,10 @@ public class Activity_Quiz extends AppCompatActivity {
     }
 
     private void blockAllAnswers() {
-        TimerTask.blockButton(answer1, 2000);
-        TimerTask.blockButton(answer2, 2000);
-        TimerTask.blockButton(answer3, 2000);
-        TimerTask.blockButton(answer4, 2000);
+        TimerTask.blockButton(answer1, BLOCKED_TIME);
+        TimerTask.blockButton(answer2, BLOCKED_TIME);
+        TimerTask.blockButton(answer3, BLOCKED_TIME);
+        TimerTask.blockButton(answer4, BLOCKED_TIME);
     }
 
     private void isCorrect(Button answer, int i) {
@@ -264,7 +266,7 @@ public class Activity_Quiz extends AppCompatActivity {
                 else
                     endOfQuiz();
             }
-        }, 2000);
+        }, BLOCKED_TIME);
     }
 
     private void endOfQuiz() {

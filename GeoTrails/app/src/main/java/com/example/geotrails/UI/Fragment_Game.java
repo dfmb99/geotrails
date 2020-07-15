@@ -43,6 +43,8 @@ import java.util.List;
 
 public class Fragment_Game extends Fragment {
 
+    private static final int BLOCKED_TIME = 1000;
+
     View mView;
 
     AlertDialog.Builder dialog;
@@ -192,10 +194,10 @@ public class Fragment_Game extends Fragment {
     }
 
     private void blockAllAnswers() {
-        TimerTask.blockButton(answer1, 2000);
-        TimerTask.blockButton(answer2, 2000);
-        TimerTask.blockButton(answer3, 2000);
-        TimerTask.blockButton(answer4, 2000);
+        TimerTask.blockButton(answer1, BLOCKED_TIME);
+        TimerTask.blockButton(answer2, BLOCKED_TIME);
+        TimerTask.blockButton(answer3, BLOCKED_TIME);
+        TimerTask.blockButton(answer4, BLOCKED_TIME);
     }
 
     private void recolorButtons() {
@@ -206,15 +208,47 @@ public class Fragment_Game extends Fragment {
     }
 
     private void isCorrect(Button answer, int i) {
-        if (rightAnswer == i) {
-            final MediaPlayer correctAnswer = MediaPlayer.create(getActivity(), R.raw.correct_answer);
-            correctAnswer.start();
-            Toast.makeText(getActivity(), getResources().getString(R.string.rightAnswer), Toast.LENGTH_LONG).show();
-            correctAnswers++;
 
-            if (counter == questions.size()) {
-                if (counter == questions.size()) {
-                    dialog.setTitle("Parabéns chegou ao fim do jogo!");
+        final Handler handler = new Handler();
+
+        handler.postDelayed(new Runnable() {
+            @RequiresApi(api = Build.VERSION_CODES.O)
+            public void run() {
+
+
+                if (rightAnswer == i) {
+                    final MediaPlayer correctAnswer = MediaPlayer.create(getActivity(), R.raw.correct_answer);
+                    correctAnswer.start();
+                    Toast.makeText(getActivity(), getResources().getString(R.string.rightAnswer), Toast.LENGTH_LONG).show();
+                    correctAnswers++;
+
+                    if (counter == questions.size()) {
+                        if (counter == questions.size()) {
+                            dialog.setTitle("Parabéns chegou ao fim do jogo!");
+                            View v = getLayoutInflater().inflate(R.layout.dialog_game_finish, null);
+                            TextView msg = v.findViewById(R.id.error_message);
+                            msg.setText(String.format("Pontuação do jogo: %d", correctAnswers));
+                            dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                                @RequiresApi(api = Build.VERSION_CODES.O)
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    finishGame();
+                                }
+                            });
+                            dialog.setView(v);
+                            dialog.show();
+                        }
+                    } else {
+                        generateQuestion(Long.parseLong(String.format("%.0f", Double.parseDouble(String.valueOf(questions.get(counter))))));
+                    }
+                } else {
+                    final MediaPlayer wrongAnswer = MediaPlayer.create(getActivity(), R.raw.wrong_answer);
+                    wrongAnswer.start();
+                    answer.setBackground(getResources().getDrawable(R.drawable.button_round_red));
+                    wrongAnswers++;
+                    Toast.makeText(getActivity(), getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
+
+                    dialog.setTitle("Errou uma resposta, jogo acabou!");
                     View v = getLayoutInflater().inflate(R.layout.dialog_game_finish, null);
                     TextView msg = v.findViewById(R.id.error_message);
                     msg.setText(String.format("Pontuação do jogo: %d", correctAnswers));
@@ -228,47 +262,21 @@ public class Fragment_Game extends Fragment {
                     dialog.setView(v);
                     dialog.show();
                 }
-            } else {
-                generateQuestion(Long.parseLong(String.format("%.0f", Double.parseDouble(String.valueOf(questions.get(counter))))));
             }
-        } else {
-            final MediaPlayer wrongAnswer = MediaPlayer.create(getActivity(), R.raw.wrong_answer);
-            wrongAnswer.start();
-            answer.setBackground(getResources().getDrawable(R.drawable.button_round_red));
-            wrongAnswers++;
-            Toast.makeText(getActivity(), getResources().getString(R.string.wrongAnswer), Toast.LENGTH_LONG).show();
+        }, BLOCKED_TIME);
 
-            dialog.setTitle("Errou uma resposta, jogo acabou!");
-            View v = getLayoutInflater().inflate(R.layout.dialog_game_finish, null);
-            TextView msg = v.findViewById(R.id.error_message);
-            msg.setText(String.format("Pontuação do jogo: %d", correctAnswers));
-            dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
-                @RequiresApi(api = Build.VERSION_CODES.O)
-                @Override
-                public void onClick(DialogInterface dialog, int which) {
-                    finishGame();
-                }
-            });
-            dialog.setView(v);
-            dialog.show();
-        }
     }
+
 
     @SuppressLint("ResourceType")
     private void eventListeners() {
 
-        final Handler handler = new Handler();
 
         answer1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 blockAllAnswers();
-                handler.postDelayed(new Runnable() {
-                    @RequiresApi(api = Build.VERSION_CODES.O)
-                    public void run() {
-                        isCorrect(answer1, 0);
-                    }
-                }, 2000);   //5 seconds
+                isCorrect(answer1, 0);
             }
         });
 
@@ -276,12 +284,7 @@ public class Fragment_Game extends Fragment {
             @Override
             public void onClick(View v) {
                 blockAllAnswers();
-                handler.postDelayed(new Runnable() {
-                    @RequiresApi(api = Build.VERSION_CODES.O)
-                    public void run() {
-                        isCorrect(answer2, 1);
-                    }
-                }, 2000);   //5 seconds
+                isCorrect(answer2, 1);
             }
         });
 
@@ -289,12 +292,7 @@ public class Fragment_Game extends Fragment {
             @Override
             public void onClick(View v) {
                 blockAllAnswers();
-                handler.postDelayed(new Runnable() {
-                    @RequiresApi(api = Build.VERSION_CODES.O)
-                    public void run() {
-                        isCorrect(answer3, 2);
-                    }
-                }, 2000);   //5 seconds
+                isCorrect(answer3, 2);
             }
         });
 
@@ -302,12 +300,7 @@ public class Fragment_Game extends Fragment {
             @Override
             public void onClick(View v) {
                 blockAllAnswers();
-                handler.postDelayed(new Runnable() {
-                    @RequiresApi(api = Build.VERSION_CODES.O)
-                    public void run() {
-                        isCorrect(answer4, 3);
-                    }
-                }, 2000);   //5 seconds
+                isCorrect(answer4, 3);
             }
         });
 
