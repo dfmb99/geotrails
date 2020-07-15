@@ -260,7 +260,7 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle(getString(R.string.recursoIndisponivel))
                 .setMessage(getString(R.string.mensagemRecursoIndisponivel))
-                .setPositiveButton(getString(R.string.compreendo), new DialogInterface.OnClickListener() {
+                .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         Activity_Meteorology.this.finish();

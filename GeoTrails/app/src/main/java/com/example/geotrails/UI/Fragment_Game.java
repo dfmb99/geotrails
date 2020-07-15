@@ -373,7 +373,7 @@ public class Fragment_Game extends Fragment {
         AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
         builder.setTitle(getString(R.string.recursoIndisponivel))
                 .setMessage(getString(R.string.mensagemRecursoIndisponivel))
-                .setPositiveButton(getString(R.string.compreendo), new DialogInterface.OnClickListener() {
+                .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                     }
