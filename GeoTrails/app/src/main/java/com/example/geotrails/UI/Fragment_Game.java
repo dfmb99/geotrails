@@ -93,13 +93,12 @@ public class Fragment_Game extends Fragment {
         playGame.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                playGame.setEnabled(false);
+                playGame.setVisibility(View.INVISIBLE);
                 getGame();
             }
         });
 
     }
-
 
     private void getGame() {
         sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
@@ -369,7 +368,7 @@ public class Fragment_Game extends Fragment {
             Log.e("Exception", e.toString());
         }
 
-        playGame.setEnabled(true);
+        playGame.setVisibility(View.VISIBLE);
         // updates user scores
         getUsersScore();
     }
