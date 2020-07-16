@@ -309,6 +309,7 @@ export interface Idiom {
         slide4Text: string
         slide5: string
         slide5Text: string
+        trail: string
     }
     notFound: string
     expired: {
