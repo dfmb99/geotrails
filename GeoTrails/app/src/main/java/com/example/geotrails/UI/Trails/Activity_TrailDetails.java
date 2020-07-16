@@ -1,4 +1,4 @@
-package com.example.geotrails.UI;
+package com.example.geotrails.UI.Trails;
 
 import android.content.Context;
 import android.content.Intent;
@@ -27,13 +27,12 @@ import androidx.core.content.res.ResourcesCompat;
 
 import com.example.geotrails.Network.FetchURL;
 import com.example.geotrails.Network.MyTaskParams;
-import com.example.geotrails.Network.PhotoRequest;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Activity_Login;
 import com.example.geotrails.Utils.GeoTrailsMarker;
 import com.example.geotrails.Utils.Trail;
-import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.CameraUpdate;
@@ -48,25 +47,17 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-import com.google.common.io.ByteStreams;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
 import java.io.Serializable;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.concurrent.ExecutionException;
 
 public class Activity_TrailDetails extends AppCompatActivity implements OnMapReadyCallback, Serializable, TaskLoadedCallback {
 

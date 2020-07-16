@@ -160,5 +160,6 @@
     <string name="reportTitle">Preencha os dados do Report</string>
     <string name="successRport">Report submetido com sucesso</string>
     <string name="failedRport">Falha ao submeter o report</string>
+    <string name="geogroups">GeoGroups</string>
 
 </resources>

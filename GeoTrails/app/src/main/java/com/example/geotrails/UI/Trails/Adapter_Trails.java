@@ -1,4 +1,4 @@
-package com.example.geotrails.UI;
+package com.example.geotrails.UI.Trails;
 
 import android.content.Context;
 import android.content.Intent;

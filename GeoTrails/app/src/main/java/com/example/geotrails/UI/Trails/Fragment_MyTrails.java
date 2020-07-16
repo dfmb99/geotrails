@@ -1,4 +1,4 @@
-package com.example.geotrails.UI;
+package com.example.geotrails.UI.Trails;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -17,7 +17,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -42,7 +41,7 @@ import java.util.Base64;
 import java.util.Collections;
 import java.util.Map;
 
-public class Fragment_Favourites_Trails extends Fragment {
+public class Fragment_MyTrails extends Fragment {
 
     private static final String DOWNLOADED_MAPS = "DOWNLOADED_MAPS";
 
@@ -130,7 +129,7 @@ public class Fragment_Favourites_Trails extends Fragment {
         Map<Long, Trail> downloadedMap = g.fromJson(downloadedMapString, new TypeToken<Map<Long, Trail>>() {
         }.getType());
         for (Trail trail : downloadedMap.values())
-            if (trail.isFavourite())
+            if (trail.getOwner().equals(username))
                 trails.add(trail);
     }
 
@@ -150,7 +149,7 @@ public class Fragment_Favourites_Trails extends Fragment {
 
         String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/user/favourite/" + userEncoded, HttpMethod.GET, String.format("?page=%s&size=25", pageNum++), headers, TrailList.class);
+        MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, String.format("?by=owner&value=%s&page=%s", userEncoded, pageNum++), headers, TrailList.class);
         try {
             ResponseEntity<TrailList> r = new RestTask<TrailList>().execute(params).get();
 

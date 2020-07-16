@@ -68,7 +68,7 @@
             android:name=".UI.Activity_MainPage"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".UI.Activity_TrailDetails"
+            android:name=".UI.Trails.Activity_TrailDetails"
             android:label="TrailDetails"
             android:parentActivityName=".UI.Activity_MainPage"
             android:screenOrientation="portrait"
@@ -121,16 +121,16 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".UI.Activity_Full_Screen_Trail"
+            android:name=".UI.Trails.Activity_Full_Screen_Trail"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".UI.Activity_TrailPhotos"
+            android:name=".UI.Trails.Activity_TrailPhotos"
             android:screenOrientation="portrait" />
         <activity
             android:name=".UI.Activity_Meteorology"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".UI.Activity_TrailComments"
+            android:name=".UI.Trails.Activity_TrailComments"
             android:screenOrientation="portrait" />
 
         <meta-data

@@ -1,4 +1,4 @@
-package com.example.geotrails.UI;
+package com.example.geotrails.UI.Trails;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -32,6 +32,7 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Activity_Quiz;
 import com.example.geotrails.Utils.Game.QuizzDTO;
 import com.example.geotrails.Utils.GeoTrailsMarker;
 import com.example.geotrails.Utils.Game.QuizList;
