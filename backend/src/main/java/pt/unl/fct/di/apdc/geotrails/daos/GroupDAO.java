@@ -1,15 +1,19 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.dtos.GroupDTO;
+import pt.unl.fct.di.apdc.geotrails.exceptions.BadRequest400Exception;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 
 @Getter
@@ -29,7 +33,7 @@ public class GroupDAO implements DAO {
 	private List<String> users;
 
 	@Unindexed
-	private List<Long> paths, quizzes;
+	private Map<Long, String> paths, quizzes;
 
 	protected GroupDAO(GroupDTO dto) {
 		this.id = null;

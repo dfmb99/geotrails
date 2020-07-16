@@ -18,4 +18,8 @@ public interface PathFollowRepository extends DatastoreRepository<PathFollowerDA
 	Page<PathFollowerDAO> findByPath(Long path, Pageable page);
 	
 	List<PathFollowerDAO> findByUsername(String username);
+	
+	void deleteByUsername(String username);
+	
+	void deleteByPath(Long path);
 }

@@ -162,7 +162,6 @@ public class Constants {
 		public static final String PATH = "path";
 		public static final String COMMENT = "comment";
 		public static final String RATING = "rating";
-		public static final String RISK = "riskzone";
 		public static final String QUESTION = "question";
 		public static final String QUIZZ = "quizz";
 		public static final String RESULT = "result";
@@ -174,7 +173,7 @@ public class Constants {
 		public static final String GROUP = "group";
 		public static final String GEOPOINT = "geoPoint";
 		public static final String SENTIMENT = "sentiment";
-		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT, REPORT, NOTIFICATION, GROUP, GEOPOINT, SENTIMENT);
+		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, QUESTION, QUIZZ, RESULT, REPORT, NOTIFICATION, GROUP, GEOPOINT, SENTIMENT);
 	}
 	
 	public static class Languages {

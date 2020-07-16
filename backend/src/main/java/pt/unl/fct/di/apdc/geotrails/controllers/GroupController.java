@@ -36,10 +36,10 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 @RequestMapping(Constants.Rest.GROUP)
 @Api(description = "Pedidos Rest relacionados com grupos.")
 public class GroupController extends AbstractController {
-	
+
 	@Autowired
 	private GroupService service;
-	
+
 	@PostMapping
 	@ApiOperation(value = "Adiciona um grupo ao sistema.", response = Long.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O grupo foi adicionado."),
@@ -52,7 +52,7 @@ public class GroupController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(service.createGroup(GroupDAO.newInstance(group)));
 	}
-	
+
 	@GetMapping("/{id}")
 	@ApiOperation(value = "Vai buscar o grupo.", response = GroupDTO.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O grupo foi retornado."),
@@ -65,7 +65,7 @@ public class GroupController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(GroupDTO.newInstance(service.getGroup(id)));
 	}
-	
+
 	@DeleteMapping("/{id}")
 	@ApiOperation(value = "Apaga o grupo.", response = Void.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O grupo foi apagado."),
@@ -78,28 +78,70 @@ public class GroupController extends AbstractController {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(service.deleteGroup(id));
 	}
-	
+
 	@PostMapping("/comment")
 	public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO comment, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(CommentDTO.newInstance(service.addComment(CommentDAO.newInstance(comment)).get()));
 	}
-	
+
 	@GetMapping("/comment/{id}")
 	public ResponseEntity<CommentDTO> getComment(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(CommentDTO.newInstance(service.getComment(id)));
 	}
-	
+
 	@DeleteMapping("/comment/{id}")
 	public ResponseEntity<Void> deleteComment(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(service.deleteComment(id));
 	}
-	
+
+	@PostMapping("/user/{id}/{user}")
+	public ResponseEntity<Void> addUser(@PathVariable Long id, @PathVariable String user, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(service.addUser(id, decode(user)));
+	}
+
+	@DeleteMapping("/user/{id}/{user}")
+	public ResponseEntity<Void> removeUser(@PathVariable Long id, @PathVariable String user, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(service.removeUser(id, decode(user)));
+	}
+
+	@PostMapping("/path/{id}/{path}")
+	public ResponseEntity<Void> addPath(@PathVariable Long id, @PathVariable Long path, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(service.addPath(id, path));
+	}
+
+	@DeleteMapping("/path/{id}/{path}")
+	public ResponseEntity<Void> removePath(@PathVariable Long id, @PathVariable Long path, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(service.removePath(id, path));
+	}
+
+	@PostMapping("/quiz/{id}/{path}")
+	public ResponseEntity<Void> addQuiz(@PathVariable Long id, @PathVariable Long quiz, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(service.addPath(id, quiz));
+	}
+
+	@DeleteMapping("/quiz/{id}/{path}")
+	public ResponseEntity<Void> removeQuiz(@PathVariable Long id, @PathVariable Long quiz, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, BACK_OFFICE);
+		return asResponse(service.removePath(id, quiz));
+	}
+
 	@GetMapping("/all")
 	@ApiOperation(value = "Vai buscar os grupos.", response = Page.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Groups retornados."),
@@ -113,9 +155,9 @@ public class GroupController extends AbstractController {
 			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, BACK_OFFICE);
-		return asResponse(Utils.toGroupDTO(service.find(by, value, page, size, order, orderDir).get()));
+		return asResponse(Utils.toGroupDTO(service.find(by, decode(value), page, size, order, orderDir).get()));
 	}
-	
+
 	@GetMapping("/comment/all")
 	public ResponseEntity<Page<CommentDTO>> findComments(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,

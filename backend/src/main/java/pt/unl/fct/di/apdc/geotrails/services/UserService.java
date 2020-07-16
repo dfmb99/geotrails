@@ -74,6 +74,7 @@ import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.QuizzRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.SentimentAnalysisRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
@@ -92,6 +93,9 @@ public class UserService {
 	@Autowired
 	private LogRepository logs;
 
+	@Autowired 
+	private QuizzRepository quizzes;
+	
 	@Autowired
 	private PathFollowRepository follow;
 
@@ -288,6 +292,10 @@ public class UserService {
 	public Optional<Void> deleteUser(String username) {
 		UserDAO me = getUser(username);
 		repository.delete(me);
+		List<PathDAO> deleted = paths.deleteByOwner(username);
+		follow.deleteByUsername(username);
+		deleted.forEach(d -> follow.deleteByPath(d.getId()));
+		quizzes.deleteByOwner(username);
 		log.info(deleted(USER, username));
 		return empty();
 	}

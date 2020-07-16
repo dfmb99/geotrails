@@ -1,4 +1,4 @@
- package pt.unl.fct.di.apdc.geotrails.services;
+package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.CONFIRM;
@@ -12,6 +12,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Future;
@@ -26,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import lombok.extern.slf4j.Slf4j;
+import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.ReportDTO;
@@ -33,6 +35,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
+import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.ReportRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
@@ -50,24 +53,43 @@ public class ReportService {
 	@Autowired
 	private UserRepository users;
 
+	@Autowired
+	private NotificationRepository notifs;
+
 	@Transactional
 	public Optional<Long> createReport(ReportDAO report) {
 		UserDAO user = getUser(report.getOwner());
 		repo.save(report);
 		Notifications.reportEmail(user.getEmail(), user.getUsername(), user.getLang(), report.getType(),
 				report.getDescription());
+		List<NotificationDAO> notifications = new LinkedList<>();
+		users.findByRole(2).forEach(u -> {
+			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 3);
+			NotificationDAO notif;
+			if (!notification.isPresent())
+				notif = new NotificationDAO(null, report.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
+						Long.toString(report.getId()), null, 3);
+			else
+				notif = notification.get();
+			notif.getParams().add(u.getUsername());
+			notif.setEventTime(System.currentTimeMillis());
+			notifications.add(notif);
+		});
+		if (notifications.size() != 0)
+			notifs.saveAll(notifications);
 		log.info(created(REPORT, report.getId()));
 		return Optional.of(report.getId());
 	}
-	
+
 	@Transactional
 	public Optional<Void> addPhotos(Long id, MultipartFile[] pics) {
 		ReportDAO report = getReport(id).get();
 		List<String> urls = report.getScreenshots();
-		if(urls == null)
+		if (urls == null)
 			urls = new ArrayList<String>(pics.length);
-		for(MultipartFile file : pics)
-			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.REPORT_PICS, Long.toString(id), file));
+		for (MultipartFile file : pics)
+			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.REPORT_PICS,
+					Long.toString(id), file));
 		report.setScreenshots(urls);
 		repo.save(report);
 		return empty();

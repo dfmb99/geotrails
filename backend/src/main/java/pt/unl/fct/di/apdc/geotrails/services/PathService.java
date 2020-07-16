@@ -167,6 +167,7 @@ public class PathService {
 	public Optional<Void> deletePath(Long id) {
 		PathDAO path = doGet(id);
 		paths.delete(path);
+		follow.deleteByPath(id);
 		log.info(deleted(PATH, id));
 		return empty();
 	}

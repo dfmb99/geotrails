@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.repositories;
 
+import java.util.List;
 import java.util.Optional;
 import org.springframework.cloud.gcp.data.datastore.repository.DatastoreRepository;
 import org.springframework.data.domain.Page;
@@ -13,6 +14,8 @@ public interface UserRepository extends DatastoreRepository<UserDAO, String> {
 	Page<UserDAO> findByName(String name, Pageable page);
 	
 	Page<UserDAO> findByRole(int role, Pageable page);
+	
+	List<UserDAO> findByRole(int role);
 	
 	boolean existsByEmail(String email);
 	

@@ -14,4 +14,6 @@ public interface QuizzRepository extends DatastoreRepository<QuizzDAO, Long> {
 	Page<QuizzDAO> findByOwner(String owner, Pageable page);
 	
 	Page<QuizzDAO> findByName(String name, Pageable page);
+	
+	void deleteByOwner(String owner);
 }

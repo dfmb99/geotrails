@@ -1,5 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.repositories;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.cloud.gcp.data.datastore.repository.DatastoreRepository;
@@ -26,4 +27,5 @@ public interface PathRepository extends DatastoreRepository<PathDAO, Long> {
 	
 	Optional<PathDAO> findByIsOfTheDay(boolean isOfTheDay);
 	
+	List<PathDAO> deleteByOwner(String owner);
 }
