@@ -22,12 +22,17 @@
     "types": [
       "deram follow ao seu trilho",
       "responderam ao seu quiz",
-      "comentaram o seu trail"
+      "comentaram o seu trail",
+      "submeteram um novo report",
+      "fez uma publicação no grupo",
+      "adicionou um trilho novo ao grupo",
+      "adicionou um quiz novo ao grupo"
     ],
     "typesTitles": [
       "Novos Favoritos!!",
       "Novas Respostas!!",
-      "Novos Comentários!!"
+      "Novos Comentários!!",
+      "Novos Reports"
     ],
     "click": "Clique neste balão para abrir o seu trilho e dar uma vista de olhos!",
     "and": " e ",

@@ -22,12 +22,17 @@
     "type": [
       "just followed your trail",
       "just answered your quiz",
-      "commented your trail"
+      "commented your trail",
+      "submitted a report",
+      "made a post on the group",
+      "added a new trail to the group",
+      "added a new quiz to the group"
     ],
     "typesTitles": [
       "New Favorites!!",
       "New Answers!!",
-      "New Comments!!"
+      "New Comments!!",
+      "New Reports"
     ],
     "click": "Clique neste balão para abrir o seu trilho e dar uma vista de olhos!",
     "and": " and ",
