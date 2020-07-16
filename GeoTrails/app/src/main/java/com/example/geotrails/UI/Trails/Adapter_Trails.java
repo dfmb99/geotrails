@@ -210,7 +210,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
         return trails.size();
     }
 
-    public class MyViewHolder extends RecyclerView.ViewHolder {
+    public static class MyViewHolder extends RecyclerView.ViewHolder {
 
         TextView title, desc, owner;
         ImageView img, shareButton, coracao, download;

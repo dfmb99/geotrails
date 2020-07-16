@@ -140,14 +140,9 @@ public class Fragment_MyTrails extends Fragment {
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
         headers.add("User-Agent", "android");
 
-        SharedPreferences sharedPref = getActivity().getSharedPreferences(
-                "GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");//second parameter default value.
-
         headers.add("Authorization", retrievedToken);
 
-        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+        String userEncoded = Base64.getUrlEncoder().encodeToString(username.getBytes());
 
         MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, String.format("?by=owner&value=%s&page=%s", userEncoded, pageNum++), headers, TrailList.class);
         try {
