@@ -365,6 +365,17 @@ export async function getFavs(auth: string, user: string, page: number, size: nu
     }
 }
 
+export async function getUsersFav(auth: string, id: number, page: number, size: number, idioms: string) {
+    try {
+        let query = '?page=' + page + '&size=' + size;
+
+        const result = axios.get(server + 'path/followers/' + id + query, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
 
 export async function getCloseby(auth: string, page: number, size: number, lat:number, lng: number, distance:number, idiom: string) {
     try {
@@ -375,6 +386,16 @@ export async function getCloseby(auth: string, page: number, size: number, lat:n
         throw err.response;
     }
 }
+
+export async function getDailyPath(auth: string, idiom: string) {
+    try {
+        const result = axios.get(server + 'path/daily', requestHeaders(auth, idiom))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+
 
 
 

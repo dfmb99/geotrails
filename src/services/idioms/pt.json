@@ -321,7 +321,8 @@
       "Faça uma viagem ao passado! Descubra as pegadas dos dinossauros que habitavam o nosso planeta.",
       "Pedras Parideiras!?! Aprenda mais sobre este estranho fenómeno visitando este parque.",
       "Fã de vinho? Delicie-se com um copo, contemple a vista e descubra como a geologia influencia a Enologia!"
-    ]
+    ],
+    "trail": "GeoTrail do Dia"
   },
   "notFound": "Está à procura de alguma coisa? Tente a nossa página inicial!",
   "expired": {

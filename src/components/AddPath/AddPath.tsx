@@ -2,12 +2,12 @@ import {Button, Carousel, Form} from 'react-bootstrap';
 import React, {CSSProperties, FC, useCallback, useEffect, useRef, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import GeneralServices from "../../../src/services/GeneralServices.json";
-import {Path, Message} from "../../http/httpTypes";
+import {Path, Message, User} from "../../http/httpTypes";
 import "./AddPath.css";
 import {
     addFav,
     addPathPic,
-    getPath,
+    getPath, getUsersFav,
     postPath,
     removeFav,
     updatePath,
@@ -16,7 +16,17 @@ import {
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import Map from '../../utils/Map/Map'
-import {Chip, Switch, TextField, Tooltip} from "@material-ui/core";
+import {
+    Avatar,
+    Chip,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
+    Switch,
+    TextField,
+    Tooltip
+} from "@material-ui/core";
 import {ISlides} from "../Homepage/Homepage";
 import Reorder, {reorder} from 'react-reorder'
 import Moment from 'react-moment';
@@ -71,14 +81,6 @@ const AddPath: FC<IProps> = (props) => {
     })
     const [pics, setPics] = useState<FileList | null>(null);
     const [temp, setTemp] = useState<IWeather>({temp: 0, humidity: 0, uvi: 0, wind: 0});
-    const [slides, setSlides] = useState<ISlides>({
-            indicator: true,
-            interval: 3000,
-            controls: false,
-            fade: true,
-            loop: true
-        }
-    )
     const [forecast, setForecast] = useState<any>([])
     const [forecastIcon, setForecastIcon] = useState<any>([])
     const [openWeather, setOpenWeather] = useState<boolean>(false)
@@ -87,6 +89,10 @@ const AddPath: FC<IProps> = (props) => {
     const [showLatLng, setShowLatLng] = useState<boolean>(false)
     const [open, setOpen] = useState<boolean>(false)
     const [index, setIndex] = useState<number>(0)
+    const [page, setPage] = useState<number>(0)
+    const [size, setSize] = useState<number>(10)
+    const [favDialog, setFavDialog] = useState<boolean>(false)
+    const [favUsers, setFavUsers] = useState<User[]>([])
 
     const today = new Date()
 
@@ -371,6 +377,25 @@ const AddPath: FC<IProps> = (props) => {
             )
     }
 
+    const getFavourites = () =>{
+        if(props.token !== '' && id !== undefined)
+            getUsersFav(props.token, path.id, page, size, props.idiom.idiom).then(
+                response =>{
+                    setFavDialog(true)
+                    let u = favUsers
+                    let newU = response.data.content
+                    for(let i = 0; i< newU.length; i++){
+                        u[u.length] = newU[i]
+                    }
+                    setFavUsers(u)
+                    setPage(page+1)
+                    console.log(response.data)
+                }
+            )
+    }
+
+
+
     const addPoint = () => {
         let lat = latRef.value
         let lng = lngRef.value
@@ -591,6 +616,31 @@ const AddPath: FC<IProps> = (props) => {
                       onMovePrevRequest={() => setIndex((index + path.photos!.length - 1) % path.photos!.length)}
                       onMoveNextRequest={() => setIndex((index + 1) % path.photos!.length)}/>
             }
+
+
+
+            <Dialog open={favDialog} keepMounted onClose={() => setFavDialog(false)} className='fav-dialog-wrapper'>
+                <DialogTitle>Favoritos</ DialogTitle>
+                <DialogContent style={{ marginTop:"1vh"}} className='fav-dialog-content-wrapper'>
+                    {favUsers.map((user:User, i:number) =>(
+                        <>
+                            <Avatar src={user.photo} className='fav-dialog-avatar-wrapper' />
+                            <div>
+                                <b> {user.username}  </b><p/>
+                                <span>{user.name}</span>
+                            </div>
+                        </>
+                    ))}
+                    <Button onClick={getFavourites}>mostrar mais...</Button>
+
+                </DialogContent>
+                <DialogActions>
+                    <Button  style={{backgroundColor: "#3e8e41"}}
+                            onClick={() => setFavDialog(false)}>{props.idiom.leaderboard.close}</Button>
+                </DialogActions>
+            </Dialog>
+
+
         </div>
     );
 }

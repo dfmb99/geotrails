@@ -305,7 +305,8 @@
       "Return to the past! Discover the footsteps of the dinosaurs that ruled our planet.",
       "Pedras Parideiras!?! Learn more about this weird phenomenon by visiting the park.",
       "Fan of wine? Delight yourself with a glass of wine, contemplate the view and discover how geology influences Oenology!"
-    ]
+    ],
+    "trail": "GeoTrail of the day"
   },
   "notFound": "Looking for something? Try our homepage!",
   "expired": {
