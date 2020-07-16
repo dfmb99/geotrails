@@ -20,8 +20,13 @@ public class CronController extends AbstractController {
 	@Autowired
 	private CronService service;
 	
-	@GetMapping("/cleanup/log")
+	@GetMapping("/log")
 	public ResponseEntity<Void> handleLogs(HttpServletRequest request) throws UnsupportedEncodingException {
 		return asResponse(service.handleLogs());
+	}
+	
+	@GetMapping("/dailyPath")
+	public ResponseEntity<Void> handleDailyPath() {
+		return asResponse(service.dailyPath());
 	}
 }

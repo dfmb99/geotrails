@@ -1,4 +1,7 @@
 cron:
 - description: "montly log cleanup"
-  url: /cron/cleanup/log
+  url: /cron/log
   schedule: every monday 00:00
+- description: "daily path selection"
+  url: /cron/dailyPath
+  schedule: every day 00:00

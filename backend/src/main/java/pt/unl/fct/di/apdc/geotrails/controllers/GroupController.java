@@ -2,6 +2,7 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 
 import java.util.concurrent.ExecutionException;
@@ -23,7 +24,9 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
+import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.CommentDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GroupDTO;
 import pt.unl.fct.di.apdc.geotrails.services.GroupService;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
@@ -38,13 +41,13 @@ public class GroupController extends AbstractController {
 	private GroupService service;
 	
 	@PostMapping
-	@ApiOperation(value = "Adiciona um grupo ao sistema.", response = Void.class)
+	@ApiOperation(value = "Adiciona um grupo ao sistema.", response = Long.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O grupo foi adicionado."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 406, message = "Faltou o auth header."),
 			@ApiResponse(code = 424, message = "As dependências não foram cumpridas.") })
-	public ResponseEntity<Void> createGroup(@RequestBody GroupDTO group, HttpServletRequest request,
+	public ResponseEntity<Long> createGroup(@RequestBody GroupDTO group, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(service.createGroup(GroupDAO.newInstance(group)));
@@ -59,7 +62,7 @@ public class GroupController extends AbstractController {
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<GroupDTO> getGroup(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, BACK_OFFICE);
+		validate(request, response, END_USER);
 		return asResponse(GroupDTO.newInstance(service.getGroup(id)));
 	}
 	
@@ -76,6 +79,27 @@ public class GroupController extends AbstractController {
 		return asResponse(service.deleteGroup(id));
 	}
 	
+	@PostMapping("/comment")
+	public ResponseEntity<CommentDTO> addComment(@RequestBody CommentDTO comment, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(CommentDTO.newInstance(service.addComment(CommentDAO.newInstance(comment)).get()));
+	}
+	
+	@GetMapping("/comment/{id}")
+	public ResponseEntity<CommentDTO> getComment(@PathVariable Long id, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(CommentDTO.newInstance(service.getComment(id)));
+	}
+	
+	@DeleteMapping("/comment/{id}")
+	public ResponseEntity<Void> deleteComment(@PathVariable Long id, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.deleteComment(id));
+	}
+	
 	@GetMapping("/all")
 	@ApiOperation(value = "Vai buscar os grupos.", response = Page.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Groups retornados."),
@@ -90,5 +114,16 @@ public class GroupController extends AbstractController {
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(Utils.toGroupDTO(service.find(by, value, page, size, order, orderDir).get()));
+	}
+	
+	@GetMapping("/comment/all")
+	public ResponseEntity<Page<CommentDTO>> findComments(@RequestParam(defaultValue = "id") String by,
+			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
+			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
+			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(
+				Utils.toCommentDTO(service.findComments(by, decode(value), page, size, order, orderDir).get()));
 	}
 }

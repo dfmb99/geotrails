@@ -28,7 +28,7 @@ public class CommentDAO implements DAO {
 
 	private String owner, instant;
 
-	private Long path;
+	private Long path, group;
 	
 	@Transient
 	private String profilePic;
@@ -38,6 +38,7 @@ public class CommentDAO implements DAO {
 		this.instant = Long.toString(System.currentTimeMillis());
 		this.owner = dto.getOwner();
 		this.path = dto.getPath();
+		this.group = dto.getGroup();
 		this.profilePic = dto.getProfilePic();
 	}
 

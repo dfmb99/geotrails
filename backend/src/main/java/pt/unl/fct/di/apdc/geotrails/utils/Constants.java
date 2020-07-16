@@ -174,7 +174,7 @@ public class Constants {
 		public static final String GROUP = "group";
 		public static final String GEOPOINT = "geoPoint";
 		public static final String SENTIMENT = "sentiment";
-		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT, REPORT, NOTIFICATION);
+		public static final List<String> ENTITIES = Arrays.asList(USER, LOG, PATH, COMMENT, RATING, RISK, QUESTION, QUIZZ, RESULT, REPORT, NOTIFICATION, GROUP, GEOPOINT, SENTIMENT);
 	}
 	
 	public static class Languages {

@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.configuration;
 
 import java.io.IOException;
+
 import javax.servlet.Filter;
 import javax.servlet.FilterChain;
 import javax.servlet.FilterConfig;
@@ -36,7 +37,7 @@ public class CacheFilter implements Filter {
 			cache = ((AppengineCacheManager) caches).registerCache("user-requests", Expiration.byDeltaSeconds(60));
 		Integer i = cache.get(ip, Integer.class);
 		if(i == null) i = 0;
-		if(i > 20) {
+		if(i > 50) {
 			servletResponse.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
 			servletResponse.getWriter().write("Too many requests");
 			return;

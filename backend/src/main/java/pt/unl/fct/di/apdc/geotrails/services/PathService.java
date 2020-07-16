@@ -309,14 +309,8 @@ public class PathService {
 		case "id":
 			p = comments.findAll(pageable);
 			break;
-		case "owner":
-			p = comments.findByOwner(value, pageable);
-			break;
 		case "path":
 			p = comments.findByPath(Long.parseLong(value), pageable);
-			break;
-		case "instant":
-			p = comments.findByInstant(value, pageable);
 			break;
 		}
 		p.getContent().forEach(c -> c.setProfilePic(getUser(c.getOwner()).getPhoto()));

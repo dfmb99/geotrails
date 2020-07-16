@@ -1,25 +1,34 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
+
 import java.io.UnsupportedEncodingException;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+
+import com.google.appengine.repackaged.com.google.api.client.util.Lists;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
+
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.InternalServer500Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.LogRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
-import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
+import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
@@ -28,6 +37,9 @@ public class CronService {
 
 	@Autowired
 	private LogRepository logs;
+	
+	@Autowired
+	private PathRepository paths;
 
 	@Autowired
 	private Gson g;
@@ -56,6 +68,18 @@ public class CronService {
 			log.error("encoding", e);
 			throw new InternalServer500Exception("");
 		}
+		return empty();
+	}
+	
+	public Optional<Void> dailyPath() {
+		Random random = new Random();
+		int daily = random.nextInt((int) (paths.count() - 1));
+		List<PathDAO> daos = Lists.newArrayList(paths.findAll());
+		PathDAO dao = paths.findByIsOfTheDay(true).get();
+		dao.setIsOfTheDay(false);
+		PathDAO current = daos.get(daily);
+		current.setIsOfTheDay(true);
+		paths.saveAll(Arrays.asList(dao, current));
 		return empty();
 	}
 

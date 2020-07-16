@@ -291,7 +291,7 @@ public class Utils {
 
 	private static final List<String> users = Arrays.asList("username", "name", "role", "score");
 	private static final List<String> logs = Arrays.asList("key", "username");
-	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant");
+	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant", "group");
 	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean", "rating");
 	private static final List<String> risk = Arrays.asList("id", "location");
 	private static final List<String> questions = Arrays.asList("id", "diff", "random", "verified");

@@ -33,6 +33,7 @@ public class GroupDAO implements DAO {
 
 	protected GroupDAO(GroupDTO dto) {
 		this.id = null;
+		this.name = dto.getName();
 		this.owner = dto.getOwner();
 		this.users = dto.getUsers();
 		this.paths = dto.getPaths();

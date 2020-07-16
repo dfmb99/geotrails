@@ -34,7 +34,7 @@ public class CacheConfiguration {
 
 	}
 	
-	static class AppengineCacheManager implements CacheManager {
+	public static class AppengineCacheManager implements CacheManager {
 	    private final MemcacheService service;
 	    private final HashMap<String, AppengineCache> caches = new HashMap<>();
 	    private final Expiration defaultExpiration;
