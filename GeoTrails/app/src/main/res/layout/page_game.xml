@@ -6,64 +6,15 @@
     android:layout_height="match_parent"
     android:background="@drawable/leaderboard">
 
-<<<<<<< HEAD
-    <Button
-        android:id="@+id/play_game"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginEnd="25dp"
-        android:layout_marginBottom="100dp"
-        android:background="@drawable/button_round_green"
-        android:text="@string/game"
-        android:textColor="#FFFFFF"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="280dp"
-        android:layout_height="220dp"
-        android:layout_marginTop="100dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
-=======
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
-<<<<<<< HEAD
-            android:id="@+id/player1"
-            android:layout_width="100dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="30dp"
-            android:layout_marginTop="15dp"
-            android:text="player1"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toStartOf="@+id/player1_score"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/players" />
-
-        <TextView
-            android:id="@+id/player2"
-            android:layout_width="100dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="player2"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="14sp"
-=======
             android:id="@+id/leaderboard_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -137,46 +88,11 @@
             android:textAlignment="center"
             android:textColor="@color/white"
             android:textSize="20dp"
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
             app:layout_constraintStart_toStartOf="@+id/player1"
             app:layout_constraintTop_toBottomOf="@+id/player1" />
 
         <TextView
             android:id="@+id/player2_score"
-<<<<<<< HEAD
-            android:layout_width="100dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:text="score2"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/player1_score"
-            app:layout_constraintStart_toEndOf="@+id/player2"
-            app:layout_constraintTop_toTopOf="@+id/player2" />
-
-        <TextView
-            android:id="@+id/player1_score"
-            android:layout_width="102dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:text="score 1"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="14sp"
-            app:layout_constraintStart_toEndOf="@+id/player1"
-            app:layout_constraintTop_toTopOf="@+id/player1" />
-
-        <TextView
-            android:id="@+id/player3"
-            android:layout_width="98dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="player3"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="14sp"
-=======
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="score2"
@@ -195,76 +111,11 @@
             android:textAlignment="center"
             android:textColor="@color/white"
             android:textSize="20dp"
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
             app:layout_constraintStart_toStartOf="@+id/player2"
             app:layout_constraintTop_toBottomOf="@+id/player2" />
 
         <TextView
             android:id="@+id/player3_score"
-<<<<<<< HEAD
-            android:layout_width="100dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:text="score3"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/player2_score"
-            app:layout_constraintStart_toEndOf="@+id/player3"
-            app:layout_constraintTop_toTopOf="@+id/player3" />
-
-        <TextView
-            android:id="@+id/players"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="20dp"
-            android:text="Jogadores"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@+id/score"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="@+id/player1"
-            app:layout_constraintTop_toBottomOf="@+id/leaderboard_title" />
-
-        <TextView
-            android:id="@+id/score"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:text="Pontuação"
-            android:textColor="@color/white"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@+id/player1_score"
-            app:layout_constraintTop_toTopOf="@+id/players" />
-
-        <TextView
-            android:id="@+id/leaderboard_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Rankings do jogo"
-            android:textColor="@color/white"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:layout_editor_absoluteY="16dp"
-            tools:ignore="MissingConstraints" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <LinearLayout
-         android:id="@+id/linearlayout"
-         android:layout_width="fill_parent"
-         android:layout_height="fill_parent"
-         android:orientation="vertical"
-         app:layout_constraintEnd_toEndOf="parent"
-         app:layout_constraintHorizontal_bias="0.5"
-         app:layout_constraintStart_toStartOf="parent"
-         tools:ignore="MissingConstraints"></LinearLayout>
-=======
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="score3"
@@ -323,7 +174,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent" />
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

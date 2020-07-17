@@ -41,11 +41,8 @@ import java.util.concurrent.ExecutionException;
 
 public class Activity_Quiz extends AppCompatActivity {
 
-<<<<<<< HEAD
-=======
     private static final int BLOCKED_TIME = 1000;
 
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
     private long quizCode;
     private List<Long> questions;
     private int counter, rightAnswer, correctAnswers, wrongAnswers;
@@ -123,11 +120,7 @@ public class Activity_Quiz extends AppCompatActivity {
                 this.finish();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-<<<<<<< HEAD
-                Toast.makeText(this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-=======
                 Toast.makeText(this, String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
                 this.finish();
             }
 
@@ -179,11 +172,7 @@ public class Activity_Quiz extends AppCompatActivity {
                     answer4.setText(q.getAnswers().get(3));
                 } else
                     answer4.setVisibility(View.INVISIBLE);
-<<<<<<< HEAD
-                answerCounter.setText(String.format("Pergunta %d/%d", counter + 1, questions.size()));
-=======
                 answerCounter.setText(String.format(getString(R.string.numberOfQuestion), counter + 1, questions.size()));
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
 
                 counter++;
 
@@ -191,11 +180,7 @@ public class Activity_Quiz extends AppCompatActivity {
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-<<<<<<< HEAD
-                Toast.makeText(this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
-=======
                 Toast.makeText(this, String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
@@ -243,17 +228,10 @@ public class Activity_Quiz extends AppCompatActivity {
     }
 
     private void blockAllAnswers() {
-<<<<<<< HEAD
-        TimerTask.blockButton(answer1, 2000);
-        TimerTask.blockButton(answer2, 2000);
-        TimerTask.blockButton(answer3, 2000);
-        TimerTask.blockButton(answer4, 2000);
-=======
         TimerTask.blockButton(answer1, BLOCKED_TIME);
         TimerTask.blockButton(answer2, BLOCKED_TIME);
         TimerTask.blockButton(answer3, BLOCKED_TIME);
         TimerTask.blockButton(answer4, BLOCKED_TIME);
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
     }
 
     private void isCorrect(Button answer, int i) {
@@ -288,11 +266,7 @@ public class Activity_Quiz extends AppCompatActivity {
                 else
                     endOfQuiz();
             }
-<<<<<<< HEAD
-        }, 2000);
-=======
         }, BLOCKED_TIME);
->>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
     }
 
     private void endOfQuiz() {

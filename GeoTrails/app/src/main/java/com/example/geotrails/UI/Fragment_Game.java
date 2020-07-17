@@ -75,7 +75,6 @@ public class Fragment_Game extends Fragment {
         if (!isInternetConnected()) {
             recursoIndisponivel();
         } else {
-
             mView = inflater.inflate(R.layout.page_game, container, false);
             dialog = new AlertDialog.Builder(getActivity());
             playGame = mView.findViewById(R.id.play_game);
@@ -105,8 +104,6 @@ public class Fragment_Game extends Fragment {
     }
 
     private void getGame() {
-        sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        retrievedToken = sharedPref.getString("TOKEN", "");
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
