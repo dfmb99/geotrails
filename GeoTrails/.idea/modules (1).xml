@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/GeoTrails.iml" filepath="$PROJECT_DIR$/GeoTrails.iml" group="GeoTrails" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/GeoTrails-app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/GeoTrails-app.iml" group="GeoTrails/app" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/spotify-app-remote-release-0.7.0/spotify-app-remote-release-0.7.0.iml" filepath="$PROJECT_DIR$/.idea/modules/spotify-app-remote-release-0.7.0/spotify-app-remote-release-0.7.0.iml" group="GeoTrails/spotify-app-remote-release-0.7.0" />
+    </modules>
+  </component>
+</project>

@@ -207,6 +207,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 for (NotificationUtil notificationUtil : notificationsList.getContents())
                     createNotification(notificationUtil);
 
+                Log.d("CENAS", "TESTE");
                 Log.d("CENAS", r.getBody().getContents()[0].toString());
 
             } else {

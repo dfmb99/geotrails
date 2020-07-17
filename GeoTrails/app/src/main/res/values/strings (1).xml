@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">GeoTrails</string>
+
+    <string name="home_page">Página Inicial</string>
+    <string name="user_profile">Perfil usuário</string>
+    <string name="daily_trail">Percurso do Dia</string>
+    <string name="metereologia">Metereologia</string>
+    <string name="my_trails">Meus percursos</string>
+    <string name="favorite_trails">Percursos favoritos</string>
+    <string name="quizz">Quizz</string>
+    <string name="game_title">Quem quer ser Geólogo?</string>
+    <string name="emergency">Emergência</string>
+    <string name="logout">Logout</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <string name="trail_not_rated">Percurso ainda nao avaliado</string>
+
+    <string name="trail_added_to_favorites">Percurso adicionado aos favoritos</string>
+    <string name="failed_to_add_to_favorites">Percurso não adicionado aos favoritos</string>
+    <string name="trail_removed_from_favorites">Percurso removido dos favoritos</string>
+    <string name="failed_to_remove_to_favorites">Percurso não removido aos favoritos</string>
+
+    <string-array name="ReportType">
+        <item>Bug</item>
+        <item>Linguagem Ofensiva</item>
+        <item>Problema com a conta</item>
+        <item>Problema com um quizz</item>
+        <item>Problema no jogo</item>
+        <item>Requerer contacto via email direto</item>
+    </string-array>
+
+    <string-array name="trails_title">
+        <item>Trail 1</item>
+        <item>Trail 2</item>
+        <item>Trail 3</item>
+        <item>Trail 4</item>
+        <item>Trail 5</item>
+        <item>Trail 6</item>
+        <item>Trail 7</item>
+        <item>Trail 8</item>
+    </string-array>
+
+    <string-array name="trails_desc">
+        <item>Description 1</item>
+        <item>Description 2</item>
+        <item>Description 3</item>
+        <item>Description 4</item>
+        <item>Description 5</item>
+        <item>Description 6</item>
+        <item>Description 7</item>
+        <item>Description 8</item>
+    </string-array>
+
+    <string name="question">Questão</string>
+    <string name="answer">Resposta</string>
+
+    <string name="rightAnswer">Resposta Correta!</string>
+    <string name="wrongAnswer">Resposta incorreta :(</string>
+
+    <string name="quizzFinalDialog">Terminou o quizz</string>
+    <string name="quizzfinalResults">%d respostas corretas\n%d respostas erradas</string>
+
+    <string name="facebook_app_id">273837627136329</string>
+    <string name="fb_login_protocol_scheme">fb273837627136329</string>
+
+    <string name="favouriteTrails">Percursos favoritos</string>
+    <string name="NoQuizzCode">Não existe nenhum quizz com o código %s</string>
+
+    <string name="TrailHelpDescription">Para terminar o percurso terá de passar por todos os pontos do mapa e estar no máximo a 50 metros do último ponto. Terminará o percurso carregando na bandeira que irá aparecer</string>
+    <string name="TrailGreenMarkers">Pontos Verdes - Pontos já visitados</string>
+    <string name="TrailRedMarkers">Pontos vermelhos - Pontos ainda não visitados</string>
+    <string name="DangerPoints">Triangulos vermelhos - Pontos de perigo</string>
+    <string name="game">Play game!</string>
+</resources>

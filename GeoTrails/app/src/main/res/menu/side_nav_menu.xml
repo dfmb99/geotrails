@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_home"
+            android:icon="@drawable/ic_home_black_24dp"
+            android:title="@string/home_page" />
+
+        <item
+            android:id="@+id/nav_account"
+            android:icon="@drawable/ic_account_circle_black_24dp"
+            android:title="@string/user_profile" />
+
+        <item
+            android:id="@+id/daily_trail"
+            android:icon="@drawable/ic_today_black_24dp"
+            android:title="@string/daily_trail" />
+
+        <item
+            android:id="@+id/metereologia"
+            android:icon="@drawable/ic_wb_sunny_black_24dp"
+            android:title="@string/metereologia" />
+
+        <item
+            android:id="@+id/nav_directions"
+            android:icon="@drawable/ic_directions_black_24dp"
+            android:title="@string/my_trails" />
+
+        <item
+            android:id="@+id/favorite_trails"
+            android:icon="@drawable/ic_coracao_filled"
+            android:title="@string/favorite_trails" />
+
+        <item
+            android:id="@+id/game_button"
+            android:icon="@drawable/ic_videogame_asset_black_24dp"
+            android:title="@string/game_title" />
+
+        <item
+            android:id="@+id/emergency_numbers"
+            android:icon="@drawable/ic_emergency_call"
+            android:title="@string/emergency" />
+
+        <item
+            android:id="@+id/nav_logout"
+            android:icon="@drawable/ic_cancel_black_24dp"
+            android:title="@string/logout" />
+    </group>
+</menu>
