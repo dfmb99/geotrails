@@ -5,9 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -26,91 +24,64 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <EditText
-            android:id="@+id/cityBox"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="100dp"
-            android:layout_marginTop="25dp"
-            android:layout_marginEnd="100dp"
-            android:ems="10"
-            android:hint="City"
-            android:inputType="textPersonName"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/phoneBox" />
-
 
         <EditText
-            android:id="@+id/addressBox2"
+            android:id="@+id/addressBox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="100dp"
             android:layout_marginTop="25dp"
-            android:layout_marginEnd="100dp"
             android:ems="10"
             android:hint="Adress"
             android:inputType="textPersonName"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cityBox" />
+            app:layout_constraintEnd_toEndOf="@+id/phoneBox"
+            app:layout_constraintStart_toStartOf="@+id/phoneBox"
+            app:layout_constraintTop_toBottomOf="@+id/phoneBox" />
 
-        <EditText
-            android:id="@+id/districtBox"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="100dp"
-            android:layout_marginTop="25dp"
-            android:layout_marginEnd="100dp"
-            android:ems="10"
-            android:hint="District"
-            android:inputType="textPersonName"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/addressBox2" />
-
-        <EditText
+        <Spinner
             android:id="@+id/countryBox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="100dp"
             android:layout_marginTop="25dp"
-            android:layout_marginEnd="100dp"
             android:ems="10"
-            android:hint="Country"
             android:inputType="textPersonName"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/districtBox" />
+            app:layout_constraintEnd_toEndOf="@+id/addressBox"
+            app:layout_constraintStart_toStartOf="@+id/addressBox"
+            app:layout_constraintTop_toBottomOf="@+id/addressBox" />
+
+        <Spinner
+            android:id="@+id/cityBox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:ems="10"
+            android:inputType="textPersonName"
+            app:layout_constraintEnd_toEndOf="@+id/countryBox"
+            app:layout_constraintStart_toStartOf="@+id/countryBox"
+            app:layout_constraintTop_toBottomOf="@+id/countryBox" />
 
         <TextView
             android:id="@+id/dateBirthBox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="100dp"
             android:layout_marginTop="25dp"
-            android:layout_marginEnd="100dp"
             android:ems="10"
             android:hint=" Birth Date"
             android:inputType="textPersonName"
             android:textSize="18sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/countryBox" />
+            app:layout_constraintEnd_toEndOf="@+id/cityBox"
+            app:layout_constraintStart_toStartOf="@+id/cityBox"
+            app:layout_constraintTop_toBottomOf="@+id/cityBox" />
 
         <Button
             android:id="@+id/completeButton"
             android:layout_width="200dp"
             android:layout_height="35dp"
-            android:layout_marginStart="162dp"
             android:layout_marginTop="30dp"
-            android:layout_marginEnd="162dp"
             android:background="@drawable/button_round_green"
             android:text="Register"
             android:textColor="@color/white"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/dateBirthBox"
+            app:layout_constraintStart_toStartOf="@+id/dateBirthBox"
             app:layout_constraintTop_toBottomOf="@+id/dateBirthBox"
             tools:ignore="MissingConstraints" />
 
@@ -118,14 +89,10 @@
             android:id="@+id/skipButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="163dp"
             android:layout_marginTop="12dp"
-            android:layout_marginEnd="163dp"
-            android:layout_marginBottom="78dp"
             android:text="Skip this step"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/completeButton"
+            app:layout_constraintStart_toStartOf="@+id/completeButton"
             app:layout_constraintTop_toBottomOf="@+id/completeButton" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

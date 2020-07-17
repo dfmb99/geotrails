@@ -8,7 +8,7 @@ public class TrailCommentList {
     private float total;
     private TrailComment[] content;
 
-    public TrailCommentList(float pageSize, float page, float elements, float totalPages, float total, TrailComment[] contents) {
+    public TrailCommentList(float pageSize, float page, float elements, float totalPages, float total, TrailComment[] content) {
         this.pageSize = pageSize;
         this.page = page;
         this.elements = elements;

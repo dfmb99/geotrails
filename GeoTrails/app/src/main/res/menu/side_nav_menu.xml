@@ -19,11 +19,14 @@
             android:title="@string/daily_trail" />
 
         <item
+<<<<<<< HEAD
             android:id="@+id/metereologia"
             android:icon="@drawable/ic_wb_sunny_black_24dp"
             android:title="@string/metereologia" />
 
         <item
+=======
+>>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
             android:id="@+id/nav_directions"
             android:icon="@drawable/ic_directions_black_24dp"
             android:title="@string/my_trails" />
@@ -34,6 +37,19 @@
             android:title="@string/favorite_trails" />
 
         <item
+<<<<<<< HEAD
+=======
+            android:id="@+id/geoGroups"
+            android:icon="@drawable/ic_group2"
+            android:title="@string/geogroups"/>
+
+        <item
+            android:id="@+id/metereologia"
+            android:icon="@drawable/ic_wb_sunny_black_24dp"
+            android:title="@string/metereologia" />
+
+        <item
+>>>>>>> 9390f2fd438fda9344d2367c7b51b1c549ef717f
             android:id="@+id/game_button"
             android:icon="@drawable/ic_videogame_asset_black_24dp"
             android:title="@string/game_title" />

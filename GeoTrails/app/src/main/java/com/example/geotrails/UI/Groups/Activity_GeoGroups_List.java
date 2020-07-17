@@ -1,4 +1,4 @@
-package com.example.geotrails.UI;
+package com.example.geotrails.UI.Groups;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -6,24 +6,25 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Trails.Adapter_Trails;
+import com.example.geotrails.Utils.GeoGroup;
+import com.example.geotrails.Utils.GeoGroupsList;
 import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.TrailList;
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -36,41 +37,45 @@ import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Collections;
 
-public class Fragment_MyTrails extends Fragment {
+public class Activity_GeoGroups_List extends AppCompatActivity {
+
+    SharedPreferences sharedPref;
+    String username = null;
+    String retrievedToken = null;
+
+    View mview;
+
     View mView;
     RecyclerView recyclerView;
     LinearLayoutManager manager;
-    Adapter_Trails adapter;
+    Adapter_Group adapter;
+    Gson g = new Gson();
 
     boolean isScrolling;
     int currentItems, totalItems, scrollOutItems;
 
     private int totalPages;
-
     private int pageNum;
 
-    private String retrievedToken;
-    private String username;
-
-    private ArrayList<Trail> trails;
+    private ArrayList<GeoGroup> groups;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         pageNum = 0;
-        mView = inflater.inflate(R.layout.main_page, container, false);
+        mView = getLayoutInflater().inflate(R.layout.geo_group_list, null);
+        groups = new ArrayList<>();
 
-        trails = new ArrayList<Trail>();
-
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
         username = sharedPref.getString("USER", "");
 
         recyclerView = mView.findViewById(R.id.main_page_recyclerView);
-        manager = new LinearLayoutManager(getActivity());
-        getTrailsList();
+        manager = new LinearLayoutManager(this);
+        adapter = new Adapter_Group(this, groups);
 
-        adapter = new Adapter_Trails(getActivity(), trails);
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(manager);
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -88,65 +93,56 @@ public class Fragment_MyTrails extends Fragment {
                 scrollOutItems = manager.findFirstCompletelyVisibleItemPosition();
 
                 if (isScrolling && (currentItems + scrollOutItems == totalItems)) {
-                    if (pageNum == totalPages)
-                        Toast.makeText(getActivity(), "Todos os percursos carregados", Toast.LENGTH_LONG).show();
-                    else {
-                        Toast.makeText(getActivity(), "A carregar mais percursos", Toast.LENGTH_LONG).show();
+                    if (pageNum != totalPages) {
                         isScrolling = false;
                         new Handler().postDelayed(new Runnable() {
+                            @RequiresApi(api = Build.VERSION_CODES.O)
                             @Override
                             public void run() {
-                                getTrailsList();
+                                getGroupsList();
                                 adapter.notifyDataSetChanged();
                             }
-                        }, 2000);
+                        }, 500);
                     }
                 }
             }
         });
 
-        return mView;
+        getGroupsList();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public void getTrailsList() {
+    public void getGroupsList() {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
         headers.add("User-Agent", "android");
 
-        SharedPreferences sharedPref = getActivity().getSharedPreferences(
-                "GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");//second parameter default value.
-
         headers.add("Authorization", retrievedToken);
 
-        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+        String userEncoded = Base64.getUrlEncoder().encodeToString(username.getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/path/all", HttpMethod.GET, String.format("?by=owner&value=%s&page=%s", userEncoded, pageNum++), headers, TrailList.class);
+        MyTaskParams params = new MyTaskParams("/rest/groups/all", HttpMethod.GET, String.format("?by=owner&value=%s&page=%s", userEncoded, pageNum++), headers, GeoGroupsList.class);
         try {
-            ResponseEntity<TrailList> r = new RestTask<TrailList>().execute(params).get();
+            ResponseEntity<GeoGroupsList> r = new RestTask<GeoGroupsList>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
 
-                TrailList trails = r.getBody();
-                totalPages = (int) trails.getTotalPages();
+                GeoGroupsList groupsRest = r.getBody();
+                totalPages = (int) groupsRest.getTotalPages();
 
-                for (Trail trail : trails.getContents())
-                    this.trails.add(trail);
+                for (GeoGroup group : groupsRest.getContents())
+                    this.groups.add(group);
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
             System.exit(1);
         }
     }
+
 }
-
-
-

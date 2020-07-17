@@ -1,27 +1,4 @@
 <resources>
-    <string name="app_name">GeoTrails</string>
-
-    <string name="home_page">Página Inicial</string>
-    <string name="user_profile">Perfil usuário</string>
-    <string name="daily_trail">Percurso do Dia</string>
-    <string name="metereologia">Metereologia</string>
-    <string name="my_trails">Meus percursos</string>
-    <string name="favorite_trails">Percursos favoritos</string>
-    <string name="quizz">Quizz</string>
-    <string name="game_title">Quem quer ser Geólogo?</string>
-    <string name="emergency">Emergência</string>
-    <string name="logout">Logout</string>
-
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
-
-    <string name="trail_not_rated">Percurso ainda nao avaliado</string>
-
-    <string name="trail_added_to_favorites">Percurso adicionado aos favoritos</string>
-    <string name="failed_to_add_to_favorites">Percurso não adicionado aos favoritos</string>
-    <string name="trail_removed_from_favorites">Percurso removido dos favoritos</string>
-    <string name="failed_to_remove_to_favorites">Percurso não removido aos favoritos</string>
-
     <string-array name="ReportType">
         <item>Bug</item>
         <item>Linguagem Ofensiva</item>
@@ -53,23 +30,157 @@
         <item>Description 8</item>
     </string-array>
 
-    <string name="question">Questão</string>
-    <string name="answer">Resposta</string>
+    <string name="app_name">GeoTrails</string>
 
-    <string name="rightAnswer">Resposta Correta!</string>
-    <string name="wrongAnswer">Resposta incorreta :(</string>
 
-    <string name="quizzFinalDialog">Terminou o quizz</string>
-    <string name="quizzfinalResults">%s respostas corretas\n%s respostas erradas</string>
+    <string name="home_page">Página Inicial</string>
+    <string name="user_profile">Perfil usuário</string>
+    <string name="daily_trail">Percurso do Dia</string>
+    <string name="metereologia">Metereologia</string>
+    <string name="my_trails">Meus percursos</string>
+    <string name="favorite_trails">Percursos favoritos</string>
+    <string name="quizz">Quizz</string>
+    <string name="game_title">Quem quer ser Geólogo?</string>
+    <string name="emergency">Emergência</string>
+    <string name="logout">Logout</string>
+
+
+    <string name="navigation_drawer_open">Abrir barra de navegação</string>
+    <string name="navigation_drawer_close">Fechar barra de navegação</string>
+
 
     <string name="facebook_app_id">273837627136329</string>
     <string name="fb_login_protocol_scheme">fb273837627136329</string>
 
-    <string name="favouriteTrails">Percursos favoritos</string>
-    <string name="NoQuizzCode">Não existe nenhum quizz com o código %s</string>
 
-    <string name="TrailHelpDescription">Para terminar o percurso terá de passar por todos os pontos do mapa e estar no máximo a 50 metros do último ponto. Terminará o percurso carregando na bandeira que irá aparecer</string>
+    <string name="noData">Sem dados</string>
+    <string name="emptyFiled">Campo vazio</string>
+    <string name="errorOccurred">Ocorreu um erro: %s</string>
+    <string name="pleaseWait">Por favor aguarde</string>
+    <string name="errorMessage">Erro: %s \n Mensagem: %s</string>
+    <string name="shareMessage">Vem conhecer este trail fantástico que encontrei na nova app GeoTrails!\n\n%s\nhttps://geotrails.oa.r.appspot.com/map/%d</string>
+    <string name="dateTimeFormat">dd/MM/yyyy HH:mm:ss</string>
+    <string name="dateFormat">dd/MM/yyyy</string>
+
+
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+    <string name="confirm">Confirmo</string>
+    <string name="understand">Compreendo</string>
+    <string name="cancel">Cancelar</string>
+    <string name="pressAgainToExit">Pressione novamente para sair</string>
+
+
+    <string name="question">Questão</string>
+    <string name="answer">Resposta</string>
+    <string name="rightAnswer">Resposta Correta!</string>
+    <string name="wrongAnswer">Resposta incorreta :(</string>
+    <string name="quizzFinalDialog">Terminou o quizz</string>
+    <string name="quizzfinalResults">%d respostas corretas\n%d respostas erradas</string>
+    <string name="jogadores">Jogadores</string>
+    <string name="pontua_o">Pontuação</string>
+    <string name="endOfQuiz">Errou uma resposta, jogo acabou!</string>
+    <string name="gamePontuacao">Pontuação do jogo: %d</string>
+    <string name="gameWin">Parabéns chegou ao fim do jogo!</string>
+    <string name="numberOfQuestion">Pergunta %d/%d</string>
+    <string name="rankings_do_jogo">Rankings do jogo</string>
+    <string name="NoQuizzCode">Não existe nenhum quizz com o código %s</string>
+    <string name="game">Play game!</string>
+    <string name="quizzFromTrail">Quiz do percurso</string>
+
+
+    <string name="trail_not_rated">Percurso ainda nao avaliado</string>
+    <string name="trail_added_to_favorites">Percurso adicionado aos favoritos</string>
+    <string name="failed_to_add_to_favorites">Percurso não adicionado aos favoritos</string>
+    <string name="trail_removed_from_favorites">Percurso removido dos favoritos</string>
+    <string name="failed_to_remove_to_favorites">Percurso não removido aos favoritos</string>
+    <string name="favouriteTrails">Percursos favoritos</string>
     <string name="TrailGreenMarkers">Pontos Verdes - Pontos já visitados</string>
     <string name="TrailRedMarkers">Pontos vermelhos - Pontos ainda não visitados</string>
     <string name="DangerPoints">Triangulos vermelhos - Pontos de perigo</string>
+    <string name="TrailHelpDescription">Para terminar o percurso terá de passar por todos os pontos do mapa e estar no máximo a 50 metros do último ponto. Terminará o percurso carregando na bandeira que irá aparecer</string>
+    <string name="trailCompletedBy">Percurso completado por %d pessoas</string>
+    <string name="trailNotExist">Esse percurso nao existe</string>
+    <string name="cantStartTrail">Não foi possível iniciar o percurso</string>
+    <string name="cantEndTrail">Não é possível acabar o trilho</string>
+    <string name="distanceToEnd">Distância para terminar: %.3f km</string>
+    <string name="trailDone">Trilho efetuado com sucesso, insira o rating!</string>
+    <string name="cantGetYourLocation">Não conseguimos aceder à sua localização</string>
+    <string name="somethingWentBadTryingToConnect">Algo correu mal ao tentar conectar</string>
+    <string name="elementNotExist">Esse elemento nao existe</string>
+
+
+    <string name="andOthers">"e outras "</string>
+    <string name="people">" pessoas"</string>
+    <string name="you">Você</string>
+    <string name="newFavourites">Novos Favoritos!!</string>
+    <string name="newAnswers">Novas Respostas!!</string>
+    <string name="newComments">Novos comentários!!</string>
+    <string name="followYourTrailPlural">" deram follow ao seu trilho "</string>
+    <string name="followYourTrailSingular">" deu follow ao seu trilho "</string>
+    <string name="answeredYourQuizPlural">" responderam ao seu quizz "</string>
+    <string name="answeredYourQuizSingular">" respondeu ao seu quizz "</string>
+    <string name="commentYourTrailPlural">" comentaram o seu trilho "</string>
+    <string name="commentYourTrailSingular">" comentou o seu trilho "</string>
+
+
+    <string name="offlineTitle">Aviso Modo Offline</string>
+    <string name="offlineMessage">Parece que entrou no modo Offline da nossa App.\nNeste modo, a sua experiência será limitada. Não podendo interagir diretamente com os outros utilizadores nem com a maioria dos percursos.\nPoderá apenas visualizar os dados de uma seleção limitada de percursos previamente descarregados\nPara usufruir totalmente da experiência GeoTrails, por favor verifique a sua ligação à Internet.</string>
+    <string name="recursoIndisponivel">Recurso indisponível</string>
+    <string name="mensagemRecursoIndisponivel">Para aceder a este recurso, terá de ter acesso à Internet.</string>
+    <string name="downloadedTrailSaved">Percurso guardado. Pode aceder ao mesmo offline</string>
+
+
+    <string name="registoCompletado">Registo completado como: %s</string>
+    <string name="enterYourUsernameResetPwd">Insira o seu username para recuperar a Palavra-Passe</string>
+    <string name="someFiledsEmpty">Alguns campos obrigatórios estão vazios</string>
+    <string name="logginSuccessfulAs">Logged in como: %s</string>
+    <string name="canceledLoginAttempt">Tentativa de Login Cancelada</string>
+    <string name="failedLoginAttempt">Tentativa de Login falhada</string>
+    <string name="emailSent">Foi enviado um email para o seu endereço de email</string>
+    <string name="logOutSuccessful">Sessão Terminada</string>
+    <string name="pwdsUnMatch">As Palavras-Passe não coincidem</string>
+    <string name="invalidPassword">A Palavra-Passe deverá ter pelo menos:\n.6 ou mais caracteres\n.1 maiúscula\n.1 minúscula\n.1 número</string>
+    <string name="photoUploaded">Fotografia carregada</string>
+    <string name="photoNotUploaded">Fotografia não carregada</string>
+
+
+    <string name="fillOblicatoryFields">Preencha os campos obrigatórios</string>
+    <string name="deletedComment">Comentário apagado com sucesso</string>
+    <string name="downloadedTrailRemoved">Percurso removido dos percursos guardados</string>
+    <string name="editedProfile">Perfil editado</string>
+    <string name="oldPwdIncorrect">Password antiga incorreta</string>
+    <string name="pwdChanged">Password alterada com sucesso</string>
+    <string name="pickPicture">Escolha uma fotografia</string>
+    <string name="choosePwd">Escolha a sua nova Palavra-Passe</string>
+    <string name="sureDeleteAccount">Tem a certeza que pretende apagar a sua conta?</string>
+    <string name="deletedAccount">Conta apagada com sucesso</string>
+
+
+    <string name="reportTitle">Preencha os dados do Report</string>
+    <string name="successRport">Report submetido com sucesso</string>
+    <string name="failedRport">Falha ao submeter o report</string>
+    <string name="geogroups">GeoGroups</string>
+    <string name="newForumMessage">Nova mensagem num grupo!!</string>
+    <string name="messageInForum">" colocou uma mensagem no forum do grupo "</string>
+    <string name="newGroupTrail">Novo Trail adicionado ao grupo!!</string>
+    <string name="addedTrailToGroup">" adicionou um novo trilho ao grupo "</string>
+    <string name="newQuizTrail">Novo Quiz adicionado ao grupo!!</string>
+    <string name="addedQuizToGroup"> adicionou um novo trilho ao grupo </string>
+    <string name="chooseaCountryFirst">Escolha um país primeiro</string>
+    <string name="change_password">Alterar Palavra-Passe</string>
+    <string name="phone">Telemóvel</string>
+    <string name="city">Cidade</string>
+    <string name="country">País</string>
+    <string name="address">Morada</string>
+    <string name="member_since">Membro desde:</string>
+    <string name="delete_account">Apagar Conta</string>
+
+
+    <string name="bannedTitle">A sua conta foi banida</string>
+    <string name="bannedReasons">Razões: %s\n</string>
+    <string name="bannedOccurrencesTitle">Aqui listamos as ocorrências detetadas:\n</string>
+    <string name="bannedOccurrences">\tNo dia: %s, disse: %s\n</string>
+    <string name="bannedDecision">Decisão: %s</string>
+
 </resources>

@@ -1,10 +1,14 @@
-package com.example.geotrails.UI;
+package com.example.geotrails.UI.Trails;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.location.Location;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -12,6 +16,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,8 +27,11 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
 import com.example.geotrails.Network.FetchURL;
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Activity_Login;
 import com.example.geotrails.Utils.GeoTrailsMarker;
 import com.example.geotrails.Utils.Trail;
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -42,7 +50,13 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.gson.Gson;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
 import java.io.Serializable;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -60,6 +74,10 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     Trail trail;
     Gson g;
 
+    SharedPreferences sharedPref;
+    String actualUser = null;
+    String retrievedToken = null;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -69,46 +87,113 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         // Construct a FusedLocationProviderClient.
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
-        if (getIntent().hasExtra("trail"))
-            trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
-        else
-            Toast.makeText(this, "No data", Toast.LENGTH_SHORT).show();
+        sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
 
-        ImageView background = findViewById(R.id.backgroud);
+        Intent intentLink = getIntent();
+        boolean isLink = String.valueOf(intentLink.getData()).toLowerCase().contains("geotrails.oa.r.appspot.com/map");
+        if (actualUser != "" && isLink) {
+            Long trailId = Long.parseLong(String.valueOf(intentLink.getData()).split("/")[4]);
+            trail = getTrail(trailId);
+            initializeTrail();
+        } else if (actualUser == "") {
+            startActivityForResult(new Intent(this, Activity_Login.class), 0);
+        } else {
+            if (getIntent().hasExtra("trail")) {
+                trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
+                initializeTrail();
+            } else
+                Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void initializeTrail() {
+        ScrollView scrollView = findViewById(R.id.scrollViewTrail);
+        TextView title = findViewById(R.id.trailTitle);
+        TextView rating = findViewById(R.id.ratingValue);
+        TextView description = findViewById(R.id.description);
+        TextView completed = findViewById(R.id.followersValue);
+        TextView distance = findViewById(R.id.distanceValue);
+        TextView tv = findViewById(R.id.viewComments);
+        ImageView startButton = findViewById(R.id.startButton);
+        TextView startText = findViewById(R.id.start_text);
+
         switch (trail.getDiff()) {
             case 2:
-                background.setImageResource(R.drawable.background_trail_medium);
+                scrollView.setBackground(getDrawable(R.drawable.background_trail_medium));
                 break;
             case 3:
-                background.setImageResource(R.drawable.background_trail_hard);
+                scrollView.setBackground(getDrawable(R.drawable.background_trail_hard));
                 break;
             default:
-                background.setImageResource(R.drawable.background_trail_easy);
+                scrollView.setBackground(getDrawable(R.drawable.background_trail_easy));
                 break;
         }
 
-        SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
-        mapFragment.getMapAsync(this);
+        title.setText(trail.getTitle());
+        if (trail.getRating() != null)
+            rating.setText(trail.getRating().toString() + " ★");
+        else
+            rating.setText(R.string.trail_not_rated);
+        description.setText(trail.getDescription());
+        completed.setText(String.format(getString(R.string.trailCompletedBy), trail.getCompleted()));
+        distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
 
-        TextView tv = findViewById(R.id.viewComments);
-        tv.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailComments.class);
-                myIntent.putExtra("trail", g.toJson(trail));
-                startActivityForResult(myIntent, 0);
-            }
-        });
+        if (isInternetConnected()) {
+            SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager().findFragmentById(R.id.mapView);
+            mapFragment.getMapAsync(this);
 
-        ImageView startButton = findViewById(R.id.startButton);
-        startButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_Full_Screen_Trail.class);
-                myIntent.putExtra("trail", g.toJson(trail));
-                startActivityForResult(myIntent, 0);
-            }
-        });
+            tv.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_TrailComments.class);
+                    myIntent.putExtra("trail", g.toJson(trail));
+                    startActivityForResult(myIntent, 0);
+                }
+            });
+
+            startButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Intent myIntent = new Intent(Activity_TrailDetails.this, Activity_Full_Screen_Trail.class);
+                    myIntent.putExtra("trail", g.toJson(trail));
+                    startActivityForResult(myIntent, 0);
+                }
+            });
+
+        } else {
+            tv.setVisibility(View.INVISIBLE);
+            startButton.setVisibility(View.INVISIBLE);
+            startText.setVisibility(View.INVISIBLE);
+        }
+
+    }
+
+    private Trail getTrail(Long trailId) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        try {
+
+            MyTaskParams params = new MyTaskParams("/rest/path/" + trailId, HttpMethod.GET, "", headers, Trail.class);
+
+            ResponseEntity<Trail> r = new RestTask<Trail>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200)
+                return r.getBody();
+            else if (r.getStatusCode().value() == 404)
+                Toast.makeText(this, String.format(getString(R.string.trailNotExist)), Toast.LENGTH_LONG).show();
+            else
+                Toast.makeText(this, String.format(getString(R.string.errorOccurred), r.getStatusCode()), Toast.LENGTH_LONG).show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     @Override
@@ -146,29 +231,9 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
     @Override
     public void onMapReady(GoogleMap mMap) {
-        // Do other setup activities here too, as described elsewhere in this tutorial.
         this.mMap = mMap;
-
-        // Turn on the My Location layer and the related control on the map.
         updateLocationUI();
-
-        // Get the current location of the device and set the position of the map.
         getDeviceLocation();
-
-        TextView title = findViewById(R.id.trailTitle);
-        TextView rating = findViewById(R.id.ratingValue);
-        TextView description = findViewById(R.id.description);
-        TextView completed = findViewById(R.id.followersValue);
-        TextView distance = findViewById(R.id.distanceValue);
-
-        title.setText(trail.getTitle());
-        if (trail.getRating() != null)
-            rating.setText(trail.getRating().toString() + " ★");
-        else
-            rating.setText(R.string.trail_not_rated);
-        description.setText(trail.getDescription());
-        completed.setText(String.format("Percurso completado por %d pessoas", trail.getCompleted()));
-        distance.setText(String.format("%.2f", trail.getDistance()) + " Km");
 
         MarkerOptions last = null;
         polylineOptions = new PolylineOptions();
@@ -296,13 +361,11 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
                             mMap.getUiSettings().setMyLocationButtonEnabled(true);
                             // Set the map's camera position to the current location of the device.
                             mLastKnownLocation = (Location) task.getResult();
-                        } else if (task.getResult() == null){
-                            for (int i=0; i < 2; i++)
-                                Toast.makeText(Activity_TrailDetails.this, "Não conseguimos aceder à sua localização", Toast.LENGTH_LONG).show();
+                        } else if (task.getResult() == null) {
+                            for (int i = 0; i < 2; i++)
+                                Toast.makeText(Activity_TrailDetails.this, getString(R.string.cantGetYourLocation), Toast.LENGTH_LONG).show();
                             startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
-                        }
-                        else {
-                            Log.d(LOG_TAG, "Current location is null. Using defaults.");
+                        } else {
                             Log.e(LOG_TAG, "Exception: %s", task.getException());
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);
                         }
@@ -312,5 +375,13 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         } catch (SecurityException e) {
             Log.e("Exception: %s", e.getMessage());
         }
+    }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
     }
 }

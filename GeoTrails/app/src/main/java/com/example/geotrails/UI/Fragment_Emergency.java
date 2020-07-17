@@ -23,7 +23,7 @@ public class Fragment_Emergency extends Fragment {
     private static final int REQUEST_CALL = 1;
 
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        mView = inflater.inflate(R.layout.emergency_page, container, false);
+        mView = inflater.inflate(R.layout.page_emergency, container, false);
 
         final TextView emergenciaNacional = mView.findViewById(R.id.emergenciaNacional);
         final TextView saudeVQ = mView.findViewById(R.id.saudeVQ);

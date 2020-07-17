@@ -18,9 +18,11 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -35,25 +37,25 @@ import com.example.geotrails.R;
 import com.example.geotrails.Utils.ChangePwd;
 import com.example.geotrails.Utils.UserUtil;
 import com.google.common.io.ByteStreams;
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.reflect.TypeToken;
 import com.squareup.picasso.Picasso;
 
-import org.apache.http.entity.mime.HttpMultipartMode;
-import org.apache.http.entity.mime.MultipartEntityBuilder;
-import org.apache.http.entity.mime.content.FileBody;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutionException;
 
 public class Fragment_EditProfile extends Fragment {
@@ -61,18 +63,16 @@ public class Fragment_EditProfile extends Fragment {
     View mView;
     private static final int RESULT_LOAD_IMAGE = 1;
 
-    ImageView avatar;
-    TextView username;
-    EditText email;
-    EditText phone;
-    EditText city;
-    EditText district;
-    EditText address;
-    TextView memberSince;
+    SharedPreferences sharedPref;
+    String actualUser, retrievedToken, oldPwd, newPwd, conPwd;
 
-    String oldPwd;
-    String newPwd;
-    String conPwd;
+    ImageView avatar;
+    TextView username, memberSince;
+    EditText email, phone, address;
+    Spinner country, city;
+
+    Map<String, String[]> countryFile;
+    Gson g = new Gson();
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -80,12 +80,16 @@ public class Fragment_EditProfile extends Fragment {
         setHasOptionsMenu(true);
         mView = inflater.inflate(R.layout.profile_edit, container, false);
 
+        sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
+
         avatar = mView.findViewById(R.id.userAvatar);
         username = mView.findViewById(R.id.username);
         email = mView.findViewById(R.id.emailValue);
         phone = mView.findViewById(R.id.phoneValue);
         city = mView.findViewById(R.id.cityValue);
-        district = mView.findViewById(R.id.districtValue);
+        country = mView.findViewById(R.id.countryValue);
         address = mView.findViewById(R.id.addressValue);
         memberSince = mView.findViewById(R.id.dateRegistValue);
 
@@ -102,6 +106,7 @@ public class Fragment_EditProfile extends Fragment {
         super.onCreateOptionsMenu(menu, inflater);
         action = menu;
         action.findItem(R.id.menu_save).setVisible(false);
+        enableEdit(false);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -110,35 +115,14 @@ public class Fragment_EditProfile extends Fragment {
         InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
         switch (item.getItemId()) {
             case R.id.menu_edit:
-                email.setFocusableInTouchMode(true);
-                phone.setFocusableInTouchMode(true);
-                city.setFocusableInTouchMode(true);
-                district.setFocusableInTouchMode(true);
-                address.setFocusableInTouchMode(true);
-                email.setFocusable(true);
-                phone.setFocusable(true);
-                city.setFocusable(true);
-                district.setFocusable(true);
-                address.setFocusable(true);
+                enableEdit(true);
+
                 imm.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY);
-                action.findItem(R.id.menu_edit).setVisible(false);
-                action.findItem(R.id.menu_save).setVisible(true);
+
                 return true;
             case R.id.menu_save:
-                // Update user
-                action.findItem(R.id.menu_edit).setVisible(true);
-                action.findItem(R.id.menu_save).setVisible(false);
+                enableEdit(false);
 
-                email.setFocusableInTouchMode(false);
-                phone.setFocusableInTouchMode(false);
-                city.setFocusableInTouchMode(false);
-                district.setFocusableInTouchMode(false);
-                address.setFocusableInTouchMode(false);
-                email.setFocusable(false);
-                phone.setFocusable(false);
-                city.setFocusable(false);
-                district.setFocusable(false);
-                address.setFocusable(false);
                 imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
                 editProfile();
                 return true;
@@ -159,7 +143,7 @@ public class Fragment_EditProfile extends Fragment {
                 Intent intent = new Intent();
                 intent.setType("image/*");
                 intent.setAction(Intent.ACTION_GET_CONTENT);
-                startActivityForResult(Intent.createChooser(intent, "Pick a picture"), RESULT_LOAD_IMAGE);
+                startActivityForResult(Intent.createChooser(intent, getString(R.string.pickPicture)), RESULT_LOAD_IMAGE);
             }
         });
 
@@ -167,7 +151,7 @@ public class Fragment_EditProfile extends Fragment {
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder dialog = new AlertDialog.Builder(getActivity());
-                dialog.setTitle("Choose your new password");
+                dialog.setTitle(getString(R.string.choosePwd));
 
                 View mView = getLayoutInflater().inflate(R.layout.dialog_change_password, null);
 
@@ -175,7 +159,7 @@ public class Fragment_EditProfile extends Fragment {
                 final EditText newPwdBox = mView.findViewById(R.id.newPwdBox);
                 final EditText conPwdBox = mView.findViewById(R.id.conPwdBox);
 
-                dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                dialog.setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         oldPwd = oldPwdBox.getText().toString();
@@ -183,16 +167,16 @@ public class Fragment_EditProfile extends Fragment {
                         conPwd = conPwdBox.getText().toString();
 
                         if (oldPwd.isEmpty() || newPwd.isEmpty() || conPwd.isEmpty()) {
-                            Toast.makeText(getActivity(), "Error: Some required fields are empty\n", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getActivity(), getString(R.string.someFiledsEmpty), Toast.LENGTH_SHORT).show();
                         } else if (!newPwd.equals(conPwd)) {
-                            Toast.makeText(getActivity(), "Error: Passwords don't match\n", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getActivity(), getString(R.string.pwdsUnMatch), Toast.LENGTH_SHORT).show();
                         } else if (!isValid(newPwd)) {
-                            Toast.makeText(getActivity(), "Error: password must have at least:\n.Six or more characters\n.One or more uppercase characters\n.One or more lowercase characters\n.One or more numbers", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getActivity(), getString(R.string.invalidPassword), Toast.LENGTH_SHORT).show();
                         }
                         changePassword(oldPwd, newPwd);
                     }
                 });
-                dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                dialog.setNegativeButton(getString(R.string.cancel), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         dialog.cancel();
@@ -209,17 +193,13 @@ public class Fragment_EditProfile extends Fragment {
             public void onClick(final View v) {
 
                 AlertDialog.Builder builder1 = new AlertDialog.Builder(getActivity());
-                builder1.setMessage("Tem a certeza que pretende apagar a sua conta?");
+                builder1.setMessage(getString(R.string.sureDeleteAccount));
                 builder1.setCancelable(true);
 
                 builder1.setPositiveButton(
-                        "Sim",
+                        getString(R.string.yes),
                         new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
-                                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                                String actualUser = sharedPref.getString("USER", "");
-                                String retrievedToken = sharedPref.getString("TOKEN", "");
-
                                 HttpHeaders headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                 headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -235,17 +215,16 @@ public class Fragment_EditProfile extends Fragment {
 
                                     if (r.getStatusCode().value() == 200) {
 
-                                        SharedPreferences preferences = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                                        preferences.edit().clear().commit();
+                                        sharedPref.edit().clear().commit();
 
-                                        Toast.makeText(getContext(), String.format("Successfully deleted account"), Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(getContext(), String.format(getString(R.string.deletedAccount)), Toast.LENGTH_SHORT).show();
 
                                         Intent myIntent = new Intent(v.getContext(), Activity_Login.class);
                                         startActivityForResult(myIntent, 0);
 
                                     } else {
                                         JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                                        Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                                     }
 
                                 } catch (Exception e) {
@@ -255,7 +234,7 @@ public class Fragment_EditProfile extends Fragment {
                         });
 
                 builder1.setNegativeButton(
-                        "Não",
+                        getString(R.string.no),
                         new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int id) {
                                 dialog.cancel();
@@ -272,9 +251,7 @@ public class Fragment_EditProfile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void showUserDetails() {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
+        username.setText(actualUser);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -293,24 +270,26 @@ public class Fragment_EditProfile extends Fragment {
 
                 UserUtil u = r.getBody();
 
+                loadCountriesCities();
+
                 Picasso.get().load(u.getPhoto()).into(avatar);
                 username.setText(u.getUsername());
                 email.setText(u.getEmail());
                 phone.setText(u.getCellPhone());
-                city.setText(u.getCity());
-                district.setText(u.getDistrict());
+                country.setSelection(getIndex(Collections.singleton(countryFile.keySet()), u.getCountry()));
+                city.setSelection(getIndex(Collections.singleton(countryFile.get(u.getCity())), u.getCountry()));
                 address.setText(u.getAddress());
 
                 long timestamp = u.getStart();
-                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                SimpleDateFormat sdf = new SimpleDateFormat(getString(R.string.dateFormat));
                 String dateStr = sdf.format(timestamp);
 
                 memberSince.setText(dateStr);
             } else if (r.getBody() != null) {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             } else
-                Toast.makeText(getActivity(), String.format("Error: %s", r.getStatusCode()), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorOccurred), r.getStatusCode()), Toast.LENGTH_SHORT).show();
 
 
         } catch (Exception e) {
@@ -320,21 +299,19 @@ public class Fragment_EditProfile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void editProfile() {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
         headers.add("User-Agent", "android");
         headers.add("Authorization", retrievedToken);
 
+        loadSpinners();
+
         UserUtil u = new UserUtil(actualUser);
         u.setEmail(email.getText().toString());
         u.setCellPhone(phone.getText().toString());
-        u.setCity(city.getText().toString());
-        u.setDistrict(district.getText().toString());
+        u.setCity(city.getSelectedItem().toString());
+        u.setCountry(country.getSelectedItem().toString());
         u.setAddress(address.getText().toString());
 
         MyTaskParams params = new MyTaskParams("/rest/user/update", HttpMethod.PUT, "", u, headers, UserUtil.class);
@@ -342,11 +319,11 @@ public class Fragment_EditProfile extends Fragment {
         try {
             ResponseEntity<UserUtil> r = new RestTask<UserUtil>().execute(params).get();
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.editedProfile), Toast.LENGTH_SHORT).show();
                 showUserDetails();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
 
         } catch (Exception e) {
@@ -356,10 +333,6 @@ public class Fragment_EditProfile extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void changePassword(String oldPwd, String newPwd) {
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -373,12 +346,12 @@ public class Fragment_EditProfile extends Fragment {
         try {
             ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
             if (r.getStatusCode().value() == 200) {
-                Toast.makeText(getActivity(), "Password alterada com sucesso!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.pwdChanged), Toast.LENGTH_SHORT).show();
             } else if (r.getStatusCode().value() == 403) {
-                Toast.makeText(getActivity(), "Password antiga incorreta!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.oldPwdIncorrect), Toast.LENGTH_SHORT).show();
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
 
         } catch (Exception e) {
@@ -406,10 +379,6 @@ public class Fragment_EditProfile extends Fragment {
                 avatar.setImageURI(avatarUri);
 
                 //***************Send image to server***************
-                SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                String actualUser = sharedPref.getString("USER", "");
-                String retrievedToken = sharedPref.getString("TOKEN", "");
-
                 HttpHeaders headers = new HttpHeaders();
                 headers.add("User-Agent", "android");
                 headers.add("Authorization", retrievedToken);
@@ -424,20 +393,14 @@ public class Fragment_EditProfile extends Fragment {
                     ResponseEntity<String> r = new PhotoRequest<String>().execute(params).get();
 
                     if (r.getStatusCode().value() == 200) {
-                        Toast.makeText(getActivity(), "Perfil editado!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), getString(R.string.editedProfile), Toast.LENGTH_SHORT).show();
                         showUserDetails();
                     } else {
                         JsonObject obj = JsonParser.parseString(r.getBody()).getAsJsonObject();
-                        Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
                     }
 
-                } catch (FileNotFoundException e) {
-                    e.printStackTrace();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                } catch (ExecutionException e) {
+                } catch (InterruptedException | ExecutionException | IOException e) {
                     e.printStackTrace();
                 }
             }
@@ -456,5 +419,68 @@ public class Fragment_EditProfile extends Fragment {
             else if (ch >= 'a' && ch <= 'z') minusculas++;
         }
         return (maisculas > 0 && minusculas > 0 && numeros > 0);
+    }
+
+    private void enableEdit(boolean x) {
+        action.findItem(R.id.menu_edit).setVisible(!x);
+        action.findItem(R.id.menu_save).setVisible(x);
+        email.setFocusableInTouchMode(x);
+        phone.setFocusableInTouchMode(x);
+        city.setFocusableInTouchMode(x);
+        country.setFocusableInTouchMode(x);
+        address.setFocusableInTouchMode(x);
+        email.setFocusable(x);
+        phone.setFocusable(x);
+        city.setFocusable(x);
+        country.setFocusable(x);
+        address.setFocusable(x);
+    }
+
+    private void loadCountriesCities() {
+        Type countriesType = new TypeToken<Map<String, String[]>>() {
+        }.getType();
+
+        String jsonString = null;
+        try {
+            InputStream is = getActivity().getAssets().open("countries.json");
+
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+
+            jsonString = new String(buffer, "UTF-8");
+            countryFile = g.fromJson(jsonString, countriesType);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void loadSpinners() {
+        String[] countries = countryFile.keySet().toArray(new String[0]);
+        String[] cities = {getString(R.string.chooseaCountryFirst)};
+
+        ArrayAdapter<String> countryAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, countries);
+        ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, cities);
+
+        country.setAdapter(countryAdapter);
+        city.setAdapter(cityAdapter);
+
+    }
+
+    private void loadCitySpinner() {
+        String[] cities = countryFile.get(country.getSelectedItem().toString());
+        ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, cities);
+
+        city.setAdapter(cityAdapter);
+    }
+
+    public static int getIndex(Set<Object> set, Object value) {
+        int result = 0;
+        for (Object entry : set) {
+            if (entry.equals(value)) return result;
+            result++;
+        }
+        return -1;
     }
 }

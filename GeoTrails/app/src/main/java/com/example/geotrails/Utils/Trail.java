@@ -28,6 +28,10 @@ public class Trail implements Serializable {
         return favourite;
     }
 
+    public void setFavourite(boolean favourite) {
+        this.favourite = favourite;
+    }
+
     public Integer getDiff() {
         return diff;
     }

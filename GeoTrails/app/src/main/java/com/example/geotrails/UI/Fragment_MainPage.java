@@ -1,8 +1,9 @@
 package com.example.geotrails.UI;
 
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Log;
@@ -14,7 +15,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -22,12 +22,13 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Trails.Adapter_Trails;
 import com.example.geotrails.Utils.Trail;
-import com.example.geotrails.Utils.TrailComment;
 import com.example.geotrails.Utils.TrailList;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.reflect.TypeToken;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -36,23 +37,27 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Map;
 
 public class Fragment_MainPage extends Fragment {
+
+    private static final String DOWNLOADED_MAPS = "DOWNLOADED_MAPS";
+
+    SharedPreferences sharedPref;
+    private String retrievedToken;
+    private String username;
 
     View mView;
     RecyclerView recyclerView;
     LinearLayoutManager manager;
     Adapter_Trails adapter;
+    Gson g = new Gson();
 
     boolean isScrolling;
     int currentItems, totalItems, scrollOutItems;
 
     private int totalPages;
-
     private int pageNum;
-
-    private String retrievedToken;
-    private String username;
 
     private ArrayList<Trail> trails;
 
@@ -63,23 +68,12 @@ public class Fragment_MainPage extends Fragment {
 
         trails = new ArrayList<Trail>();
 
-        SharedPreferences sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", ""); //second parameter default value.
         username = sharedPref.getString("USER", "");
 
-        SwipeRefreshLayout pullToRefresh = mView.findViewById(R.id.pullToRefresh);
-        pullToRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
-            @Override
-            public void onRefresh() {
-                Intent newAct = new Intent(getActivity(), Activity_MainPage.class);
-                startActivity(newAct);
-                pullToRefresh.setRefreshing(false);
-            }
-        });
-
         recyclerView = mView.findViewById(R.id.main_page_recyclerView);
         manager = new LinearLayoutManager(getActivity());
-        getTrailsList();
 
         adapter = new Adapter_Trails(getActivity(), trails);
         recyclerView.setAdapter(adapter);
@@ -113,7 +107,24 @@ public class Fragment_MainPage extends Fragment {
             }
         });
 
+        refreshListener();
+        getTrails();
         return mView;
+    }
+
+    private void getTrails() {
+        if (isInternetConnected())
+            getTrailsList();
+        else
+            getOfflineTrails();
+    }
+
+    private void getOfflineTrails() {
+        String downloadedMapString = sharedPref.getString(DOWNLOADED_MAPS, "");
+        Map<Long, Trail> downloadedMap = g.fromJson(downloadedMapString, new TypeToken<Map<Long, Trail>>() {
+        }.getType());
+        for (Trail trail : downloadedMap.values())
+            trails.add(trail);
     }
 
     public void getTrailsList() {
@@ -138,11 +149,37 @@ public class Fragment_MainPage extends Fragment {
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
                 if (!obj.isJsonNull())
-                    Toast.makeText(getActivity(), String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
             System.exit(1);
         }
+    }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
+    }
+
+    private void refreshListener() {
+        SwipeRefreshLayout pullToRefresh = mView.findViewById(R.id.pullToRefresh);
+        pullToRefresh.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
+            @Override
+            public void onRefresh() {
+                pageNum = 0;
+                trails.clear();
+                getTrails();
+                new Handler().postDelayed(new Runnable() {
+                    public void run() {
+                        adapter.notifyDataSetChanged();
+                        pullToRefresh.setRefreshing(false);
+                    }
+                }, 2000);
+            }
+        });
     }
 }

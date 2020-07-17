@@ -1,4 +1,4 @@
-package com.example.geotrails.UI;
+package com.example.geotrails.UI.Trails;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -32,6 +32,7 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Activity_Quiz;
 import com.example.geotrails.Utils.Game.QuizzDTO;
 import com.example.geotrails.Utils.GeoTrailsMarker;
 import com.example.geotrails.Utils.Game.QuizList;
@@ -78,9 +79,9 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
     private static final int MAX_DISTANCE = 50;
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
+    private static final int QUIZZ_ACTIVITY = 1;
 
     private static final String SPOTIFY_CLIENT_ID = "42957e6dab3642e08730b862af63929d";
-    private static final String SPOTIFY_CLIENT_SECRET = "cef4ecb842c640aea3b73893ddc4bff1";
     private static final String REDIRECT_URI = "https://geotrails.oa.r.appspot.com/rest/user";
 
     private SpotifyAppRemote mSpotifyAppRemote;
@@ -154,7 +155,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     private void helpGuide() {
         dialog.setTitle("Guia para seguir trilhos!");
         View mView = getLayoutInflater().inflate(R.layout.trail_help_guide, null);
-        dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+        dialog.setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.O)
             @Override
             public void onClick(DialogInterface dialog, int which) {
@@ -207,7 +208,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                     endCoord.lat,
                                     endCoord.lng,
                                     distanceToEnd);
-                            distance.setText(String.format("Distância para terminar: %.3f km", distanceToEnd[0] / 1000));
+                            distance.setText(String.format(getString(R.string.distanceToEnd), distanceToEnd[0] / 1000));
                             if (areAllTrue(markersFound))
                                 finishTrail();
                         } else
@@ -240,17 +241,17 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                         endCoord.lng,
                         distanceToEnd);
                 if (distanceToEnd[0] <= MAX_DISTANCE) {
-                    dialog.setTitle("Trilho efetuado com sucesso, insira o rating!");
+                    dialog.setTitle(getString(R.string.trailDone));
                     View mView = getLayoutInflater().inflate(R.layout.dialog_rating, null);
                     final RatingBar bar = mView.findViewById(R.id.ratingBar);
-                    dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                    dialog.setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
                         @RequiresApi(api = Build.VERSION_CODES.O)
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
                             setTrailRating((int) bar.getRating());
                         }
                     });
-                    dialog.setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    dialog.setNegativeButton(getString(R.string.cancel), new DialogInterface.OnClickListener() {
                         @RequiresApi(api = Build.VERSION_CODES.O)
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
@@ -260,9 +261,9 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     dialog.setView(mView);
                     dialog.show();
                 } else {
-                    dialog.setTitle("Não é possível acabar o trilho");
+                    dialog.setTitle(getString(R.string.cantEndTrail));
                     View mView = getLayoutInflater().inflate(R.layout.dialog_end_trail_err, null);
-                    dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                    dialog.setPositiveButton(getString(R.string.confirm), new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
                         }
@@ -286,7 +287,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         int pageNum = 0;
         int totalPages = 0;
 
-        do{
+        do {
             MyTaskParams params = new MyTaskParams("/rest/quizz/all", HttpMethod.GET, String.format("?page=%d", pageNum++), headers, QuizList.class);
             try {
                 ResponseEntity<QuizList> r = new RestTask<QuizList>().execute(params).get();
@@ -297,7 +298,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     totalPages = (int) quizzes.getTotalPages();
 
                     for (QuizzDTO q : quizzes.getContents()) {
-                        if(trail.getId().equals(q.getPath()))
+                        if (trail.getId().equals(q.getPath()))
                             return q.getId();
                     }
 
@@ -309,7 +310,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
             } catch (Exception e) {
                 Log.e("Exception", e.toString());
             }
-        } while(pageNum < totalPages);
+        } while (pageNum < totalPages);
         return -1l;
     }
 
@@ -339,15 +340,18 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                     Toast.makeText(this, "Trail rating added with success!", Toast.LENGTH_SHORT).show();
                 long quizID = getTrailQuiz();
                 if (quizID > 0) {
-                    dialog.setTitle("Quiz do percurso");
+                    dialog.setTitle(getString(R.string.quizzFromTrail));
                     View mView = getLayoutInflater().inflate(R.layout.dialog_end_trail_quiz, null);
-                    dialog.setPositiveButton("Sim", new DialogInterface.OnClickListener() {
+                    dialog.setPositiveButton(getString(R.string.yes), new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container_trail, new Fragment_Trail_Quiz(quizID)).commit();
+                            Intent quizIntent = new Intent(Activity_Full_Screen_Trail.this, Activity_Quiz.class);
+                            quizIntent.putExtra("QUIZZ_ID", quizID);
+                            startActivityForResult(quizIntent, QUIZZ_ACTIVITY);
+                            Activity_Full_Screen_Trail.this.finish();
                         }
                     });
-                    dialog.setNegativeButton("Não", new DialogInterface.OnClickListener() {
+                    dialog.setNegativeButton(getString(R.string.no), new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
                             Activity_Full_Screen_Trail.this.finish();
@@ -468,9 +472,9 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                                     endCoord.lat,
                                     endCoord.lng,
                                     distanceToEnd);
-                            distance.setText(String.format(" Distancia para terminar: %.1f km", distanceToEnd[0] / 1000));
+                            distance.setText(String.format(getString(R.string.distanceToEnd), distanceToEnd[0] / 1000));
                             if (distanceToStart[0] > MAX_DISTANCE) {
-                                dialog.setTitle("Cannot start trail");
+                                dialog.setTitle(getString(R.string.cantStartTrail));
                                 View mView = getLayoutInflater().inflate(R.layout.dialog_start_trail_err, null);
                                 dialog.setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
                                     @Override
@@ -489,7 +493,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                             }
                         } else if (task.getResult() == null) {
                             for (int i = 0; i < 2; i++)
-                                Toast.makeText(Activity_Full_Screen_Trail.this, "Não conseguimos aceder à sua localização", Toast.LENGTH_LONG).show();
+                                Toast.makeText(Activity_Full_Screen_Trail.this, getString(R.string.cantGetYourLocation), Toast.LENGTH_LONG).show();
                             startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS));
                         } else
                             mMap.getUiSettings().setMyLocationButtonEnabled(false);
@@ -590,7 +594,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
             @Override
             public void onFailure(Throwable throwable) {
-                Toast.makeText(Activity_Full_Screen_Trail.this, "Algo correu mal ao tentar conectar", Toast.LENGTH_LONG).show();
+                Toast.makeText(Activity_Full_Screen_Trail.this, getString(R.string.somethingWentBadTryingToConnect), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -616,7 +620,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
         if (spotifyFirstClick) {
             spotifyFirstClick = false;
-            mSpotifyAppRemote.getPlayerApi().play("spotify:playlist:4vVPjmB6uqUMSh6x1oEKyt");
+            mSpotifyAppRemote.getPlayerApi().play("spotify:playlist:37i9dQZF1DX1adpUbAHocs");
             spotifyPlayButton.setVisibility(View.INVISIBLE);
             spotifyPauseButton.setVisibility(View.VISIBLE);
         } else if (spotifyIsPlaying) {
@@ -687,5 +691,12 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 mSpotifyAppRemote.getPlayerApi().skipPrevious();
             }
         });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == QUIZZ_ACTIVITY)
+            Activity_Full_Screen_Trail.this.finish();
     }
 }

@@ -1,11 +1,16 @@
 package com.example.geotrails.UI;
 
+import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.RingtoneManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -24,17 +29,23 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Trails.Activity_TrailDetails;
+import com.example.geotrails.UI.Trails.Fragment_Favourites_Trails;
+import com.example.geotrails.UI.Trails.Fragment_MyTrails;
+import com.example.geotrails.Utils.BadSentiment;
 import com.example.geotrails.Utils.NotificationUtil;
 import com.example.geotrails.Utils.NotificationsList;
+import com.example.geotrails.Utils.SentimentAnalysis;
+import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.material.navigation.NavigationView;
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
@@ -46,18 +57,32 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.Base64;
 import java.util.Collections;
+import java.util.Date;
 
 public class Activity_MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     FusedLocationProviderClient mFusedLocationProviderClient;
     private DrawerLayout drawer;
     private long backPressedTime;
 
+    SharedPreferences sharedPref;
+    String actualUser;
+    String photo;
+    String retrievedToken;
+
+    Gson g = new Gson();
+
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.drawer_layout);
-        // Construct a FusedLocationProviderClient.
+        setContentView(R.layout.side_nav);
+
+        if (!isInternetConnected())
+            showLimitationsAlert();
+
+        if (isUserBanned())
+            showBannedAlert();
+
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -67,9 +92,10 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
 
-        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
-        String photo = sharedPref.getString("PHOTO", "");
+        sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        photo = sharedPref.getString("PHOTO", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
 
         checkNotifications();
 
@@ -77,7 +103,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         TextView navUsername = headerView.findViewById(R.id.header_username);
         navUsername.setText(actualUser);
         ImageView navAvatar = headerView.findViewById(R.id.header_avatar);
-        if (photo == "")
+        if (photo.equals(""))
             navAvatar.setImageDrawable(getDrawable(R.drawable.ic_account_circle_black_24dp));
         else
             Picasso.get().load(photo).into(navAvatar);
@@ -91,7 +117,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
     @Override
     public void onResume() {
         super.onResume();
-        //getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_MainPage()).commit();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -105,6 +130,10 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_EditProfile()).commit();
                 break;
             case R.id.daily_trail:
+                Trail trail = getDailyTrail();
+                Intent dailyTrailIntent = new Intent(this, Activity_TrailDetails.class);
+                dailyTrailIntent.putExtra("trail", g.toJson(trail));
+                startActivity(dailyTrailIntent);
                 break;
             case R.id.metereologia:
                 Intent newAct = new Intent(this, Activity_Meteorology.class);
@@ -115,9 +144,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 break;
             case R.id.favorite_trails:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Favourites_Trails()).commit();
-                break;
-            case R.id.quiz_button:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Quiz()).commit();
                 break;
             case R.id.game_button:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Game()).commit();
@@ -139,16 +165,13 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         if (backPressedTime + 2000 > System.currentTimeMillis()) {
             this.finishAffinity();
         } else {
-            Toast.makeText(Activity_MainPage.this, "Pressione novamente para sair", Toast.LENGTH_SHORT).show();
+            Toast.makeText(Activity_MainPage.this, getString(R.string.pressAgainToExit), Toast.LENGTH_SHORT).show();
         }
         backPressedTime = System.currentTimeMillis();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void doLogOut() {
-
-        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String retrievedToken = sharedPref.getString("TOKEN", "");
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -163,10 +186,9 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
             if (r.getStatusCode().value() == 200) {
 
-                SharedPreferences preferences = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                preferences.edit().clear().commit();
+                sharedPref.edit().clear().commit();
 
-                Toast.makeText(Activity_MainPage.this, String.format("Successfully logged out"), Toast.LENGTH_SHORT).show();
+                Toast.makeText(Activity_MainPage.this, getString(R.string.logOutSuccessful), Toast.LENGTH_SHORT).show();
 
                 Intent myIntent = new Intent(this, Activity_Login.class);
                 startActivity(myIntent);
@@ -183,9 +205,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void checkNotifications() {
-        SharedPreferences sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-        String username = sharedPref.getString("USER", "");
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -193,7 +212,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         headers.add("User-Agent", "android");
         headers.add("Authorization", retrievedToken);
 
-        String userEncoded = Base64.getUrlEncoder().encodeToString(username.getBytes());
+        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
         MyTaskParams params = new MyTaskParams("/rest/user/notifications/", HttpMethod.GET, userEncoded, headers, NotificationsList.class);
 
@@ -201,14 +220,12 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             ResponseEntity<NotificationsList> r = new RestTask<NotificationsList>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
+
                 createNotificationChannel();
 
                 NotificationsList notificationsList = r.getBody();
                 for (NotificationUtil notificationUtil : notificationsList.getContents())
                     createNotification(notificationUtil);
-
-                Log.d("CENAS", "TESTE");
-                Log.d("CENAS", r.getBody().getContents()[0].toString());
 
             } else {
                 JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
@@ -220,24 +237,73 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         }
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private void createNotification(NotificationUtil notificationUtil) {
+
+        deleteNotification(notificationUtil.getId());
+
+        String notificationTitle = null;
+        String notificationText = null;
+        String people;
+
+        if (notificationUtil.getParams().size() > 1) {
+            people = notificationUtil.getParams().get(0)
+                    + getString(R.string.andOthers)
+                    + (notificationUtil.getParams().size() - 2)
+                    + getString(R.string.people);
+        } else if (notificationUtil.getParams().size() == 1)
+            people = notificationUtil.getParams().get(0);
+        else
+            people = getString(R.string.you);
+
+        switch (notificationUtil.getType()) {
+            case 0:
+                notificationTitle = getString(R.string.newFavourites);
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = getString(R.string.followYourTrailPlural);
+                else
+                    notificationText = getString(R.string.followYourTrailSingular);
+                break;
+            case 1:
+                notificationTitle = getString(R.string.newAnswers);
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = getString(R.string.answeredYourQuizPlural);
+                else
+                    notificationText = getString(R.string.answeredYourQuizSingular);
+                break;
+            case 2:
+                notificationTitle = getString(R.string.newComments);
+                if (notificationUtil.getParams().size() > 1)
+                    notificationText = getString(R.string.commentYourTrailPlural);
+                else
+                    notificationText = getString(R.string.commentYourTrailSingular);
+                break;
+            case 4:
+                notificationTitle = getString(R.string.newForumMessage);
+                notificationText = getString(R.string.messageInForum);
+                break;
+            case 5:
+                notificationTitle = getString(R.string.newGroupTrail);
+                notificationText = getString(R.string.addedTrailToGroup);
+                break;
+            case 6:
+                notificationTitle = getString(R.string.newQuizTrail);
+                notificationText = getString(R.string.addedQuizToGroup);
+                break;
+        }
+
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "geoTrails_channel")
                 .setSmallIcon(R.drawable.logo_final)
-                .setContentTitle("Notificação GeoTrails")
-                .setContentText("This is a notification")
+                .setContentTitle(notificationTitle)
+                .setContentText(people + notificationText + notificationUtil.getTargetName())
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));
-
-        Log.d("CENAS", notificationUtil.toString());
-        Log.d("CENAS", notificationUtil.getOwner());
-        Log.d("CENAS", notificationUtil.getTarget());
-        Log.d("CENAS", notificationUtil.getParams().toString());
-        Log.d("CENAS", notificationUtil.getId().toString());
-        Log.d("CENAS", String.valueOf(notificationUtil.getType()));
+                .setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION))
+                .setAutoCancel(true);
 
         NotificationManagerCompat notificationManagerCompat = NotificationManagerCompat.from(this);
 
         notificationManagerCompat.notify(100, builder.build());
+
     }
 
     private void createNotificationChannel() {
@@ -252,4 +318,144 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             notificationManager.createNotificationChannel(channel);
         }
     }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void deleteNotification(Long notificationId) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        MyTaskParams params = new MyTaskParams("/rest/user/notifications/" + notificationId, HttpMethod.DELETE, "", headers, Void.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+            if (r.getStatusCode().value() != 200) {
+                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                Toast.makeText(Activity_MainPage.this, String.format("Error: %s \n Message: %s", obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+        }
+    }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
+    }
+
+    private void showLimitationsAlert() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(getString(R.string.offlineTitle))
+                .setMessage(getString(R.string.offlineMessage))
+                .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                    }
+                })
+                .create().show();
+    }
+
+    private Trail getDailyTrail() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        MyTaskParams params = new MyTaskParams("/rest/path/daily", HttpMethod.GET, "", headers, Trail.class);
+
+        try {
+            ResponseEntity<Trail> r = new RestTask<Trail>().execute(params).get();
+            if (r.getStatusCode().value() == 200) {
+                return r.getBody();
+            }
+        } catch (Exception e) {
+            Log.e("Exception", e.toString());
+        }
+        return null;
+    }
+
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private boolean isUserBanned() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+        headers.add("Accept-Language", "pt");
+
+        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/user/valid/" + userEncoded, HttpMethod.GET, "", headers, Void.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+            if (r.getStatusCode().value() == 418) {
+                return true;
+            }
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
+        return false;
+    }
+
+    @SuppressLint("StringFormatMatches")
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void showBannedAlert() {
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+        headers.add("Accept-Language", "pt");
+
+        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/system/sentiments/reasons/" + userEncoded, HttpMethod.GET, "", headers, SentimentAnalysis.class);
+
+        try {
+            ResponseEntity<SentimentAnalysis> r = new RestTask<SentimentAnalysis>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+
+                SentimentAnalysis sentimentAnalysis = r.getBody();
+
+                String listOfOccurrences = getString(R.string.bannedOccurrencesTitle);
+
+                for (BadSentiment badSentiment : sentimentAnalysis.getOccurrences()) {
+                    Date date = new Date(badSentiment.getTimestamp());
+                    listOfOccurrences.concat(String.format(getString(R.string.bannedOccurrences), date, badSentiment.getText()));
+                }
+
+                String bannedReason = String.format(getString(R.string.bannedReasons), sentimentAnalysis.getCause());
+                String bannedOccurrences = String.format(getString(R.string.bannedOccurrencesTitle) + listOfOccurrences);
+                String decision = String.format(getString(R.string.bannedDecision), sentimentAnalysis.getDecision());
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setTitle(getString(R.string.bannedTitle))
+                        .setMessage(bannedReason + bannedOccurrences + decision)
+                        .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                Intent intent = new Intent(Activity_MainPage.this, Activity_Login.class);
+                                startActivity(intent);
+                            }
+                        })
+                        .create().show();
+            } else {
+                Toast.makeText(Activity_MainPage.this, String.format(getString(R.string.errorOccurred), r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
+    }
+
 }

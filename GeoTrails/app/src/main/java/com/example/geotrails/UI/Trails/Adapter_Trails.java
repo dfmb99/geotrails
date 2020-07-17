@@ -1,10 +1,9 @@
-package com.example.geotrails.UI;
+package com.example.geotrails.UI.Trails;
 
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +21,7 @@ import com.example.geotrails.Network.PhotoRequest;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Trail;
 import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.squareup.picasso.Picasso;
 
 import org.springframework.http.HttpHeaders;
@@ -30,28 +30,46 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
 
 public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHolder> {
 
-    private static final String DOWNLOAD_APP = "Vem conhecer este trail fantástico que encontrei na nova app GeoTrails! " +
-            "Chama-se %s.\nDescarrega já a app em https://geotrails.oa.r.appspot.com";
+    private static final String DOWNLOADED_MAPS = "DOWNLOADED_MAPS";
 
     ArrayList<Trail> trails;
     Context context;
 
-    Gson g;
+    SharedPreferences sharedPref;
+    String actualUser, retrievedToken;
+
+    Map<Long, Trail> downloadedTrails;
+
+    Gson g = new Gson();
 
     public Adapter_Trails(Context context, ArrayList<Trail> trails) {
         this.context = context;
         this.trails = trails;
-        this.g = new Gson();
     }
 
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
+        sharedPref = context.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
+
+        String downloadedMapsString = sharedPref.getString(DOWNLOADED_MAPS, "");
+        if (downloadedMapsString.equals("")) {
+            downloadedTrails = new HashMap<>();
+        } else {
+            downloadedTrails = g.fromJson(downloadedMapsString, new TypeToken<Map<Long, Trail>>() {
+            }.getType());
+        }
+
         LayoutInflater inflater = LayoutInflater.from(context);
         View view = inflater.inflate(R.layout.main_row, parent, false);
         return new MyViewHolder(view);
@@ -65,13 +83,14 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
         holder.title.setText(trails.get(position).getTitle());
         holder.owner.setText(trails.get(position).getOwner());
         holder.desc.setText(trails.get(position).getDescription());
-        if (trails.get(position).isFavourite()) {
+        if (trails.get(position).isFavourite())
             holder.coracao.setImageResource(R.drawable.ic_coracao_filled);
-            holder.liked = true;
-        } else {
+        else
             holder.coracao.setImageResource(R.drawable.ic_coracao_empty);
-            holder.liked = false;
-        }
+
+        if (isDownloaded(trails.get(position).getId()))
+            holder.download.setImageResource(R.drawable.ic_remove);
+
         if (trailPhotos != null)
             Picasso.get()
                     .load(trails.get(position).getPhotos().get(0))
@@ -95,7 +114,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
             public void onClick(View v) {
                 Intent myIntent = new Intent(Intent.ACTION_SEND);
                 myIntent.setType("text/plain");
-                String shareBody = String.format(DOWNLOAD_APP, trails.get(position).getTitle());
+                String shareBody = String.format(context.getString(R.string.shareMessage), trails.get(position).getTitle(), trails.get(position).getId());
                 myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
                 v.getContext().startActivity(myIntent);
             }
@@ -106,18 +125,14 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
             @Override
             public void onClick(View v) {
 
-                SharedPreferences sharedPref = v.getContext().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                String actualUser = sharedPref.getString("USER", "");
-                String retrievedToken = sharedPref.getString("TOKEN", "");
-
                 HttpHeaders headers = new HttpHeaders();
                 headers.add("User-Agent", "android");
                 headers.add("Authorization", retrievedToken);
 
                 String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
 
-                if (!holder.liked) {
-                    holder.liked = true;
+                if (!trails.get(position).isFavourite()) {
+                    trails.get(position).setFavourite(true);
                     holder.coracao.setImageResource(R.drawable.ic_coracao_filled);
 
                     try {
@@ -134,14 +149,12 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
                             Toast.makeText(v.getContext(), v.getResources().getString(R.string.failed_to_add_to_favorites), Toast.LENGTH_SHORT).show();
                         }
 
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    } catch (ExecutionException e) {
+                    } catch (InterruptedException | ExecutionException e) {
                         e.printStackTrace();
                     }
 
                 } else {
-                    holder.liked = false;
+                    trails.get(position).setFavourite(false);
                     holder.coracao.setImageResource(R.drawable.ic_coracao_empty);
 
                     try {
@@ -158,14 +171,38 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
                             Toast.makeText(v.getContext(), v.getResources().getString(R.string.failed_to_remove_to_favorites), Toast.LENGTH_SHORT).show();
                         }
 
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    } catch (ExecutionException e) {
+                    } catch (InterruptedException | ExecutionException e) {
                         e.printStackTrace();
                     }
                 }
             }
         });
+
+        holder.download.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Long trailID = trails.get(position).getId();
+                if (isDownloaded(trailID)) {
+                    holder.download.setImageResource(R.drawable.ic_download);
+                    downloadedTrails.remove(trailID);
+                    Toast.makeText(context, context.getString(R.string.downloadedTrailRemoved), Toast.LENGTH_LONG).show();
+                } else {
+                    holder.download.setImageResource(R.drawable.ic_remove);
+                    downloadedTrails.put(trailID, trails.get(position));
+                    Toast.makeText(context, context.getString(R.string.downloadedTrailSaved), Toast.LENGTH_LONG).show();
+                }
+                sharedPref.edit().putString(DOWNLOADED_MAPS, g.toJson(downloadedTrails)).commit();
+            }
+        });
+    }
+
+    private boolean isDownloaded(Long id) {
+        String downloadedMapString = sharedPref.getString(DOWNLOADED_MAPS, "");
+        if (downloadedMapString.equals(""))
+            return false;
+        Map<Long, Trail> downloadedMap = g.fromJson(downloadedMapString, new TypeToken<Map<Long, Trail>>() {
+        }.getType());
+        return downloadedMap.containsKey(id);
     }
 
     @Override
@@ -173,12 +210,11 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
         return trails.size();
     }
 
-    public class MyViewHolder extends RecyclerView.ViewHolder {
+    public static class MyViewHolder extends RecyclerView.ViewHolder {
 
         TextView title, desc, owner;
-        ImageView img, shareButton, coracao;
+        ImageView img, shareButton, coracao, download;
         ConstraintLayout mainlayout;
-        boolean liked;
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -187,6 +223,7 @@ public class Adapter_Trails extends RecyclerView.Adapter<Adapter_Trails.MyViewHo
             desc = itemView.findViewById(R.id.main_description);
             img = itemView.findViewById(R.id.main_view);
             coracao = itemView.findViewById(R.id.coracao);
+            download = itemView.findViewById(R.id.download);
             shareButton = itemView.findViewById(R.id.sharebutton);
             mainlayout = itemView.findViewById(R.id.mainPageLayout);
         }

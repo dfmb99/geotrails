@@ -4,19 +4,9 @@ import java.io.Serializable;
 
 public class UserUtil implements Serializable {
 
-    private String username;
-    private String email;
-    private String name;
-    private String password;
-    private String phone;
-    private String city;
-    private String district;
-    private String address;
-    private String dateOfBirth;
-    private String photo;
-    private String type;
-    private long start;
-    private int role;
+    String username, email, name, password, phone, city, country, address, dateOfBirth, photo, type;
+    long start;
+    int role, score;
 
     public UserUtil(String username) {
         this.username = username;
@@ -37,6 +27,19 @@ public class UserUtil implements Serializable {
         this.type = type;
     }
 
+    public int getScore() {
+        return score;
+    }
+
+    public UserUtil(String username, String name, String email, String photo, String type, int score) {
+        this.username = username;
+        this.name = name;
+        this.email = email;
+        this.photo = photo;
+        this.type = type;
+        this.score = score;
+    }
+
     public void setEmail(String email) {
         this.email = email;
     }
@@ -49,8 +52,8 @@ public class UserUtil implements Serializable {
         this.city = city;
     }
 
-    public void setDistrict(String district) {
-        this.district = district;
+    public void setCountry(String country) {
+        this.country = country;
     }
 
     public void setAddress(String address) {
@@ -65,7 +68,7 @@ public class UserUtil implements Serializable {
     public void addOptionalFields(String cellPhone, String city, String district, String address, String birthDate, String photo) {
         this.phone = cellPhone;
         this.city = city;
-        this.district = district;
+        this.country = district;
         this.address = address;
         this.dateOfBirth = birthDate;
         this.photo = photo;
@@ -91,8 +94,8 @@ public class UserUtil implements Serializable {
         return this.city;
     }
 
-    public String getDistrict() {
-        return this.district;
+    public String getCountry() {
+        return this.country;
     }
 
     public String getAddress() {
