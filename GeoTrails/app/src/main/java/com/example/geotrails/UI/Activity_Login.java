@@ -23,7 +23,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.Utils.BadSentiment;
 import com.example.geotrails.Utils.LoginUtil;
+import com.example.geotrails.Utils.SentimentAnalysis;
 import com.example.geotrails.Utils.TimerTask;
 import com.facebook.AccessToken;
 import com.facebook.CallbackManager;
@@ -59,6 +61,8 @@ import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 
@@ -71,15 +75,20 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
     GoogleSignInClient mGoogleSignInClient;
     CallbackManager callbackManager;
 
+    SharedPreferences sharedPref;
+    String actualUser, retrievedToken;
+
     Gson g = new Gson();
 
     private long backPressedTime;
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String actualUser = sharedPref.getString("USER", "");
+        sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
 
         if (actualUser != "") {
             Intent myIntent = new Intent(this, Activity_MainPage.class);
@@ -180,10 +189,9 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                         if (r.getStatusCode().value() == 200) {
                             String token = r.getHeaders().get("Authorization").get(0);
 
-                            SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                            preferences.edit().putString("TOKEN", token).commit();
-                            preferences.edit().putString("USER", loginData.getUsername()).commit();
-                            preferences.edit().putString("PHOTO", r.getBody()).commit();
+                            sharedPref.edit().putString("TOKEN", token).commit();
+                            sharedPref.edit().putString("USER", loginData.getUsername()).commit();
+                            sharedPref.edit().putString("PHOTO", r.getBody()).commit();
 
                             Toast.makeText(Activity_Login.this, String.format(getString(R.string.logginSuccessfulAs), loginData.getUsername()), Toast.LENGTH_SHORT).show();
 
@@ -255,9 +263,8 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                             if (r.getStatusCode().value() == 200) {
                                 String token = r.getHeaders().get("Authorization").get(0);
 
-                                SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                                preferences.edit().putString("TOKEN", token).commit();
-                                preferences.edit().putString("USER", facebookSignIn.get("username")).commit();
+                                sharedPref.edit().putString("TOKEN", token).commit();
+                                sharedPref.edit().putString("USER", facebookSignIn.get("username")).commit();
                                 Toast.makeText(Activity_Login.this, String.format(getString(R.string.logginSuccessfulAs), facebookSignIn.get("username")), Toast.LENGTH_SHORT).show();
 
                                 Intent myIntent = new Intent(Activity_Login.this, Activity_MainPage.class);
@@ -302,10 +309,6 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private void sendEmail(String usernameValue) {
-
-        SharedPreferences sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        String retrievedToken = sharedPref.getString("TOKEN", "");
-
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -390,10 +393,9 @@ public class Activity_Login extends AppCompatActivity implements GoogleApiClient
                 Map<String, Object> loginMap = g.fromJson(user, new TypeToken<Map<String, Object>>() {
                 }.getType());
 
-                SharedPreferences preferences = Activity_Login.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-                preferences.edit().putString("TOKEN", token).commit();
-                preferences.edit().putString("USER", loginMap.get("username").toString()).commit();
-                preferences.edit().putString("PHOTO", r.getBody()).commit();
+                sharedPref.edit().putString("TOKEN", token).commit();
+                sharedPref.edit().putString("USER", loginMap.get("username").toString()).commit();
+                sharedPref.edit().putString("PHOTO", r.getBody()).commit();
 
                 Toast.makeText(Activity_Login.this, String.format(getString(R.string.logginSuccessfulAs), googleSignIn.get("username")), Toast.LENGTH_SHORT).show();
 
