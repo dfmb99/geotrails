@@ -38,6 +38,7 @@ const Sidenav: FC<IProps> = (props) => {
     const [openCollapseQuiz, setOpenCollapseQuiz] = useState<boolean>(false)
     const [openCollapseGroup, setOpenCollapseGroup] = useState<boolean>(false)
     const [openNewGroup, setOpenNewGroup] = useState<boolean>(false);
+    const [openCollapseTrail, setOpenCollapseTrail] = useState<boolean>(false)
 
     useEffect(() => {
         setOpen(props.open)
@@ -45,6 +46,7 @@ const Sidenav: FC<IProps> = (props) => {
 
     const close = () => {
         setOpen(false)
+        setOpenCollapseTrail(false)
         setOpenCollapseGroup(false)
         setOpenCollapseQuiz(false)
         setOpenCollapse(false)
@@ -102,10 +104,31 @@ const Sidenav: FC<IProps> = (props) => {
                         <ListItemIcon className='list-item-icon'><MdAccountCircle/></ListItemIcon>
                         <span className='list-item-text'>{props.idiom.sidenav.profile}</span>
                     </ListItem>
-                    <ListItem button onClick={() => goto(GeneralServices.paths.paths)}>
+
+                    <ListItem button onClick={() => setOpenCollapseTrail(!openCollapseTrail)}>
                         <ListItemIcon className='list-item-icon'><MdExplore/></ListItemIcon>
                         <span className='list-item-text'>{props.idiom.sidenav.paths}</span>
                     </ListItem>
+
+                    <Collapse in={openCollapseTrail} timeout="auto" unmountOnExit>
+                        <List component="div" disablePadding>
+                            <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.paths)}>
+                                <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
+                                <span className='list-item-text'>Ver Percursos</span>
+                            </ListItem>
+                            <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.map)}>
+                                <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
+                                <span className='list-item-text'>Criar Percurso</span>
+                            </ListItem>
+                            {props.role >= 3 ?
+                                <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.geopoint)}>
+                                    <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
+                                    <span className='list-item-text'>Criar GeoPonto</span>
+                                </ListItem>
+                            :null}
+                        </List>
+                    </Collapse>
+
                     <ListItem button onClick={()=> setOpenCollapseGroup(!openCollapseGroup)}>
                         <ListItemIcon className='list-item-icon' >
                             <span className="dot"><GrGroup style={{"marginBottom":"1.15vh","transform":"scale(0.9)"}}/></span></ListItemIcon>

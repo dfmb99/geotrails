@@ -72,14 +72,6 @@ const Paths: FC<IProps> = (props) => {
     const [distance, setDistance] = useState<number>(20)
     const [youSure, setYouSure] = useState<boolean>(false)
 
-    useEffect(() => {
-        if (props.token !== '' && !openNewQuestion)
-            getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
-                response => {
-                    setPaths(response.data.content)
-                }
-            )
-    }, [props.token, openNewQuestion])
 
     const newQuestion = (p: Path) => {
         setOpenNewQuestion(true)
@@ -94,13 +86,13 @@ const Paths: FC<IProps> = (props) => {
     }, [props.token])
 
     useEffect(() => {
-        if (props.token !== '') {
+        if (props.token !== '' && !openNewQuestion) {
             if (location.lat === -1 && location.lng === -1)
                 seeAll(0)
             else if(paths.length === 0)
                 seeNear(0)
         }
-    }, [location])
+    }, [location, openNewQuestion])
 
     const handleTextfield = (event: any) => {
         setSearch(event.target.value)

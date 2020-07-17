@@ -382,7 +382,7 @@
     "selectQuestion": "Select the questions witch form the Quiz",
     "more": "More...",
     "nQuestions": "Number of Questions:",
-    "finishText": "To finish the creation of this Quiz, click Finish. Next, we'll give you the quiz's access code. Only with this code will it be possible to answer the Quiz!",
+    "finishText": "To finish the creation of this Quiz, click Finish. Next, we'll give you the quiz's link. Only with this link will it be possible to answer the Quiz!",
     "back": "Back",
     "next": "Next",
     "finish": "Finish",
@@ -536,5 +536,21 @@
     "search": "Search for the Username"
 
 
+  },
+  "geopoints": {
+    "title": "Title",
+    "titleBar": "Exemple: Serra de Aire Footprints",
+    "descBar": "Describe this GeoPoint (máx 500 characters)",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "choosePic": "Select photos",
+    "openPics": "See photos from this GeoPoint",
+    "select": "Select the GeoPoint on the map",
+    "construction": "Geological Constructions",
+    "rock": "Rock Formations",
+    "mineral": "Minerals",
+    "fossil": "Fossils",
+    "dinosaur": "Dinosaur fossils",
+    "helpInfo": "Insert the markers with the left button of the mouse."
   }
 }

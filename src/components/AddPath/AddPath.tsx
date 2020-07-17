@@ -120,6 +120,7 @@ const AddPath: FC<IProps> = (props) => {
     const handleClick = (event: any) => {
         if (id === undefined) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
+            console.log(newPoint)
             if (!danger) {
                 if (path.points.length < 26) {
                     setPath({
@@ -535,7 +536,7 @@ const AddPath: FC<IProps> = (props) => {
                      markerHandler={handleMarker}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                      callback={markerCallbackFunction} dangerCallback={dangerMarkerCallbackFunction}
-                     editPath={editPath}/>
+                     editPath={editPath} {...props} />
                 <b>{props.idiom.path.distance}: {path.euclidean.toFixed(2)} km</b>
                 {id === undefined && path.points.length > 0 ?
                     <div className='point-reorder'>

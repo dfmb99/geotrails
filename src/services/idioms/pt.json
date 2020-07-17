@@ -1,5 +1,4 @@
 {
-
   "header": {
     "title": "GeoTrails",
     "login": "Entrar",
@@ -112,10 +111,10 @@
     "admin": "Administração",
     "game": "Quem Quer Ser Geólogo",
     "reports": "Reports",
-    "quizzes" : "Os Meus Quizzes",
+    "quizzes": "Os Meus Quizzes",
     "newQuiz": "Criar Quiz",
     "newQuestion": "Criar Questão",
-    "groups" : "Grupos",
+    "groups": "Grupos",
     "newGroup": "Criar um Grupo",
     "myGroups": "Os Meus Grupos"
   },
@@ -209,7 +208,7 @@
     "addFav": "Adicionado aos Favoritos!",
     "delFav": "Removido dos Favoritos",
     "help": "Ajuda",
-    "helpInfo" :"Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito.",
+    "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito.",
     "quizSuccess": "Quiz criado com sucesso!",
     "quizCancel": "Criação do Quizz cancelada"
   },
@@ -304,8 +303,7 @@
     "noGeolocalization": "O Browser não suporta Geolocalização",
     "errorGeolocalization": "Erro a obter localização do dispositivo",
     "searchDist": "Personalize o raio de pesquisa:",
-    "search2":"Procurar"
-
+    "search2": "Procurar"
   },
   "homepage": {
     "slideTitle": [
@@ -398,11 +396,11 @@
     "selectQuestion": "Selecione as perguntas que quer incorporar no quiz",
     "more": "Ver Mais...",
     "nQuestions": "Número de perguntas:",
-    "finishText": "Para terminar a criação do Quiz, clique em terminar. De seguida, aparecerá o código de acesso a este quiz. Apenas com esse código será possivel de o realizar!",
+    "finishText": "Para terminar a criação do Quiz, clique em terminar. De seguida, aparecerá o link de acesso a este quiz. Apenas com esse Url será possivel de o realizar!",
     "back": "Voltar",
     "next": "Próximo",
     "finish": "Terminar",
-    "showCode": "Código de acesso ao Quiz: ",
+    "showCode": "Link de acesso ao Quiz: ",
     "submit": "Submeter",
     "evaluation": "A sua classificação neste quiz foi de ",
     "addQuestion": "Adicionar uma pergunta",
@@ -428,8 +426,8 @@
     "warnDif": "Insira dificuldade",
     "warnAnswers": "Preencha todas as respostas",
     "addQ": "Adicionar pergunta",
-    "submitQ" : "Submeter Quiz",
-    "rulesTitle": "Quem Quer ser Geologo: As Regras" ,
+    "submitQ": "Submeter Quiz",
+    "rulesTitle": "Quem Quer ser Geologo: As Regras",
     "rules1": "Bem Vindo ao Quem Quer ser Geólogo!",
     "rules2": "pontos para dar mas para os ganhar tem de acertar a todas as perguntas.",
     "rules3": "Se ao longo desta ronda errar uma questão, o jogo termina.",
@@ -508,7 +506,7 @@
     "infoDescDanger": "Escreva algo sobre este Local de Perigo",
     "save": "Guardar"
   },
-  "quizzes":{
+  "quizzes": {
     "title": "Os Meus Quizzes",
     "name": "Nome",
     "questions": "Nº Questões",
@@ -555,13 +553,28 @@
     "score": "Pontuação",
     "close": "Fechar",
     "search": "Pesquise pelo Nome de Utilizador"
-
   },
   "groups": {
     "insertTitle": "Insira um título para o grupo",
-    "emptyTitle" : "Tem que inserir um título",
+    "emptyTitle": "Tem que inserir um título",
     "cancelGroup": "Foi cancelada a criação deste grupo",
-    "submitTitle" : "Submeter título",
+    "submitTitle": "Submeter título",
     "inviteLink": "Link de Convite para o Grupo"
+  },
+  "geopoints": {
+    "title": "Título",
+    "titleBar": "Exemplo: Pegadas da Serra de Aire",
+    "descBar": "Descreva este GeoPonto (máx 500 carateres)",
+    "submit": "Submeter",
+    "cancel": "Cancelar",
+    "choosePic": "Selecione foto",
+    "openPics": "Ver Fotografias deste GeoPonto",
+    "select": "Selecione o GeoPonto no mapa",
+    "construction": "Construções Geológicas",
+    "rock": "Formações Rochosas",
+    "mineral": "Minerais",
+    "fossil": "Fósseis",
+    "dinosaur": "Fosseis de dinossauros",
+    "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato."
   }
 }

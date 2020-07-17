@@ -28,6 +28,7 @@ import Quizzes from "./components/Quizzes/Quizzes";
 import Quiz from "./components/Quizz/Quizz";
 import Quizz from "./components/Quizz/Quizz";
 import Leaderboard from "./components/Game/Leaderboard/Leaderboard";
+import AddGeoPoint from "./components/GeoPoints/AddGeoPoint/AddGeoPoint";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -60,6 +61,7 @@ const App: FC<IProps> = (props) => {
     }, [])
 
     const initCheckSession = () => {
+        console.log("erro")
         let token = localStorage.getItem(GeneralServices.localStorage.token);
         let role = localStorage.getItem(GeneralServices.localStorage.role);
         let user = localStorage.getItem(GeneralServices.localStorage.user);
@@ -84,6 +86,7 @@ const App: FC<IProps> = (props) => {
                     }
                 )
             } catch (e) {
+               console.log("catch")
             }
         }
     }
@@ -118,6 +121,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.quiz} render={(props) => <AddQuiz {...props}/>}/>
                     <Route exact path={GeneralServices.paths.quizzes} render={(props) => <Quizzes/>}/>
                     <Route exact path={GeneralServices.paths.leaderboard} render={(props) => <Leaderboard {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.geopoint} render={(props) => <AddGeoPoint {...props}/>}/>
 
                     <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>

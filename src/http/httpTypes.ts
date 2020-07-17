@@ -207,3 +207,13 @@ export interface Group{
     paths : Path[]
     quizzes : Quiz[]
 }
+
+
+export interface GeoPoint{
+    id: number
+    photos:	string[]
+    point: google.maps.LatLng | undefined
+    text: string
+    title: string
+    type: string
+}

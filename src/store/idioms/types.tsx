@@ -524,4 +524,19 @@ export interface Idiom {
         cancelGroup :string
         submitTitle : string
     }
+    geopoints:{
+        title: string
+        titleBar: string
+        select: string
+        descBar: string
+        submit: string
+        cancel: string
+        openPics: string
+        construction: string
+        rock: string
+        mineral: string
+        fossil: string
+        dinosaur: string
+        helpInfo: string
+    }
 }

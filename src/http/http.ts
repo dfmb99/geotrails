@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz, Question, Answer, Report, QuizResult, Warning, Group
+    Quiz, Question, Answer, Report, QuizResult, Warning, Group, GeoPoint
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -758,6 +758,10 @@ export async function getReasons(username: string, idiom: string) {
     }
 }
 
+
+
+// pedidos de grupos
+
 export async function createGroup(auth: string, group: Group, idiom: string){
     try{
         const result = axios.post(server+'group/',group, requestHeaders(auth,idiom));
@@ -767,3 +771,68 @@ export async function createGroup(auth: string, group: Group, idiom: string){
     }
 }
 
+
+
+// pedidos de geopoints
+
+export async function addGeopoint(auth: string, geopoint: GeoPoint, idiom: string){
+    try{
+        const result = axios.post(server + 'geopoint',geopoint, requestHeaders(auth,idiom));
+        return result;
+    }catch(err){
+        throw err.response;
+    }
+}
+
+export async function addGeopointPic(auth: string,id:number, data: FormData, idiom: string){
+    try{
+        const result = axios.put(server + 'geopoint/pics/'+id,data, requestHeaders(auth,idiom));
+        return result;
+    }catch(err){
+        throw err.response;
+    }
+}
+
+
+export async function deleteGeopoint(auth: string, id: number, idiom: string){
+    try{
+        const result = axios.delete(server + 'geopoint/' + id, requestHeaders(auth,idiom));
+        return result;
+    }catch(err){
+        throw err.response;
+    }
+}
+
+export async function getGeopoint(auth: string, id: number, idiom: string){
+    try{
+        const result = axios.get(server + 'geopoint/' + id, requestHeaders(auth,idiom));
+        return result;
+    }catch(err){
+        throw err.response;
+    }
+}
+
+
+export async function getGeopoints(auth: string, page: number, elements: number, value: AllUsersOrder , idiom: string){
+    try{
+        let path = 'page=' + page + '&size=' + elements;
+
+        if (value.order !== '')
+            path = path + '&order=' + value.order;
+
+        if (value.by !== '') {
+            let value64;
+            if (value.value > 0 && value.value < 5)
+                value64 = value.value
+            else
+                value64 = base64url.encode(value.value)
+
+            path = path + '&by=' + value.by + '&value=' + value64;
+        }
+
+        const result = axios.get(server + 'geopoint/all' + path, requestHeaders(auth,idiom));
+        return result;
+    }catch(err){
+        throw err.response;
+    }
+}

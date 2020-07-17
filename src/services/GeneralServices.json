@@ -27,7 +27,8 @@
     "quizzes": "/quizzes",
     "report": "/report",
     "reports": "/reports",
-    "leaderboard": "/leaderboard"
+    "leaderboard": "/leaderboard",
+    "geopoint": "/geopoint"
 
   }
 }

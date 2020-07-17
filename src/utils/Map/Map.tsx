@@ -7,19 +7,28 @@ import {
     WithScriptjsProps,
     DirectionsRenderer, InfoWindow
 } from "react-google-maps";
-import React, {FC, useEffect, useRef, useState} from "react";
+import React, {CSSProperties, FC, useEffect, useRef, useState} from "react";
 import "./Map.css"
 import {Form} from "react-bootstrap";
-import {Point} from "../../http/httpTypes";
+import {GeoPoint, Point} from "../../http/httpTypes";
 import {connect} from "react-redux";
-import {feedbackToProps, IdiomFeedbackProps, idiomToProps} from "../../store/appStore";
+import {feedbackToProps, IdiomFeedbackProps, idiomToProps, StateProps, stateToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
 import warning from "../../assets/warning.svg";
 import markerImg from "../../assets/markerImg.png";
-import SearchBox from "react-google-maps/lib/components/places/SearchBox";
+
+import construcao from "../../assets/construcao.svg";
+import dinossauro from "../../assets/dinossauro.svg";
+import fossil from "../../assets/fossil.svg";
+import mineral from "../../assets/mineral.svg";
+import rocha from "../../assets/rocha.svg";
+import {RouteComponentProps} from "react-router";
+
+
 
 interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     markers: Point[]
+    geopoint?:GeoPoint
     onClick: any
     markerHandler: any
     dangerMarkerHandler: any
@@ -27,9 +36,10 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     dangerMarkers: Point[]
     dangerCallback: any
     editPath:boolean
-
+    pointCallback?:any
 }
-interface IProps extends IdiomFeedbackProps {
+
+interface IProps extends IdiomFeedbackProps, RouteComponentProps<any> {
 }
 
 
@@ -38,16 +48,27 @@ const Map : FC<IProps> = (props) => {
     const TITLE = "TITLE_GROUP"
     const DESCRIPTION = "DESCRIPTION_GROUP"
 
+    const TYPE_CONSTRUCTION = "CONSTRUCTION"
+    const TYPE_ROCK = "ROCK"
+    const TYPE_MINERAL = "MINERAL"
+    const TYPE_FOSSIL = "FOSSIL"
+    const TYPE_DINOSAUR = "DINOSAUR"
+
     const [edit,setEdit] = useState<boolean>(false)
     const [editDanger,setEditDanger] = useState<boolean>(false)
     const [open,setOpen] = useState<any>({i:null, open:false})
     const [openDanger,setOpenDanger ] =useState<any>({i:null, open:false})
     const [directions,setDirections] = useState<any>()
-    const [points, setPoints] = useState<Point[]>(props.markers)
+    const [points, setPoints] = useState<Point[]>(props.markers !== undefined ? props.markers : [] )
     const directionsService = new google.maps.DirectionsService();
     const [ways,setWays] = useState<google.maps.DirectionsWaypoint[]>([]);
     const [dangerPoints, setDangerPoints] = useState<Point[]>(props.dangerMarkers);
     const [distance, setDistance] = useState<number>(0)
+
+    const [geopoint,setGeopoint] = useState<GeoPoint>({id: 0, title: "", photos: [], point: new google.maps.LatLng({lat: 38.736946, lng: -9.142685}) , text: '', type:''});
+    const [geoIcon, setGeoIcon] = useState<any>(mineral)
+    const [openGeoInfo, setOpenGeoInfo] = useState<boolean>(false)
+
 
 
     useEffect(()=>{
@@ -87,8 +108,18 @@ const Map : FC<IProps> = (props) => {
     },[points])
 
 
+    useEffect( ()=>{
+        console.log(props.geopoint)
+        if(props.geopoint !== undefined) {
+            setGeopoint(props.geopoint)
+            typeMarker()
+        }
+    },[props.geopoint])
+
+
 
     useEffect(() => {
+        if(props.markers !== undefined)
         setPoints(props.markers)
     }, [props.markers])
 
@@ -96,6 +127,7 @@ const Map : FC<IProps> = (props) => {
     useEffect(()=>{
         setDangerPoints(props.dangerMarkers)
     },[props.dangerMarkers])
+
 
 
     const clicked=(index:number)=>{
@@ -177,13 +209,41 @@ const Map : FC<IProps> = (props) => {
     }
 
 
+    const typeMarker = () => {
+        switch(geopoint.type){
+            case TYPE_CONSTRUCTION:
+                  setGeoIcon(construcao)
+                break;
+            case TYPE_ROCK:
+                   setGeoIcon(rocha)
+                break;
+            case TYPE_MINERAL:
+                   setGeoIcon(mineral)
+                break;
+            case TYPE_FOSSIL:
+                   setGeoIcon(fossil)
 
+                break;
+            case TYPE_DINOSAUR:
+                   setGeoIcon(dinossauro)
+                break;
+            default:
+                setGeoIcon(rocha)
+                break;
+        }
+    }
+
+    const openGeo = () =>{
+        if(geopoint.id !== 0)
+            setOpenGeoInfo(!openGeoInfo)
+    }
 
     return (
         <GoogleMap onClick={props.onClick}
                    defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
                    defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
-
+            {props.markers !== undefined ?
+                <>
             {points.map((p:Point, index) => (
                 <Marker label={{text: `${index}`, color: 'white'}}
                         onRightClick={() => removeMarker(index)} position={p.point}
@@ -281,6 +341,21 @@ const Map : FC<IProps> = (props) => {
             />
 
             }
+            </>
+            : null}
+            {geopoint.point !== undefined ?
+                         <Marker position={geopoint.point} onClick={openGeo} icon={geoIcon}>
+                             {geopoint.id !== 0 ?
+                          <InfoWindow onCloseClick={() => setOpenGeoInfo(false)}>
+
+                               <span className='info-title-wrapper'>{geopoint.title}</span>
+                               <Button className='text-wrapper' onClick={() => props.history.push('/geopoint/'+ geopoint.id )}>Ver Mais...</Button>
+                          </InfoWindow>
+                                 : null}
+                         </Marker>
+
+
+                    :null}
         </GoogleMap>
     )
 }
