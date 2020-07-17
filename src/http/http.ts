@@ -767,3 +767,11 @@ export async function createGroup(auth: string, group: Group, idiom: string){
     }
 }
 
+export async function checkValid(username: string) {
+    try {
+        const result = axios.get(server + 'user/valid/' + base64url.encode(username))
+        return result
+    } catch(err){
+        throw err.response;
+    }
+}

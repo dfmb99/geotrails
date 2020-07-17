@@ -79,7 +79,7 @@ export interface Idiom {
         phone: string
         cellphone: string
         city: string
-        district: string
+        country: string
         address: string
         dateOfBirth: string
         needed: string
@@ -223,7 +223,7 @@ export interface Idiom {
         phone: string
         cellphone: string
         city: string
-        district: string
+        country: string
         address: string
         dateOfBirth: string
         login: string
@@ -274,7 +274,7 @@ export interface Idiom {
         email: string
         dateOfBirth: string
         city: string
-        district: string
+        country: string
         cellPhone: string
         phone: string
         address: string
