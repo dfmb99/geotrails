@@ -836,3 +836,12 @@ export async function getGeopoints(auth: string, page: number, elements: number,
         throw err.response;
     }
 }
+
+export async function checkValid(username: string) {
+    try {
+        const result = axios.get(server + 'user/valid/' + base64url.encode(username))
+        return result
+    } catch(err){
+        throw err.response;
+    }
+}

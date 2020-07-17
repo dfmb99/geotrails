@@ -11,7 +11,6 @@ import pedraParideira from "../../assets/pedraParideira.jpg"
 import douro from "../../assets/douro.jpg"
 import {
     FaCrown,
-    GiPodiumWinner,
     IoIosArrowBack,
     IoIosArrowForward,
     MdKeyboardArrowLeft,

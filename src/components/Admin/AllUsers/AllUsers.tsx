@@ -188,7 +188,7 @@ const AllUsers: FC<IProps> = (props) => {
                         <TableCell>{props.idiom.allUsers.email}</TableCell>
                         <TableCell>{props.idiom.allUsers.dateOfBirth}</TableCell>
                         <TableCell>{props.idiom.allUsers.city}</TableCell>
-                        <TableCell>{props.idiom.allUsers.district}</TableCell>
+                        <TableCell>{props.idiom.allUsers.country}</TableCell>
                         <TableCell>{props.idiom.allUsers.cellPhone}</TableCell>
                         <TableCell>{props.idiom.allUsers.phone}</TableCell>
                         <TableCell>{props.idiom.allUsers.address}</TableCell>
@@ -214,7 +214,7 @@ const AllUsers: FC<IProps> = (props) => {
                             <TableCell>{row.email}</TableCell>
                             <TableCell>{row.dateOfBirth}</TableCell>
                             <TableCell>{row.city}</TableCell>
-                            <TableCell>{row.district}</TableCell>
+                            <TableCell>{row.country}</TableCell>
                             <TableCell>{row.cellPhone}</TableCell>
                             <TableCell>{row.phone}</TableCell>
                             <TableCell>{row.address}</TableCell>

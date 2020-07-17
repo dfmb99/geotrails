@@ -17,7 +17,7 @@ import ChangePassword from "./components/ChangePassword/ChangePassword";
 import Admin from "./components/Admin/Admin";
 import Paths from "./components/Paths/Paths";
 import Expired from "./components/Expired/Expired";
-import {getUser} from "./http/http";
+import {checkValid, getUser} from "./http/http";
 import Game from "./components/Game/Game";
 import Reports from "./components/Reports/Reports";
 import CreateReport from "./components/Reports/CreateReport/CreateReport";
@@ -69,20 +69,18 @@ const App: FC<IProps> = (props) => {
         if (token !== undefined && user !== undefined && role !== undefined && profilePic !== undefined &&
             token !== null && user !== null && role !== null && profilePic !== null) {
             try {
-                getUser(token, user, props.idiom.idiom).then(
+                checkValid(user).then(
                     response => {
-                        const parsedToken: any = jwt_decode(response.headers.authorization)
+                        const parsedToken: any = jwt_decode(token as string)
                         props.login({
-                            token: response.headers.authorization,
+                            token: token as string,
                             user: parsedToken.username,
                             role: parsedToken.role,
                             profilePic:response.data
                         })
                     },
                     error => {
-                        if(error.status === 401) {
-                            props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.expired})
-                        }
+                        props.logout()
                     }
                 )
             } catch (e) {

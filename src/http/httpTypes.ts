@@ -6,7 +6,7 @@ export interface User {
     phone?: string
     cellPhone?: string
     city?: string
-    district?: string
+    country?: string
     address?: string
     dateOfBirth?: string
     photo?: string
@@ -29,7 +29,7 @@ export interface RegisterForm {
     phone?: string
     cellPhone?: string
     city?: string
-    district?: string
+    country?: string
     address?: string
     dateOfBirth?: string
     role: number
