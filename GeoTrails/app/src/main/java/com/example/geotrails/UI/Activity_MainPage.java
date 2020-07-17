@@ -77,6 +77,11 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         super.onCreate(savedInstanceState);
         setContentView(R.layout.side_nav);
 
+        sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        actualUser = sharedPref.getString("USER", "");
+        photo = sharedPref.getString("PHOTO", "");
+        retrievedToken = sharedPref.getString("TOKEN", "");
+
         if (!isInternetConnected())
             showLimitationsAlert();
 
@@ -91,11 +96,6 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         drawer = findViewById(R.id.drawer_layout);
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
-
-        sharedPref = Activity_MainPage.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
-        actualUser = sharedPref.getString("USER", "");
-        photo = sharedPref.getString("PHOTO", "");
-        retrievedToken = sharedPref.getString("TOKEN", "");
 
         checkNotifications();
 
