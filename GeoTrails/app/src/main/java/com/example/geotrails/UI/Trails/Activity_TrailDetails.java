@@ -16,7 +16,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -109,7 +108,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     }
 
     private void initializeTrail() {
-        ScrollView scrollView = findViewById(R.id.scrollViewTrail);
+        ImageView background = findViewById(R.id.backgroud);
         TextView title = findViewById(R.id.trailTitle);
         TextView rating = findViewById(R.id.ratingValue);
         TextView description = findViewById(R.id.description);
@@ -121,13 +120,13 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         switch (trail.getDiff()) {
             case 2:
-                scrollView.setBackground(getDrawable(R.drawable.background_trail_medium));
+                background.setImageResource(R.drawable.background_trail_medium);
                 break;
             case 3:
-                scrollView.setBackground(getDrawable(R.drawable.background_trail_hard));
+                background.setImageResource(R.drawable.background_trail_hard);
                 break;
             default:
-                scrollView.setBackground(getDrawable(R.drawable.background_trail_easy));
+                background.setImageResource(R.drawable.background_trail_easy);
                 break;
         }
 

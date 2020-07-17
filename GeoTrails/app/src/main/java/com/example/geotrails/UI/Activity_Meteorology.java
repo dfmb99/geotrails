@@ -6,9 +6,6 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.location.Criteria;
 import android.location.Location;
 import android.location.LocationListener;
@@ -19,7 +16,6 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.ImageView;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -32,7 +28,6 @@ import com.example.geotrails.Utils.Weather.Helper;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import com.squareup.picasso.Picasso;
-import com.squareup.picasso.Target;
 
 import java.lang.reflect.Type;
 import java.util.Calendar;
@@ -42,7 +37,6 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
 
     TextView location, description, tempVal, humVal, uvVal, windVal;
     ImageView weatherImage, background;
-    ScrollView scrollView;
 
     LocationManager locationManager;
     String provider;
@@ -63,25 +57,41 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
             }, MY_PERMISSION);
         }
 
-        scrollView = findViewById(R.id.scrollViewWeather);
         location = findViewById(R.id.location);
         description = findViewById(R.id.description);
         tempVal = findViewById(R.id.tempValue);
         humVal = findViewById(R.id.humidadeValue);
         windVal = findViewById(R.id.ventoValue);
         weatherImage = findViewById(R.id.weather_image);
+        background = findViewById(R.id.backgroud);
 
         Calendar c = Calendar.getInstance();
         int timeOfDay = c.get(Calendar.HOUR_OF_DAY);
 
         if (timeOfDay >= 6 && timeOfDay < 12)  //morning
-            loadPictureIntoBackground("https://i.ibb.co/TM5yFTb/U-60-351897432330-EC-0654-Venetian-Causeway-FL.jpg");
+            Picasso.get()
+                    .load("https://i.ibb.co/TM5yFTb/U-60-351897432330-EC-0654-Venetian-Causeway-FL.jpg")
+                    .fit()
+                    .centerCrop()
+                    .into(background);
         else if (timeOfDay >= 12 && timeOfDay < 16)  //afternoon
-            loadPictureIntoBackground("https://i.ibb.co/HD89f7G/nc8WgYs.jpg");
+            Picasso.get()
+                    .load("https://i.ibb.co/HD89f7G/nc8WgYs.jpg")
+                    .fit()
+                    .centerCrop()
+                    .into(background);
         else if (timeOfDay >= 16 && timeOfDay < 21)  //evening
-            loadPictureIntoBackground("https://i.ibb.co/d6Wj4P8/unnamed.jpg");
+            Picasso.get()
+                    .load("https://i.ibb.co/d6Wj4P8/unnamed.jpg")
+                    .fit()
+                    .centerCrop()
+                    .into(background);
         else if (timeOfDay < 6 || timeOfDay >= 21 && timeOfDay < 24)  //night
-            loadPictureIntoBackground("https://i.ibb.co/hX5xJNR/4b15899f40161f78d27d52619911a631.jpg");
+            Picasso.get()
+                    .load("https://i.ibb.co/hX5xJNR/4b15899f40161f78d27d52619911a631.jpg")
+                    .fit()
+                    .centerCrop()
+                    .into(background);
 
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         provider = locationManager.getBestProvider(new Criteria(), false);
@@ -257,25 +267,5 @@ public class Activity_Meteorology extends AppCompatActivity implements LocationL
                     }
                 })
                 .create().show();
-    }
-
-    private void loadPictureIntoBackground(String url) {
-        Picasso.get().load(url).into(new Target() {
-            @Override
-            public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
-                scrollView.setBackground(new BitmapDrawable(bitmap));
-            }
-
-            @Override
-            public void onBitmapFailed(Exception e, Drawable errorDrawable) {
-
-            }
-
-            @Override
-            public void onPrepareLoad(Drawable placeHolderDrawable) {
-
-            }
-        });
-
     }
 }

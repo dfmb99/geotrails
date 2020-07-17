@@ -3,12 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/background_profile">
+    android:layout_height="match_parent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@drawable/background_profile"
         tools:context=".UI.Fragment_EditProfile">
 
         <de.hdodenhof.circleimageview.CircleImageView
@@ -28,13 +28,15 @@
             android:id="@+id/username"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="173dp"
             android:layout_marginTop="15dp"
+            android:layout_marginEnd="173dp"
             android:text="Username"
             android:textColor="@color/grey"
             android:textSize="18sp"
-            app:layout_constraintEnd_toEndOf="@+id/userAvatar"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="@+id/userAvatar"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/userAvatar" />
 
         <TextView
@@ -42,10 +44,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
-            android:text="@string/change_password"
-            app:layout_constraintEnd_toEndOf="@+id/username"
+            android:text="Change Password"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="@+id/username"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/username" />
 
         <TextView
@@ -79,10 +81,11 @@
             android:id="@+id/phone"
             android:layout_width="wrap_content"
             android:layout_height="35dp"
+            android:layout_marginStart="50dp"
             android:layout_marginTop="12dp"
-            android:text="@string/phone"
+            android:text="Phone"
             android:textColor="@color/white"
-            app:layout_constraintStart_toStartOf="@+id/email"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/email"
             tools:ignore="MissingConstraints" />
 
@@ -91,75 +94,80 @@
             android:layout_width="160dp"
             android:layout_height="35dp"
             android:layout_marginTop="12dp"
+            android:layout_marginEnd="100dp"
             android:lines="1"
             android:maxLines="1"
             android:singleLine="true"
             android:textColor="@color/grey"
             android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/emailValue"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/emailValue"
-            tools:ignore="MissingConstraints" />
-
-
-        <TextView
-            android:id="@+id/district"
-            android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_marginTop="12dp"
-            android:text="@string/country"
-            android:textColor="@color/white"
-            app:layout_constraintStart_toStartOf="@+id/city"
-            app:layout_constraintTop_toBottomOf="@+id/phone"
-            tools:ignore="MissingConstraints" />
-
-        <Spinner
-            android:id="@+id/countryValue"
-            android:layout_width="160dp"
-            android:layout_height="35dp"
-            android:layout_marginTop="12dp"
-            android:lines="1"
-            android:maxLines="1"
-            android:singleLine="true"
-            android:textColor="@color/grey"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/cityValue"
-            app:layout_constraintTop_toBottomOf="@+id/phoneValue"
             tools:ignore="MissingConstraints" />
 
         <TextView
             android:id="@+id/city"
             android:layout_width="wrap_content"
             android:layout_height="35dp"
+            android:layout_marginStart="50dp"
             android:layout_marginTop="12dp"
-            android:text="@string/city"
+            android:text="City"
             android:textColor="@color/white"
-            app:layout_constraintStart_toStartOf="@+id/phone"
-            app:layout_constraintTop_toBottomOf="@+id/district"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/phone"
             tools:ignore="MissingConstraints" />
 
-        <Spinner
+        <EditText
             android:id="@+id/cityValue"
             android:layout_width="160dp"
             android:layout_height="35dp"
             android:layout_marginTop="12dp"
+            android:layout_marginEnd="100dp"
             android:lines="1"
             android:maxLines="1"
             android:singleLine="true"
             android:textColor="@color/grey"
             android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/phoneValue"
-            app:layout_constraintTop_toBottomOf="@+id/countryValue"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/phoneValue"
+            tools:ignore="MissingConstraints" />
+
+        <TextView
+            android:id="@+id/district"
+            android:layout_width="wrap_content"
+            android:layout_height="35dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="12dp"
+            android:text="District"
+            android:textColor="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/city"
+            tools:ignore="MissingConstraints" />
+
+        <EditText
+            android:id="@+id/districtValue"
+            android:layout_width="160dp"
+            android:layout_height="35dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="100dp"
+            android:lines="1"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textColor="@color/grey"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cityValue"
             tools:ignore="MissingConstraints" />
 
         <TextView
             android:id="@+id/address"
             android:layout_width="wrap_content"
             android:layout_height="35dp"
+            android:layout_marginStart="50dp"
             android:layout_marginTop="12dp"
-            android:text="@string/address"
+            android:text="Address"
             android:textColor="@color/white"
-            app:layout_constraintStart_toStartOf="@+id/district"
-            app:layout_constraintTop_toBottomOf="@+id/city"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/district"
             tools:ignore="MissingConstraints" />
 
         <EditText
@@ -167,20 +175,24 @@
             android:layout_width="160dp"
             android:layout_height="35dp"
             android:layout_marginTop="12dp"
+            android:layout_marginEnd="100dp"
             android:textColor="@color/grey"
             android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/countryValue"
-            app:layout_constraintTop_toBottomOf="@+id/cityValue"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/districtValue"
             tools:ignore="MissingConstraints" />
 
         <TextView
             android:id="@+id/dateRegist"
             android:layout_width="wrap_content"
             android:layout_height="35dp"
+            android:layout_marginStart="50dp"
             android:layout_marginTop="12dp"
-            android:text="@string/member_since"
+            android:layout_marginEnd="12dp"
+            android:text="Member since"
             android:textColor="@color/white"
-            app:layout_constraintStart_toStartOf="@+id/address"
+            app:layout_constraintEnd_toStartOf="@+id/dateRegistValue"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/address"
             tools:ignore="MissingConstraints" />
 
@@ -188,10 +200,13 @@
             android:id="@+id/dateRegistValue"
             android:layout_width="160dp"
             android:layout_height="35dp"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="12dp"
+            android:layout_marginEnd="100dp"
             android:textColorHint="@color/grey"
             android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="@+id/addressValue"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/dateRegist"
             app:layout_constraintTop_toBottomOf="@+id/addressValue"
             tools:ignore="MissingConstraints" />
 
@@ -205,7 +220,7 @@
             android:lines="1"
             android:maxLines="1"
             android:singleLine="true"
-            android:text="@string/delete_account"
+            android:text="Delete Account"
             android:textColor="@color/black"
             android:textSize="10dp"
             app:layout_constraintBottom_toBottomOf="parent"

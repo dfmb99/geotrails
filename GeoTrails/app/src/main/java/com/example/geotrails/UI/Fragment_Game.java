@@ -71,7 +71,7 @@ public class Fragment_Game extends Fragment {
         sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", "");
         actualUser = sharedPref.getString("USER", "");
-
+        
         if (!isInternetConnected()) {
             recursoIndisponivel();
         } else {
