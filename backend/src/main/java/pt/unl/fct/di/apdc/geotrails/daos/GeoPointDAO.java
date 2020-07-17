@@ -26,7 +26,7 @@ public class GeoPointDAO implements DAO {
 	private String title;
 	
 	@Unindexed
-	private String text;
+	private String text, type;
 	
 	@Unindexed
 	private LatLng point;
@@ -40,6 +40,7 @@ public class GeoPointDAO implements DAO {
 		this.text = dto.getText();
 		this.point = dto.getPoint();
 		this.photos = dto.getPhotos();
+		this.type = dto.getType();
 	}
 	
 	public static GeoPointDAO newInstance(GeoPointDTO dto) {

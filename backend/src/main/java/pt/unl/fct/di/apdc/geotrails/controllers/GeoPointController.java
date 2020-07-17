@@ -22,6 +22,7 @@ import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
 import pt.unl.fct.di.apdc.geotrails.daos.GeoPointDAO;
+import pt.unl.fct.di.apdc.geotrails.dtos.CoordinatesDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.GeoPointDTO;
 import pt.unl.fct.di.apdc.geotrails.services.GeoPointService;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
@@ -83,10 +84,10 @@ public class GeoPointController extends AbstractController {
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O trilho não existe."),
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
-	public ResponseEntity<List<GeoPointDTO>> find(@PathVariable Double latitude, @PathVariable Double longitude,
-			@PathVariable Integer distance, HttpServletRequest request, HttpServletResponse response)
+	public ResponseEntity<List<GeoPointDTO>> find(@RequestBody CoordinatesDTO coords,
+			HttpServletRequest request, HttpServletResponse response)
 			throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(Utils.toPointDTO(service.findCloseby(latitude, longitude, distance).get()));
+		return asResponse(Utils.toPointDTO(service.findCloseby(coords.getSouthwest(), coords.getNortheast()).get()));
 	}
 }

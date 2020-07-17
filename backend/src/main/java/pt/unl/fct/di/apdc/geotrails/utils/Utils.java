@@ -60,7 +60,9 @@ import com.google.cloud.language.v1.LanguageServiceClient;
 import com.google.cloud.language.v1.Sentiment;
 import be.quodlibet.boxable.HorizontalAlignment;
 import be.quodlibet.boxable.VerticalAlignment;
+import ch.hsr.geohash.BoundingBox;
 import ch.hsr.geohash.WGS84Point;
+import ch.hsr.geohash.queries.GeoHashBoundingBoxQuery;
 import ch.hsr.geohash.queries.GeoHashCircleQuery;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -372,10 +374,10 @@ public class Utils {
 		LatLng p = points.get(0).getPoint();
 		return query.contains(new WGS84Point(p.getLat(), p.getLng()));
 	}
-
-	public static boolean isClose(WGS84Point point, LatLng location, int distance) {
-		GeoHashCircleQuery query = new GeoHashCircleQuery(point, distance * 1000);
-		return query.contains(new WGS84Point(location.getLat(), location.getLng()));
+	
+	public static boolean isClose(LatLng point, BoundingBox box) {
+		GeoHashBoundingBoxQuery query = new GeoHashBoundingBoxQuery(box);
+		return query.contains(new WGS84Point(point.getLat(), point.getLng()));
 	}
 
 	/**

@@ -37,6 +37,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.CommentRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.GroupRepository;
@@ -161,8 +162,10 @@ public class GroupService {
 	}
 
 	@Transactional
-	public Optional<Void> addPath(Long id, Long path) {
+	public Optional<Void> addPath(Long id, Long path, String username) {
 		GroupDAO group = getGroup(id);
+		if(!group.getOwner().equals(username))
+			throw new Unauthorized401Exception("");
 		List<NotificationDAO> notifications = new LinkedList<>();
 		group.getUsers().forEach(u -> {
 			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u, 5);
@@ -186,8 +189,10 @@ public class GroupService {
 	}
 
 	@Transactional
-	public Optional<Void> removePath(Long id, Long path) {
+	public Optional<Void> removePath(Long id, Long path, String username) {
 		GroupDAO group = getGroup(id);
+		if(!group.getOwner().equals(username))
+			throw new Unauthorized401Exception("");
 		existsPath(path);
 		group.getPaths().remove(path);
 		groups.save(group);
@@ -195,8 +200,10 @@ public class GroupService {
 	}
 
 	@Transactional
-	public Optional<Void> addQuiz(Long id, Long quiz) {
+	public Optional<Void> addQuiz(Long id, Long quiz, String username) {
 		GroupDAO group = getGroup(id);
+		if(!group.getOwner().equals(username))
+			throw new Unauthorized401Exception("");
 		List<NotificationDAO> notifications = new LinkedList<>();
 		group.getUsers().forEach(u -> {
 			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u, 6);
@@ -220,8 +227,10 @@ public class GroupService {
 	}
 
 	@Transactional
-	public Optional<Void> removeQuiz(Long id, Long quiz) {
+	public Optional<Void> removeQuiz(Long id, Long quiz, String username) {
 		GroupDAO group = getGroup(id);
+		if(!group.getOwner().equals(username))
+			throw new Unauthorized401Exception("");
 		existsQuiz(quiz);
 		group.getQuizzes().remove(quiz);
 		groups.save(group);

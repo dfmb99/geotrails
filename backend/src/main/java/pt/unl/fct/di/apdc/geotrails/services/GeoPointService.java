@@ -14,6 +14,8 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import com.google.common.collect.Lists;
+
+import ch.hsr.geohash.BoundingBox;
 import ch.hsr.geohash.WGS84Point;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.GeoPointDAO;
@@ -21,6 +23,7 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.GeoPointRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+import pt.unl.fct.di.apdc.geotrails.utils.types.LatLng;
 
 @Slf4j
 @Service
@@ -55,11 +58,11 @@ public class GeoPointService {
 	}
 
 	@Async
-	public Future<List<GeoPointDAO>> findCloseby(Double latitude, Double longitude, int distance) {
+	public Future<List<GeoPointDAO>> findCloseby(LatLng southwest, LatLng northeast) {
 		List<GeoPointDAO> points = Lists.newArrayList(repository.findAll());
-		WGS84Point point = new WGS84Point(latitude, longitude);
+		BoundingBox box = new BoundingBox(new WGS84Point(southwest.getLat(), southwest.getLng()), new WGS84Point(northeast.getLat(), northeast.getLng()));
 		for(int i = 0; i < points.size(); )
-			if(!Utils.isClose(point, points.get(i).getPoint(), distance)) 
+			if(!Utils.isClose(points.get(i).getPoint(), box)) 
 				points.remove(i);
 			else
 				i++;

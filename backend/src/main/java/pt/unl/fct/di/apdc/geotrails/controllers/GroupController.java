@@ -9,6 +9,7 @@ import java.util.concurrent.ExecutionException;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -16,10 +17,12 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -100,46 +103,46 @@ public class GroupController extends AbstractController {
 		return asResponse(service.deleteComment(id));
 	}
 
-	@PostMapping("/user/{id}/{user}")
+	@PutMapping("/user/{id}/{user}")
 	public ResponseEntity<Void> addUser(@PathVariable Long id, @PathVariable String user, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, BACK_OFFICE);
+		validate(request, response, END_USER);
 		return asResponse(service.addUser(id, decode(user)));
 	}
 
 	@DeleteMapping("/user/{id}/{user}")
 	public ResponseEntity<Void> removeUser(@PathVariable Long id, @PathVariable String user, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, BACK_OFFICE);
+		validate(request, response, END_USER);
 		return asResponse(service.removeUser(id, decode(user)));
 	}
 
-	@PostMapping("/path/{id}/{path}")
+	@PutMapping("/path/{id}/{path}")
 	public ResponseEntity<Void> addPath(@PathVariable Long id, @PathVariable Long path, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, BACK_OFFICE);
-		return asResponse(service.addPath(id, path));
+		Object[] vals = validate(request, response, END_USER);
+		return asResponse(service.addPath(id, path, (String) vals[0]));
 	}
 
 	@DeleteMapping("/path/{id}/{path}")
 	public ResponseEntity<Void> removePath(@PathVariable Long id, @PathVariable Long path, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, BACK_OFFICE);
-		return asResponse(service.removePath(id, path));
+		Object[] vals = validate(request, response, END_USER);
+		return asResponse(service.removePath(id, path, (String) vals[0]));
 	}
 
-	@PostMapping("/quiz/{id}/{path}")
+	@PutMapping("/quiz/{id}/{path}")
 	public ResponseEntity<Void> addQuiz(@PathVariable Long id, @PathVariable Long quiz, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, BACK_OFFICE);
-		return asResponse(service.addPath(id, quiz));
+		Object[] vals = validate(request, response, END_USER);
+		return asResponse(service.addPath(id, quiz, (String) vals[0]));
 	}
 
 	@DeleteMapping("/quiz/{id}/{path}")
 	public ResponseEntity<Void> removeQuiz(@PathVariable Long id, @PathVariable Long quiz, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, BACK_OFFICE);
-		return asResponse(service.removePath(id, quiz));
+		Object[] vals = validate(request, response, END_USER);
+		return asResponse(service.removePath(id, quiz, (String) vals[0]));
 	}
 
 	@GetMapping("/all")
@@ -154,7 +157,7 @@ public class GroupController extends AbstractController {
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, BACK_OFFICE);
+		validate(request, response, END_USER);
 		return asResponse(Utils.toGroupDTO(service.find(by, decode(value), page, size, order, orderDir).get()));
 	}
 

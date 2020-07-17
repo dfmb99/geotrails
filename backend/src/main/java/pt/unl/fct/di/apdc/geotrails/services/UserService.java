@@ -226,13 +226,6 @@ public class UserService {
 		return of(user);
 	}
 
-	public Optional<Void> changeLanguage(String username, String lang) {
-		UserDAO user = getUser(username);
-		user.setLang(lang);
-		repository.save(user);
-		return empty();
-	}
-
 	@Transactional
 	public Optional<UserDAO> updatePassword(PasswordChangeDTO change) {
 		UserDAO user = getUser(change.getUsername());

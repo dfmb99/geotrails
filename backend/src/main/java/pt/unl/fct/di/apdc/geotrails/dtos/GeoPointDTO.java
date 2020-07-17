@@ -11,7 +11,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.types.LatLng;
 public class GeoPointDTO {
 
 	private Long id;
-	private String title, text;
+	private String title, text, type;
 	private LatLng point;
 	private List<String> photos;
 	
@@ -21,6 +21,7 @@ public class GeoPointDTO {
 		this.text = dao.getText();
 		this.point = dao.getPoint();
 		this.photos = dao.getPhotos();
+		this.type = dao.getType();
 	}
 	
 	public static GeoPointDTO newInstance(GeoPointDAO dao) {

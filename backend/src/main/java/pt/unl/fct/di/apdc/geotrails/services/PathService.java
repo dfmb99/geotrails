@@ -296,7 +296,6 @@ public class PathService {
 		case "euclidean":
 			return new AsyncResult<Page<PathDAO>>(
 					withFavourites(paths.findByEuclidean(Double.parseDouble(value), pageable), username));
-
 		}
 		return null;
 	}
