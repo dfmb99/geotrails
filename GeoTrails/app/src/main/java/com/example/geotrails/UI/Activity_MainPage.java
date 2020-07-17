@@ -271,6 +271,18 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 else
                     notificationText = getString(R.string.commentYourTrailSingular);
                 break;
+            case 4:
+                notificationTitle = getString(R.string.newForumMessage);
+                notificationText = getString(R.string.messageInForum);
+                break;
+            case 5:
+                notificationTitle = getString(R.string.newGroupTrail);
+                notificationText = getString(R.string.addedTrailToGroup);
+                break;
+            case 6:
+                notificationTitle = getString(R.string.newQuizTrail);
+                notificationText = getString(R.string.addedQuizToGroup);
+                break;
         }
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, "geoTrails_channel")

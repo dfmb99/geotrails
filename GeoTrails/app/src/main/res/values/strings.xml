@@ -161,5 +161,11 @@
     <string name="successRport">Report submetido com sucesso</string>
     <string name="failedRport">Falha ao submeter o report</string>
     <string name="geogroups">GeoGroups</string>
+    <string name="newForumMessage">Nova mensagem num grupo!!</string>
+    <string name="messageInForum">" colocou uma mensagem no forum do grupo "</string>
+    <string name="newGroupTrail">Novo Trail adicionado ao grupo!!</string>
+    <string name="addedTrailToGroup">" adicionou um novo trilho ao grupo "</string>
+    <string name="newQuizTrail">Novo Quiz adicionado ao grupo!!</string>
+    <string name="addedQuizToGroup"> adicionou um novo trilho ao grupo </string>
 
 </resources>
