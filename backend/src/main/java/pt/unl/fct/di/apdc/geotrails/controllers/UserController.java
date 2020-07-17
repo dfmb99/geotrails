@@ -100,7 +100,7 @@ public class UserController extends AbstractController {
 			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
 	public ResponseEntity<UserDTO> getUser(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, END_USER);
+		//validate(request, response, END_USER);
 		return asResponse(UserDTO.newInstance(service.getUser(decode(username))));
 	}
 

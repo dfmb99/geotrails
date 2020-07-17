@@ -218,7 +218,7 @@ public class UserService {
 		return empty();
 	}
 
-	@Cacheable("users")
+	@Cacheable("users") 
 	public UserDAO getUser(String username) {
 		Optional<UserDAO> user = doGet(username);
 		if (user.isPresent()) {

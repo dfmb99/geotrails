@@ -2,7 +2,6 @@ package pt.unl.fct.di.apdc.geotrails.configuration;
 
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.Optional;
 import java.util.concurrent.Callable;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
@@ -19,12 +18,13 @@ import com.google.appengine.api.memcache.MemcacheServiceFactory;
 public class CacheConfiguration {
 
 	@Bean
-    public CacheManager cacheManager(Optional<CacheConfigs> cacheConfiguration) {
+    public CacheManager cacheManager() {
         MemcacheService memcacheService;
         memcacheService = MemcacheServiceFactory.getMemcacheService("Geotrails-Cache");
-        Expiration expiration =  Expiration.byDeltaSeconds(120);
+        Expiration expiration =  Expiration.byDeltaMillis(60000);
         AppengineCacheManager manager = new AppengineCacheManager(memcacheService, expiration);
-        cacheConfiguration.ifPresent(configuration -> configuration.forEach(manager::registerCache));
+        manager.createCache("users");
+        manager.createCache("pathOfTheDay");
         return manager;
     }
 	
@@ -37,7 +37,7 @@ public class CacheConfiguration {
 	public static class AppengineCacheManager implements CacheManager {
 	    private final MemcacheService service;
 	    private final HashMap<String, AppengineCache> caches = new HashMap<>();
-	    private final Expiration defaultExpiration;
+	    final Expiration defaultExpiration;
 
 	    public AppengineCacheManager(MemcacheService service, Expiration defaultExpiration) {
 	        this.service = service;
@@ -51,7 +51,7 @@ public class CacheConfiguration {
 	    @Override
 	    public Cache getCache(String name) {
 	        Cache cache = caches.get(name);
-	        if (cache == null) return createCache(name, defaultExpiration);
+	        if (cache == null) return createCache(name);
 	        return cache;
 	    }
 
@@ -60,12 +60,12 @@ public class CacheConfiguration {
 	        return caches.keySet();
 	    }
 
-	    public AppengineCache registerCache(String name, Expiration expiration) {
-	        return createCache(name, expiration);
+	    public AppengineCache createCache(String name) {
+	        return createCache(name, defaultExpiration);
 	    }
-
-	    private AppengineCache createCache(String name, Expiration expiration) {
-	        AppengineCache cache = new AppengineCache(service, name, expiration);
+	    
+	    public AppengineCache createCache(String name, Expiration exp) {
+	        AppengineCache cache = new AppengineCache(service, name, defaultExpiration);
 	        caches.put(name, cache);
 	        return cache;
 	    }
@@ -74,7 +74,7 @@ public class CacheConfiguration {
 	public static class AppengineCache implements Cache {
 	    private final MemcacheService service;
 	    private final String name;
-	    private final Expiration expiration;
+	    final Expiration expiration;
 
 	    public AppengineCache(MemcacheService service, String name, Expiration expiration) {
 	        this.service = service;
@@ -140,7 +140,6 @@ public class CacheConfiguration {
 	    }
 
 	    private Object getKey(Object key) {
-	    	//if(key instanceof SimpleKey) return key;
 	        if (key instanceof String) return name +"-" + key;
 	        return new SimpleKey(name, key);
 	    }

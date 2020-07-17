@@ -34,7 +34,7 @@ public class CacheFilter implements Filter {
         String ip = getClientIP(servletRequest);
 		Cache cache = (AppengineCache) caches.getCache("user-requests");
 		if(cache == null)
-			cache = ((AppengineCacheManager) caches).registerCache("user-requests", Expiration.byDeltaSeconds(60));
+			cache = ((AppengineCacheManager) caches).createCache("user-requests", Expiration.byDeltaSeconds(60));
 		Integer i = cache.get(ip, Integer.class);
 		if(i == null) i = 0;
 		if(i > 50) {
