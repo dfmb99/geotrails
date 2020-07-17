@@ -30,7 +30,18 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import com.example.geotrails.Network.MyTaskParams;
+import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Trails.Activity_TrailDetails;
+import com.example.geotrails.UI.Trails.Fragment_Favourites_Trails;
+import com.example.geotrails.UI.Trails.Fragment_MyTrails;
+import com.example.geotrails.Utils.BadSentiment;
+import com.example.geotrails.Utils.NotificationUtil;
+import com.example.geotrails.Utils.NotificationsList;
+import com.example.geotrails.Utils.SentimentAnalysis;
+import com.example.geotrails.Utils.Trail;
+import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.material.navigation.NavigationView;
