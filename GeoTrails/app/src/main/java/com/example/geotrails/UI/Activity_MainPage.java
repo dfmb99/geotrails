@@ -1,5 +1,6 @@
 package com.example.geotrails.UI;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -35,8 +36,10 @@ import com.example.geotrails.R;
 import com.example.geotrails.UI.Trails.Activity_TrailDetails;
 import com.example.geotrails.UI.Trails.Fragment_Favourites_Trails;
 import com.example.geotrails.UI.Trails.Fragment_MyTrails;
+import com.example.geotrails.Utils.BadSentiment;
 import com.example.geotrails.Utils.NotificationUtil;
 import com.example.geotrails.Utils.NotificationsList;
+import com.example.geotrails.Utils.SentimentAnalysis;
 import com.example.geotrails.Utils.Trail;
 import com.example.geotrails.Utils.UserUtil;
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -54,6 +57,7 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.Base64;
 import java.util.Collections;
+import java.util.Date;
 
 public class Activity_MainPage extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     FusedLocationProviderClient mFusedLocationProviderClient;
@@ -75,6 +79,9 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
         if (!isInternetConnected())
             showLimitationsAlert();
+
+        if (isUserBanned())
+            showBannedAlert();
 
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
@@ -359,6 +366,84 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             Log.e("Exception", e.toString());
         }
         return null;
+    }
+
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private boolean isUserBanned() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+        headers.add("Accept-Language", "pt");
+
+        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/user/valid/" + userEncoded, HttpMethod.GET, "", headers, Void.class);
+
+        try {
+            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+
+            if (r.getStatusCode().value() == 418) {
+                return true;
+            }
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
+        return false;
+    }
+
+    @SuppressLint("StringFormatMatches")
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private void showBannedAlert() {
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+        headers.add("Accept-Language", "pt");
+
+        String userEncoded = Base64.getUrlEncoder().encodeToString(actualUser.getBytes());
+
+        MyTaskParams params = new MyTaskParams("/rest/system/sentiments/reasons/" + userEncoded, HttpMethod.GET, "", headers, SentimentAnalysis.class);
+
+        try {
+            ResponseEntity<SentimentAnalysis> r = new RestTask<SentimentAnalysis>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200) {
+
+                SentimentAnalysis sentimentAnalysis = r.getBody();
+
+                String listOfOccurrences = getString(R.string.bannedOccurrencesTitle);
+
+                for (BadSentiment badSentiment : sentimentAnalysis.getOccurrences()) {
+                    Date date = new Date(badSentiment.getTimestamp());
+                    listOfOccurrences.concat(String.format(getString(R.string.bannedOccurrences), date, badSentiment.getText()));
+                }
+
+                String bannedReason = String.format(getString(R.string.bannedReasons), sentimentAnalysis.getCause());
+                String bannedOccurrences = String.format(getString(R.string.bannedOccurrencesTitle) + listOfOccurrences);
+                String decision = String.format(getString(R.string.bannedDecision), sentimentAnalysis.getDecision());
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setTitle(getString(R.string.bannedTitle))
+                        .setMessage(bannedReason + bannedOccurrences + decision)
+                        .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                Intent intent = new Intent(Activity_MainPage.this, Activity_Login.class);
+                                startActivity(intent);
+                            }
+                        })
+                        .create().show();
+            } else {
+                Toast.makeText(Activity_MainPage.this, String.format(getString(R.string.errorOccurred), r.getStatusCode().value()), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            Log.e("ERROR", e.toString());
+        }
     }
 
 }

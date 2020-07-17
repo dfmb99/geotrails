@@ -167,5 +167,20 @@
     <string name="addedTrailToGroup">" adicionou um novo trilho ao grupo "</string>
     <string name="newQuizTrail">Novo Quiz adicionado ao grupo!!</string>
     <string name="addedQuizToGroup"> adicionou um novo trilho ao grupo </string>
+    <string name="chooseaCountryFirst">Escolha um país primeiro</string>
+    <string name="change_password">Alterar Palavra-Passe</string>
+    <string name="phone">Telemóvel</string>
+    <string name="city">Cidade</string>
+    <string name="country">País</string>
+    <string name="address">Morada</string>
+    <string name="member_since">Membro desde:</string>
+    <string name="delete_account">Apagar Conta</string>
+
+
+    <string name="bannedTitle">A sua conta foi banida</string>
+    <string name="bannedReasons">Razões: %s\n</string>
+    <string name="bannedOccurrencesTitle">Aqui listamos as ocorrências detetadas:\n</string>
+    <string name="bannedOccurrences">\tNo dia: %s, disse: %s\n</string>
+    <string name="bannedDecision">Decisão: %s</string>
 
 </resources>

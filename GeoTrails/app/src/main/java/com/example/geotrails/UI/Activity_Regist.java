@@ -42,7 +42,7 @@ public class Activity_Regist extends Activity {
                 } else {
                     UserUtil newProfile = new UserUtil(username, name, email, pwd);
 
-                    Intent myIntent = new Intent(v.getContext(), Activity_CompleteRegist.class);
+                    Intent myIntent = new Intent(v.getContext(), Activity_Regist_Complete.class);
                     myIntent.putExtra("newProfile", newProfile);
                     startActivityForResult(myIntent, 0);
                 }
