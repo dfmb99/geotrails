@@ -35,7 +35,7 @@ public class GeoPointDAO implements DAO {
 	private List<String> photos;
 	
 	protected GeoPointDAO (GeoPointDTO dto) {
-		this.id = dto.getId();
+		this.id = null;
 		this.title = dto.getTitle();
 		this.text = dto.getText();
 		this.point = dto.getPoint();

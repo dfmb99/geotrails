@@ -33,6 +33,7 @@ public class CloudStorage {
 
 		PROFILE_PICS("profpics/"),
 		PATH_PICS("pathpics/"),
+		POINT_PICS("pointpics/"),
 		REPORT_PICS("reports/"),
 		SYSTEM("system/"),
 		SYSTEM_STAGING("system/staging/"),

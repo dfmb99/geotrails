@@ -1,18 +1,24 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
+import static java.util.Optional.empty;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.GEOPOINT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
-import static java.util.Optional.empty;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Future;
+
 import javax.jdo.annotations.Transactional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
 import com.google.common.collect.Lists;
 
 import ch.hsr.geohash.BoundingBox;
@@ -22,7 +28,9 @@ import pt.unl.fct.di.apdc.geotrails.daos.GeoPointDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.GeoPointRepository;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
+import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
 import pt.unl.fct.di.apdc.geotrails.utils.types.LatLng;
 
 @Slf4j
@@ -47,6 +55,18 @@ public class GeoPointService {
 			return opt.get();
 		}
 		throw new NotFound404Exception(notFound(GEOPOINT, id));
+	}
+	
+	@Transactional
+	public Optional<Void> setPointPics(Long id, MultipartFile[] files) {
+		GeoPointDAO point = getPoint(id);
+		List<String> urls = new ArrayList<String>(files.length);
+		for(MultipartFile file : files)
+			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS,
+					Long.toString(id), file));
+		point.setPhotos(urls);
+		repository.save(point);
+		return empty();
 	}
 	
 	@Transactional

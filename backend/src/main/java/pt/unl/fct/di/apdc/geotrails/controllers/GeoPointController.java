@@ -14,9 +14,13 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
@@ -49,6 +53,13 @@ public class GeoPointController extends AbstractController {
 		return asResponse(service.createPoint(GeoPointDAO.newInstance(point)));
 	}
 
+	@PutMapping("/pics/{id}")
+	public ResponseEntity<Void> setPointPics(@PathVariable Long id, @RequestParam("files") MultipartFile[] files,
+			HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.setPointPics(id, files));
+	}
+	
 	@GetMapping("/{id}")
 	@ApiOperation(value = "Vai buscar um ponto de interesse geológico ao sistema.", response = GeoPointDTO.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O ponto foi adicionado."),
