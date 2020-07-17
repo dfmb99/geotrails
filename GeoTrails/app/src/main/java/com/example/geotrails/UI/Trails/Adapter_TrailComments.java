@@ -29,7 +29,7 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.ReportUtil;
-import com.example.geotrails.Utils.TrailComment;
+import com.example.geotrails.Utils.Group.CommentDTO;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.squareup.picasso.Picasso;
@@ -46,7 +46,7 @@ import java.util.Date;
 
 public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailComments.MyViewHolder> implements AdapterView.OnItemSelectedListener {
 
-    ArrayList<TrailComment> comments;
+    ArrayList<CommentDTO> comments;
     Context context;
     Long pathID;
     String retrievedToken;
@@ -56,7 +56,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
     String descriptionText = "";
     boolean feedback = false;
 
-    public Adapter_TrailComments(Context context, ArrayList<TrailComment> comments, Long pathID, String username) {
+    public Adapter_TrailComments(Context context, ArrayList<CommentDTO> comments, Long pathID, String username) {
         this.context = context;
         this.comments = comments;
         this.username = username;
@@ -104,9 +104,10 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
             @RequiresApi(api = Build.VERSION_CODES.O)
             @Override
             public void onClick(View view) {
-                comments.remove(position);
-                deleteComment(comentId);
-                notifyDataSetChanged();
+                if(deleteComment(comentId)) {
+                    comments.remove(position);
+                    notifyDataSetChanged();
+                }
             }
         });
 
@@ -163,7 +164,7 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
         });
     }
 
-    public void add(ArrayList<TrailComment> comments) {
+    public void add(ArrayList<CommentDTO> comments) {
         comments.addAll(comments);
         notifyDataSetChanged();
     }
@@ -212,28 +213,32 @@ public class Adapter_TrailComments extends RecyclerView.Adapter<Adapter_TrailCom
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public void deleteComment(Long comentID) {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
-        headers.add("User-Agent", "android");
-        headers.add("Authorization", retrievedToken);
+    public boolean deleteComment(Long comentID) {
+        if (comentID != null && comentID > 0) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+            headers.add("User-Agent", "android");
+            headers.add("Authorization", retrievedToken);
 
-        MyTaskParams params = new MyTaskParams("/rest/path/comment/" + comentID, HttpMethod.DELETE, "", headers, Void.class);
-        try {
-            ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
+            MyTaskParams params = new MyTaskParams("/rest/path/comment/" + comentID, HttpMethod.DELETE, "", headers, Void.class);
+            try {
+                ResponseEntity<Void> r = new RestTask<Void>().execute(params).get();
 
-            if (r.getStatusCode().value() == 200) {
-                Toast.makeText(context, context.getString(R.string.deletedComment), Toast.LENGTH_SHORT).show();
-            } else {
-                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                if (!obj.isJsonNull())
-                    Toast.makeText(context, String.format(context.getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                if (r.getStatusCode().value() == 200) {
+                    Toast.makeText(context, context.getString(R.string.deletedComment), Toast.LENGTH_SHORT).show();
+                    return true;
+                } else {
+                    JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
+                    if (!obj.isJsonNull())
+                        Toast.makeText(context, String.format(context.getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                }
+            } catch (Exception e) {
+                Log.e("Exception", e.toString());
+                System.exit(1);
             }
-        } catch (Exception e) {
-            Log.e("Exception", e.toString());
-            System.exit(1);
         }
+        return false;
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {

@@ -6,7 +6,9 @@ import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class Activity_GeoGroups_Quizs extends AppCompatActivity {
+import com.example.geotrails.R;
+
+public class Activity_GeoGroups_Quizes extends AppCompatActivity {
 
     SharedPreferences sharedPref;
     String actualUser = null;
@@ -15,5 +17,7 @@ public class Activity_GeoGroups_Quizs extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.geo_group_list);
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_GeoGroup_Quizes()).commit();
     }
 }

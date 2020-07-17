@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/mainPageLayout"
+    android:id="@+id/mainPageLayout_g"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -19,9 +19,9 @@
             android:background="@color/white">
 
             <ImageView
-                android:id="@+id/main_view"
-                android:layout_width="100dp"
-                android:layout_height="100dp"
+                android:id="@+id/main_view_g"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="20dp"
@@ -31,7 +31,7 @@
                 app:srcCompat="@drawable/ic_group" />
 
             <TextView
-                android:id="@+id/main_title"
+                android:id="@+id/main_title_g"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
@@ -40,25 +40,26 @@
                 android:text="Group Title"
                 android:textAllCaps="true"
                 android:textColor="@color/black"
-                android:textSize="20dp"
+                android:textSize="16dp"
                 android:textStyle="bold"
+                android:maxLines="1"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/main_view"
-                app:layout_constraintTop_toTopOf="@+id/main_view" />
+                app:layout_constraintStart_toEndOf="@+id/main_view_g"
+                app:layout_constraintTop_toTopOf="@+id/main_view_g" />
 
             <TextView
-                android:id="@+id/main_owner"
+                android:id="@+id/main_owner_g"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="10dp"
                 android:text="TextView"
                 android:textColor="@color/black"
-                android:textSize="20dp"
+                android:textSize="16dp"
                 android:maxLines="1"
-                app:layout_constraintBottom_toBottomOf="@+id/main_view"
+                app:layout_constraintBottom_toBottomOf="@+id/main_view_g"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="@+id/main_title" />
+                app:layout_constraintStart_toStartOf="@+id/main_title_g" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

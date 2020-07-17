@@ -102,7 +102,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             if (getIntent().hasExtra("trail")) {
                 trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
                 initializeTrail();
-            } else
+            }else
                 Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
         }
     }

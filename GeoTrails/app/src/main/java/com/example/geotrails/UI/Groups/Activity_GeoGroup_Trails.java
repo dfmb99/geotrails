@@ -1,19 +1,18 @@
 package com.example.geotrails.UI.Groups;
 
-import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class Activity_GeoGroups_Participants extends AppCompatActivity {
+import com.example.geotrails.R;
 
-    SharedPreferences sharedPref;
-    String actualUser = null;
-    String retrievedToken = null;
+public class Activity_GeoGroup_Trails extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.geo_group_list);
+        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_GeoGroups_Trails()).commit();
     }
 }

@@ -1,14 +1,16 @@
-package com.example.geotrails.Utils;
+package com.example.geotrails.Utils.Group;
 
-public class TrailCommentList {
+import com.example.geotrails.Utils.Group.CommentDTO;
+
+public class CommentDTOPage {
     private float pageSize;
     private float page;
     private float elements;
     private float totalPages;
     private float total;
-    private TrailComment[] content;
+    private CommentDTO[] content;
 
-    public TrailCommentList(float pageSize, float page, float elements, float totalPages, float total, TrailComment[] content) {
+    public CommentDTOPage(float pageSize, float page, float elements, float totalPages, float total, CommentDTO[] content) {
         this.pageSize = pageSize;
         this.page = page;
         this.elements = elements;
@@ -37,7 +39,7 @@ public class TrailCommentList {
         return total;
     }
 
-    public TrailComment[] getContents() {
+    public CommentDTO[] getContents() {
         return content;
     }
 }

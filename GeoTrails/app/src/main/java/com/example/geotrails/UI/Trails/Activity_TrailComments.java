@@ -22,8 +22,8 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Trail;
-import com.example.geotrails.Utils.TrailComment;
-import com.example.geotrails.Utils.TrailCommentList;
+import com.example.geotrails.Utils.Group.CommentDTO;
+import com.example.geotrails.Utils.Group.CommentDTOPage;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -58,7 +58,7 @@ public class Activity_TrailComments extends AppCompatActivity {
     private String username;
     private String profilePicture;
 
-    private ArrayList<TrailComment> comments;
+    private ArrayList<CommentDTO> comments;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -67,7 +67,7 @@ public class Activity_TrailComments extends AppCompatActivity {
         setContentView(R.layout.trail_comment_section);
 
         g = new Gson();
-        comments = new ArrayList<TrailComment>();
+        comments = new ArrayList<CommentDTO>();
 
         if (getIntent().hasExtra("trail"))
             pathID = g.fromJson(getIntent().getStringExtra("trail"), Trail.class).getId();
@@ -137,16 +137,16 @@ public class Activity_TrailComments extends AppCompatActivity {
         headers.add("Authorization", retrievedToken);
         String pathEncoded = Base64.getUrlEncoder().encodeToString(pathID.toString().getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/path/comment/all", HttpMethod.GET, String.format("?by=path&value=%s&page=%d&order=instant", pathEncoded, pageNum++), headers, TrailCommentList.class);
+        MyTaskParams params = new MyTaskParams("/rest/path/comment/all", HttpMethod.GET, String.format("?by=path&value=%s&page=%d&order=instant", pathEncoded, pageNum++), headers, CommentDTOPage.class);
         try {
-            ResponseEntity<TrailCommentList> r = new RestTask<TrailCommentList>().execute(params).get();
+            ResponseEntity<CommentDTOPage> r = new RestTask<CommentDTOPage>().execute(params).get();
 
             if (r.getStatusCode().value() == 200) {
 
-                TrailCommentList restComments = r.getBody();
+                CommentDTOPage restComments = r.getBody();
                 totalPages = (int) restComments.getTotalPages();
 
-                for (TrailComment comment : restComments.getContents())
+                for (CommentDTO comment : restComments.getContents())
                     comments.add(comment);
 
             } else {
@@ -177,7 +177,7 @@ public class Activity_TrailComments extends AppCompatActivity {
                 Date date = new Date();
                 String dateString = String.valueOf(date.getTime());
 
-                TrailComment comment = new TrailComment(-1L, pathID, username, tv2.getText().toString(), dateString, null);
+                CommentDTO comment = new CommentDTO(-1L, pathID, username, tv2.getText().toString(), dateString, null);
 
                 MyTaskParams params = new MyTaskParams("/rest/path/comment", HttpMethod.POST, "", comment, headers, Void.class);
 

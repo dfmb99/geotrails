@@ -14,20 +14,15 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.geotrails.R;
-import com.example.geotrails.UI.Trails.Adapter_Trails;
-import com.example.geotrails.Utils.GeoGroup;
-import com.example.geotrails.Utils.Trail;
+import com.example.geotrails.Utils.Group.GroupDTO;
 import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import com.squareup.picasso.Picasso;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class Adapter_Group extends RecyclerView.Adapter<Adapter_Group.MyViewHolder> {
 
-    ArrayList<GeoGroup> groups;
+    ArrayList<GroupDTO> groups;
     Context context;
 
     SharedPreferences sharedPref;
@@ -35,7 +30,7 @@ public class Adapter_Group extends RecyclerView.Adapter<Adapter_Group.MyViewHold
 
     Gson g = new Gson();
 
-    public Adapter_Group(Context context, ArrayList<GeoGroup> groups) {
+    public Adapter_Group(Context context, ArrayList<GroupDTO> groups) {
         this.context = context;
         this.groups = groups;
     }
@@ -49,7 +44,7 @@ public class Adapter_Group extends RecyclerView.Adapter<Adapter_Group.MyViewHold
         retrievedToken = sharedPref.getString("TOKEN", "");
 
         LayoutInflater inflater = LayoutInflater.from(context);
-        View view = inflater.inflate(R.layout.main_row, parent, false);
+        View view = inflater.inflate(R.layout.geo_group_row, parent, false);
         return new Adapter_Group.MyViewHolder(view);
     }
 
@@ -58,8 +53,9 @@ public class Adapter_Group extends RecyclerView.Adapter<Adapter_Group.MyViewHold
 
 
         holder.title.setText(groups.get(position).getName());
-        holder.desc.setText(groups.get(position).getDescr());
-        Picasso.get().load(groups.get(position).getPhoto()).into(holder.img);
+        holder.owner.setText(groups.get(position).getOwner());
+        // Groups don't have pictures
+        //Picasso.get().load(groups.get(position)).into(holder.img);
 
         holder.mainlayout.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -78,16 +74,16 @@ public class Adapter_Group extends RecyclerView.Adapter<Adapter_Group.MyViewHold
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
 
-        TextView title, desc;
+        TextView title, owner;
         ImageView img;
         ConstraintLayout mainlayout;
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
-            title = itemView.findViewById(R.id.main_title);
-            desc = itemView.findViewById(R.id.main_description);
-            img = itemView.findViewById(R.id.main_view);
-            mainlayout = itemView.findViewById(R.id.mainPageLayout);
+            title = itemView.findViewById(R.id.main_title_g);
+            owner = itemView.findViewById(R.id.main_owner_g);
+            img = itemView.findViewById(R.id.main_view_g);
+            mainlayout = itemView.findViewById(R.id.mainPageLayout_g);
         }
     }
 }
