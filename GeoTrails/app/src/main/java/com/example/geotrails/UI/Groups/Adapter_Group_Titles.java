@@ -16,9 +16,11 @@ import com.example.geotrails.R;
 import com.example.geotrails.UI.Trails.Activity_TrailDetails;
 import com.google.gson.Gson;
 
+import java.util.List;
+
 public class Adapter_Group_Titles extends RecyclerView.Adapter<Adapter_Group_Titles.MyViewHolder> {
 
-    String[] titles;
+    List<String> titles;
     Context context;
 
     SharedPreferences sharedPref;
@@ -26,7 +28,7 @@ public class Adapter_Group_Titles extends RecyclerView.Adapter<Adapter_Group_Tit
 
     Gson g = new Gson();
 
-    public Adapter_Group_Titles(Context context, String[] titles) {
+    public Adapter_Group_Titles(Context context, List<String> titles) {
         this.context = context;
         this.titles = titles;
     }
@@ -50,7 +52,7 @@ public class Adapter_Group_Titles extends RecyclerView.Adapter<Adapter_Group_Tit
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(context, Activity_TrailDetails.class);
-                intent.putExtra("title", titles[position]);
+                intent.putExtra("title", titles.get(position));
                 context.startActivity(intent);
             }
         });
@@ -58,7 +60,7 @@ public class Adapter_Group_Titles extends RecyclerView.Adapter<Adapter_Group_Tit
 
     @Override
     public int getItemCount() {
-        return titles.length;
+        return titles.size();
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {

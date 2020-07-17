@@ -14,6 +14,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.geotrails.R;
@@ -40,9 +41,9 @@ public class Fragment_GeoGroups_Trails extends Fragment {
         manager = new LinearLayoutManager(getActivity());
 
         adapter = new Adapter_Group_Trails(getActivity(), group.getPaths());
-        Log.d("asdasd", String.valueOf(group.getPaths().size()));
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(manager);
+        recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
 
         return mView;
     }

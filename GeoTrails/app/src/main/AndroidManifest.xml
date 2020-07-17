@@ -151,21 +151,21 @@
 
         <activity
             android:name=".UI.Groups.Activity_GeoGroups_Forum"
-            android:label="GeoGroup Forum"
+            android:label="Forum titles"
             android:parentActivityName=".UI.Groups.Activity_GeoGroup"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.ActionBar.FullScreen"/>
 
         <activity
             android:name=".UI.Groups.Activity_GeoGroups_Quizes"
-            android:label="GeoGroup Quiz"
+            android:label="Name of quizes"
             android:parentActivityName=".UI.Groups.Activity_GeoGroup"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.ActionBar.FullScreen"/>
 
         <activity
             android:name=".UI.Groups.Activity_GeoGroup_Trails"
-            android:label="GeoGroup Trails"
+            android:label="Name of trails"
             android:parentActivityName=".UI.Groups.Activity_GeoGroup"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.ActionBar.FullScreen"/>

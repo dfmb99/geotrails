@@ -10,11 +10,12 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.InputMethodManager;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -27,7 +28,7 @@ public class Fragment_GeoGroups_Titles extends Fragment {
     View mView;
     RecyclerView recyclerView;
     LinearLayoutManager manager;
-    Adapter_Group_Quizes adapter;
+    Adapter_Group_Titles adapter;
     Gson g = new Gson();
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -43,9 +44,10 @@ public class Fragment_GeoGroups_Titles extends Fragment {
         recyclerView = mView.findViewById(R.id.group_recyclerView);
         manager = new LinearLayoutManager(getActivity());
 
-        adapter = new Adapter_Group_Quizes(getActivity(), group.getQuizzes());
+        adapter = new Adapter_Group_Titles(getActivity(), group.getTitles());
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(manager);
+        recyclerView.addItemDecoration(new DividerItemDecoration(recyclerView.getContext(), DividerItemDecoration.VERTICAL));
 
         return mView;
     }
@@ -53,20 +55,21 @@ public class Fragment_GeoGroups_Titles extends Fragment {
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         inflater.inflate(R.menu.group_forum_menu, menu);
-        super.onCreateOptionsMenu(menu, inflater);
         action = menu;
-        action.findItem(R.id.menu_title_add).setVisible(false);
+        action.findItem(R.id.menu_title_add).setVisible(true);
+        super.onCreateOptionsMenu(menu, inflater);
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
         switch (item.getItemId()) {
             case R.id.menu_title_add:
-
+                Toast.makeText(getActivity(), "Adicionar title", Toast.LENGTH_SHORT).show();
+                break;
             default:
                 return super.onOptionsItemSelected(item);
         }
+        return false;
     }
 }
