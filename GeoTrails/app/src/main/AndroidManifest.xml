@@ -62,7 +62,7 @@
             android:name=".UI.Activity_Regist"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".UI.Activity_CompleteRegist"
+            android:name=".UI.Activity_Regist_Complete"
             android:screenOrientation="portrait" />
         <activity
             android:name=".UI.Activity_MainPage"
