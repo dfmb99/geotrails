@@ -23,6 +23,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Future;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -142,6 +143,7 @@ public class PathService {
 		return p;
 	}
 	
+	@Cacheable("pathOfTheDay")
 	public PathDAO getPathOfTheDay() {
 		PathDAO p = paths.findByIsOfTheDay(true).get();
 		log.info(got(PATH, p.getId()));

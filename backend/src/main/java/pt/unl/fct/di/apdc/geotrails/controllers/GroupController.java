@@ -160,14 +160,14 @@ public class GroupController extends AbstractController {
 		return asResponse(service.removeTitle(id, title));
 	}
 
-	@GetMapping("/all")
+	@GetMapping("/all/{username}")
 	@ApiOperation(value = "Vai buscar os grupos.", response = Page.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Groups retornados."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O grupo não existe."),
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
-	public ResponseEntity<List<GroupDTO>> find(String username, HttpServletRequest request,
+	public ResponseEntity<List<GroupDTO>> find(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
 		return asResponse(Utils.toGroupDTO((service.find(decode(username))).get()));
