@@ -93,9 +93,9 @@ public class UserService {
 	@Autowired
 	private LogRepository logs;
 
-	@Autowired 
+	@Autowired
 	private QuizzRepository quizzes;
-	
+
 	@Autowired
 	private PathFollowRepository follow;
 
@@ -167,9 +167,16 @@ public class UserService {
 			throw new BadRequest400Exception(BAD_REQUEST);
 		if (request.getHeader(OS) == null)
 			throw new NotAcceptable406Exception(noHeader(OS));
+
 		UserDAO me = getUser(credentials.getUsername());
 		if (!me.getHashedPassword().equals(DigestUtils.sha512Hex(credentials.getPassword())))
 			throw new Forbidden403Exception(WRONG_PWD);
+		if (!me.getConfirmed())
+			throw new Locked423Exception(CONFIRM);
+		if (me.getBlocked())
+			throw new UpdateRequired426Exception(RESETPWD);
+		if (me.getBanned())
+			throw new ImATeapot418Exception("");
 		String uuid = UUID.randomUUID().toString();
 		String token = buildToken(me, uuid, request);
 		me.addUUID(uuid);
@@ -200,18 +207,24 @@ public class UserService {
 		return empty();
 	}
 
+	public Optional<Void> checkValid(String username) {
+		UserDAO me = getUser(username);
+		if (!me.getConfirmed())
+			throw new Locked423Exception(CONFIRM);
+		if (me.getBlocked())
+			throw new UpdateRequired426Exception(RESETPWD);
+		if (me.getBanned())
+			throw new ImATeapot418Exception("");
+		return empty();
+	}
+
 	@Cacheable("users")
 	public UserDAO getUser(String username) {
 		Optional<UserDAO> user = doGet(username);
 		if (user.isPresent()) {
 			log.info(got(USER, username));
 			UserDAO u = user.get();
-			if (!u.getConfirmed())
-				throw new Locked423Exception(CONFIRM);
-			if (u.getBlocked())
-				throw new UpdateRequired426Exception(RESETPWD);
-			if(u.getBanned())
-				throw new ImATeapot418Exception("");
+
 			return u;
 		} else
 			throw new NotFound404Exception(notFound(USER, username));
@@ -454,9 +467,10 @@ public class UserService {
 			if (s != null) {
 				Sentiment sent = Utils.evaluate(s);
 				if (sent.getScore() < 0f) {
-					sentiment = opt.isPresent() ? opt.get() : new SentimentAnalysisDAO(null, owner, null, null, null, new ArrayList<BadSentiment>());
+					sentiment = opt.isPresent() ? opt.get()
+							: new SentimentAnalysisDAO(null, owner, null, null, null, new ArrayList<BadSentiment>());
 					sentiment.getOccurrences()
-							.add(new BadSentiment(System.currentTimeMillis(), s, USER, (double)sent.getScore()));
+							.add(new BadSentiment(System.currentTimeMillis(), s, USER, (double) sent.getScore()));
 				}
 			}
 		}

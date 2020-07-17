@@ -243,10 +243,10 @@ public class Utils {
 		return new PageImpl<>(dtos, page.getPageable(), page.getTotalElements());
 	}
 
-	public static Page<GroupDTO> toGroupDTO(Page<GroupDAO> page) {
-		List<GroupDTO> dtos = new ArrayList<GroupDTO>(page.getNumberOfElements());
-		page.get().forEach((obj) -> dtos.add(GroupDTO.newInstance(obj)));
-		return new PageImpl<GroupDTO>(dtos, page.getPageable(), page.getTotalElements());
+	public static List<GroupDTO> toGroupDTO(List<GroupDAO> page) {
+		List<GroupDTO> dtos = new ArrayList<GroupDTO>(page.size());
+		page.forEach((obj) -> dtos.add(GroupDTO.newInstance(obj)));
+		return dtos;
 	}
 
 	public static Page<NotificationDTO> toNotificationDTO(Page<NotificationDAO> page) {
@@ -293,7 +293,7 @@ public class Utils {
 
 	private static final List<String> users = Arrays.asList("username", "name", "role", "score");
 	private static final List<String> logs = Arrays.asList("key", "username");
-	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant", "group");
+	private static final List<String> comments = Arrays.asList("id", "owner", "path", "instant", "group", "title");
 	private static final List<String> paths = Arrays.asList("id", "owner", "title", "diff", "euclidean", "rating");
 	private static final List<String> risk = Arrays.asList("id", "location");
 	private static final List<String> questions = Arrays.asList("id", "diff", "random", "verified");

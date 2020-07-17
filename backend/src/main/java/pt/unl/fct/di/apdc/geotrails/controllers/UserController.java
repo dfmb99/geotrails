@@ -104,6 +104,11 @@ public class UserController extends AbstractController {
 		return asResponse(UserDTO.newInstance(service.getUser(decode(username))));
 	}
 
+	@GetMapping("/valid/{username}")
+	public ResponseEntity<Void> checkValid(@PathVariable String username) {
+		return asResponse(service.checkValid(decode(username)));
+	}
+	
 	@PutMapping("/update")
 	@ApiOperation(value = "Atualiza os dados do utilizador", response = UserDTO.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),

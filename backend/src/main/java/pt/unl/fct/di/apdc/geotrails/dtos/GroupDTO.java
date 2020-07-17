@@ -13,7 +13,7 @@ public class GroupDTO {
 
 	private Long id;
 	private String owner, name;
-	private List<String> users;
+	private List<String> users, titles;
 	private Map<Long, String> paths, quizzes;
 	
 	protected GroupDTO(GroupDAO dao) {
@@ -22,6 +22,7 @@ public class GroupDTO {
 		this.owner = dao.getOwner();
 		this.users = dao.getUsers();
 		this.paths = dao.getPaths();
+		this.titles = dao.getTitles();
 		this.quizzes = dao.getQuizzes();
 	}
 

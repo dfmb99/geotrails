@@ -30,7 +30,7 @@ public class GroupDAO implements DAO {
 	private String owner, name;
 
 	@Unindexed
-	private List<String> users;
+	private List<String> users, titles;
 
 	@Unindexed
 	private Map<Long, String> paths, quizzes;
@@ -42,6 +42,7 @@ public class GroupDAO implements DAO {
 		this.users = dto.getUsers();
 		this.paths = dto.getPaths();
 		this.quizzes = dto.getQuizzes();
+		this.titles = dto.getTitles();
 	}
 
 	public static GroupDAO newInstance(GroupDTO group) {

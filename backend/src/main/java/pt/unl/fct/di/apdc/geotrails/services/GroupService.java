@@ -2,8 +2,6 @@ package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
 import static java.util.Optional.of;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.CONFIRM;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.missing;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
@@ -21,12 +19,13 @@ import java.util.Optional;
 import java.util.concurrent.Future;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.google.cloud.language.v1.Sentiment;
+import com.google.common.collect.Lists;
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
@@ -35,10 +34,8 @@ import pt.unl.fct.di.apdc.geotrails.daos.SentimentAnalysisDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.CommentRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.GroupRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
@@ -236,37 +233,41 @@ public class GroupService {
 		groups.save(group);
 		return empty();
 	}
+	
+	@Transactional
+	public Optional<Void> addTitle(Long id, String title) {
+		GroupDAO group = getGroup(id);
+		group.getTitles().add(title);
+		groups.save(group);
+		return empty();
+	}
+	
+	@Transactional
+	public Optional<Void> removeTitle(Long id, String title) {
+		GroupDAO group = getGroup(id);
+		group.getTitles().remove(title);
+		groups.save(group);
+		return empty();
+	}
 
 	@Async
-	public Future<Page<CommentDAO>> findComments(String by, String value, Integer page, Integer size, String order,
-			String orderDir) {
-		Pageable pageable = Utils.commentsPage(by, page, size, order, orderDir);
-		Page<CommentDAO> p = null;
-		switch (by) {
-		case "id":
-			p = comments.findAll(pageable);
-			break;
-		case "group":
-			p = comments.findByPath(Long.parseLong(value), pageable);
-			break;
-		}
+	public Future<Page<CommentDAO>> findComments(Long group, String title, Integer page, Integer size) {
+		Page<CommentDAO> p = comments.findByGroupAndTitle(group, title, PageRequest.of(page, size));
 		p.getContent().forEach(c -> c.setProfilePic(getUser(c.getOwner()).getPhoto()));
 		return new AsyncResult<Page<CommentDAO>>(p);
 	}
 
 	@Async
-	public Future<Page<GroupDAO>> find(String by, String value, Integer page, Integer size, String order,
-			String orderDir) {
-		Pageable pageable = Utils.groupsPage(page, by, size, order, orderDir);
-		switch (by) {
-		case "id":
-			return new AsyncResult<Page<GroupDAO>>(groups.findAll(pageable));
-		case "owner":
-			return new AsyncResult<Page<GroupDAO>>(groups.findByOwner(value, pageable));
-		case "name":
-			return new AsyncResult<Page<GroupDAO>>(groups.findByName(value, pageable));
+	public Future<List<GroupDAO>> find(String username) {
+		List<GroupDAO> groups = Lists.newArrayList(this.groups.findAll());
+		for(int i = 0; i < groups.size(); ) {
+			GroupDAO g = groups.get(i);
+			if(g.getUsers().contains(username))
+				i++;
+			else
+				groups.remove(i);
 		}
-		return null;
+		return new AsyncResult<List<GroupDAO>>(groups);
 	}
 
 	private UserDAO getUser(String username) {
@@ -274,10 +275,6 @@ public class GroupService {
 		if (user.isPresent()) {
 			log.info(got(USER, username));
 			UserDAO u = user.get();
-			if (!u.getConfirmed())
-				throw new Locked423Exception(CONFIRM);
-			if (u.getBlocked())
-				throw new UpdateRequired426Exception(RESETPWD);
 			return u;
 		} else
 			throw new FailedDependency424Exception(notFound(USER, username));

@@ -14,4 +14,6 @@ public interface CommentRepository extends DatastoreRepository<CommentDAO, Long>
 	Page<CommentDAO> findByPath(Long path, Pageable page);
 
 	Page<CommentDAO> findByInstant(String instant, Pageable page);
+	
+	Page<CommentDAO> findByGroupAndTitle(Long group, String title, Pageable page);
 }

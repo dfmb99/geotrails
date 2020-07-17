@@ -26,7 +26,7 @@ public class CommentDAO implements DAO {
 	@Unindexed
 	private String text;
 
-	private String owner, instant;
+	private String owner, instant, title;
 
 	private Long path, group;
 	
@@ -39,6 +39,7 @@ public class CommentDAO implements DAO {
 		this.owner = dto.getOwner();
 		this.path = dto.getPath();
 		this.group = dto.getGroup();
+		this.title = dto.getTitle();
 		this.profilePic = dto.getProfilePic();
 	}
 

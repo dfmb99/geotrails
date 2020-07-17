@@ -5,6 +5,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 import javax.servlet.http.HttpServletRequest;
@@ -144,6 +145,20 @@ public class GroupController extends AbstractController {
 		Object[] vals = validate(request, response, END_USER);
 		return asResponse(service.removePath(id, quiz, (String) vals[0]));
 	}
+	
+	@PutMapping("/title/{id}/{title}")
+	public ResponseEntity<Void> addTitle(@PathVariable Long id, @PathVariable String title, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.addTitle(id, title));
+	}
+	
+	@DeleteMapping("/title/{id}/{title}")
+	public ResponseEntity<Void> removeTitle(@PathVariable Long id, @PathVariable String title, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.removeTitle(id, title));
+	}
 
 	@GetMapping("/all")
 	@ApiOperation(value = "Vai buscar os grupos.", response = Page.class)
@@ -152,23 +167,19 @@ public class GroupController extends AbstractController {
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O grupo não existe."),
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
-	public ResponseEntity<Page<GroupDTO>> find(@RequestParam(defaultValue = "id") String by,
-			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
-			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
-			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
+	public ResponseEntity<List<GroupDTO>> find(String username, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
-		return asResponse(Utils.toGroupDTO(service.find(by, decode(value), page, size, order, orderDir).get()));
+		return asResponse(Utils.toGroupDTO((service.find(decode(username))).get()));
 	}
 
-	@GetMapping("/comment/all")
-	public ResponseEntity<Page<CommentDTO>> findComments(@RequestParam(defaultValue = "id") String by,
-			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
-			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
-			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
+	@GetMapping("/comment/all/{group}/{title}")
+	public ResponseEntity<Page<CommentDTO>> findComments(@PathVariable Long group, @PathVariable String title,
+			@RequestParam(defaultValue = "0") Integer page,
+			@RequestParam(defaultValue = "10") Integer size, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
 		return asResponse(
-				Utils.toCommentDTO(service.findComments(by, decode(value), page, size, order, orderDir).get()));
+				Utils.toCommentDTO(service.findComments(group, decode(title), page, size).get()));
 	}
 }
