@@ -65,7 +65,7 @@ const Map : FC<IProps> = (props) => {
     const [dangerPoints, setDangerPoints] = useState<Point[]>(props.dangerMarkers);
     const [distance, setDistance] = useState<number>(0)
 
-    const [geopoint,setGeopoint] = useState<GeoPoint>({id: 0, title: "", photos: [], point: new google.maps.LatLng({lat: 38.736946, lng: -9.142685}) , text: '', type:''});
+    const [geopoint,setGeopoint] = useState<GeoPoint>({id: -1, title: "", photos: [], point: new google.maps.LatLng({lat: 38.736946, lng: -9.142685}) , text: '', type:''});
     const [geoIcon, setGeoIcon] = useState<any>(mineral)
     const [openGeoInfo, setOpenGeoInfo] = useState<boolean>(false)
 
@@ -343,7 +343,7 @@ const Map : FC<IProps> = (props) => {
             }
             </>
             : null}
-            {geopoint.point !== undefined ?
+            {geopoint.id !== -1 ?
                          <Marker position={geopoint.point} onClick={openGeo} icon={geoIcon}>
                              {geopoint.id !== 0 ?
                           <InfoWindow onCloseClick={() => setOpenGeoInfo(false)}>
