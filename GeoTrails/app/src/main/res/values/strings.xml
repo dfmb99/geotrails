@@ -183,4 +183,7 @@
     <string name="bannedOccurrences">\tNo dia: %s, disse: %s\n</string>
     <string name="bannedDecision">Decisão: %s</string>
 
+    <string name="groupLink">https://geotrails.oa.r.appspot.com/group/%s/%s</string>
+    <string name="chooseaCountry">Escolha um país</string>
+
 </resources>

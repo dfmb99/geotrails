@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -31,6 +32,7 @@ public class Activity_GeoGroup extends AppCompatActivity {
         this.g = new Gson();
         setContentView(R.layout.geo_group);
         sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
+        username = sharedPref.getString("USER", "");
         String groupPref = sharedPref.getString("GROUP", "");
 
         if (getIntent().hasExtra("group")) {
@@ -56,6 +58,12 @@ public class Activity_GeoGroup extends AppCompatActivity {
         Button forum = findViewById(R.id.forumButton);
         Button trails = findViewById(R.id.grouptrails);
         Button quizes = findViewById(R.id.quizes);
+        ImageView shareButton = findViewById(R.id.shareGroup);
+
+        if (username.equals(group.getOwner()))
+            shareButton.setVisibility(View.VISIBLE);
+        else
+            shareButton.setVisibility(View.INVISIBLE);
 
         forum.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -80,6 +88,17 @@ public class Activity_GeoGroup extends AppCompatActivity {
                 startActivity(myIntent);
             }
         });
+
+        shareButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent sendIntent = new Intent();
+                sendIntent.setAction(Intent.ACTION_SEND);
+                sendIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.groupLink, group.getId().toString(), username));
+                sendIntent.setType("text/plain");
+                startActivity(sendIntent);
+            }
+        });
     }
 
     private void initializeGroup() {
@@ -88,7 +107,7 @@ public class Activity_GeoGroup extends AppCompatActivity {
 
         name.setText(group.getName());
         String participantsStr = "Participantes: ";
-        for(String user: group.getUsers()) {
+        for (String user : group.getUsers()) {
             participantsStr += user + ",";
         }
         participantsStr = participantsStr.substring(0, participantsStr.length() - 1);

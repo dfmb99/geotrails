@@ -18,6 +18,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -52,8 +53,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
@@ -71,6 +74,8 @@ public class Fragment_EditProfile extends Fragment {
     EditText email, phone, address;
     Spinner country, city;
 
+    UserUtil u;
+
     Map<String, String[]> countryFile;
     Gson g = new Gson();
 
@@ -83,6 +88,8 @@ public class Fragment_EditProfile extends Fragment {
         sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         actualUser = sharedPref.getString("USER", "");
         retrievedToken = sharedPref.getString("TOKEN", "");
+
+        loadJsonData();
 
         avatar = mView.findViewById(R.id.userAvatar);
         username = mView.findViewById(R.id.username);
@@ -268,17 +275,14 @@ public class Fragment_EditProfile extends Fragment {
 
             if (r.getStatusCode().value() == 200) {
 
-                UserUtil u = r.getBody();
-
-                loadCountriesCities();
+                u = r.getBody();
 
                 Picasso.get().load(u.getPhoto()).into(avatar);
                 username.setText(u.getUsername());
                 email.setText(u.getEmail());
                 phone.setText(u.getCellPhone());
-                country.setSelection(getIndex(Collections.singleton(countryFile.keySet()), u.getCountry()));
-                city.setSelection(getIndex(Collections.singleton(countryFile.get(u.getCity())), u.getCountry()));
                 address.setText(u.getAddress());
+                loadSpinners();
 
                 long timestamp = u.getStart();
                 SimpleDateFormat sdf = new SimpleDateFormat(getString(R.string.dateFormat));
@@ -304,8 +308,6 @@ public class Fragment_EditProfile extends Fragment {
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
         headers.add("User-Agent", "android");
         headers.add("Authorization", retrievedToken);
-
-        loadSpinners();
 
         UserUtil u = new UserUtil(actualUser);
         u.setEmail(email.getText().toString());
@@ -431,12 +433,57 @@ public class Fragment_EditProfile extends Fragment {
         address.setFocusableInTouchMode(x);
         email.setFocusable(x);
         phone.setFocusable(x);
-        city.setFocusable(x);
-        country.setFocusable(x);
+        city.setEnabled(x);
+        country.setEnabled(x);
         address.setFocusable(x);
     }
 
-    private void loadCountriesCities() {
+    private void loadSpinners() {
+        String[] countryList = countryFile.keySet().toArray(new String[0]);
+        String[] cityList = {getString(R.string.chooseaCountryFirst)};
+
+        ArrayAdapter<String> countryAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, countryList);
+        ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, cityList);
+
+        country.setAdapter(countryAdapter);
+        city.setAdapter(cityAdapter);
+
+        country.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if (country.getSelectedItemPosition() != 0)
+                    getCity();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
+        });
+
+        if (u.getCountry() != null) {
+            country.setSelection(getIndex(countryFile.keySet(), u.getCountry()));
+            getCity();
+        }
+    }
+
+    private void getCity() {
+        String[] cities = countryFile.get(country.getSelectedItem().toString());
+        ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, cities);
+
+        city.setAdapter(cityAdapter);
+    }
+
+    private static int getIndex(Set<? extends Object> set, Object value) {
+        int result = 0;
+        for (Object entry : set) {
+            if (entry.equals(value)) return result;
+            result++;
+        }
+        return -1;
+    }
+
+    private void loadJsonData() {
         Type countriesType = new TypeToken<Map<String, String[]>>() {
         }.getType();
 
@@ -456,31 +503,4 @@ public class Fragment_EditProfile extends Fragment {
         }
     }
 
-    private void loadSpinners() {
-        String[] countries = countryFile.keySet().toArray(new String[0]);
-        String[] cities = {getString(R.string.chooseaCountryFirst)};
-
-        ArrayAdapter<String> countryAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, countries);
-        ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, cities);
-
-        country.setAdapter(countryAdapter);
-        city.setAdapter(cityAdapter);
-
-    }
-
-    private void loadCitySpinner() {
-        String[] cities = countryFile.get(country.getSelectedItem().toString());
-        ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_spinner_dropdown_item, cities);
-
-        city.setAdapter(cityAdapter);
-    }
-
-    public static int getIndex(Set<Object> set, Object value) {
-        int result = 0;
-        for (Object entry : set) {
-            if (entry.equals(value)) return result;
-            result++;
-        }
-        return -1;
-    }
 }

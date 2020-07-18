@@ -68,7 +68,7 @@
         app:layout_constraintTop_toBottomOf="@+id/grouptrails" />
 
     <ImageView
-        android:id="@+id/imageView7"
+        android:id="@+id/shareGroup"
         android:layout_width="30dp"
         android:layout_height="30dp"
         android:layout_marginTop="20dp"

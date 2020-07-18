@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/background_profile">
+    android:background="@drawable/geological_element_background">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -30,8 +30,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="15dp"
             android:text="Username"
-            android:textColor="@color/grey"
-            android:textSize="18sp"
+            android:textColor="@color/white"
+            android:textSize="25dp"
+            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="@+id/userAvatar"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="@+id/userAvatar"
@@ -51,19 +52,20 @@
         <TextView
             android:id="@+id/email"
             android:layout_width="wrap_content"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:layout_marginStart="50dp"
-            android:layout_marginTop="50dp"
             android:text="Email"
             android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/emailValue"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/changePwdBox"
+            app:layout_constraintTop_toTopOf="@+id/emailValue"
             tools:ignore="MissingConstraints" />
 
         <EditText
             android:id="@+id/emailValue"
             android:layout_width="160dp"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="50dp"
             android:layout_marginEnd="100dp"
             android:lines="1"
@@ -78,18 +80,19 @@
         <TextView
             android:id="@+id/phone"
             android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="wrap_content"
             android:text="@string/phone"
             android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/phoneValue"
             app:layout_constraintStart_toStartOf="@+id/email"
-            app:layout_constraintTop_toBottomOf="@+id/email"
+            app:layout_constraintTop_toTopOf="@+id/phoneValue"
             tools:ignore="MissingConstraints" />
 
         <EditText
             android:id="@+id/phoneValue"
             android:layout_width="160dp"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:lines="1"
             android:maxLines="1"
@@ -104,18 +107,19 @@
         <TextView
             android:id="@+id/district"
             android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="wrap_content"
             android:text="@string/country"
             android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/countryValue"
             app:layout_constraintStart_toStartOf="@+id/city"
-            app:layout_constraintTop_toBottomOf="@+id/phone"
+            app:layout_constraintTop_toTopOf="@+id/countryValue"
             tools:ignore="MissingConstraints" />
 
         <Spinner
             android:id="@+id/countryValue"
             android:layout_width="160dp"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:lines="1"
             android:maxLines="1"
@@ -129,18 +133,19 @@
         <TextView
             android:id="@+id/city"
             android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="wrap_content"
             android:text="@string/city"
             android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/cityValue"
             app:layout_constraintStart_toStartOf="@+id/phone"
-            app:layout_constraintTop_toBottomOf="@+id/district"
+            app:layout_constraintTop_toTopOf="@+id/cityValue"
             tools:ignore="MissingConstraints" />
 
         <Spinner
             android:id="@+id/cityValue"
             android:layout_width="160dp"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:lines="1"
             android:maxLines="1"
@@ -154,18 +159,19 @@
         <TextView
             android:id="@+id/address"
             android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="wrap_content"
             android:text="@string/address"
             android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/addressValue"
             app:layout_constraintStart_toStartOf="@+id/district"
-            app:layout_constraintTop_toBottomOf="@+id/city"
+            app:layout_constraintTop_toTopOf="@+id/addressValue"
             tools:ignore="MissingConstraints" />
 
         <EditText
             android:id="@+id/addressValue"
             android:layout_width="160dp"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:textColor="@color/grey"
             android:textSize="14sp"
@@ -176,18 +182,19 @@
         <TextView
             android:id="@+id/dateRegist"
             android:layout_width="wrap_content"
-            android:layout_height="35dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="wrap_content"
             android:text="@string/member_since"
             android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/dateRegistValue"
             app:layout_constraintStart_toStartOf="@+id/address"
-            app:layout_constraintTop_toBottomOf="@+id/address"
+            app:layout_constraintTop_toTopOf="@+id/dateRegistValue"
             tools:ignore="MissingConstraints" />
 
         <TextView
             android:id="@+id/dateRegistValue"
             android:layout_width="160dp"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:textColorHint="@color/grey"
             android:textSize="14sp"
@@ -201,7 +208,7 @@
             android:layout_height="25dp"
             android:layout_marginTop="50dp"
             android:layout_marginBottom="72dp"
-            android:background="@drawable/button_round_red"
+            android:background="@drawable/button_round_white"
             android:lines="1"
             android:maxLines="1"
             android:singleLine="true"
