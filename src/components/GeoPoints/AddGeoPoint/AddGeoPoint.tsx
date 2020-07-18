@@ -7,12 +7,13 @@ import { User, GeoPoint} from "../../../http/httpTypes";
 import "./AddGeoPoint.css";
 import {
     addGeopoint, addGeopointPic,
-    addPathPic, getGeopoint
+    addPathPic, deleteGeopoint, getGeopoint
 } from "../../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 
 import {
+    CardActions,
     Switch,
     TextField,
     Tooltip
@@ -21,6 +22,7 @@ import {GrCircleQuestion} from 'react-icons/gr';
 
 import Lightbox from "react-image-lightbox";
 import * as path from "path";
+import {MdDelete} from "react-icons/md";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
@@ -173,12 +175,30 @@ const AddGeoPoint: FC<IProps> = (props) => {
         }
     }
 
+    const delGeopoint = () =>{
+        if(props.token !== '')
+            deleteGeopoint(props.token, id, props.idiom.idiom).then(
+                response=>{
+                    props.setFeedback({isOpen: true, type: "success", message: 'GeoPonto eliminado'})
+                    cancel()
+                },
+                err=>{
+                    props.setFeedback({isOpen: true, type: "error", message: 'Algo correu mal'})
+                }
+            )
+    }
+
     return (
         <div className="add-geopoint-wrapper">
             <Form>
                 {id !== undefined ?
                     <div className='geopoint-header'>
                             <h4 className='geopoint-title-wrapper'>{geopoint.title}</h4>
+                        {props.role > 2 ?
+                            <Button className='delete-geopoint-button'
+                                    onClick={delGeopoint}><MdDelete className='delete-geopoint-icon-button'/>
+                            </Button>
+                            : null}
                     </div>
                     :
                     <Form.Group controlId={TITLE}>

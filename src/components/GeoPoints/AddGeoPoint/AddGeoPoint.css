@@ -13,6 +13,7 @@
     user-select: none;
     outline: none;
     border-style: none none solid none;
+    text-align: center;
 
 }
 
@@ -25,8 +26,29 @@
     -webkit-flex-direction: row;
     flex-direction: row;
     justify-content: space-evenly;
+    margin-left: 7vw;
 
 }
+
+.geopoint-header .delete-geopoint-button {
+    background-color: transparent;
+    outline: none;
+    border: none;
+
+}
+
+
+.geopoint-header .delete-geopoint-button .delete-geopoint-icon-button {
+    color:dimgrey;
+    transform: scale(1.8);
+}
+
+.geopoint-header .delete-geopoint-button .delete-geopoint-icon-button:hover {
+    color:dimgrey;
+    transform: scale(2.1);
+}
+
+
 
 
 .add-geopoint-wrapper .geopoint-intro-text-wrapper {

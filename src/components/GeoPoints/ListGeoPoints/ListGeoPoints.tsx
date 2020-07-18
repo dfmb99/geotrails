@@ -14,7 +14,7 @@ import "./ListGeoPoints.css"
 import GeneralServices from './../../../services/GeneralServices.json'
 import {RouteComponentProps} from "react-router";
 import {MdDelete} from "react-icons/md";
-import {FaArrowLeft, FaArrowRight} from "react-icons/all";
+import {FaArrowLeft, FaArrowRight, FaRegCompass} from "react-icons/all";
 
 interface IProps extends IdiomFeedbackProps, StateProps, RouteComponentProps<any> {
     by:string
@@ -98,9 +98,10 @@ const ListGeoPoints : FC<IProps> = (props) => {
                         <span>{p.title}</span>
                     </CardContent>
                 </CardActionArea>
-                <CardActions>
-                <Button size="small" color="primary" onClick={()=>goto(p.id)}>
-                Ver GeoPonto
+                <CardActions className='geopoint-card-actions-wrapper'>
+                <Button className='geopoint-card-goto-button' size="small" color="primary"
+                         onClick={()=>goto(p.id)}>
+                    <FaRegCompass className='geopoint-icon-goto-button' /> Ver GeoPonto
                 </Button>
                 </CardActions>
                 </Card>
