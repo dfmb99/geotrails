@@ -7,18 +7,38 @@
     android:layout_height="match_parent"
     android:background="@drawable/geological_element_background">
 
+    <ImageView
+        android:id="@+id/shareGroup"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:src="@drawable/ic_addfriend"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/geoGroupPhoto"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="50dp"
+        android:src="@drawable/ic_group"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
     <TextView
         android:id="@+id/geoGroupName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="120dp"
+        android:layout_marginTop="25dp"
         android:text="GeoGroupName"
         android:textColor="@color/white"
         android:textSize="30dp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="@+id/geoGroupPhoto"
+        app:layout_constraintStart_toStartOf="@+id/geoGroupPhoto"
+        app:layout_constraintTop_toBottomOf="@+id/geoGroupPhoto" />
 
     <TextView
         android:id="@+id/participantes"
@@ -28,8 +48,8 @@
         android:text="Participantes"
         android:textColor="@color/white"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/geoGroupName"
+        app:layout_constraintStart_toStartOf="@+id/geoGroupName"
         app:layout_constraintTop_toBottomOf="@+id/geoGroupName" />
 
     <Button
@@ -39,8 +59,8 @@
         android:layout_marginTop="100dp"
         android:background="@drawable/button_round_white"
         android:text="Forum"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/participantes"
+        app:layout_constraintStart_toStartOf="@+id/participantes"
         app:layout_constraintTop_toBottomOf="@+id/participantes" />
 
     <Button
@@ -50,9 +70,9 @@
         android:layout_marginTop="20dp"
         android:background="@drawable/button_round_white"
         android:text="Percursos"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/forumButton"
         app:layout_constraintHorizontal_bias="0.501"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/forumButton"
         app:layout_constraintTop_toBottomOf="@+id/forumButton" />
 
     <Button
@@ -62,19 +82,9 @@
         android:layout_marginTop="20dp"
         android:background="@drawable/button_round_white"
         android:text="Quizes"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/grouptrails"
         app:layout_constraintHorizontal_bias="0.501"
-        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/grouptrails"
         app:layout_constraintTop_toBottomOf="@+id/grouptrails" />
-
-    <ImageView
-        android:id="@+id/shareGroup"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_addfriend" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

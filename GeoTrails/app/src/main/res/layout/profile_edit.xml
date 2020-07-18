@@ -18,6 +18,7 @@
             android:layout_marginStart="144dp"
             android:layout_marginTop="40dp"
             android:layout_marginEnd="144dp"
+            android:src="@drawable/ic_group"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"

@@ -54,8 +54,8 @@ public class Adapter_Group extends RecyclerView.Adapter<Adapter_Group.MyViewHold
 
         holder.title.setText(groups.get(position).getName());
         holder.owner.setText(groups.get(position).getOwner());
-        // Groups don't have pictures
-        //Picasso.get().load(groups.get(position)).into(holder.img);
+        if (groups.get(position).getPhoto() != null)
+            Picasso.get().load(groups.get(position).getPhoto()).into(holder.img);
 
         holder.mainlayout.setOnClickListener(new View.OnClickListener() {
             @Override

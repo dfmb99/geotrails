@@ -331,7 +331,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
 
         try {
 
-            MyTaskParams params = new MyTaskParams("/rest/geoElements/" + latLngBounds, HttpMethod.GET, "", headers, List.class);
+            MyTaskParams params = new MyTaskParams("/rest/geopoint/" + latLngBounds, HttpMethod.GET, "", headers, List.class);
 
             ResponseEntity<List> r = new RestTask<List>().execute(params).get();
 

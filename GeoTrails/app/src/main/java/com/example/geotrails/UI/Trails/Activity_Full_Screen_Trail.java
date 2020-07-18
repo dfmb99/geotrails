@@ -486,7 +486,7 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
         try {
 
-            MyTaskParams params = new MyTaskParams("/rest/geoElements/" + latLngBounds, HttpMethod.GET, "", headers, List.class);
+            MyTaskParams params = new MyTaskParams("/rest/geopoint/" + latLngBounds, HttpMethod.GET, "", headers, List.class);
 
             ResponseEntity<List> r = new RestTask<List>().execute(params).get();
 

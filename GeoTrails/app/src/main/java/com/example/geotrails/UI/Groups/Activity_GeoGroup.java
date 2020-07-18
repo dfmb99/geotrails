@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.geotrails.R;
 import com.example.geotrails.Utils.Group.GroupDTO;
 import com.google.gson.Gson;
+import com.squareup.picasso.Picasso;
 
 public class Activity_GeoGroup extends AppCompatActivity {
 
@@ -105,6 +106,7 @@ public class Activity_GeoGroup extends AppCompatActivity {
     private void initializeGroup() {
         TextView name = findViewById(R.id.geoGroupName);
         TextView participants = findViewById(R.id.participantes);
+        ImageView photo = findViewById(R.id.geoGroupPhoto);
 
         name.setText(group.getName());
         String participantsStr = "Participantes: ";
@@ -130,7 +132,9 @@ public class Activity_GeoGroup extends AppCompatActivity {
                         .create().show();
             }
         });
-
         participants.setText(participantsStr);
+
+        if (group.getPhoto() != null)
+            Picasso.get().load(group.getPhoto()).into(photo);
     }
 }

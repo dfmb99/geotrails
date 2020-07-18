@@ -6,7 +6,7 @@ import java.util.Map;
 public class GroupDTO {
 
     private Long id;
-    private String owner, name;
+    private String owner, name, photo;
     private List<String> users, titles;
     private Map<Long, String> paths, quizzes;
 
@@ -20,6 +20,10 @@ public class GroupDTO {
 
     public String getName() {
         return name;
+    }
+
+    public String getPhoto() {
+        return photo;
     }
 
     public List<String> getUsers() {
