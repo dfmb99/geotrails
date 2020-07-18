@@ -117,6 +117,12 @@ const Homepage: FC<IProps> = (props) => {
                     setUsers(response.data.content)
                 }
             )
+        }
+    }, [props.token])
+
+
+    useEffect(() => {
+        if(props.token !== '') {
             getDailyPath(props.token, props.idiom.idiom).then(
                 response => {
                     setDaily(response.data)
@@ -124,7 +130,10 @@ const Homepage: FC<IProps> = (props) => {
                 }
             )
         }
-    }, [props.token])
+    }, [props.token,dailyDialog])
+
+
+
 
 
     const getDiff = (diff: number) => {

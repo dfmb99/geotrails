@@ -1,0 +1,21 @@
+.geopoints-list-wrapper {
+    width: 100%;
+    height: 20%;
+    text-align: center;
+    margin: 2vh 0;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+}
+
+.geopoints-list-wrapper .geopoint-card-wrapper {
+    width: 15%;
+}

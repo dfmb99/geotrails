@@ -54,7 +54,7 @@ const AddGeoPoint: FC<IProps> = (props) => {
     const [index, setIndex] = useState<number>(0)
 
     useEffect(() => {
-        if (id !== undefined && props.token !== '') {
+        if (props.token !== '' && id !== undefined ) {
             getGeopoint(props.token, id, props.idiom.idiom).then(
                 response => {
                     let p: GeoPoint = response.data
@@ -112,15 +112,19 @@ const AddGeoPoint: FC<IProps> = (props) => {
         } else {
             addGeopoint(props.token, geopoint, props.idiom.idiom).then(
                 response => {
+                    console.log(response.data)
                     if (pics !== null) {
                         const data = new FormData();
                         for (let i = 0; i < pics.length; i++) {
                             data.append(`files`, pics[i]);
                         }
-                        addGeopointPic(props.token, response.data.id, data, props.idiom.idiom).then(
+
+                        addGeopointPic(props.token, response.data, data, props.idiom.idiom).then(
                             response => {
+                                console.log("foto adicionada")
                             },
                             err => {
+                                console.log(err)
                             }
                         )
                     }
@@ -139,7 +143,12 @@ const AddGeoPoint: FC<IProps> = (props) => {
 
 
     const cancel = () => {
-        props.history.push(GeneralServices.paths.paths)
+        setGeopoint({id: 0, title: "", photos: [], point: undefined, text: '', type:''})
+        setPics(null)
+        setShowLatLng(false)
+        setOpen(false)
+        setIndex(0)
+        props.history.push(GeneralServices.paths.geopoints)
     }
 
     const addPic = (event: any) => {

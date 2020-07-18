@@ -120,6 +120,10 @@ const Sidenav: FC<IProps> = (props) => {
                                 <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
                                 <span className='list-item-text'>Criar Percurso</span>
                             </ListItem>
+                            <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.geopoints)}>
+                                <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
+                                <span className='list-item-text'>Ver GeoPontos</span>
+                            </ListItem>
                             {props.role >= 3 ?
                                 <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.geopoint)}>
                                     <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>

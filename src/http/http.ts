@@ -786,7 +786,7 @@ export async function addGeopoint(auth: string, geopoint: GeoPoint, idiom: strin
 
 export async function addGeopointPic(auth: string,id:number, data: FormData, idiom: string){
     try{
-        const result = axios.put(server + 'geopoint/pics/'+id,data, requestHeaders(auth,idiom));
+        const result = axios.put(server + 'geopoint/pics/'+id, data, requestHeaders(auth,idiom));
         return result;
     }catch(err){
         throw err.response;
@@ -815,7 +815,7 @@ export async function getGeopoint(auth: string, id: number, idiom: string){
 
 export async function getGeopoints(auth: string, page: number, elements: number, value: AllUsersOrder , idiom: string){
     try{
-        let path = 'page=' + page + '&size=' + elements;
+        let path = '?page=' + page + '&size=' + elements;
 
         if (value.order !== '')
             path = path + '&order=' + value.order;

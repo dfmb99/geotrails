@@ -28,7 +28,9 @@
     "report": "/report",
     "reports": "/reports",
     "leaderboard": "/leaderboard",
-    "geopoint": "/geopoint"
+    "geopoint": "/geopoint",
+    "geopoints": "/geopoints"
+
 
   }
 }

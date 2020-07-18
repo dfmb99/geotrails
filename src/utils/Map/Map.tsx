@@ -23,6 +23,7 @@ import fossil from "../../assets/fossil.svg";
 import mineral from "../../assets/mineral.svg";
 import rocha from "../../assets/rocha.svg";
 import {RouteComponentProps} from "react-router";
+import GeneralServices from "../../services/GeneralServices.json";
 
 
 
@@ -114,6 +115,8 @@ const Map : FC<IProps> = (props) => {
             setGeopoint(props.geopoint)
             typeMarker()
         }
+
+
     },[props.geopoint])
 
 
@@ -238,9 +241,14 @@ const Map : FC<IProps> = (props) => {
             setOpenGeoInfo(!openGeoInfo)
     }
 
+    const goto=(id:number)=>{
+        props.history.push(GeneralServices.paths.geopoint + '/' + id)
+    }
+
     return (
+
         <GoogleMap onClick={props.onClick}
-                   defaultZoom={8} defaultCenter={{lat: 38.736946, lng: -9.142685}}
+                   defaultZoom={ 8 } defaultCenter={{lat: 38.736946, lng: -9.142685}  }
                    defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}}>
             {props.markers !== undefined ?
                 <>
@@ -344,18 +352,16 @@ const Map : FC<IProps> = (props) => {
             </>
             : null}
             {geopoint.id !== -1 ?
-                         <Marker position={geopoint.point} onClick={openGeo} icon={geoIcon}>
-                             {geopoint.id !== 0 ?
-                          <InfoWindow onCloseClick={() => setOpenGeoInfo(false)}>
-
-                               <span className='info-title-wrapper'>{geopoint.title}</span>
-                               <Button className='text-wrapper' onClick={() => props.history.push('/geopoint/'+ geopoint.id )}>Ver Mais...</Button>
-                          </InfoWindow>
-                                 : null}
-                         </Marker>
-
-
+                <Marker position={geopoint.point} onClick={openGeo} icon={geoIcon}>
+                    {openGeoInfo ?
+                        <InfoWindow onCloseClick={() => setOpenGeoInfo(false)} >
+                            <>
+                            <Button onClick={()=>goto(geopoint.id)}>{geopoint.title}</Button>
+                            </>
+                        </InfoWindow>
                     :null}
+                </Marker>
+            :null}
         </GoogleMap>
     )
 }

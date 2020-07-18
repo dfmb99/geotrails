@@ -29,6 +29,7 @@ import Quiz from "./components/Quizz/Quizz";
 import Quizz from "./components/Quizz/Quizz";
 import Leaderboard from "./components/Game/Leaderboard/Leaderboard";
 import AddGeoPoint from "./components/GeoPoints/AddGeoPoint/AddGeoPoint";
+import GeoPoints from "./components/GeoPoints/GeoPoints";
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -118,6 +119,8 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.quizzes} render={(props) => <Quizzes/>}/>
                     <Route exact path={GeneralServices.paths.leaderboard} render={(props) => <Leaderboard {...props}/>}/>
                     <Route exact path={GeneralServices.paths.geopoint} render={(props) => <AddGeoPoint {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.geopoint + '/:id'} render={(props) => <AddGeoPoint {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.geopoints} render={(props) => <GeoPoints {...props}/>}/>
                     <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>
             </main>
