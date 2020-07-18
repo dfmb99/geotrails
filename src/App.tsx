@@ -28,8 +28,13 @@ import Quizzes from "./components/Quizzes/Quizzes";
 import Quiz from "./components/Quizz/Quizz";
 import Quizz from "./components/Quizz/Quizz";
 import Leaderboard from "./components/Game/Leaderboard/Leaderboard";
+
+import Groups from "./components/Groups/Groups";
+import SingleGroup from "./components/Groups/SingleGroup/SingleGroup";
+import Forum from "./components/Groups/Forum/Forum";
 import AddGeoPoint from "./components/GeoPoints/AddGeoPoint/AddGeoPoint";
 import GeoPoints from "./components/GeoPoints/GeoPoints";
+
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -76,7 +81,7 @@ const App: FC<IProps> = (props) => {
                             token: token as string,
                             user: parsedToken.username,
                             role: parsedToken.role,
-                            profilePic:response.data
+                            profilePic: profilePic as string
                         })
                     },
                     error => {
@@ -118,6 +123,10 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.quiz} render={(props) => <AddQuiz {...props}/>}/>
                     <Route exact path={GeneralServices.paths.quizzes} render={(props) => <Quizzes/>}/>
                     <Route exact path={GeneralServices.paths.leaderboard} render={(props) => <Leaderboard {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.groups} render={(props) => <Groups {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.group +'/:id'} render={(props) => <SingleGroup {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.group +'/:id/:title'} render={(props) => <Forum {...props}/>}/>
+
                     <Route exact path={GeneralServices.paths.geopoint} render={(props) => <AddGeoPoint {...props}/>}/>
                     <Route exact path={GeneralServices.paths.geopoint + '/:id'} render={(props) => <AddGeoPoint {...props}/>}/>
                     <Route exact path={GeneralServices.paths.geopoints} render={(props) => <GeoPoints {...props}/>}/>

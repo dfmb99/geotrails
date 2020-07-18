@@ -1,0 +1,124 @@
+.groups-wrapper{
+    width: 80%;
+    margin: 2vh auto;
+    align-items: center;
+    align-content: center;
+    place-content: center;
+    min-height: 68vh;
+}
+.groups-wrapper .welcome-wrapper {
+    margin: 5vh 0;
+    font-size: larger;
+    color: #3e8e41;
+    font-weight: bold;
+    text-align: center;
+}
+.groups-wrapper .groups-input-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.groups-wrapper .groups-input-wrapper .textfield-input-wrapper {
+    width: 65%;
+    border: 1px #3e8e41;
+    user-select: none;
+    outline: none;
+    border-style: none none solid none;
+}
+
+.groups-wrapper .groups-input-wrapper .button-input-wrapper {
+    width: 25%;
+    color: white;
+    background-color: #3e8e41;
+    user-select: none;
+    outline: none;
+}
+
+groups-wrapper .groups-input-wrapper .drop-menu-wrapper {
+    background-color: #3e8e41;
+    text-align:center;
+    color: white;
+    user-select: none;
+    outline: none;
+}
+
+.groups-wrapper .groups-input-wrapper .drop-menu-wrapper:hover {
+    background-color: #58c85b;
+}
+
+.groups-wrapper .groups-input-wrapper .drop-menu-wrapper. drop-menu-buttons {
+    background-color: #dddddd;
+    text-align:center;
+    color: black;
+    user-select: none;
+    outline: none;
+}
+
+
+.groups-wrapper .groups-input-wrapper .button-input-wrapper:hover {
+    background-color: #58c85b;
+}
+.groups-wrapper .no-groups{
+    margin: 20vh 0;
+
+    color: black;
+    font-weight: bold;
+    text-align: center;
+}
+.groups-wrapper .list-groups-wrapper{
+    margin: 7vh auto;
+    border-radius: 25px;
+    background: #58c85b;
+    padding: 20px;
+    width: 75vw;
+    height: 15vh;
+
+}
+.groups-wrapper .list-groups-wrapper .group-title-wrapper{
+    color: white;
+    font-weight:bold;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    margin: 1vh 4vh;
+    font-size: xx-large;
+    text-decoration: underline;
+
+}
+.groups-wrapper .list-groups-wrapper .buttons-wrapper{
+    margin-left:60vw;
+    margin-top:-9vh;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    width:5vw;
+    height:7vh;
+
+}
+.groups-wrapper .list-groups-wrapper .owner-wrapper{
+    color: white;
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    margin-left:5vw;
+    margin-top:-2vh;
+
+}

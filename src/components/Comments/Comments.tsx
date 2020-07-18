@@ -3,15 +3,18 @@ import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import './Comments.css'
 import {Message} from "../../http/httpTypes";
-import {Avatar, TextField, Tooltip} from "@material-ui/core";
+import {Avatar, Button, TextField, Tooltip} from "@material-ui/core";
 import {IoMdSend} from "react-icons/all";
 import ReportIcon from '@material-ui/icons/Report';
-import {addComment, getComments} from "../../http/http";
+import {addComment, addTitleComment, getComments, getGroupMessages} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
-    path: number
+    path?: number
     callback: any
+    title?:string
+    group ?: number
+
 
 }
 
@@ -19,7 +22,10 @@ const Comments: FC<IProps> = (props: IProps) => {
 
     const [messages, setMessages] = useState<Message[]>([])
     const [text, setText] = useState<string>("");
+    const [page, setPage]= useState<number>(0);
+    const [elements, setElements] = useState<number>(9)
     const reference = useRef<any>(null);
+    const [total,setTotal] = useState<number>(0)
 
     useEffect(() => {
         props.callback(messages)
@@ -31,33 +37,52 @@ const Comments: FC<IProps> = (props: IProps) => {
     }, [])
     useEffect(() => {
 
-        if (props.token !== '' && props.path !== undefined) {
-            console.log(props.profilePic)
-            getComments(props.token, "path", props.path.toString(), "instant", 0, 25, props.idiom.idiom).then(
-                response => {
+        if (props.token !== '') {
+            if(props.path !== undefined) {
+                getComments(props.token, "path", props.path.toString(), "instant", page, elements, props.idiom.idiom).then(
+                    response => {
 
-                    setMessages(response.data.content)
-                }
-            )
+                        setMessages(messages.concat(response.data.content));
+                        setTotal(response.data.total)
+                    }
+                )
+            }else if(props.group !== undefined && props.title !== undefined){
+                getGroupMessages(props.token, props.group, props.title, page ,elements, props.idiom).then(
+                    response =>{
+                        setMessages(messages.concat(response.data.content));
+                        setTotal(response.data.total);
+                    }
+                )
+            }
         }
-    }, [props.token])
+    }, [props.token,page])
 
     const submitComment = () => {
 
         if (text !== '') {
+            if(props.path !== undefined) {
+                addComment(props.token, props.idiom.idiom, {
+                    id: 0, path: props.path, text: text, owner: props.user,
+                    instant: "", profilePic: props.profilePic
+                }).then(
+                    response => {
+                        setMessages([...messages, response.data])
+                        reference.current.scrollIntoView({behavior: "smooth"});
+                    },
+                    err => {
 
-            addComment(props.token, props.idiom.idiom, {
-                id: 0, path: props.path, text: text, owner: props.user,
-                instant: "", profilePic: props.profilePic
-            }).then(
-                response => {
-                    setMessages([...messages, response.data])
-                    reference.current.scrollIntoView({behavior: "smooth"});
-                },
-                err => {
-
-                }
-            )
+                    }
+                )
+            }else if (props.title !== undefined && props.group !== undefined){
+                addTitleComment(props.token, {
+                    id: 0, group:props.group, title:props.title, text: text, owner: props.user,
+                    instant: "", profilePic: props.profilePic},props.idiom).then(
+                        response =>{
+                            setMessages([...messages, response.data])
+                            reference.current.scrollIntoView({behavior: "smooth"});
+                        }
+                )
+            }
             setText("")
         }
     }
@@ -69,6 +94,9 @@ const Comments: FC<IProps> = (props: IProps) => {
     }
     const changeMessage = (event: any) => {
         setText(event.target.value)
+    }
+    const getMoreComments = ()=>{
+        setPage(page+1)
     }
 
 
@@ -105,7 +133,11 @@ const Comments: FC<IProps> = (props: IProps) => {
                         }
                     </>
                     : null}
-
+                    <>
+                        {messages.length < total ?
+                        <Button onClick={getMoreComments}>Ver Mais</Button>
+                            :null}
+                </>
             </div>
             <div className='add-comment-wrapper'>
                 <Avatar className='my-avatar-wrapper' src={props.profilePic}></Avatar>

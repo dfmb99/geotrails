@@ -147,9 +147,6 @@ const Header: FC<IProps> = (props) => {
         }, []
     )
 
-    useEffect(()=>{
-        console.log(reasons)
-    }, [reasons])
 
     const loginCallbackFunction = useCallback(
         (callbackInfo: any, data: string) => {

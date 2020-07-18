@@ -28,6 +28,8 @@
     "report": "/report",
     "reports": "/reports",
     "leaderboard": "/leaderboard",
+    "groups": "/groups",
+    "group": "/group",
     "geopoint": "/geopoint",
     "geopoints": "/geopoints"
 

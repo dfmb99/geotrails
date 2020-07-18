@@ -1,0 +1,15 @@
+.forum-wrapper{
+    width: 80%;
+    margin: 2vh auto;
+    align-items: center;
+    align-content: center;
+    place-content: center;
+    min-height: 68vh;
+}
+.forum-wrapper .welcome-wrapper {
+    margin: 5vh 0;
+    font-size: 8vh;
+    color: #3e8e41;
+    font-weight: bold;
+    text-align: center;
+}

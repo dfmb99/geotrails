@@ -770,6 +770,115 @@ export async function createGroup(auth: string, group: Group, idiom: string){
         throw err.response;
     }
 }
+export async function getGroups(auth: string, by: string | null, value: string, order: string | null, orderDir: string | null, page: number, size: number,user:string, idioms: string) {
+    try {
+        let query = '?page=' + page + '&size=' + size;
+        if (by !== null)
+            query = query + '&by=' + by + '&value=' + base64url.encode(value)
+        else if (order !== null)
+            query += '&order=' + order
+        if (orderDir !== null)
+            query += '&orderDir=' + orderDir
+
+        const result = axios.get(server + 'group/all/'+base64url.encode(user), requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function delGroup(auth: string, id: number, idioms: string) {
+    try {
+        const result = axios.delete(server + 'group/' + id, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function getGroup(auth: string, id :number, idioms: string){
+    try {
+        const result = axios.get(server + 'group/' + id, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function joinGroup(auth: string, id: number, user: string, idioms: string){
+    try{
+        const result = axios.put(server+'group/user/'+id+'/'+base64url.encode(user),null ,requestHeaders(auth,idioms));
+        return result;
+    }catch (err){
+        throw err.response;
+    }
+}
+export async function addGroupPath(auth: string, groupID: number, pathID: number, idioms:string){
+    try{
+        const result = axios.put(server+'group/path/'+groupID+'/'+pathID,null ,requestHeaders(auth,idioms));
+        return result;
+    }catch (err){
+        throw err.response;
+    }
+}
+export async function delGroupPath(auth: string, groupID: number,pathID:number, idioms: string) {
+    try {
+        const result = axios.delete(server + 'group/path/' + groupID+'/'+pathID, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function addGroupQuiz(auth: string, groupID: number, quizID: number, idioms:string){
+    try{
+        const result = axios.put(server+'group/quiz/'+groupID+'/'+quizID,null ,requestHeaders(auth,idioms));
+        return result;
+    }catch (err){
+        throw err.response;
+    }
+}
+export async function delGroupQuiz(auth: string, groupID: number,pathID:number, idioms: string) {
+    try {
+        const result = axios.delete(server + 'group/quiz/' + groupID+'/'+pathID, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function addGroupTitle(auth: string, groupID:number, title:string, idioms: string){
+    try{
+        const result = axios.put(server+'group/title/'+groupID+'/'+base64url.encode(title),null ,requestHeaders(auth,idioms));
+        return result;
+    }catch(err){
+        throw err.response;
+    }
+}
+export async function delGroupTitle(auth: string, groupID:number, title:string, idioms: string){
+    try{
+        const result = axios.delete(server+'group/path/'+groupID+'/'+title,requestHeaders(auth,idioms));
+        return result;
+    }catch(err){
+        throw err.response;
+    }
+}
+export async function getGroupMessages(auth: string, groupID: number, title:string, page: number, size: number,idioms: string){
+    try {
+        let query = '?page=' + page + '&size=' + size;
+
+        const result = axios.get(server + 'group/comment/all/'+groupID+'/'+base64url.encode(title) + query, requestHeaders(auth, idioms))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function addTitleComment(auth: string, comment:Message, idioms:string){
+    try{
+        const result = axios.post(server + 'group/comment', comment, requestHeaders(auth, idioms))
+        return result
+    }catch(err){
+        throw err.response;
+    }
+}
+
+
+
 
 
 
