@@ -209,9 +209,7 @@
     "addFav": "Adicionado aos Favoritos!",
     "delFav": "Removido dos Favoritos",
     "help": "Ajuda",
-    "helpInfo" :"Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito.",
-    "quizSuccess": "Quiz criado com sucesso!",
-    "quizCancel": "Criação do Quizz cancelada"
+    "helpInfo" :"Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito."
   },
   "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
   "passEval": [
@@ -246,10 +244,10 @@
     "password": "Palavra-passe nova",
     "success": "A sua password foi mudada com sucesso!",
     "already": "O email já foi enviado...",
-    "text": "Para redefinir a sua password preencha os campos abaixo. Para garantir que não se esquece tente escolher algo simples de lembrar mas que ao mesmo tempo seja seguro. Bem vindo de volta!"
+    "text": "Para redefinir a sua password preencha os campos abaixo. Para garantir que não se esquece tente escolher algo simples de lembrar mas que ao mesmo tempo seja seguro. Bem-vindo de volta!"
   },
   "admin": {
-    "welcome": "Bem vindo à Administração",
+    "welcome": "Bem-vindo à Administração",
     "genStats": "Estatísticas",
     "documentation": "Abrir Documentação",
     "users": "Utilizadores",
@@ -288,7 +286,7 @@
     "search": "Insira um título para pesquisar",
     "doSearch": "Pesquisar",
     "create": "Criar Trilho",
-    "welcome": "Bem vindo/a aos Trilhos!",
+    "welcome": "Bem-vindo/a aos Trilhos!",
     "title": "Título do Trilho: ",
     "description": "Descrição: ",
     "seeAll": "Ver Todos",
@@ -304,7 +302,9 @@
     "noGeolocalization": "O Browser não suporta Geolocalização",
     "errorGeolocalization": "Erro a obter localização do dispositivo",
     "searchDist": "Personalize o raio de pesquisa:",
-    "search2":"Procurar"
+    "search2":"Procurar",
+    "quizSuccess": "Quiz criado com sucesso!",
+    "quizCancel": "Criação do Quiz cancelada"
 
   },
   "homepage": {
@@ -429,7 +429,7 @@
     "addQ": "Adicionar pergunta",
     "submitQ" : "Submeter Quiz",
     "rulesTitle": "Quem Quer ser Geologo: As Regras" ,
-    "rules1": "Bem Vindo ao Quem Quer ser Geólogo!",
+    "rules1": "Bem-Vindo ao Quem Quer ser Geólogo!",
     "rules2": "pontos para dar mas para os ganhar tem de acertar a todas as perguntas.",
     "rules3": "Se ao longo desta ronda errar uma questão, o jogo termina.",
     "rules4": "Está pronto para começar?",
@@ -561,6 +561,45 @@
     "emptyTitle" : "Tem que inserir um título",
     "cancelGroup": "Foi cancelada a criação deste grupo",
     "submitTitle" : "Submeter título",
-    "inviteLink": "Link de Convite para o Grupo"
+    "inviteLink": "Link de Convite para o Grupo",
+    "welcome": "Bem-vindo/a aos Teus Grupos!",
+    "noGroups": "De momento, não pertence a nenhum Grupo",
+    "deleteTooltip": "Apagar este grupo",
+    "groupsTooltip": "Ver este grupo",
+    "owner": "Dono deste grupo: ",
+    "deleted": "Grupo apagado",
+    "linkCopied": "Convite copiado para a área de transferência"
+  },
+  "group":{
+    "invited": "Foste convidado/a para o grupo ",
+    "wantJoin": "Desejas juntar-te?",
+    "accept": "Sim",
+    "deny": "Não",
+    "welcome": "Bem vindo/a ao grupo ",
+    "joined": "Fazes agora parte do grupo ",
+    "paths": "Percursos",
+    "quizzes": "Quizzes",
+    "forum": "Fórum",
+    "noPaths": "Este grupo ainda não tem percursos",
+    "noQuizzes": "Este grupo ainda não tem quizzes",
+    "noForums": "Este grupo ainda não tem perguntas",
+    "forumTooltip": "Ver esta conversa",
+    "pathTooltip": "Ver este percurso",
+    "quizTooltip": "Resolver este quiz",
+    "pathRemoved": "Percurso removido com sucesso",
+    "quizRemoved": "Quiz removido com sucesso",
+    "titleRemoved": "Pergunta removida com sucesso",
+    "addTitle": "Adicionar questão",
+    "addQuiz": "Adicionar Quiz",
+    "addPath": "Adicionar Percurso",
+    "copyInvite": "Copiar convite para este grupo",
+    "insertTitle": "Insira um tópico para discussão",
+    "insertPath": "Insira o link do Percurso que deseja adicionar",
+    "insertQuiz": "Insira o link do Quiz que deseja adicionar",
+    "cancelAction": "Esta ação foi cancelada",
+    "invalidLink": "Link inválido",
+    "titleAdded": "Questão publicada",
+    "quizAdded": "Quiz adicionado",
+    "pathAdded": "Percurso adicionado"
   }
 }

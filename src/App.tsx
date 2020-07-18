@@ -28,6 +28,10 @@ import Quizzes from "./components/Quizzes/Quizzes";
 import Quiz from "./components/Quizz/Quizz";
 import Quizz from "./components/Quizz/Quizz";
 import Leaderboard from "./components/Game/Leaderboard/Leaderboard";
+import Groups from "./components/Groups/Groups";
+import SingleGroup from "./components/Groups/SingleGroup/SingleGroup";
+import Forum from "./components/Groups/Forum/Forum";
+
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
@@ -118,6 +122,9 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.quiz} render={(props) => <AddQuiz {...props}/>}/>
                     <Route exact path={GeneralServices.paths.quizzes} render={(props) => <Quizzes/>}/>
                     <Route exact path={GeneralServices.paths.leaderboard} render={(props) => <Leaderboard {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.groups} render={(props) => <Groups {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.group +'/:id'} render={(props) => <SingleGroup {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.group +'/:id/:title'} render={(props) => <Forum {...props}/>}/>
 
                     <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>

@@ -18,6 +18,7 @@ interface IProps extends StateProps, IdiomProps {
 }
 
 
+
 const CreateGroup: FC<IProps> = (props) => {
 
     const QUESTION = 'question'
@@ -44,12 +45,7 @@ const CreateGroup: FC<IProps> = (props) => {
 
 
 
-    const errorMessages = () => {
-        if(title === ''){
-            props.setFeedback({isOpen: true, type: "warning", message: props.idiom.groups.emptyTitle })
-        }
 
-    }
     const titleHandler = (event:any) =>{
         const input = event.currentTarget
         const value = input.value
@@ -58,10 +54,10 @@ const CreateGroup: FC<IProps> = (props) => {
 
     }
     const submitGroup = () =>{
-        let g : Group = {id:0,name:title, owner: props.user, users:[props.user],paths:[], quizzes:[]}
+        let g : Group = {id:0,name:title, owner: props.user, users:[props.user],paths:[], quizzes:[], titles: []}
         createGroup(props.token, g, props.idiom).then(
             response =>{
-                setInvite("https://geotrails.oa.r.appspot.com/groups/"+response.data);
+                setInvite("https://geotrails.oa.r.appspot.com/group/"+response.data);
             },
             err =>{
 
@@ -82,6 +78,7 @@ const CreateGroup: FC<IProps> = (props) => {
         document.execCommand('copy')
         text.remove()
         setCopied(true)
+        props.setFeedback({type: "success", isOpen: true, message: props.idiom.groups.linkCopied})
 
     }
 
@@ -89,7 +86,7 @@ const CreateGroup: FC<IProps> = (props) => {
 
     return (
         <div>
-        <Modal  show={open && invite === ''} onHide={() => close("forgot")}
+        <Modal style ={{"marginTop":"17.5vh"}} show={open && invite === ''} onHide={() => close("forgot")}
                 dialogClassName="add-question-modal">
 
             <Modal.Header className='add-question-header' style={{"margin":"0 auto"}} >{props.idiom.groups.insertTitle}</Modal.Header>
@@ -109,7 +106,7 @@ const CreateGroup: FC<IProps> = (props) => {
 
             </Modal.Body>
         </Modal>
-            <Modal  show={open && invite !== ''} 
+            <Modal  show={open && invite !== ''} onHide={() => close('done')}
                     dialogClassName="add-question-modal">
 
                 <Modal.Header className='add-question-header' style={{"margin":"0 auto"}}>{props.idiom.groups.inviteLink}</Modal.Header>

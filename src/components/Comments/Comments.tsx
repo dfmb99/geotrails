@@ -6,12 +6,15 @@ import {Message} from "../../http/httpTypes";
 import {Avatar, TextField, Tooltip} from "@material-ui/core";
 import {IoMdSend} from "react-icons/all";
 import ReportIcon from '@material-ui/icons/Report';
-import {addComment, getComments} from "../../http/http";
+import {addComment, addTitleComment, getComments} from "../../http/http";
 import {RouteComponentProps} from "react-router";
 
 interface IProps extends RouteComponentProps<any>, StateProps {
-    path: number
+    path?: number
     callback: any
+    title?:string
+    group ?: number
+
 
 }
 
@@ -45,19 +48,29 @@ const Comments: FC<IProps> = (props: IProps) => {
     const submitComment = () => {
 
         if (text !== '') {
+            if(props.path !== undefined) {
+                addComment(props.token, props.idiom.idiom, {
+                    id: 0, path: props.path, text: text, owner: props.user,
+                    instant: "", profilePic: props.profilePic
+                }).then(
+                    response => {
+                        setMessages([...messages, response.data])
+                        reference.current.scrollIntoView({behavior: "smooth"});
+                    },
+                    err => {
 
-            addComment(props.token, props.idiom.idiom, {
-                id: 0, path: props.path, text: text, owner: props.user,
-                instant: "", profilePic: props.profilePic
-            }).then(
-                response => {
-                    setMessages([...messages, response.data])
-                    reference.current.scrollIntoView({behavior: "smooth"});
-                },
-                err => {
-
-                }
-            )
+                    }
+                )
+            }else if (props.title !== undefined && props.group !== undefined){
+                addTitleComment(props.token, props.group,{
+                    id: 0, group:props.group, title:props.title, text: text, owner: props.user,
+                    instant: "", profilePic: props.profilePic},props.idiom).then(
+                        response =>{
+                            setMessages([...messages, response.data])
+                            reference.current.scrollIntoView({behavior: "smooth"});
+                        }
+                )
+            }
             setText("")
         }
     }

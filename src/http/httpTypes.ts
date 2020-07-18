@@ -107,11 +107,13 @@ export interface Statistics {
 
 export interface Message {
     id: number
-    path: number
+    path?: number
+    group?:number
     text: string
     owner: string
     instant: string
     profilePic: string
+    title?: string
 }
 
 export interface Point {
@@ -204,6 +206,8 @@ export interface Group{
     name:string
     owner : string
     users : string[]
-    paths : Path[]
-    quizzes : Quiz[]
+    paths : any
+    quizzes : any
+    titles: string[]
 }
+

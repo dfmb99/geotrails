@@ -74,6 +74,7 @@ const Paths: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (props.token !== '' && !openNewQuestion)
+
             getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
                 response => {
                     setPaths(response.data.content)

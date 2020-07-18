@@ -145,6 +145,8 @@ export interface Idiom {
         errorGeolocalization: string
         searchDist: string
         search2:string
+        quizCancel:string
+        quizSuccess:string
     },
     path: {
         title: string
@@ -522,5 +524,44 @@ export interface Idiom {
         emptyTitle: string
         cancelGroup :string
         submitTitle : string
+        welcome:string
+        noGroups: string
+        groupsTooltip:string
+        deleteTooltip:string
+        owner:string
+        deleted:string
+        linkCopied:string
+    }
+    group:{
+        invited: string
+        wantJoin: string
+        accept: string
+        deny: string
+        welcome: string
+        joined: string
+        paths: string
+        quizzes: string
+        forum: string
+        noPaths:string
+        noQuizzes:string
+        noForums: string
+        forumTooltip:string
+        pathTooltip: string
+        quizTooltip: string
+        pathRemoved:string
+        quizRemoved:string
+        titleRemoved: string
+        addTitle: string
+        addQuiz: string
+        addPath: string
+        copyInvite: string
+        insertTitle: string
+        insertPath:string
+        insertQuiz:string
+        cancelAction :string
+        pathAdded:string
+        titleAdded:string
+        quizAdded:string
+        invalidLink:string
     }
 }

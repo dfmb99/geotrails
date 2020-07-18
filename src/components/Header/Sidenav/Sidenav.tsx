@@ -83,6 +83,8 @@ const Sidenav: FC<IProps> = (props) => {
                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.groups.cancelGroup})
             } else if (callbackInfo === 'success') {
                 setOpenNewGroup(false)
+            }else if(callbackInfo === 'done'){
+                setOpenNewGroup(false)
             } else
                 setOpenNewGroup(true)
         }, [])
@@ -113,7 +115,7 @@ const Sidenav: FC<IProps> = (props) => {
                     </ListItem>
                     <Collapse in={openCollapseGroup} timeout="auto" unmountOnExit>
                         <List component="div" disablePadding>
-                            <ListItem button style={{paddingLeft: '3vw'}} >
+                            <ListItem button style={{paddingLeft: '3vw'}} onClick ={()=> goto(GeneralServices.paths.groups)}>
                                 <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
                                 <span className='list-item-text'>{props.idiom.sidenav.myGroups}</span>
                             </ListItem>
