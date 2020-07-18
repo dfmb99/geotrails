@@ -11,6 +11,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.geotrails.R;
@@ -107,10 +108,29 @@ public class Activity_GeoGroup extends AppCompatActivity {
 
         name.setText(group.getName());
         String participantsStr = "Participantes: ";
-        for (String user : group.getUsers()) {
-            participantsStr += user + ",";
+        for (int i = 0; i < 2 || i < group.getUsers().size(); i++) {
+            participantsStr += group.getUsers().get(i) + ", ";
         }
-        participantsStr = participantsStr.substring(0, participantsStr.length() - 1);
+
+        if (group.getUsers().size() > 2)
+            participantsStr += "...";
+        else
+            participantsStr = participantsStr.substring(0, participantsStr.length() - 2);
+
+        participants.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String particiants = "";
+                for (String user : group.getUsers())
+                    particiants += String.format(user + "\n");
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(Activity_GeoGroup.this);
+                builder.setTitle(getString(R.string.participants))
+                        .setMessage(particiants)
+                        .create().show();
+            }
+        });
+
         participants.setText(participantsStr);
     }
 }

@@ -185,5 +185,6 @@
 
     <string name="groupLink">https://geotrails.oa.r.appspot.com/group/%s/%s</string>
     <string name="chooseaCountry">Escolha um país</string>
+    <string name="participants">Membros do grupo</string>
 
 </resources>
