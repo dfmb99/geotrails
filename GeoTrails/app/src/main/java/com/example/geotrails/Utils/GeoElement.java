@@ -4,6 +4,8 @@ public class GeoElement {
 
     String type, name, description, photo;
 
+    LatLng point;
+
     public String getName() {
         return name;
     }
@@ -18,5 +20,9 @@ public class GeoElement {
 
     public String getType() {
         return type;
+    }
+
+    public LatLng getPoint() {
+        return point;
     }
 }
