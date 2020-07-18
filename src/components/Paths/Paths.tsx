@@ -59,7 +59,7 @@ const Paths: FC<IProps> = (props) => {
     const [deleted, setDeleted] = useState<number>(-1)
     const [expanded, setExpanded] = useState<ICard>({expand: false, title: ''});
     const [page, setPage] = useState<number>(0)
-    const [total, setTotal] = useState<number>(0)
+    const [totalPage, setTotalPage] = useState<number>(0)
     const [get, setGet] = useState<string>(MINE)
     const [elements, setElements] = useState<number>(9)
     const [openNewQuestion, setOpenNewQuestion] = useState<boolean>(false);
@@ -156,9 +156,19 @@ const Paths: FC<IProps> = (props) => {
     const seeMine = (p: number) => {
         setGet(MINE)
         if (p >= 0)
-            getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
+            getPaths(props.token, 'owner', props.user, 'title', null, p, elements, props.idiom.idiom).then(
                 response => {
-                    setPaths(response.data.content)
+                    let list :Path[]
+                    if(p===0)
+                        list= []
+                    else
+                        list = paths
+                    let newList = response.data.content
+                    list = list.concat(newList)
+                    setPaths(list)
+                    setPage(p)
+                    setTotalPage(response.data.totalPages)
+                    console.log(response.data)
                 }
             )
         setIsTimeout(true)
@@ -169,9 +179,17 @@ const Paths: FC<IProps> = (props) => {
         if (p >= 0) {
             getPaths(props.token, null, '', 'owner', null, p, elements, props.idiom.idiom).then(
                 response => {
-                    setPaths(response.data.content)
-                    setTotal(response.data.total)
+                    let list :Path[]
+                    if(p===0)
+                        list= []
+                    else
+                        list = paths
+                    let newList = response.data.content
+                    list = list.concat(newList)
+                    setPaths(list)
                     setPage(p)
+                    setTotalPage(response.data.totalPages)
+                    console.log(response.data)
                 }
             )
         }
@@ -183,9 +201,17 @@ const Paths: FC<IProps> = (props) => {
         if (p >= 0)
             getPaths(props.token, null, '', 'rating', 'DESC', p, elements, props.idiom.idiom).then(
                 response => {
-                    setPaths(response.data.content)
-                    setTotal(response.data.total)
+                    let list :Path[]
+                    if(p===0)
+                        list= []
+                    else
+                        list = paths
+                    let newList = response.data.content
+                    list = list.concat(newList)
+                    setPaths(list)
                     setPage(p)
+                    setTotalPage(response.data.totalPages)
+                    console.log(response.data)
                 }
             )
         setIsTimeout(true)
@@ -196,9 +222,17 @@ const Paths: FC<IProps> = (props) => {
         if (p >= 0)
             getFavs(props.token, props.user, p, elements, props.idiom.idiom).then(
                 response => {
-                    setPaths(response.data.content)
-                    setTotal(response.data.total)
+                    let list :Path[]
+                    if(p===0)
+                        list= []
+                    else
+                        list = paths
+                    let newList = response.data.content
+                    list = list.concat(newList)
+                    setPaths(list)
                     setPage(p)
+                    setTotalPage(response.data.totalPages)
+                    console.log(response.data)
                 }
             )
         setIsTimeout(true)
@@ -209,9 +243,15 @@ const Paths: FC<IProps> = (props) => {
         if (p >= 0)
             getCloseby(props.token, p, elements, location.lat, location.lng, distance, props.idiom.idiom).then(
                 response => {
-                    setPaths(response.data)
-                    setTotal(response.data.total)
-                    setPage(p)
+                    let list :Path[]
+                    if(p===0)
+                        list= []
+                    else
+                        list = paths
+                    let newList = response.data
+                    list = list.concat(newList)
+                    setPaths(list)
+                    setTotalPage(1)
                 }
             )
         setIsTimeout(true)
@@ -255,6 +295,9 @@ const Paths: FC<IProps> = (props) => {
                 break;
             case NEAR:
                 seeNear(p)
+                break;
+            case FAVS:
+                seeFav(p)
                 break;
         }
     }
@@ -459,27 +502,11 @@ const Paths: FC<IProps> = (props) => {
                 ))}
             </div>
             <div className='paging-wrapper'>
-                {total > elements ?
+                {totalPage > page + 1 ?
                     <>
-                        {total <= (page + 1) * elements ?
-                            <Button className='page-wrapper' onClick={() => changePage(page - 1)}>
-                                <MdArrowBack className='icon-button'/> {props.idiom.path.back} </Button>
-                            : null}
+                      <Button className='page-wrapper' onClick={() => changePage(page + 1)}>
+                      {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
 
-                        {total > (page + 1) * elements && page !== 0 ?
-                            <>
-                                <Button className='page-wrapper' onClick={() => changePage(page - 1)}>
-                                    <MdArrowBack className='icon-button'/> {props.idiom.path.back} </Button>
-                                <Button className='page-wrapper' onClick={() => changePage(page + 1)}>
-                                    {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
-                            </>
-                            : total > (page + 1) * elements && page === 0 ?
-                                <>
-                                    <Button className='page-wrapper' onClick={() => changePage(page + 1)}>
-                                        {props.idiom.path.more} <MdArrowForward className='icon-button'/></Button>
-                                </>
-                                :
-                                null}
                     </>
                     : null}
             </div>
