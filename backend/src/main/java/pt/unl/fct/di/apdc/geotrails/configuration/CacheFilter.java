@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.configuration;
 
 import java.io.IOException;
+
 import javax.servlet.Filter;
 import javax.servlet.FilterChain;
 import javax.servlet.FilterConfig;
@@ -14,6 +15,7 @@ import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import com.google.appengine.api.memcache.Expiration;
 import pt.unl.fct.di.apdc.geotrails.configuration.CacheConfiguration.AppengineCache;
 import pt.unl.fct.di.apdc.geotrails.configuration.CacheConfiguration.AppengineCacheManager;
 
@@ -32,7 +34,7 @@ public class CacheFilter implements Filter {
         String ip = getClientIP(servletRequest);
 		Cache cache = (AppengineCache) caches.getCache("user-requests");
 		if(cache == null)
-			cache = ((AppengineCacheManager) caches).createCache("user-requests");
+			cache = ((AppengineCacheManager) caches).createCache("user-requests", Expiration.byDeltaSeconds(60));
 		Integer i = cache.get(ip, Integer.class);
 		if(i == null) i = 0;
 		if(i > 50) {

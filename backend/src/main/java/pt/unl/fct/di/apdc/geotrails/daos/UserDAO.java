@@ -31,7 +31,7 @@ public class UserDAO implements DAO {
 	private String email, name, facebook, google;
 
 	@Unindexed
-	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, photo, lang, country;
+	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, photo, lang;
 	
 	private Integer role, score;
 
@@ -56,7 +56,6 @@ public class UserDAO implements DAO {
 		this.district = (dto.getDistrict());
 		this.address = (dto.getAddress());
 		this.dob = dto.getDateOfBirth();
-		this.country = dto.getCountry();
 		this.role = 1;
 		this.start = Long.toString(System.currentTimeMillis());
 		this.uuids = new HashSet<>();
@@ -128,9 +127,9 @@ public class UserDAO implements DAO {
 		param = update.getCity();
 		if(param != null)
 			setCity(param);
-		param = update.getCountry();
+		param = update.getDistrict();
 		if(param != null)
-			setCountry(param);
+			setDistrict(param);
 		param = update.getAddress();
 		if(param != null)
 			setAddress(param);

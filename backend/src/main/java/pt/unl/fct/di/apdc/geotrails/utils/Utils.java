@@ -261,10 +261,6 @@ public class Utils {
 		return points;
 	}
 
-	public static Page<GeoPointDTO> toPointDTO(Page<GeoPointDAO> daos) {
-		return new PageImpl<GeoPointDTO>(toPointDTO(daos.getContent()), daos.getPageable(), daos.getTotalElements());
-	}
-	
 	public static Page<SentimentAnalysisDTO> toSentimentDTO(Page<SentimentAnalysisDAO> page) {
 		return new PageImpl<SentimentAnalysisDTO>(toSentimentDTO(page.getContent()), page.getPageable(),
 				page.getTotalElements());
@@ -307,8 +303,7 @@ public class Utils {
 	private static final List<String> results = Arrays.asList("id", "owner", "quizz");
 	private static final List<String> reports = Arrays.asList("id", "owner", "status", "type");
 	private static final List<String> groups = Arrays.asList("id", "owner", "name");
-	private static final List<String> points = Arrays.asList("id", "type");
-	
+
 	public static Pageable usersPage(String by, Integer page, Integer size, String order, String orderDir) {
 		return verifyPage(users, by, page, size, order, orderDir);
 	}
@@ -355,10 +350,6 @@ public class Utils {
 
 	public static Pageable groupsPage(Integer page, String by, Integer size, String order, String orderDir) {
 		return verifyPage(groups, by, page, size, order, orderDir);
-	}
-	
-	public static Pageable pointsPage(Integer page, String by, Integer size, String order, String orderDir) {
-		return verifyPage(points, by, page, size, order, orderDir);
 	}
 
 	private static Pageable verifyPage(List<String> collection, String by, Integer page, Integer size, String order,
