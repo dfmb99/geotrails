@@ -1,6 +1,8 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
+import static java.util.Optional.of;
+
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.GEOPOINT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
@@ -14,6 +16,8 @@ import java.util.concurrent.Future;
 import javax.jdo.annotations.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -29,8 +33,8 @@ import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.GeoPointRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage;
-import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 import pt.unl.fct.di.apdc.geotrails.utils.CloudStorage.CloudStorageFolder;
+import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 import pt.unl.fct.di.apdc.geotrails.utils.types.LatLng;
 
 @Slf4j
@@ -41,11 +45,11 @@ public class GeoPointService {
 	private GeoPointRepository repository;
 	
 	@Transactional
-	public Optional<Void> createPoint(GeoPointDAO point) {
+	public Optional<Long> createPoint(GeoPointDAO point) {
 		if(repository.existsByTitle(point.getTitle()))
 			throw new Conflict409Exception("");
 		repository.save(point);
-		return empty();
+		return of(point.getId());
 	}
 	
 	public GeoPointDAO getPoint(Long id) {
@@ -87,5 +91,17 @@ public class GeoPointService {
 			else
 				i++;
 		return new AsyncResult<List<GeoPointDAO>>(points);
+	}
+	
+	@Async
+	public Future<Page<GeoPointDAO>> find(String by, String value, Integer page, Integer size, String order, String orderDir) {
+		Pageable pageable = Utils.pointsPage(page, by, size, order, orderDir);
+		switch(by) {
+		case "id":
+			return new AsyncResult<Page<GeoPointDAO>>(repository.findAll(pageable));
+		case "type":
+			return new AsyncResult<Page<GeoPointDAO>>(repository.findByType(value, pageable));
+		}
+		return null;
 	}
 }

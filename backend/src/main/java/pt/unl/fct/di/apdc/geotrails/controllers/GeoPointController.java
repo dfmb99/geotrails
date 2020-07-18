@@ -2,6 +2,7 @@ package pt.unl.fct.di.apdc.geotrails.controllers;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.BACK_OFFICE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Roles.END_USER;
+import static pt.unl.fct.di.apdc.geotrails.utils.Utils.decode;
 import static pt.unl.fct.di.apdc.geotrails.utils.Utils.validate;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -47,7 +48,7 @@ public class GeoPointController extends AbstractController {
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 406, message = "Faltou o auth header."),
 			@ApiResponse(code = 424, message = "As dependências não foram cumpridas.") })
-	public ResponseEntity<Void> addPoint(@RequestBody GeoPointDTO point, HttpServletRequest request,
+	public ResponseEntity<Long> addPoint(@RequestBody GeoPointDTO point, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, BACK_OFFICE);
 		return asResponse(service.createPoint(GeoPointDAO.newInstance(point)));
@@ -59,7 +60,7 @@ public class GeoPointController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(service.setPointPics(id, files));
 	}
-	
+
 	@GetMapping("/{id}")
 	@ApiOperation(value = "Vai buscar um ponto de interesse geológico ao sistema.", response = GeoPointDTO.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O ponto foi adicionado."),
@@ -88,17 +89,26 @@ public class GeoPointController extends AbstractController {
 		return asResponse(service.deletePoint(id));
 	}
 
-	@GetMapping("/all")
+	@GetMapping("/all/closeby")
 	@ApiOperation(value = "Vai buscar os ratings.", response = Page.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Pontos retornados."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O trilho não existe."),
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
-	public ResponseEntity<List<GeoPointDTO>> find(@RequestBody CoordinatesDTO coords,
-			HttpServletRequest request, HttpServletResponse response)
-			throws InterruptedException, ExecutionException {
+	public ResponseEntity<List<GeoPointDTO>> findCloseby(@RequestBody CoordinatesDTO coords, HttpServletRequest request,
+			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
 		return asResponse(Utils.toPointDTO(service.findCloseby(coords.getSouthwest(), coords.getNortheast()).get()));
+	}
+
+	@GetMapping("/all")
+	public ResponseEntity<Page<GeoPointDTO>> find(@RequestParam(defaultValue = "id") String by,
+			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
+			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
+			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request, HttpServletResponse response)
+			throws InterruptedException, ExecutionException {
+		validate(request, response, END_USER);
+		return asResponse(Utils.toPointDTO(service.find(by, decode(value), page, size, order, orderDir).get()));
 	}
 }
