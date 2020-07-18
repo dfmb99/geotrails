@@ -6,4 +6,9 @@ public class LatLng {
 
     public LatLng() {
     }
+
+    public LatLng(double latitude, double longitude) {
+        this.lat = latitude;
+        this.lng = longitude;
+    }
 }

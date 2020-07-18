@@ -41,6 +41,7 @@ public class RestTask<T> extends AsyncTask<MyTaskParams, Void, ResponseEntity<T>
         try {
             return restTemplate.exchange(Constants.URL + endpoint + query, method, requestEntity, params.getKlass());
         } catch (HttpClientErrorException | HttpServerErrorException e) {
+            e.printStackTrace();
             return new ResponseEntity<T>(e.getStatusCode());
         } catch (Exception e) {
             return new ResponseEntity<T>(HttpStatus.INTERNAL_SERVER_ERROR);

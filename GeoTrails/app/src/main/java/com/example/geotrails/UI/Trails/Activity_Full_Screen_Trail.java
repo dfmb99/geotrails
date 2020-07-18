@@ -33,7 +33,9 @@ import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
+import com.example.geotrails.UI.Activity_Geologic_Element;
 import com.example.geotrails.UI.Activity_Quiz;
+import com.example.geotrails.Utils.Coordinates;
 import com.example.geotrails.Utils.Game.QuizList;
 import com.example.geotrails.Utils.Game.QuizzDTO;
 import com.example.geotrails.Utils.GeoElement;
@@ -51,6 +53,7 @@ import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
+import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -73,7 +76,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Collections;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -110,8 +114,10 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
     String retrievedToken = null;
 
     Trail trail;
-    List<GeoElement> geoElements;
-    Gson g;
+    GeoElement[] geoElements;
+    Gson g = new Gson();
+
+    Map<String, GeoElement> geoElementMap;
 
     Location mLastKnownLocation;
     boolean mLocationPermissionGranted = false;
@@ -123,13 +129,14 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         super.onCreate(savedInstanceState);
         setContentView(R.layout.trail);
 
+        geoElementMap = new HashMap<String, GeoElement>();
+
         sharedPref = Activity_Full_Screen_Trail.this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", "");
         username = sharedPref.getString("USER", "");
 
         spotifyFirstClick = true;
         spotifyIsPlaying = false;
-        this.g = new Gson();
         dialog = new AlertDialog.Builder(this);
         mFusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
@@ -387,29 +394,18 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         updateLocationUI();
         getDeviceLocation();
 
-        /*geoElements = getGeoElements(mMap.getProjection().getVisibleRegion().latLngBounds);
-
-        for (GeoElement geoElement : geoElements) {
-            MarkerOptions marker = new MarkerOptions()
-                    .position(new LatLng(geoElement.getPoint().lat, geoElement.getPoint().lng));
-            switch (geoElement.getType()) {
-                case ROCK:
-                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_rock));
-                    break;
-                case MINERAL:
-                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_mineral));
-                    break;
-                case CONSTRUCTION:
-                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_construction));
-                    break;
-                case FOSSIL:
-                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_fossil));
-                    break;
-                case DINOSAUR:
-                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_dinossauro));
-                    break;
+        mMap.setOnMarkerClickListener(new GoogleMap.OnMarkerClickListener() {
+            @Override
+            public boolean onMarkerClick(Marker marker) {
+                if (geoElementMap.containsKey(marker.getId())) {
+                    Intent intent = new Intent(Activity_Full_Screen_Trail.this, Activity_Geologic_Element.class);
+                    GeoElement element = geoElementMap.get(marker.getId());
+                    intent.putExtra("element", g.toJson(element));
+                    startActivityForResult(intent, 0);
+                }
+                return true;
             }
-        }*/
+        });
 
         MarkerOptions last = null;
         polylineOptions = new PolylineOptions();
@@ -464,6 +460,33 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         }
 
         mMap.animateCamera(cu);
+
+        geoElements = getGeoElements(bounds);
+
+        if (geoElements != null)
+            for (GeoElement geoElement : geoElements) {
+                MarkerOptions marker = new MarkerOptions()
+                        .position(new LatLng(geoElement.getPoint().lat, geoElement.getPoint().lng));
+                switch (geoElement.getType()) {
+                    case ROCK:
+                        marker.icon(getBitmapDescriptor(R.drawable.ic_element_rock));
+                        break;
+                    case MINERAL:
+                        marker.icon(getBitmapDescriptor(R.drawable.ic_element_mineral));
+                        break;
+                    case CONSTRUCTION:
+                        marker.icon(getBitmapDescriptor(R.drawable.ic_element_construction));
+                        break;
+                    case FOSSIL:
+                        marker.icon(getBitmapDescriptor(R.drawable.ic_element_fossil));
+                        break;
+                    case DINOSAUR:
+                        marker.icon(getBitmapDescriptor(R.drawable.ic_element_dinossauro));
+                        break;
+                }
+                Marker mapMarker = mMap.addMarker(marker);
+                geoElementMap.put(mapMarker.getId(), geoElement);
+            }
     }
 
     private BitmapDescriptor getBitmapDescriptor(int id) {
@@ -477,7 +500,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         return BitmapDescriptorFactory.fromBitmap(bm);
     }
 
-    private List<GeoElement> getGeoElements(LatLngBounds latLngBounds) {
+    private GeoElement[] getGeoElements(LatLngBounds latLngBounds) {
+
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
@@ -485,10 +509,16 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
         headers.add("Authorization", retrievedToken);
 
         try {
+            Coordinates coordinates = new Coordinates(latLngBounds);
 
-            MyTaskParams params = new MyTaskParams("/rest/geopoint/" + latLngBounds, HttpMethod.GET, "", headers, List.class);
+            MyTaskParams params = new MyTaskParams(String.format("/rest/geopoint/all/closeby/%s/%s/%s/%s"
+                    , coordinates.southwest.lat - 0.1
+                    , coordinates.southwest.lng - 0.1
+                    , coordinates.northeast.lat + 0.1
+                    , coordinates.northeast.lng + 0.1)
+                    , HttpMethod.GET, "", headers, GeoElement[].class);
 
-            ResponseEntity<List> r = new RestTask<List>().execute(params).get();
+            ResponseEntity<GeoElement[]> r = new RestTask<GeoElement[]>().execute(params).get();
 
             if (r.getStatusCode().value() == 200)
                 return r.getBody();

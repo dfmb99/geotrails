@@ -114,7 +114,7 @@
 
                 <data
                     android:host="geotrails.oa.r.appspot.com"
-                    android:pathPrefix="/element"
+                    android:pathPrefix="/geopoint"
                     android:scheme="https" />
             </intent-filter>
         </activity>

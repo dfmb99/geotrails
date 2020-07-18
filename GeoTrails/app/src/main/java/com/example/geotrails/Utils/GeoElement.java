@@ -1,21 +1,25 @@
 package com.example.geotrails.Utils;
 
+import java.util.List;
+
 public class GeoElement {
 
-    String type, name, description, photo;
-
+    String type, title, text;
+    List<String> photos;
     LatLng point;
+    Long id;
 
-    public String getName() {
-        return name;
+
+    public List<String> getPhotos() {
+        return photos;
     }
 
-    public String getDescription() {
-        return description;
+    public String getText() {
+        return text;
     }
 
-    public String getPhoto() {
-        return photo;
+    public String getTitle() {
+        return title;
     }
 
     public String getType() {
@@ -24,5 +28,9 @@ public class GeoElement {
 
     public LatLng getPoint() {
         return point;
+    }
+
+    public Long getId() {
+        return id;
     }
 }

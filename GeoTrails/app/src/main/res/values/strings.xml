@@ -187,5 +187,6 @@
     <string name="chooseaCountry">Escolha um país</string>
     <string name="participants">Membros do grupo</string>
     <string name="participantsText">"Participantes: "</string>
+    <string name="elementShareMessage">Sabe mais sobre %s na nova app GeoTrails!\nhttps://geotrails.oa.r.appspot.com/geopoint/%d</string>
 
 </resources>

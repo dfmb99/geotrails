@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -39,7 +40,7 @@ public class Activity_Geologic_Element extends AppCompatActivity {
     SharedPreferences sharedPref;
     String retrievedToken = null;
 
-    ImageView elementPhoto, elementType;
+    ImageView elementPhoto, elementType, shareButton;
     TextView elementName, elementDescription;
 
     @Override
@@ -50,19 +51,37 @@ public class Activity_Geologic_Element extends AppCompatActivity {
         sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", "");
 
+        elementPhoto = findViewById(R.id.elementPhoto);
+        elementType = findViewById(R.id.elementType);
+        elementName = findViewById(R.id.elementName);
+        elementDescription = findViewById(R.id.elementDescription);
+        shareButton = findViewById(R.id.shareElement);
+
         Intent intentLink = getIntent();
-        boolean isLink = String.valueOf(intentLink.getData()).toLowerCase().contains("geotrails.oa.r.appspot.com/map");
+        boolean isLink = String.valueOf(intentLink.getData()).toLowerCase().contains("geotrails.oa.r.appspot.com/geopoint");
         if (isLink) {
             Long elementID = Long.parseLong(String.valueOf(intentLink.getData()).split("/")[4]);
             element = getElement(elementID);
             displayData();
         } else {
             if (getIntent().hasExtra("element")) {
-                element = g.fromJson(getIntent().getStringExtra("trail"), GeoElement.class);
+                element = g.fromJson(getIntent().getStringExtra("element"), GeoElement.class);
                 displayData();
             } else
                 Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
         }
+
+        shareButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent myIntent = new Intent(Intent.ACTION_SEND);
+                myIntent.setType("text/plain");
+                String shareBody = String.format(getString(R.string.elementShareMessage), element.getTitle(), element.getId());
+                myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
+                v.getContext().startActivity(myIntent);
+            }
+        });
+
     }
 
     private GeoElement getElement(Long elementID) {
@@ -73,7 +92,7 @@ public class Activity_Geologic_Element extends AppCompatActivity {
         headers.add("Authorization", retrievedToken);
 
         try {
-            MyTaskParams params = new MyTaskParams("/rest/element/" + elementID, HttpMethod.GET, "", headers, GeoElement.class);
+            MyTaskParams params = new MyTaskParams("/rest/geopoint/" + elementID, HttpMethod.GET, "", headers, GeoElement.class);
 
             ResponseEntity<GeoElement> r = new RestTask<GeoElement>().execute(params).get();
 
@@ -91,9 +110,12 @@ public class Activity_Geologic_Element extends AppCompatActivity {
     }
 
     private void displayData() {
-        elementName.setText(element.getName());
-        elementDescription.setText(element.getDescription());
-        Picasso.get().load(element.getPhoto()).into(elementPhoto);
+        elementName.setText(element.getTitle());
+        elementDescription.setText(element.getText());
+        if (!element.getPhotos().isEmpty())
+            Picasso.get().load(element.getPhotos().get(0)).into(elementPhoto);
+        else
+            Picasso.get().load("https://i.ibb.co/Srp8Rgw/no-image.jpg").into(elementPhoto);
 
         switch (element.getType()) {
             case ROCK:
