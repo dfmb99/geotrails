@@ -23,10 +23,10 @@ public class GeoPointDAO implements DAO {
 
 	@Id
 	private Long id;
-	private String title;
+	private String title, type;
 	
 	@Unindexed
-	private String text, type;
+	private String text;
 	
 	@Unindexed
 	private LatLng point;

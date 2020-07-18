@@ -8,7 +8,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 @NoArgsConstructor
 public class UserDTO {
 
-	private String username, name, email, password, phone, cellPhone, city, district, address, dateOfBirth, start, photo;
+	private String username, name, email, password, phone, cellPhone, city, district, address, dateOfBirth, start, photo, country;
 	private int role, score;
 	private boolean[] preferences;
 	
@@ -27,6 +27,7 @@ public class UserDTO {
 		this.start = dao.getStart();
 		this.role = dao.getRole();
 		this.photo = dao.getPhoto();
+		this.country = dao.getCountry();
 		this.preferences = dao.getPreferences();
 	}
 	
