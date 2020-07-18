@@ -1,13 +1,53 @@
 .geopoints-wrapper{
     min-height: 75vh;
-    max-width: 100vw;
+    width: 95vw;
+    margin-top: 8vh;
 }
+
+.geopoints-wrapper .geopoints-title-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    -ms-flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+}
+
+.geopoints-wrapper .geopoints-title-wrapper .geopoints-welcome-wrapper{
+    padding-bottom: 2vh;
+    margin-left: 5vh;
+    width: 60%;
+    border: 1px #3e8e41;
+    user-select: none;
+    outline: none;
+    border-style: none none solid none;
+    margin-bottom: 5vh;
+
+}
+
+.geopoints-wrapper .geopoints-title-wrapper >* {
+    text-align: left;
+}
+
+.geopoints-wrapper .geopoints-title-wrapper .button-new-wrapper {
+    background-color: #3e8e41;
+    width: 15%;
+    color: white;
+    height: 8vh;
+}
+
 
 
 .geopoints-wrapper .geopoints-list-wrapper {
     margin-left: 3vw;
 
 }
+
 
 .geopoints-wrapper .geopoints-list-wrapper .geopoints-item-text {
     font-weight: bold;
@@ -20,6 +60,6 @@
 
 
 .geopoints-wrapper .geopoints-list-wrapper .geopoint-collapse-wrapper {
-    width: 100vw;
+    width: 95vw;
     margin-left: -6vw;
 }

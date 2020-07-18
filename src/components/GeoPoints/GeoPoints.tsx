@@ -27,13 +27,19 @@ const GeoPoints : FC<IProps> = (props) => {
     const [pageFossil, setPageFossil] = useState<number>(0)
     const [pageMineral, setPageMineral] = useState<number>(0)
 
+    const goto = (url: string) => {
+        props.history.push(url)
+    }
 
   return (
     <div className='geopoints-wrapper'>
 
         <div className='geopoints-title-wrapper'>
-            <p className='geopoints-welcome-wrapper'>Bem Vindo aos GeoPontos!</p>
-            <Button className='button-new-wrapper'>Criar GeoPonto</Button>
+            <span className='geopoints-welcome-wrapper'>
+                <h3 >GeoPontos! Pontos de interesse geológico</h3>
+            </span>
+            <Button className='button-new-wrapper' onClick={() => goto(GeneralServices.paths.geopoint)}>Criar GeoPonto</Button>
+            <Button className='button-new-wrapper'>Perto de Mim</Button>
         </div>
 
             <List className='geopoints-list-wrapper'>
@@ -49,7 +55,9 @@ const GeoPoints : FC<IProps> = (props) => {
             </ListItem>
             <Collapse in={collapseRock} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
-                <ListGeoPoints value={'ROCK'} by={'type'} order={''} page={0} {...props} />
+                <ListGeoPoints value={'ROCK'} by={'type'} order={''} page={pageRock} {...props} />
+                    <Button hidden={ pageRock === 0} onClick={()=>setPageRock(pageRock-1)}>ver menos</Button>
+                    <Button onClick={()=>setPageRock(pageRock+1)}>ver mais</Button>
                 </div>
             </Collapse>
 
@@ -67,6 +75,8 @@ const GeoPoints : FC<IProps> = (props) => {
             <Collapse in={collapseDinosaur} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
                 <ListGeoPoints value={'DINOSAUR'} by={'type'} order={''} page={0} {...props} />
+                    <Button hidden={ pageDinosaur === 0} onClick={()=>setPageDinosaur(pageDinosaur-1)}>ver menos</Button>
+                    <Button onClick={()=>setPageDinosaur(pageDinosaur+1)}>ver mais</Button>
                 </div>
             </Collapse>
 
@@ -83,6 +93,8 @@ const GeoPoints : FC<IProps> = (props) => {
             <Collapse in={collapseConstruction} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
                 <ListGeoPoints value={'CONSTRUCTION'} by={'type'} order={''} page={0} {...props} />
+                    <Button hidden={ pageConstruction === 0} onClick={()=>setPageConstruction(pageConstruction-1)}>ver menos</Button>
+                    <Button onClick={()=>setPageConstruction(pageConstruction+1)}>ver mais</Button>
                 </div>
             </Collapse>
 
@@ -99,6 +111,8 @@ const GeoPoints : FC<IProps> = (props) => {
             <Collapse in={collapseFossil} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
                 <ListGeoPoints value={'FOSSIL'} by={'type'} order={''} page={0} {...props} />
+                    <Button hidden={ pageFossil === 0} onClick={()=>setPageFossil(pageFossil-1)}>ver menos</Button>
+                    <Button onClick={()=>setPageFossil(pageFossil+1)}>ver mais</Button>
                 </div>
             </Collapse>
 
@@ -115,6 +129,8 @@ const GeoPoints : FC<IProps> = (props) => {
             <Collapse in={collapseMineral} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
                 <ListGeoPoints value={'MINERAL'} by={'type'} order={''} page={0} {...props} />
+                    <Button hidden={ pageMineral === 0} onClick={()=>setPageMineral(pageMineral-1)}>ver menos</Button>
+                    <Button onClick={()=>setPageMineral(pageMineral+1)}>ver mais</Button>
                 </div>
             </Collapse>
 

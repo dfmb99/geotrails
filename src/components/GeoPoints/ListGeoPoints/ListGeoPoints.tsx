@@ -5,6 +5,11 @@ import {AllUsersOrder, GeoPoint} from "../../../http/httpTypes";
 import {deleteGeopoint, getGeopoint, getGeopoints} from "../../../http/http";
 import {Button, Card, CardActionArea, CardActions, CardContent, CardMedia} from "@material-ui/core";
 import Logotipo from "../../../assets/Logotipo.svg"
+import construcao from "../../../assets/construcao.svg";
+import dinossauro from "../../../assets/dinossauro.svg";
+import fossil from "../../../assets/fossil.svg";
+import mineral from "../../../assets/mineral.svg";
+import rocha from "../../../assets/rocha.svg";
 import "./ListGeoPoints.css"
 import GeneralServices from './../../../services/GeneralServices.json'
 import {RouteComponentProps} from "react-router";
@@ -18,6 +23,13 @@ interface IProps extends IdiomFeedbackProps, StateProps, RouteComponentProps<any
 }
 
 const ListGeoPoints : FC<IProps> = (props) => {
+
+
+    const TYPE_CONSTRUCTION = "CONSTRUCTION"
+    const TYPE_ROCK = "ROCK"
+    const TYPE_MINERAL = "MINERAL"
+    const TYPE_FOSSIL = "FOSSIL"
+    const TYPE_DINOSAUR = "DINOSAUR"
 
     const [points, setPoints] = useState<GeoPoint[]>([])
     const [elements, setElements] = useState<number>(5)
@@ -36,6 +48,31 @@ const ListGeoPoints : FC<IProps> = (props) => {
     },[props.token, props.page, props.order, props.by, props.value])
 
 
+    const typeImage = (t:string) => {
+        switch(t){
+            case TYPE_CONSTRUCTION:
+                return construcao
+                break;
+            case TYPE_ROCK:
+                return rocha
+                break;
+            case TYPE_MINERAL:
+                return mineral
+                break;
+            case TYPE_FOSSIL:
+                return fossil
+
+                break;
+            case TYPE_DINOSAUR:
+                return dinossauro
+                break;
+            default:
+                return Logotipo
+                break;
+        }
+    }
+
+
     const goto=(id:number)=>{
         props.history.push(GeneralServices.paths.geopoint + '/' + id)
     }
@@ -50,7 +87,7 @@ const ListGeoPoints : FC<IProps> = (props) => {
                         component="img"
                         alt="geopoint photo"
                         height="140"
-                        image= {p.photos.length !==0 ? p.photos[0]: Logotipo}
+                        image={p.photos.length !== 0 ? p.photos[0]: typeImage(p.type)}
                         title={p.title}
                     />
                     <CardContent>
