@@ -5,7 +5,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.location.Location;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -32,6 +33,7 @@ import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.Network.TaskLoadedCallback;
 import com.example.geotrails.R;
 import com.example.geotrails.UI.Activity_Login;
+import com.example.geotrails.Utils.GeoElement;
 import com.example.geotrails.Utils.GeoTrailsMarker;
 import com.example.geotrails.Utils.Trail;
 import com.google.android.gms.location.FusedLocationProviderClient;
@@ -41,6 +43,7 @@ import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
@@ -65,6 +68,11 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     private static final String LOG_TAG = "MAP";
     private static final int MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION = 1;
     boolean mLocationPermissionGranted = false;
+    private static final String ROCK = "ROCK";
+    private static final String MINERAL = "MINERAL";
+    private static final String CONSTRUCTION = "CONSTRUCTION";
+    private static final String FOSSIL = "FOSSIL";
+    private static final String DINOSAUR = "DINOSAUR";
 
     GoogleMap mMap;
     FusedLocationProviderClient mFusedLocationProviderClient;
@@ -72,6 +80,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
     PolylineOptions polylineOptions;
 
     Trail trail;
+    List<GeoElement> geoElements;
     Gson g;
 
     SharedPreferences sharedPref;
@@ -103,7 +112,7 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
             if (getIntent().hasExtra("trail")) {
                 trail = g.fromJson(getIntent().getStringExtra("trail"), Trail.class);
                 initializeTrail();
-            }else
+            } else
                 Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
         }
     }
@@ -235,6 +244,30 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         updateLocationUI();
         getDeviceLocation();
 
+        /*geoElements = getGeoElements(mMap.getProjection().getVisibleRegion().latLngBounds);
+
+        for (GeoElement geoElement : geoElements) {
+            MarkerOptions marker = new MarkerOptions()
+                    .position(new LatLng(geoElement.getPoint().lat, geoElement.getPoint().lng));
+            switch (geoElement.getType()) {
+                case ROCK:
+                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_rock));
+                    break;
+                case MINERAL:
+                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_mineral));
+                    break;
+                case CONSTRUCTION:
+                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_construction));
+                    break;
+                case FOSSIL:
+                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_fossil));
+                    break;
+                case DINOSAUR:
+                    marker.icon(getBitmapDescriptor(R.drawable.ic_element_dinossauro));
+                    break;
+            }
+        }*/
+
         MarkerOptions last = null;
         polylineOptions = new PolylineOptions();
         polylineOptions.color(ResourcesCompat.getColor(getResources(), R.color.geoTrailsColor, null))
@@ -266,19 +299,51 @@ public class Activity_TrailDetails extends AppCompatActivity implements OnMapRea
         int padding = (int) (height * 0.2);
         CameraUpdate cu = CameraUpdateFactory.newLatLngBounds(bounds, width, height, padding);
 
-        BitmapDrawable bitmapDraw = (BitmapDrawable) getDrawable(R.drawable.logo_danger);
-        Bitmap b = bitmapDraw.getBitmap();
-        Bitmap smallMarker = Bitmap.createScaledBitmap(b, 75, 75, false);
-
         for (GeoTrailsMarker i : trail.getRiskZones()) {
             mMap.addMarker(new MarkerOptions()
                     .position(new LatLng(i.getPoint().lat, i.getPoint().lng))
                     .title(i.getTitle())
                     .snippet(i.getText())
-                    .icon(BitmapDescriptorFactory.fromBitmap(smallMarker)));
+                    .icon(getBitmapDescriptor(R.drawable.logo_danger)));
         }
 
         mMap.moveCamera(cu);
+    }
+
+    private BitmapDescriptor getBitmapDescriptor(int id) {
+        Drawable vectorDrawable = getDrawable(id);
+        int h = 60;
+        int w = 60;
+        vectorDrawable.setBounds(0, 0, w, h);
+        Bitmap bm = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bm);
+        vectorDrawable.draw(canvas);
+        return BitmapDescriptorFactory.fromBitmap(bm);
+    }
+
+
+    private List<GeoElement> getGeoElements(LatLngBounds latLngBounds) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        try {
+
+            MyTaskParams params = new MyTaskParams("/rest/geoElements/" + latLngBounds, HttpMethod.GET, "", headers, List.class);
+
+            ResponseEntity<List> r = new RestTask<List>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200)
+                return r.getBody();
+            else
+                Toast.makeText(this, String.format(getString(R.string.errorOccurred), r.getStatusCode()), Toast.LENGTH_LONG).show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 
     private String getUrl(LatLng origin, LatLng dest, String directionMode) {

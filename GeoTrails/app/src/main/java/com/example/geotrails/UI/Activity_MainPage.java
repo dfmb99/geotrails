@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -256,10 +257,8 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                     + getString(R.string.andOthers)
                     + (notificationUtil.getParams().size() - 2)
                     + getString(R.string.people);
-        } else if (notificationUtil.getParams().size() == 1)
+        } else
             people = notificationUtil.getParams().get(0);
-        else
-            people = getString(R.string.you);
 
         switch (notificationUtil.getType()) {
             case 0:
@@ -385,6 +384,30 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         return null;
     }
 
+    private Trail getTrail(String trailID) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
+        headers.add("User-Agent", "android");
+        headers.add("Authorization", retrievedToken);
+
+        try {
+            MyTaskParams params = new MyTaskParams("/rest/path/" + trailID, HttpMethod.GET, "", headers, Trail.class);
+
+            ResponseEntity<Trail> r = new RestTask<Trail>().execute(params).get();
+
+            if (r.getStatusCode().value() == 200)
+                return r.getBody();
+            else if (r.getStatusCode().value() == 404)
+                Toast.makeText(this, String.format(getString(R.string.trailNotExist)), Toast.LENGTH_LONG).show();
+            else
+                Toast.makeText(this, String.format(getString(R.string.errorOccurred), r.getStatusCode()), Toast.LENGTH_LONG).show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     private boolean isUserBanned() {
