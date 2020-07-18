@@ -17,7 +17,7 @@ import ChangePassword from "./components/ChangePassword/ChangePassword";
 import Admin from "./components/Admin/Admin";
 import Paths from "./components/Paths/Paths";
 import Expired from "./components/Expired/Expired";
-import {getUser} from "./http/http";
+import {checkValid, getUser} from "./http/http";
 import Game from "./components/Game/Game";
 import Reports from "./components/Reports/Reports";
 import CreateReport from "./components/Reports/CreateReport/CreateReport";
@@ -28,9 +28,12 @@ import Quizzes from "./components/Quizzes/Quizzes";
 import Quiz from "./components/Quizz/Quizz";
 import Quizz from "./components/Quizz/Quizz";
 import Leaderboard from "./components/Game/Leaderboard/Leaderboard";
+
 import Groups from "./components/Groups/Groups";
 import SingleGroup from "./components/Groups/SingleGroup/SingleGroup";
 import Forum from "./components/Groups/Forum/Forum";
+import AddGeoPoint from "./components/GeoPoints/AddGeoPoint/AddGeoPoint";
+import GeoPoints from "./components/GeoPoints/GeoPoints";
 
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
@@ -71,20 +74,18 @@ const App: FC<IProps> = (props) => {
         if (token !== undefined && user !== undefined && role !== undefined && profilePic !== undefined &&
             token !== null && user !== null && role !== null && profilePic !== null) {
             try {
-                getUser(token, user, props.idiom.idiom).then(
+                checkValid(user).then(
                     response => {
-                        const parsedToken: any = jwt_decode(response.headers.authorization)
+                        const parsedToken: any = jwt_decode(token as string)
                         props.login({
-                            token: response.headers.authorization,
+                            token: token as string,
                             user: parsedToken.username,
                             role: parsedToken.role,
                             profilePic:response.data
                         })
                     },
                     error => {
-                        if(error.status === 401) {
-                            props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.expired})
-                        }
+                        props.logout()
                     }
                 )
             } catch (e) {
@@ -126,6 +127,9 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.group +'/:id'} render={(props) => <SingleGroup {...props}/>}/>
                     <Route exact path={GeneralServices.paths.group +'/:id/:title'} render={(props) => <Forum {...props}/>}/>
 
+                    <Route exact path={GeneralServices.paths.geopoint} render={(props) => <AddGeoPoint {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.geopoint + '/:id'} render={(props) => <AddGeoPoint {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.geopoints} render={(props) => <GeoPoints {...props}/>}/>
                     <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>
             </main>

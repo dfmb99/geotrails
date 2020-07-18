@@ -71,21 +71,20 @@ const Paths: FC<IProps> = (props) => {
     const [location, setLocation] = useState<ICoords>({lat: -1, lng: -1})
     const [distance, setDistance] = useState<number>(20)
     const [youSure, setYouSure] = useState<boolean>(false)
+    const [isTimeout, setIsTimeout] = useState<boolean>(false)
 
     useEffect(() => {
-        if (props.token !== '' && !openNewQuestion)
-
-            getPaths(props.token, 'owner', props.user, 'title', null, page, elements, props.idiom.idiom).then(
-                response => {
-                    setPaths(response.data.content)
-                }
-            )
-    }, [props.token, openNewQuestion])
+        if (props.token !== '' && !openNewQuestion) {
+            if (location.lat === -1 && location.lng === -1)
+                seeAll(0)
+            else if (paths.length === 0)
+                seeNear(0)
+        }
+    }, [props.token, openNewQuestion, location])
 
     const newQuestion = (p: Path) => {
         setOpenNewQuestion(true)
         setClickPath(p);
-
     }
 
     useEffect(() => {
@@ -94,14 +93,6 @@ const Paths: FC<IProps> = (props) => {
         }
     }, [props.token])
 
-    useEffect(() => {
-        if (props.token !== '') {
-            if (location.lat === -1 && location.lng === -1)
-                seeAll(0)
-            else if(paths.length === 0)
-                seeNear(0)
-        }
-    }, [location])
 
     const handleTextfield = (event: any) => {
         setSearch(event.target.value)
@@ -115,6 +106,7 @@ const Paths: FC<IProps> = (props) => {
                 }
             )
         else seeAll(0)
+        setIsTimeout(true)
     }
 
     const handleButton = (id: number) => {
@@ -169,6 +161,7 @@ const Paths: FC<IProps> = (props) => {
                     setPaths(response.data.content)
                 }
             )
+        setIsTimeout(true)
     }
 
     const seeAll = (p: number) => {
@@ -182,6 +175,7 @@ const Paths: FC<IProps> = (props) => {
                 }
             )
         }
+        setIsTimeout(true)
     }
 
     const seeTop = (p: number) => {
@@ -194,6 +188,7 @@ const Paths: FC<IProps> = (props) => {
                     setPage(p)
                 }
             )
+        setIsTimeout(true)
     }
 
     const seeFav = (p: number) => {
@@ -206,6 +201,7 @@ const Paths: FC<IProps> = (props) => {
                     setPage(p)
                 }
             )
+        setIsTimeout(true)
     }
 
     const seeNear = (p: number) => {
@@ -218,6 +214,7 @@ const Paths: FC<IProps> = (props) => {
                     setPage(p)
                 }
             )
+        setIsTimeout(true)
     }
 
     const handleExpandClick = (t: string) => {
@@ -325,15 +322,20 @@ const Paths: FC<IProps> = (props) => {
         }, [props.token]
     )
 
+    useEffect(() => {
+        if(isTimeout)
+            setTimeout(() => setIsTimeout(false), 3000)
+    }, [isTimeout])
+
     return (
         <div className="paths-wrapper">
             <p className='welcome-wrapper'>{props.idiom.paths.welcome}</p>
             <div className='paths-input-wrapper'>
-                <TextField onChange={handleTextfield} className='textfield-input-wrapper'
+                <TextField disabled={isTimeout} onChange={handleTextfield} className='textfield-input-wrapper'
                            label={props.idiom.paths.search}/>
-                <Button onClick={handleSearch} className='button-input-wrapper'>{props.idiom.paths.doSearch}</Button>
+                <Button disabled={isTimeout} onClick={handleSearch} className='button-input-wrapper'>{props.idiom.paths.doSearch}</Button>
 
-                <Dropdown as={ButtonGroup}>
+                <Dropdown disabled={isTimeout} as={ButtonGroup}>
                     <Dropdown.Toggle id="dropdown-item-button" className='drop-menu-wrapper'>{get}</Dropdown.Toggle>
                     <Dropdown.Menu className='drop-menu-buttons'>
                         <Dropdown.Item as="button" onClick={() => seeMine(0)}>{props.idiom.paths.mine}</Dropdown.Item>

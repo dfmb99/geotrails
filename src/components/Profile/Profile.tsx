@@ -74,7 +74,7 @@ const Profile: FC<IProps> = (props) => {
     const EMAIL = "email"
     const NAME = "name"
     const CITY = "city"
-    const DISTRICT = "district"
+    const COUNTRY = "district"
     const ADDRESS = "address"
     const PHONE = "phone"
     const CELLPHONE = "cellphone"
@@ -91,7 +91,7 @@ const Profile: FC<IProps> = (props) => {
         phone: '',
         cellPhone: '',
         city: '',
-        district: '',
+        country: '',
         address: '',
         dateOfBirth: '',
         photo: '',
@@ -105,6 +105,7 @@ const Profile: FC<IProps> = (props) => {
         message: ''
     })
 
+    const countries = require('./../../assets/countries.json')
     const [isTimeout, setIsTimeout] = useState<boolean>(false)
     const [passChange, setPassChange] = useState<boolean>(false)
     const [newPassword, setNewPassword] = useState<PasswordChanger>({username: '', old: '', pwd: ''})
@@ -156,8 +157,8 @@ const Profile: FC<IProps> = (props) => {
             case CITY:
                 setUser({...user, city: value})
                 break
-            case DISTRICT:
-                setUser({...user, district: value})
+            case COUNTRY:
+                setUser({...user, country: value})
                 break
             case ADDRESS:
                 setUser({...user, address: value})
@@ -429,20 +430,30 @@ const Profile: FC<IProps> = (props) => {
                             </Form.Group>
                         </Col>
                     </Form.Group>
+                    <Form.Group controlId={COUNTRY}>
+                        <Form.Text className="text-muted">{props.idiom.profile.country}</Form.Text>
+                        <Form.Control as="select"
+                                      onChange={(event: any) => setUpdate(event)}>
+                            <option disabled selected>{user.country}</option>
+                            {Object.keys(countries).map((k) => (
+                                <option>{k}</option>
+                            ))}
+                        </Form.Control>
+                    </Form.Group>
                     <Form.Group controlId={CITY}>
                         <Form.Text className="text-muted">{props.idiom.profile.city}</Form.Text>
-                        <Form.Control type="text" placeholder={user.city}
-                                      onChange={(event: any) => setUpdate(event)}/>
-                    </Form.Group>
-                    <Form.Group controlId={DISTRICT}>
-                        <Form.Text className="text-muted">{props.idiom.profile.district}</Form.Text>
-                        <Form.Control type="text" placeholder={user.district}
-                                      onChange={(event: any) => setUpdate(event)}/>
+                        <Form.Control as="select" disabled={user.country === undefined}
+                                      onChange={(event: any) => setUpdate(event)}>
+                            {user.country !== undefined && user.country !== '' && countries[user.country].map((v: string) => (
+                                <option>{v}</option>
+                            ))}
+                        </Form.Control>
                     </Form.Group>
                     <Form.Group controlId={ADDRESS}>
                         <Form.Text className="text-muted">{props.idiom.profile.address}</Form.Text>
-                        <Form.Control type="text" placeholder={user.address}
-                                      onChange={(event: any) => setUpdate(event)}/>
+                        <Form.Control type="text"
+                                      onChange={(event: any) => setUpdate(event)}>
+                        </Form.Control>
                     </Form.Group>
                     <Form.Group controlId={DATEOFBIRTH}>
                         <Form.Text className="text-muted">{props.idiom.profile.dateOfBirth}</Form.Text>

@@ -1,5 +1,4 @@
 {
-
   "header": {
     "title": "GeoTrails",
     "login": "Entrar",
@@ -22,12 +21,17 @@
     "types": [
       "deram follow ao seu trilho",
       "responderam ao seu quiz",
-      "comentaram o seu trail"
+      "comentaram o seu trail",
+      "submeteram um novo report",
+      "fez uma publicação no grupo",
+      "adicionou um trilho novo ao grupo",
+      "adicionou um quiz novo ao grupo"
     ],
     "typesTitles": [
       "Novos Favoritos!!",
       "Novas Respostas!!",
-      "Novos Comentários!!"
+      "Novos Comentários!!",
+      "Novos Reports"
     ],
     "click": "Clique neste balão para abrir o seu trilho e dar uma vista de olhos!",
     "and": " e ",
@@ -57,7 +61,7 @@
     "phone": "Telefone",
     "cellphone": "Telemóvel",
     "city": "Cidade",
-    "district": "Distrito",
+    "country": "País",
     "address": "Morada",
     "dateOfBirth": "Data de Nascimento",
     "needed": "Inserir ",
@@ -112,10 +116,10 @@
     "admin": "Administração",
     "game": "Quem Quer Ser Geólogo",
     "reports": "Reports",
-    "quizzes" : "Os Meus Quizzes",
+    "quizzes": "Os Meus Quizzes",
     "newQuiz": "Criar Quiz",
     "newQuestion": "Criar Questão",
-    "groups" : "Grupos",
+    "groups": "Grupos",
     "newGroup": "Criar um Grupo",
     "myGroups": "Os Meus Grupos"
   },
@@ -131,7 +135,7 @@
     "phone": "Telefone",
     "cellphone": "Telemóvel",
     "city": "Cidade",
-    "district": "Distrito",
+    "country": "País",
     "address": "Morada",
     "dateOfBirth": "Data de Nascimento",
     "login": "Sem sessão iniciada. Por favor, inicie sessão ou crie conta.",
@@ -209,7 +213,9 @@
     "addFav": "Adicionado aos Favoritos!",
     "delFav": "Removido dos Favoritos",
     "help": "Ajuda",
-    "helpInfo" :"Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito."
+    "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato, remova-os com o botão direito.",
+    "quizSuccess": "Quiz criado com sucesso!",
+    "quizCancel": "Criação do Quizz cancelada"
   },
   "confirm": "Obrigado por confirmar o seu email! Faça agora Log In ",
   "passEval": [
@@ -260,7 +266,7 @@
     "email": "Email",
     "dateOfBirth": "Data de Nascimento",
     "city": "Cidade",
-    "district": "Distrito",
+    "country": "País",
     "cellPhone": "Telemóvel",
     "phone": "Telefone",
     "address": "Morada",
@@ -321,7 +327,8 @@
       "Faça uma viagem ao passado! Descubra as pegadas dos dinossauros que habitavam o nosso planeta.",
       "Pedras Parideiras!?! Aprenda mais sobre este estranho fenómeno visitando este parque.",
       "Fã de vinho? Delicie-se com um copo, contemple a vista e descubra como a geologia influencia a Enologia!"
-    ]
+    ],
+    "trail": "GeoTrail do Dia"
   },
   "notFound": "Está à procura de alguma coisa? Tente a nossa página inicial!",
   "expired": {
@@ -397,11 +404,11 @@
     "selectQuestion": "Selecione as perguntas que quer incorporar no quiz",
     "more": "Ver Mais...",
     "nQuestions": "Número de perguntas:",
-    "finishText": "Para terminar a criação do Quiz, clique em terminar. De seguida, aparecerá o código de acesso a este quiz. Apenas com esse código será possivel de o realizar!",
+    "finishText": "Para terminar a criação do Quiz, clique em terminar. De seguida, aparecerá o link de acesso a este quiz. Apenas com esse Url será possivel de o realizar!",
     "back": "Voltar",
     "next": "Próximo",
     "finish": "Terminar",
-    "showCode": "Código de acesso ao Quiz: ",
+    "showCode": "Link de acesso ao Quiz: ",
     "submit": "Submeter",
     "evaluation": "A sua classificação neste quiz foi de ",
     "addQuestion": "Adicionar uma pergunta",
@@ -428,7 +435,7 @@
     "warnAnswers": "Preencha todas as respostas",
     "addQ": "Adicionar pergunta",
     "submitQ" : "Submeter Quiz",
-    "rulesTitle": "Quem Quer ser Geologo: As Regras" ,
+    "rulesTitle": "Quem Quer ser Geólogo: As Regras" ,
     "rules1": "Bem-Vindo ao Quem Quer ser Geólogo!",
     "rules2": "pontos para dar mas para os ganhar tem de acertar a todas as perguntas.",
     "rules3": "Se ao longo desta ronda errar uma questão, o jogo termina.",
@@ -507,7 +514,7 @@
     "infoDescDanger": "Escreva algo sobre este Local de Perigo",
     "save": "Guardar"
   },
-  "quizzes":{
+  "quizzes": {
     "title": "Os Meus Quizzes",
     "name": "Nome",
     "questions": "Nº Questões",
@@ -554,11 +561,10 @@
     "score": "Pontuação",
     "close": "Fechar",
     "search": "Pesquise pelo Nome de Utilizador"
-
   },
   "groups": {
     "insertTitle": "Insira um título para o grupo",
-    "emptyTitle" : "Tem que inserir um título",
+    "emptyTitle": "Tem que inserir um título",
     "cancelGroup": "Foi cancelada a criação deste grupo",
     "submitTitle" : "Submeter título",
     "inviteLink": "Link de Convite para o Grupo",
@@ -600,6 +606,24 @@
     "invalidLink": "Link inválido",
     "titleAdded": "Questão publicada",
     "quizAdded": "Quiz adicionado",
-    "pathAdded": "Percurso adicionado"
+    "pathAdded": "Percurso adicionado",
+    "submitTitle": "Submeter título",
+    "inviteLink": "Link de Convite para o Grupo"
+  },
+  "geopoints": {
+    "title": "Título",
+    "titleBar": "Exemplo: Pegadas da Serra de Aire",
+    "descBar": "Descreva este GeoPonto (máx 500 carateres)",
+    "submit": "Submeter",
+    "cancel": "Cancelar",
+    "choosePic": "Selecione foto",
+    "openPics": "Ver Fotografias deste GeoPonto",
+    "select": "Selecione o GeoPonto no mapa",
+    "construction": "Construções Geológicas",
+    "rock": "Formações Rochosas",
+    "mineral": "Minerais",
+    "fossil": "Fósseis",
+    "dinosaur": "Fosseis de dinossauros",
+    "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato."
   }
 }

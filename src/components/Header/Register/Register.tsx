@@ -21,7 +21,7 @@ interface IFormError {
     confirmation: string
     address: string;
     city: string;
-    district: string;
+    country: string;
     phone: string;
     cellphone: string;
     dateOfBirth: string;
@@ -35,7 +35,7 @@ interface IFormInput {
     confirmation: string
     address: string;
     city: string;
-    district: string;
+    country: string;
     phone: string;
     cellphone: string;
     dateOfBirth: string;
@@ -50,7 +50,7 @@ interface IFormValid {
     confirmationValid: boolean
     addressValid: boolean;
     cityValid: boolean;
-    districtValid: boolean;
+    countryValid: boolean;
     phoneValid: boolean;
     cellphoneValid: boolean;
     dateOfBirthValid: boolean;
@@ -64,7 +64,7 @@ interface IFormFocus {
     confirmationFocus: boolean
     addressFocus: boolean;
     cityFocus: boolean;
-    districtFocus: boolean;
+    countryFocus: boolean;
     phoneFocus: boolean;
     cellphoneFocus: boolean;
     dateOfBirthFocus: boolean;
@@ -84,14 +84,14 @@ const Register: FC<IProps> = (props) => {
     const PASSWORD = "password"
     const PASSWORD_CHECK = "confirmation"
     const CITY = "city"
-    const DISTRICT = "district"
+    const COUNTRY = "district"
     const ADDRESS = "address"
     const PHONE = "phone"
     const CELLPHONE = "cellphone"
     const DATEOFBIRTH = "dateOfBirth"
 
     const checker = new PasswordChecker(6)
-
+    const countries = require('./../../../assets/countries.json')
 
     const [open, setOpen] = useState<boolean>(false)
     const [submitable, setSubmitable] = useState<boolean>(false)
@@ -105,7 +105,7 @@ const Register: FC<IProps> = (props) => {
         confirmation: '',
         address: '',
         city: '',
-        district: '',
+        country: '',
         phone: '',
         cellphone: '',
         dateOfBirth: ''
@@ -118,7 +118,7 @@ const Register: FC<IProps> = (props) => {
         confirmation: '',
         address: '',
         city: '',
-        district: '',
+        country: '',
         phone: '',
         cellphone: '',
         dateOfBirth: '',
@@ -132,7 +132,7 @@ const Register: FC<IProps> = (props) => {
         confirmationValid: false,
         addressValid: false,
         cityValid: false,
-        districtValid: false,
+        countryValid: false,
         phoneValid: false,
         cellphoneValid: false,
         dateOfBirthValid: false
@@ -145,7 +145,7 @@ const Register: FC<IProps> = (props) => {
         confirmationFocus: false,
         addressFocus: false,
         cityFocus: false,
-        districtFocus: false,
+        countryFocus: false,
         phoneFocus: false,
         cellphoneFocus: false,
         dateOfBirthFocus: false
@@ -166,7 +166,7 @@ const Register: FC<IProps> = (props) => {
             confirmation: '',
             address: '',
             city: '',
-            district: '',
+            country: '',
             phone: '',
             cellphone: '',
             dateOfBirth: '',
@@ -180,7 +180,7 @@ const Register: FC<IProps> = (props) => {
             confirmation: '',
             address: '',
             city: '',
-            district: '',
+            country: '',
             phone: '',
             cellphone: '',
             dateOfBirth: ''
@@ -193,7 +193,7 @@ const Register: FC<IProps> = (props) => {
             confirmationValid: false,
             addressValid: false,
             cityValid: false,
-            districtValid: false,
+            countryValid: false,
             phoneValid: false,
             cellphoneValid: false,
             dateOfBirthValid: false
@@ -206,7 +206,7 @@ const Register: FC<IProps> = (props) => {
             confirmationFocus: false,
             addressFocus: false,
             cityFocus: false,
-            districtFocus: false,
+            countryFocus: false,
             phoneFocus: false,
             cellphoneFocus: false,
             dateOfBirthFocus: false
@@ -217,6 +217,7 @@ const Register: FC<IProps> = (props) => {
 
 
     const submit = () => {
+        setSubmitActive(false)
         setSubmitActive(false)
         setTimeout(() => setSubmitActive(true), 5000)
         registerUser(validForm, props.idiom.idiom).then(
@@ -263,8 +264,8 @@ const Register: FC<IProps> = (props) => {
                 setValidForm({...validForm, city: value})
                 break;
             }
-            case DISTRICT: {
-                setValidForm({...validForm, district: value})
+            case COUNTRY: {
+                setValidForm({...validForm, country: value})
                 break;
             }
             case ADDRESS: {
@@ -326,8 +327,8 @@ const Register: FC<IProps> = (props) => {
                 setFormFocus({...formFocus, cityFocus: true})
                 break;
             }
-            case DISTRICT: {
-                setFormFocus({...formFocus, districtFocus: true})
+            case COUNTRY: {
+                setFormFocus({...formFocus, countryFocus: true})
                 break;
             }
             case PHONE: {
@@ -456,7 +457,7 @@ const Register: FC<IProps> = (props) => {
             confirmationValid: upd_confirmationValid,
             addressValid: true,
             cityValid: true,
-            districtValid: true,
+            countryValid: true,
             phoneValid: true,
             cellphoneValid: true,
             dateOfBirthValid: upd_dateOfBirthValid
@@ -582,19 +583,29 @@ const Register: FC<IProps> = (props) => {
                         </Form.Group>
                         <Form.Group as={Form.Row}>
                             <Col>
-                                <Form.Group controlId={CITY}>
-                                    <Form.Text>{props.idiom.register.city}</Form.Text>
-                                    <Form.Control type="text" placeholder={props.idiom.register.city}
+                                <Form.Group controlId={COUNTRY}>
+                                    <Form.Text>{props.idiom.register.country}</Form.Text>
+                                    <Form.Control as="select"
                                                   onChange={(event: any) => changeInputHandler(event)}
-                                                  onFocus={(event: any) => validateFocusFields(event)}/>
+                                                  onFocus={(event: any) => validateFocusFields(event)}>
+                                        <option selected disabled>{props.idiom.register.country}</option>
+                                        {Object.keys(countries).map((k) => (
+                                            <option>{k}</option>
+                                        ))}
+                                    </Form.Control>
                                 </Form.Group>
                             </Col>
                             <Col>
-                                <Form.Group controlId={DISTRICT}>
-                                    <Form.Text>{props.idiom.register.district}</Form.Text>
-                                    <Form.Control type="text" placeholder={props.idiom.register.district}
+                                <Form.Group controlId={CITY}>
+                                    <Form.Text>{props.idiom.register.city}</Form.Text>
+                                    <Form.Control as="select" disabled={validForm.country === ''}
                                                   onChange={(event: any) => changeInputHandler(event)}
-                                                  onFocus={(event: any) => validateFocusFields(event)}/>
+                                                  onFocus={(event: any) => validateFocusFields(event)}>
+                                        <option selected disabled>{props.idiom.register.city}</option>
+                                        {validForm.country !== '' && countries[validForm.country].map((v: string) => (
+                                            <option>{v}</option>
+                                        ))}
+                                    </Form.Control>
                                 </Form.Group>
                             </Col>
                         </Form.Group>

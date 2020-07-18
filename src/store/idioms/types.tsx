@@ -79,7 +79,7 @@ export interface Idiom {
         phone: string
         cellphone: string
         city: string
-        district: string
+        country: string
         address: string
         dateOfBirth: string
         needed: string
@@ -225,7 +225,7 @@ export interface Idiom {
         phone: string
         cellphone: string
         city: string
-        district: string
+        country: string
         address: string
         dateOfBirth: string
         login: string
@@ -276,7 +276,7 @@ export interface Idiom {
         email: string
         dateOfBirth: string
         city: string
-        district: string
+        country: string
         cellPhone: string
         phone: string
         address: string
@@ -311,6 +311,7 @@ export interface Idiom {
         slide4Text: string
         slide5: string
         slide5Text: string
+        trail: string
     }
     notFound: string
     expired: {
@@ -563,5 +564,20 @@ export interface Idiom {
         titleAdded:string
         quizAdded:string
         invalidLink:string
+    }
+    geopoints:{
+        title: string
+        titleBar: string
+        select: string
+        descBar: string
+        submit: string
+        cancel: string
+        openPics: string
+        construction: string
+        rock: string
+        mineral: string
+        fossil: string
+        dinosaur: string
+        helpInfo: string
     }
 }

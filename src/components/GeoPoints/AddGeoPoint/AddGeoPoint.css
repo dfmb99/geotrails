@@ -1,0 +1,135 @@
+.add-geopoint-wrapper {
+    width: 90%;
+    margin: 0 auto;
+    margin-top: 5vh;
+}
+
+.geopoint-title-wrapper{
+    padding-bottom: 2vh;
+    margin-bottom: 2vh;
+    margin-left: 1vh;
+    width: 80%;
+    border: 1px #3e8e41;
+    user-select: none;
+    outline: none;
+    border-style: none none solid none;
+    text-align: center;
+
+}
+
+.geopoint-header {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin-left: 7vw;
+
+}
+
+.geopoint-header .delete-geopoint-button {
+    background-color: transparent;
+    outline: none;
+    border: none;
+
+}
+
+
+.geopoint-header .delete-geopoint-button .delete-geopoint-icon-button {
+    color:dimgrey;
+    transform: scale(1.8);
+}
+
+.geopoint-header .delete-geopoint-button .delete-geopoint-icon-button:hover {
+    color:dimgrey;
+    transform: scale(2.1);
+}
+
+
+
+
+.add-geopoint-wrapper .geopoint-intro-text-wrapper {
+    color: #3e8e41;
+    margin: 3vh auto;
+    text-align: center;
+    font-weight: bold;
+
+}
+
+.add-geopoint-wrapper .geopoint-text-fields-lat-lng {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.add-geopoint-wrapper .geopoint-text-fields-lat-lng > * {
+    width: 25%;
+}
+
+.add-geopoint-wrapper .geopoint-text-fields-lat-lng .geopoint-save-button {
+    background-color: #3e8e41;
+    color: white;
+    outline: none;
+    border: none;
+}
+
+.add-geopoint-wrapper .geopoint-text-fields-lat-lng .geopoint-save-button:hover {
+    background-color: #58c85b;
+}
+
+
+.add-geopoint-wrapper .add-geopoint-buttons-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
+
+.add-geopoint-wrapper .add-geopoint-buttons-wrapper .add-geopoint-confirm-button {
+    color: white;
+    background-color: #3e8e41;
+    user-select: none;
+    width: 25%;
+    font-size: large;
+    outline: none;
+    user-select: none;
+}
+
+.add-geopoint-wrapper .add-geopoint-buttons-wrapper .add-geopoint-confirm-button:hover {
+    background-color: #58c85b;
+}
+
+.add-geopoint-wrapper .add-geopoint-buttons-wrapper .add-geopoint-cancel-button {
+    color: white;
+    background-color: #cc0000;
+    user-select: none;
+    width: 25%;
+    font-size: large;
+    outline: none;
+    user-select: none;
+}
+
+.add-geopoint-wrapper .add-geopoint-buttons-wrapper .add-geopoint-cancel-button:hover {
+    background-color: red;
+}
+
+.add-geopoint-wrapper .geopoint-open-pics-wrapper {
+    color: #3e8e41;
+    font-size: larger;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+}
+

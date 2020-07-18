@@ -45,7 +45,6 @@ const injectProfileMenuBackgroundStyle: CSSProperties = {
 const Header: FC<IProps> = (props) => {
 
     let notifsRef: any = useRef(null)
-
     const [openRegister, setOpenRegister] = useState<boolean>(false)
     const [openLogin, setOpenLogin] = useState<boolean>(false)
     const [openSide, setOpenSide] = useState<boolean>(false)
