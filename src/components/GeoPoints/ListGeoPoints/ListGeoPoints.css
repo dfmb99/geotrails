@@ -18,20 +18,22 @@
 
 .geopoints-list-wrapper .geopoint-card-wrapper {
     width: 15%;
+    background-color: rgba(128, 128, 128, 0.05);
 }
 
 .geopoints-list-wrapper .geopoint-card-wrapper .geopoint-card-actions-wrapper{
-    background-color: rgba(128, 128, 128, 0.1);
+
 }
 
 .geopoints-list-wrapper .geopoint-card-wrapper .geopoint-card-actions-wrapper .geopoint-card-goto-button {
     margin: 0 auto;
     color:black;
     outline: none;
+    background-color: rgba(128, 128, 128, 0.1);
+    width: 100%;
 }
 
 .geopoints-list-wrapper .geopoint-card-wrapper .geopoint-card-actions-wrapper .geopoint-icon-goto-button {
     margin-right: 1vw;
-
     transform: scale(1.3);
 }

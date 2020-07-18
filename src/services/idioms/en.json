@@ -556,6 +556,10 @@
     "mineral": "Minerals",
     "fossil": "Fossils",
     "dinosaur": "Dinosaur fossils",
-    "helpInfo": "Insert the markers with the left button of the mouse."
+    "helpInfo": "Insert the markers with the left button of the mouse.",
+    "geopoints": "GeoPoint! Geological interest points",
+    "create": "Create GeoPoint",
+    "closeby": "Closeby",
+    "open": "See GeoPoint"
   }
 }

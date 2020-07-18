@@ -101,7 +101,7 @@ const ListGeoPoints : FC<IProps> = (props) => {
                 <CardActions className='geopoint-card-actions-wrapper'>
                 <Button className='geopoint-card-goto-button' size="small" color="primary"
                          onClick={()=>goto(p.id)}>
-                    <FaRegCompass className='geopoint-icon-goto-button' /> Ver GeoPonto
+                    <FaRegCompass className='geopoint-icon-goto-button' /> {props.idiom.geopoints.open}
                 </Button>
                 </CardActions>
                 </Card>

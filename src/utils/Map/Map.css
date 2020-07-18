@@ -13,6 +13,7 @@
 
 .info-wrapper .info-title-wrapper{
     font-weight: bolder;
+    text-align: center;
 }
 
 
@@ -57,4 +58,18 @@
     width: 10px;
     height: 3vw;
     color: #cc0000;
+}
+
+.info-wrapper .closeby-button {
+    background-color: #3e8e41;
+    height: 4vh;
+    font-size: smaller;
+
+
+}
+
+.info-wrapper .closeby-button:hover {
+    background-color: #58c85b;
+    height: 4vh;
+    font-size: smaller;
 }

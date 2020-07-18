@@ -36,14 +36,15 @@ const GeoPoints : FC<IProps> = (props) => {
 
         <div className='geopoints-title-wrapper'>
             <span className='geopoints-welcome-wrapper'>
-                <h3 >GeoPontos! Pontos de interesse geológico</h3>
+                <h3 >{props.idiom.geopoints.geopoints}</h3>
             </span>
-            <Button className='button-new-wrapper' onClick={() => goto(GeneralServices.paths.geopoint)}>Criar GeoPonto</Button>
-            <Button className='button-new-wrapper'>Perto de Mim</Button>
+            <Button className='button-new-wrapper' onClick={() => goto(GeneralServices.paths.geopoint)}>{props.idiom.geopoints.create}</Button>
+            <Button className='button-new-wrapper'>{props.idiom.geopoints.closeby}</Button>
         </div>
 
             <List className='geopoints-list-wrapper'>
-            <ListItem button onClick={() => setCollapseRock(!collapseRock)}>
+            <ListItem button className='geopoints-list-item'
+                      onClick={() => setCollapseRock(!collapseRock)}>
                 <ListItemIcon className='geopoints-item-icon'>
                     {collapseRock ?
                         <MdKeyboardArrowDown/>
@@ -51,7 +52,7 @@ const GeoPoints : FC<IProps> = (props) => {
                         <MdKeyboardArrowRight/>
                     }
                 </ListItemIcon>
-                <span className='geopoints-item-text'>Formações Rochosas</span>
+                <span className='geopoints-item-text'>{props.idiom.geopoints.rock}</span>
             </ListItem>
             <Collapse in={collapseRock} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
@@ -60,7 +61,8 @@ const GeoPoints : FC<IProps> = (props) => {
             </Collapse>
 
 
-            <ListItem button onClick={() => setCollapseDinosaur(!collapseDinosaur)}>
+            <ListItem button className='geopoints-list-item'
+                      onClick={() => setCollapseDinosaur(!collapseDinosaur)}>
                 <ListItemIcon className='geopoints-item-icon'>
                     {collapseDinosaur ?
                         <MdKeyboardArrowDown/>
@@ -68,7 +70,7 @@ const GeoPoints : FC<IProps> = (props) => {
                         <MdKeyboardArrowRight/>
                     }
                 </ListItemIcon>
-                <span className='geopoints-item-text'>Fosseis de Dinossauros</span>
+                <span className='geopoints-item-text'>{props.idiom.geopoints.dinosaur}</span>
             </ListItem>
             <Collapse in={collapseDinosaur} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
@@ -76,7 +78,8 @@ const GeoPoints : FC<IProps> = (props) => {
                    </div>
             </Collapse>
 
-            <ListItem button onClick={() => setCollapseConstruction(!collapseConstruction)}>
+            <ListItem button className='geopoints-list-item'
+                      onClick={() => setCollapseConstruction(!collapseConstruction)}>
                 <ListItemIcon className='geopoints-item-icon'>
                     {collapseConstruction ?
                         <MdKeyboardArrowDown/>
@@ -84,7 +87,7 @@ const GeoPoints : FC<IProps> = (props) => {
                         <MdKeyboardArrowRight/>
                     }
                 </ListItemIcon>
-                <span className='geopoints-item-text'>Construções Rochosas</span>
+                <span className='geopoints-item-text'>{props.idiom.geopoints.construction}</span>
             </ListItem>
             <Collapse in={collapseConstruction} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
@@ -92,7 +95,8 @@ const GeoPoints : FC<IProps> = (props) => {
                 </div>
             </Collapse>
 
-            <ListItem button onClick={() => setCollapseFossil(!collapseFossil)}>
+            <ListItem button className='geopoints-list-item'
+                      onClick={() => setCollapseFossil(!collapseFossil)}>
                 <ListItemIcon className='geopoints-item-icon'>
                     {collapseFossil ?
                         <MdKeyboardArrowDown/>
@@ -100,7 +104,7 @@ const GeoPoints : FC<IProps> = (props) => {
                         <MdKeyboardArrowRight/>
                     }
                 </ListItemIcon>
-                <span className='geopoints-item-text'>Fosseis</span>
+                <span className='geopoints-item-text'>{props.idiom.geopoints.fossil}</span>
             </ListItem>
             <Collapse in={collapseFossil} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
@@ -108,7 +112,8 @@ const GeoPoints : FC<IProps> = (props) => {
                  </div>
             </Collapse>
 
-            <ListItem button onClick={() => setCollapseMineral(!collapseMineral)}>
+            <ListItem button className='geopoints-list-item'
+                      onClick={() => setCollapseMineral(!collapseMineral)}>
                 <ListItemIcon className='geopoints-item-icon'>
                     {collapseMineral ?
                         <MdKeyboardArrowDown/>
@@ -116,7 +121,7 @@ const GeoPoints : FC<IProps> = (props) => {
                         <MdKeyboardArrowRight/>
                     }
                 </ListItemIcon>
-                <span className='geopoints-item-text'>Mineral</span>
+                <span className='geopoints-item-text'>{props.idiom.geopoints.mineral}</span>
             </ListItem>
             <Collapse in={collapseMineral} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>

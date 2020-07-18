@@ -575,11 +575,15 @@
     "choosePic": "Selecione foto",
     "openPics": "Ver Fotografias deste GeoPonto",
     "select": "Selecione o GeoPonto no mapa",
-    "construction": "Construções Geológicas",
+    "construction": "Construções Geológicas/Monumentos",
     "rock": "Formações Rochosas",
     "mineral": "Minerais",
     "fossil": "Fósseis",
     "dinosaur": "Fosseis de dinossauros",
-    "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato."
+    "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato.",
+    "geopoints": "GeoPontos! Pontos de interesse geológico",
+    "create": "Criar GeoPonto",
+    "closeby": "Perto de Mim",
+    "open": "Ver GeoPonto"
   }
 }

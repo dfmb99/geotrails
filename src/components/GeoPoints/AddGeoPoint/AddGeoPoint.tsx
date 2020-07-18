@@ -65,7 +65,10 @@ const AddGeoPoint: FC<IProps> = (props) => {
                 }
             );
         }
-    }, [props.token])
+        else if(props.token !== '' && id===undefined ) {
+           setGeopoint( {id: 0, title: "", photos: [], point: undefined, text: '', type:''})
+        }
+    }, [props.token, id])
 
 
 
@@ -253,7 +256,7 @@ const AddGeoPoint: FC<IProps> = (props) => {
                      markerHandler={undefined}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                      callback={undefined} dangerCallback={undefined} pointCallback={pointCallbackFunction}
-                     editPath={false} {...props}/>
+                     editPath={false} center={ id !== undefined ? geopoint.point : undefined}    {...props}/>
 
                 <Form.Group controlId={DESCRIPTION}>
                     <Form.Label>{props.idiom.geopoints.desc}</Form.Label>
@@ -261,7 +264,7 @@ const AddGeoPoint: FC<IProps> = (props) => {
                                   placeholder={props.idiom.geopoints.descBar}
                                   onChange={(event: any) => checkValidity(event)}
                                   disabled={id!== undefined}
-                                  value={id !== undefined ? geopoint.text : undefined}>
+                                  value={id !== undefined ? geopoint.text : ''}>
                     </Form.Control>
                 </Form.Group>
                 <Form.Row>

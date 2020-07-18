@@ -538,5 +538,9 @@ export interface Idiom {
         fossil: string
         dinosaur: string
         helpInfo: string
+        geopoints: string
+        create: string
+        closeby: string
+        open: string
     }
 }

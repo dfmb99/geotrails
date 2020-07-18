@@ -217,3 +217,9 @@ export interface GeoPoint{
     title: string
     type: string
 }
+
+
+export interface Corners {
+    northeast: google.maps.LatLng
+    southwest: google.maps.LatLng
+}
