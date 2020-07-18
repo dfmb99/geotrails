@@ -120,7 +120,6 @@ const Paths: FC<IProps> = (props) => {
     const deletePath = (index: number) => {
         setYouSure(true)
         setDeleted(index)
-        console.log(props)
     }
 
     const addFavorite = (id: number, i: number) => {
@@ -168,7 +167,6 @@ const Paths: FC<IProps> = (props) => {
                     setPaths(list)
                     setPage(p)
                     setTotalPage(response.data.totalPages)
-                    console.log(response.data)
                 }
             )
         setIsTimeout(true)
@@ -189,7 +187,6 @@ const Paths: FC<IProps> = (props) => {
                     setPaths(list)
                     setPage(p)
                     setTotalPage(response.data.totalPages)
-                    console.log(response.data)
                 }
             )
         }
@@ -211,7 +208,6 @@ const Paths: FC<IProps> = (props) => {
                     setPaths(list)
                     setPage(p)
                     setTotalPage(response.data.totalPages)
-                    console.log(response.data)
                 }
             )
         setIsTimeout(true)
@@ -232,7 +228,6 @@ const Paths: FC<IProps> = (props) => {
                     setPaths(list)
                     setPage(p)
                     setTotalPage(response.data.totalPages)
-                    console.log(response.data)
                 }
             )
         setIsTimeout(true)

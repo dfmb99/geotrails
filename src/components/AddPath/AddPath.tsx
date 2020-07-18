@@ -89,10 +89,6 @@ const AddPath: FC<IProps> = (props) => {
     const [showLatLng, setShowLatLng] = useState<boolean>(false)
     const [open, setOpen] = useState<boolean>(false)
     const [index, setIndex] = useState<number>(0)
-    const [page, setPage] = useState<number>(0)
-    const [size, setSize] = useState<number>(10)
-    const [favDialog, setFavDialog] = useState<boolean>(false)
-    const [favUsers, setFavUsers] = useState<User[]>([])
 
     const today = new Date()
 
@@ -104,7 +100,6 @@ const AddPath: FC<IProps> = (props) => {
                 response => {
                     let p: Path = response.data
                     setPath({...path, ...p})
-                    console.log(response.data)
                 }
             );
         }
@@ -120,7 +115,6 @@ const AddPath: FC<IProps> = (props) => {
     const handleClick = (event: any) => {
         if (id === undefined) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
-            console.log(newPoint)
             if (!danger) {
                 if (path.points.length < 26) {
                     setPath({
@@ -378,24 +372,6 @@ const AddPath: FC<IProps> = (props) => {
             )
     }
 
-    const getFavourites = () =>{
-        if(props.token !== '' && id !== undefined)
-            getUsersFav(props.token, path.id, page, size, props.idiom.idiom).then(
-                response =>{
-                    setFavDialog(true)
-                    let u = favUsers
-                    let newU = response.data.content
-                    for(let i = 0; i< newU.length; i++){
-                        u[u.length] = newU[i]
-                    }
-                    setFavUsers(u)
-                    setPage(page+1)
-                    console.log(response.data)
-                }
-            )
-    }
-
-
 
     const addPoint = () => {
         let lat = latRef.value
@@ -617,30 +593,6 @@ const AddPath: FC<IProps> = (props) => {
                       onMovePrevRequest={() => setIndex((index + path.photos!.length - 1) % path.photos!.length)}
                       onMoveNextRequest={() => setIndex((index + 1) % path.photos!.length)}/>
             }
-
-
-
-            <Dialog open={favDialog} keepMounted onClose={() => setFavDialog(false)} className='fav-dialog-wrapper'>
-                <DialogTitle>Favoritos</ DialogTitle>
-                <DialogContent style={{ marginTop:"1vh"}} className='fav-dialog-content-wrapper'>
-                    {favUsers.map((user:User, i:number) =>(
-                        <>
-                            <Avatar src={user.photo} className='fav-dialog-avatar-wrapper' />
-                            <div>
-                                <b> {user.username}  </b><p/>
-                                <span>{user.name}</span>
-                            </div>
-                        </>
-                    ))}
-                    <Button onClick={getFavourites}>mostrar mais...</Button>
-
-                </DialogContent>
-                <DialogActions>
-                    <Button  style={{backgroundColor: "#3e8e41"}}
-                            onClick={() => setFavDialog(false)}>{props.idiom.leaderboard.close}</Button>
-                </DialogActions>
-            </Dialog>
-
 
         </div>
     );

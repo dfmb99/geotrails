@@ -420,8 +420,8 @@ const Map : FC<IProps> = (props) => {
             {current !== undefined ?
                 <Marker position={current} icon={markerImg} defaultAnimation={google.maps.Animation.BOUNCE}/>
             :
-                    null}
-            }
+            null}
+
 
 
         </GoogleMap>

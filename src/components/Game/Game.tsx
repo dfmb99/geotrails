@@ -52,7 +52,6 @@ const Game: FC<IProps> = (props) => {
         if(props.token !== '')
             getGameQuestions(props.token, n, props.idiom.idiom).then(
                 response=>{
-                    console.log(response.data)
                     setQuestions(response.data)
                     setOpenRules(true)
                     setTotal(n)

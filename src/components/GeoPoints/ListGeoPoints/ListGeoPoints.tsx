@@ -42,7 +42,6 @@ const ListGeoPoints : FC<IProps> = (props) => {
         if(props.token !== '')
         getGeopoints(props.token, page, elements,value, props.idiom.idiom).then(
             response=>{
-                console.log(response.data)
                 let p = points
                 let newP = response.data.content
                 p = p.concat(newP)

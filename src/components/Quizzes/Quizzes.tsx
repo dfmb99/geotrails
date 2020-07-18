@@ -51,21 +51,6 @@ const Quizzes : FC<IProps> = (props) => {
             )
     }
 
-    const getExcelResult = (id: number) =>{
-        if(props.token !== '')
-            getExcel(props.token, id, props.idiom.idiom).then(
-                response => {
-                    console.log(response.data)
-                    let a = document.createElement('a')
-                    a.href = response.data
-                    a.click()
-                },
-                err => {
-                    console.log(err)
-                }
-            )
-    }
-
 
     return (
     <div className='quizzes-wrapper'>
@@ -89,7 +74,6 @@ const Quizzes : FC<IProps> = (props) => {
                             <TableCell>{q.questions.length}</TableCell>
                             <TableCell>
                                     <GrDocumentPdf className='download-icon' onClick={() => getPdfResult(q.id, false)}/>
-                                    <RiFileExcel2Line className='download-icon' onClick={() => getExcelResult(q.id)}/>
                             </TableCell>
                             <TableCell>
                                 <GrDocumentPdf className='download-icon' onClick={() => getPdfResult(q.id, null)}/>
