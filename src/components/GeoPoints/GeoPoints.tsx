@@ -39,7 +39,7 @@ const GeoPoints : FC<IProps> = (props) => {
                 <h3 >{props.idiom.geopoints.geopoints}</h3>
             </span>
             <Button className='button-new-wrapper' onClick={() => goto(GeneralServices.paths.geopoint)}>{props.idiom.geopoints.create}</Button>
-            <Button className='button-new-wrapper'>{props.idiom.geopoints.closeby}</Button>
+            <Button className='button-new-wrapper' onClick={() => goto(GeneralServices.paths.closebyGeopoints)}>{props.idiom.geopoints.closeby}</Button>
         </div>
 
             <List className='geopoints-list-wrapper'>

@@ -34,6 +34,7 @@ import SingleGroup from "./components/Groups/SingleGroup/SingleGroup";
 import Forum from "./components/Groups/Forum/Forum";
 import AddGeoPoint from "./components/GeoPoints/AddGeoPoint/AddGeoPoint";
 import GeoPoints from "./components/GeoPoints/GeoPoints";
+import ClosebyGeoPoints from "./components/GeoPoints/ClosebyGeoPoints/ClosebyGeoPoints";
 
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
@@ -130,6 +131,7 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.geopoint} render={(props) => <AddGeoPoint {...props}/>}/>
                     <Route exact path={GeneralServices.paths.geopoint + '/:id'} render={(props) => <AddGeoPoint {...props}/>}/>
                     <Route exact path={GeneralServices.paths.geopoints} render={(props) => <GeoPoints {...props}/>}/>
+                    <Route exact path={GeneralServices.paths.closebyGeopoints} render={(props) => <ClosebyGeoPoints {...props}/>}/>
                     <Route render={(props) => <NotFound {...props}/> }/>
                 </Switch>
             </main>

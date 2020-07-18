@@ -260,11 +260,11 @@ const AddGeoPoint: FC<IProps> = (props) => {
 
                 <Form.Group controlId={DESCRIPTION}>
                     <Form.Label>{props.idiom.geopoints.desc}</Form.Label>
-                    <Form.Control as="textarea" rows={3} maxLength={500} style={{resize: 'none'}}
+                    <Form.Control as="textarea" rows={5}
                                   placeholder={props.idiom.geopoints.descBar}
                                   onChange={(event: any) => checkValidity(event)}
                                   disabled={id!== undefined}
-                                  value={id !== undefined ? geopoint.text : ''}>
+                                  value={id !== undefined ? geopoint.text : undefined}>
                     </Form.Control>
                 </Form.Group>
                 <Form.Row>
@@ -282,7 +282,7 @@ const AddGeoPoint: FC<IProps> = (props) => {
                     {props.idiom.geopoints.cancel}
                 </Button>
             </div>
-            {id !== undefined ?
+            {id !== undefined && geopoint.photos.length >0 ?
                 <p className="geopoint-open-pics-wrapper" onClick={() => setOpen(true)}>{props.idiom.geopoints.openPics}</p>
                 :null}
 

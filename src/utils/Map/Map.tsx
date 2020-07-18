@@ -7,24 +7,24 @@ import {
     WithScriptjsProps,
     DirectionsRenderer, InfoWindow
 } from "react-google-maps";
-import React, {CSSProperties, FC, useEffect, useRef, useState} from "react";
+import React, {FC, useEffect, useRef, useState} from "react";
 import "./Map.css"
 import {Form} from "react-bootstrap";
-import {Corners, GeoPoint, Point} from "../../http/httpTypes";
+import {GeoPoint, Point} from "../../http/httpTypes";
 import {connect} from "react-redux";
 import {feedbackToProps, IdiomFeedbackProps, idiomToProps, StateProps, stateToProps} from "../../store/appStore";
 import {Button} from "@material-ui/core";
+import {RouteComponentProps} from "react-router";
+import GeneralServices from "../../services/GeneralServices.json";
+import {getClosebyGeopoint} from "../../http/http";
+
 import warning from "../../assets/warning.svg";
 import markerImg from "../../assets/markerImg.png";
-
 import construcao from "../../assets/construcao.svg";
 import dinossauro from "../../assets/dinossauro.svg";
 import fossil from "../../assets/fossil.svg";
 import mineral from "../../assets/mineral.svg";
 import rocha from "../../assets/rocha.svg";
-import {RouteComponentProps} from "react-router";
-import GeneralServices from "../../services/GeneralServices.json";
-import {getClosebyGeopoint} from "../../http/http";
 
 
 
@@ -40,6 +40,7 @@ interface IProps extends WithScriptjsProps, WithGoogleMapProps {
     editPath:boolean
     pointCallback?:any
     center?:google.maps.LatLng
+    currentLoc?:google.maps.LatLng
 }
 
 
@@ -76,6 +77,10 @@ const Map : FC<IProps> = (props) => {
 
     const [closeby, setCloseby] =useState<GeoPoint[]>([])
     const [openCloseby,setOpenCloseby] = useState<any>({i:null, open:false})
+
+    const [center, setCenter] = useState<google.maps.LatLng> (new google.maps.LatLng({lat: 38.736946, lng: -9.142685}))
+
+    const [current, setCurrent] = useState<google.maps.LatLng| undefined>(undefined)
 
     useEffect(()=>{
         directionsService.route(
@@ -119,6 +124,19 @@ const Map : FC<IProps> = (props) => {
             setGeopoint(props.geopoint)
         }
     },[props.geopoint])
+
+
+    useEffect( ()=>{
+        if(props.center !== undefined)
+            setCenter(props.center)
+    },[props.center])
+
+
+    useEffect( ()=>{
+        if(props.currentLoc !== undefined)
+            setCurrent(props.currentLoc)
+    },[props.currentLoc])
+
 
 
     useEffect( ()=>{
@@ -217,7 +235,6 @@ const Map : FC<IProps> = (props) => {
         setEditDanger(false)
     }
 
-
     const typeMarker = (t:string) => {
         switch(t){
             case TYPE_CONSTRUCTION:
@@ -236,8 +253,6 @@ const Map : FC<IProps> = (props) => {
                 return dinossauro
                 break;
         }
-
-
     }
 
     const openGeo = () =>{
@@ -264,7 +279,7 @@ const Map : FC<IProps> = (props) => {
 
     return (
         <GoogleMap onClick={props.onClick} ref={el => map = el}  defaultZoom={ 8 }
-                   defaultCenter={props.center !== undefined ? props.center : {lat: 38.736946, lng: -9.142685}}
+                   center={center}
                    defaultOptions={{mapTypeId: google.maps.MapTypeId.TERRAIN}} onIdle={getCloseby} >
             {props.markers !== undefined ?
                 <>
@@ -401,7 +416,14 @@ const Map : FC<IProps> = (props) => {
                     ))}
                 </>
                 :null}
-            {console.log(geopoint.id)}
+
+            {current !== undefined ?
+                <Marker position={current} icon={markerImg} defaultAnimation={google.maps.Animation.BOUNCE}/>
+            :
+                    null}
+            }
+
+
         </GoogleMap>
     )
 }

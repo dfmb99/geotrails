@@ -613,7 +613,7 @@
   "geopoints": {
     "title": "Título",
     "titleBar": "Exemplo: Pegadas da Serra de Aire",
-    "descBar": "Descreva este GeoPonto (máx 500 carateres)",
+    "descBar": "Descreva este GeoPonto",
     "submit": "Submeter",
     "cancel": "Cancelar",
     "choosePic": "Selecione foto",
@@ -628,6 +628,7 @@
     "geopoints": "GeoPontos! Pontos de interesse geológico",
     "create": "Criar GeoPonto",
     "closeby": "Perto de Mim",
-    "open": "Ver GeoPonto"
+    "open": "Ver GeoPonto",
+    "geoNear": "GeoPontos Perto de Mim"
   }
 }

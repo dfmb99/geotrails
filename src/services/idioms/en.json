@@ -545,7 +545,7 @@
   "geopoints": {
     "title": "Title",
     "titleBar": "Exemple: Serra de Aire Footprints",
-    "descBar": "Describe this GeoPoint (máx 500 characters)",
+    "descBar": "Describe this GeoPoint",
     "submit": "Submit",
     "cancel": "Cancel",
     "choosePic": "Select photos",
@@ -560,6 +560,7 @@
     "geopoints": "GeoPoint! Geological interest points",
     "create": "Create GeoPoint",
     "closeby": "Closeby",
-    "open": "See GeoPoint"
+    "open": "See GeoPoint",
+    "geoNear": "GeoPoints Near Me"
   }
 }
