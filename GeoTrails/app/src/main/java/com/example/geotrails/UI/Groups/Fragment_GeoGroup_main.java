@@ -2,7 +2,10 @@ package com.example.geotrails.UI.Groups;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -45,8 +48,12 @@ public class Fragment_GeoGroup_main extends Fragment {
         sharedPref = getActivity().getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         userName = sharedPref.getString("USER", "");
         retrievedToken = sharedPref.getString("TOKEN", "");
-        mView = inflater.inflate(R.layout.geo_group_main, container, false);
-        eventListeners();
+        if (isInternetConnected()) {
+            mView = inflater.inflate(R.layout.geo_group_main, container, false);
+            eventListeners();
+        } else
+            recursoIndisponivel();
+
         return mView;
     }
 
@@ -67,7 +74,7 @@ public class Fragment_GeoGroup_main extends Fragment {
                 Dialog dialog = new Dialog(getActivity());
                 dialog.setCancelable(true);
 
-                View view  = getActivity().getLayoutInflater().inflate(R.layout.dialog_add_group, null);
+                View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_add_group, null);
                 dialog.setContentView(view);
 
                 EditText groupName = view.findViewById(R.id.group);
@@ -95,7 +102,7 @@ public class Fragment_GeoGroup_main extends Fragment {
         headers.add("Authorization", retrievedToken);
 
 
-        MyTaskParams params = new MyTaskParams("/rest/group/", HttpMethod.POST,"", group,headers, Long.class);
+        MyTaskParams params = new MyTaskParams("/rest/group/", HttpMethod.POST, "", group, headers, Long.class);
         try {
             ResponseEntity<Long> r = new RestTask<Long>().execute(params).get();
 
@@ -108,4 +115,25 @@ public class Fragment_GeoGroup_main extends Fragment {
             Log.e("Exception", e.toString());
         }
     }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getActivity().getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
+    }
+
+    private void recursoIndisponivel() {
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(getContext());
+        builder.setTitle(getString(R.string.recursoIndisponivel))
+                .setMessage(getString(R.string.mensagemRecursoIndisponivel))
+                .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                    }
+                })
+                .create().show();
+    }
+
 }

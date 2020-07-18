@@ -37,6 +37,7 @@ import org.springframework.http.ResponseEntity;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Map;
 
 public class Fragment_MainPage extends Fragment {
@@ -121,10 +122,13 @@ public class Fragment_MainPage extends Fragment {
 
     private void getOfflineTrails() {
         String downloadedMapString = sharedPref.getString(DOWNLOADED_MAPS, "");
-        Map<Long, Trail> downloadedMap = g.fromJson(downloadedMapString, new TypeToken<Map<Long, Trail>>() {
-        }.getType());
-        for (Trail trail : downloadedMap.values())
-            trails.add(trail);
+        if (downloadedMapString != "") {
+            Map<Long, Trail> downloadedMap = new HashMap<>();
+            downloadedMap = g.fromJson(downloadedMapString, new TypeToken<Map<Long, Trail>>() {
+            }.getType());
+            for (Trail trail : downloadedMap.values())
+                trails.add(trail);
+        }
     }
 
     public void getTrailsList() {

@@ -1,8 +1,12 @@
 package com.example.geotrails.UI;
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -51,36 +55,40 @@ public class Activity_Geologic_Element extends AppCompatActivity {
         sharedPref = this.getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", "");
 
-        elementPhoto = findViewById(R.id.elementPhoto);
-        elementType = findViewById(R.id.elementType);
-        elementName = findViewById(R.id.elementName);
-        elementDescription = findViewById(R.id.elementDescription);
-        shareButton = findViewById(R.id.shareElement);
+        if (!isInternetConnected())
+            recursoIndisponivel();
+        else {
+            elementPhoto = findViewById(R.id.elementPhoto);
+            elementType = findViewById(R.id.elementType);
+            elementName = findViewById(R.id.elementName);
+            elementDescription = findViewById(R.id.elementDescription);
+            shareButton = findViewById(R.id.shareElement);
 
-        Intent intentLink = getIntent();
-        boolean isLink = String.valueOf(intentLink.getData()).toLowerCase().contains("geotrails.oa.r.appspot.com/geopoint");
-        if (isLink) {
-            Long elementID = Long.parseLong(String.valueOf(intentLink.getData()).split("/")[4]);
-            element = getElement(elementID);
-            displayData();
-        } else {
-            if (getIntent().hasExtra("element")) {
-                element = g.fromJson(getIntent().getStringExtra("element"), GeoElement.class);
+            Intent intentLink = getIntent();
+            boolean isLink = String.valueOf(intentLink.getData()).toLowerCase().contains("geotrails.oa.r.appspot.com/geopoint");
+            if (isLink) {
+                Long elementID = Long.parseLong(String.valueOf(intentLink.getData()).split("/")[4]);
+                element = getElement(elementID);
                 displayData();
-            } else
-                Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
-        }
-
-        shareButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent myIntent = new Intent(Intent.ACTION_SEND);
-                myIntent.setType("text/plain");
-                String shareBody = String.format(getString(R.string.elementShareMessage), element.getTitle(), element.getId());
-                myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
-                v.getContext().startActivity(myIntent);
+            } else {
+                if (getIntent().hasExtra("element")) {
+                    element = g.fromJson(getIntent().getStringExtra("element"), GeoElement.class);
+                    displayData();
+                } else
+                    Toast.makeText(this, getString(R.string.noData), Toast.LENGTH_SHORT).show();
             }
-        });
+
+            shareButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent myIntent = new Intent(Intent.ACTION_SEND);
+                    myIntent.setType("text/plain");
+                    String shareBody = String.format(getString(R.string.elementShareMessage), element.getTitle(), element.getId());
+                    myIntent.putExtra(Intent.EXTRA_TEXT, shareBody);
+                    v.getContext().startActivity(myIntent);
+                }
+            });
+        }
 
     }
 
@@ -134,6 +142,27 @@ public class Activity_Geologic_Element extends AppCompatActivity {
                 elementType.setImageDrawable(getDrawable(R.drawable.ic_element_dinossauro));
                 break;
         }
-
     }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
+    }
+
+    private void recursoIndisponivel() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(getString(R.string.recursoIndisponivel))
+                .setMessage(getString(R.string.mensagemRecursoIndisponivel))
+                .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        Activity_Geologic_Element.this.finish();
+                    }
+                })
+                .create().show();
+    }
+
 }
