@@ -14,6 +14,7 @@ import "./ListGeoPoints.css"
 import GeneralServices from './../../../services/GeneralServices.json'
 import {RouteComponentProps} from "react-router";
 import {MdDelete} from "react-icons/md";
+import {FaArrowLeft, FaArrowRight} from "react-icons/all";
 
 interface IProps extends IdiomFeedbackProps, StateProps, RouteComponentProps<any> {
     by:string
@@ -35,17 +36,18 @@ const ListGeoPoints : FC<IProps> = (props) => {
     const [elements, setElements] = useState<number>(5)
     const [value, setValue] = useState<AllUsersOrder>( {by:props.by, value: props.value, order: ''})
     const [total, setTotal] = useState<number>(0)
+    const [page, setPage] = useState<number>(0)
 
     useEffect(()=>{
         if(props.token !== '')
-        getGeopoints(props.token, props.page, elements,value, props.idiom.idiom).then(
+        getGeopoints(props.token, page, elements,value, props.idiom.idiom).then(
             response=>{
                 console.log(response.data)
                 setPoints(response.data.content)
                 setTotal(response.data.total)
             }
         )
-    },[props.token, props.page, props.order, props.by, props.value])
+    },[props.token, page, props.order, props.by, props.value])
 
 
     const typeImage = (t:string) => {
@@ -78,8 +80,10 @@ const ListGeoPoints : FC<IProps> = (props) => {
     }
 
   return (
-    <div className='geopoints-list-wrapper'>
+      <div >
 
+    <div className='geopoints-list-wrapper'>
+        <Button hidden={ page === 0} onClick={()=>setPage(page-1)} style={{width:'3vw'}}><FaArrowLeft/></Button>
             {points.map((p:GeoPoint, i:number)=>(
                 <Card className='geopoint-card-wrapper'>
                 <CardActionArea>
@@ -101,7 +105,8 @@ const ListGeoPoints : FC<IProps> = (props) => {
                 </CardActions>
                 </Card>
                 ))}
-
+        <Button hidden={(page+1)*elements >= total} onClick={()=>setPage(page+1)} ><FaArrowRight/></Button>
+    </div>
 
     </div>
   );

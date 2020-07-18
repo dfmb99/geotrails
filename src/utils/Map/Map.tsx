@@ -67,7 +67,7 @@ const Map : FC<IProps> = (props) => {
     const [distance, setDistance] = useState<number>(0)
 
     const [geopoint,setGeopoint] = useState<GeoPoint>({id: -1, title: "", photos: [], point: new google.maps.LatLng({lat: 38.736946, lng: -9.142685}) , text: '', type:''});
-    const [geoIcon, setGeoIcon] = useState<any>(mineral)
+    const [geoIcon, setGeoIcon] = useState<any>(rocha)
     const [openGeoInfo, setOpenGeoInfo] = useState<boolean>(false)
 
 
@@ -111,13 +111,15 @@ const Map : FC<IProps> = (props) => {
 
     useEffect( ()=>{
         console.log(props.geopoint)
-        if(props.geopoint !== undefined) {
+        if(props.geopoint !== undefined ) {
             setGeopoint(props.geopoint)
-            typeMarker()
         }
-
-
     },[props.geopoint])
+
+
+    useEffect( ()=>{
+            typeMarker()
+    },[geopoint.type])
 
 
 
@@ -213,26 +215,32 @@ const Map : FC<IProps> = (props) => {
 
 
     const typeMarker = () => {
+        console.log("entrou")
+        console.log(geopoint.type === TYPE_DINOSAUR)
+        console.log("tipo geoponto : " + geopoint.type +" tipo const : "+TYPE_DINOSAUR)
+
         switch(geopoint.type){
             case TYPE_CONSTRUCTION:
                   setGeoIcon(construcao)
+                console.log(TYPE_CONSTRUCTION)
                 break;
             case TYPE_ROCK:
                    setGeoIcon(rocha)
+                console.log(rocha)
                 break;
             case TYPE_MINERAL:
                    setGeoIcon(mineral)
+                console.log(mineral)
                 break;
             case TYPE_FOSSIL:
                    setGeoIcon(fossil)
-
+                console.log(fossil)
                 break;
             case TYPE_DINOSAUR:
                    setGeoIcon(dinossauro)
+                console.log(dinossauro)
                 break;
-            default:
-                setGeoIcon(rocha)
-                break;
+
         }
     }
 
