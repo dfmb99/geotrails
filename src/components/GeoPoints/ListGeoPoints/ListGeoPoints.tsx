@@ -43,7 +43,10 @@ const ListGeoPoints : FC<IProps> = (props) => {
         getGeopoints(props.token, page, elements,value, props.idiom.idiom).then(
             response=>{
                 console.log(response.data)
-                setPoints(response.data.content)
+                let p = points
+                let newP = response.data.content
+                p = p.concat(newP)
+                setPoints(p)
                 setTotal(response.data.total)
             }
         )
@@ -83,7 +86,6 @@ const ListGeoPoints : FC<IProps> = (props) => {
       <div >
 
     <div className='geopoints-list-wrapper'>
-        <Button hidden={ page === 0} onClick={()=>setPage(page-1)} style={{width:'3vw'}}><FaArrowLeft/></Button>
             {points.map((p:GeoPoint, i:number)=>(
                 <Card className='geopoint-card-wrapper'>
                 <CardActionArea>
@@ -106,8 +108,9 @@ const ListGeoPoints : FC<IProps> = (props) => {
                 </CardActions>
                 </Card>
                 ))}
-        <Button hidden={(page+1)*elements >= total} onClick={()=>setPage(page+1)} ><FaArrowRight/></Button>
+
     </div>
+          <Button hidden={(page+1)*elements >= total} onClick={()=>setPage(page+1)} >{props.idiom.geopoints.more}</Button>
 
     </div>
   );

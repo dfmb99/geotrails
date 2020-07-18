@@ -584,5 +584,6 @@ export interface Idiom {
         closeby: string
         open: string
         geoNear: string
+        more: string
     }
 }

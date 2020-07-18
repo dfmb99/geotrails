@@ -561,6 +561,7 @@
     "create": "Create GeoPoint",
     "closeby": "Closeby",
     "open": "See GeoPoint",
-    "geoNear": "GeoPoints Near Me"
+    "geoNear": "GeoPoints Near Me",
+    "more":"More"
   }
 }

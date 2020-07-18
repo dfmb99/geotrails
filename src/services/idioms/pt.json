@@ -629,6 +629,7 @@
     "create": "Criar GeoPonto",
     "closeby": "Perto de Mim",
     "open": "Ver GeoPonto",
-    "geoNear": "GeoPontos Perto de Mim"
+    "geoNear": "GeoPontos Perto de Mim",
+    "more": "Ver Mais"
   }
 }
