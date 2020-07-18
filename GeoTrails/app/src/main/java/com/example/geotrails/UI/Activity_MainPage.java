@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -34,8 +33,7 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import com.example.geotrails.Network.MyTaskParams;
 import com.example.geotrails.Network.RestTask;
 import com.example.geotrails.R;
-import com.example.geotrails.UI.Groups.Activity_GeoGroup;
-import com.example.geotrails.UI.Groups.Fragment_GeoGroups_List;
+import com.example.geotrails.UI.Groups.Fragment_GeoGroup_main;
 import com.example.geotrails.UI.Trails.Activity_TrailDetails;
 import com.example.geotrails.UI.Trails.Fragment_Favourites_Trails;
 import com.example.geotrails.UI.Trails.Fragment_MyTrails;
@@ -149,7 +147,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Favourites_Trails()).commit();
                 break;
             case R.id.geoGroups:
-                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_GeoGroups_List()).commit();
+                getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_GeoGroup_main()).commit();
                 break;
             case R.id.game_button:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_Game()).commit();

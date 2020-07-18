@@ -1,5 +1,6 @@
 package com.example.geotrails.UI.Groups;
 
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -75,7 +76,7 @@ public class Adapter_Group_Titles extends RecyclerView.Adapter<Adapter_Group_Tit
         holder.mainlayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(context, Activity_TrailDetails.class);
+                Intent intent = new Intent(context, Activity_GeoGroup_Comments.class);
                 intent.putExtra("title", titles.get(position));
                 context.startActivity(intent);
             }
@@ -88,8 +89,9 @@ public class Adapter_Group_Titles extends RecyclerView.Adapter<Adapter_Group_Tit
                 if(deleteTitle(titles.get(position))) {
                     titles.remove(position);
                     notifyDataSetChanged();
-                    Toast.makeText(view.getContext(),"Tópico removido com sucesso!",Toast.LENGTH_LONG);
-                }
+                    Toast.makeText(context,R.string.title_rmv_sucess,Toast.LENGTH_SHORT).show();
+                }else
+                    Toast.makeText(context,R.string.title_rmv_err,Toast.LENGTH_SHORT).show();
             }
         });
 

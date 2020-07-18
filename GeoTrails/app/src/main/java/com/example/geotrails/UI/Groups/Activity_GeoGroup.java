@@ -110,7 +110,7 @@ public class Activity_GeoGroup extends AppCompatActivity {
 
         name.setText(group.getName());
         String participantsStr = getString(R.string.participantsText);
-        for (int i = 0; i < 2 || i < group.getUsers().size(); i++) {
+        for (int i = 0; i < 2 && i < group.getUsers().size(); i++) {
             participantsStr += group.getUsers().get(i) + ", ";
         }
 
@@ -134,7 +134,7 @@ public class Activity_GeoGroup extends AppCompatActivity {
         });
         participants.setText(participantsStr);
 
-        if (group.getPhoto() != null)
-            Picasso.get().load(group.getPhoto()).into(photo);
+        //if (group.getPhoto() != null)
+        //    Picasso.get().load(group.getPhoto()).into(photo);
     }
 }

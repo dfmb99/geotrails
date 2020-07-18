@@ -8,8 +8,9 @@ public class CommentDTO {
     final String instant;
     final String profilePic;
     final Long group;
+    final String title;
 
-    public CommentDTO(Long id, Long path, String owner, String text, String instant, String profilePic, Long group) {
+    public CommentDTO(Long id, Long path, String owner, String text, String instant, String profilePic, Long group, String title) {
         this.id = id;
         this.path = path;
         this.owner = owner;
@@ -17,6 +18,7 @@ public class CommentDTO {
         this.instant = instant;
         this.profilePic = profilePic;
         this.group = group;
+        this.title = title;
     }
 
     public CommentDTO(Long id, Long path, String owner, String text, String instant, String profilePic) {
@@ -27,6 +29,18 @@ public class CommentDTO {
         this.instant = instant;
         this.profilePic = profilePic;
         this.group = null;
+        this.title = null;
+    }
+
+    public CommentDTO(Long id, String title, String owner, String text, String instant, String profilePic, Long group) {
+        this.id = id;
+        this.title = title;
+        this.owner = owner;
+        this.text = text;
+        this.instant = instant;
+        this.profilePic = profilePic;
+        this.group = group;
+        this.path = null;
     }
 
     public Long getId() {
@@ -55,5 +69,9 @@ public class CommentDTO {
 
     public Long getGroup() {
         return group;
+    }
+
+    public String getTitle() {
+        return title;
     }
 }

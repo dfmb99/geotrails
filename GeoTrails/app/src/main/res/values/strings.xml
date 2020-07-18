@@ -186,7 +186,26 @@
     <string name="groupLink">https://geotrails.oa.r.appspot.com/group/%s/%s</string>
     <string name="chooseaCountry">Escolha um país</string>
     <string name="participants">Membros do grupo</string>
-    <string name="participantsText">"Participantes: "</string>
+    <string name="participantsText">Participantes: </string>
     <string name="elementShareMessage">Sabe mais sobre %s na nova app GeoTrails!\nhttps://geotrails.oa.r.appspot.com/geopoint/%d</string>
+
+    <string name="group_add_sucess">Grupo adicionado com sucesso</string>
+    <string name="group_add_err">Erro ao criar grupo</string>
+    <string name="user_add_sucess">Utilizador adicionado com sucesso!</string>
+    <string name="user_add_err">Erro ao adicionar utilizador</string>
+    <string name="user_rmv_sucess">Utilizador removido com sucesso!</string>
+    <string name="user_rmv_err">Erro ao remover utilizador</string>
+    <string name="quiz_rmv_sucess">Quiz removido com sucesso!</string>
+    <string name="quiz_rmv_err">Erro ao remover quiz</string>
+    <string name="title_rmv_sucess">Tópico removido com sucesso!</string>
+    <string name="title_rmv_err">Erro ao remover tópico</string>
+    <string name="trail_rmv_sucess">Percurso removido com sucesso!</string>
+    <string name="trail_rmv_err">Erro ao remover percurso</string>
+    <string name="quiz_add_sucess">Quiz adicionado com sucesso!</string>
+    <string name="quiz_add_err">Erro ao adicionar quiz</string>
+    <string name="title_add_sucess">Tópico adicionado com sucesso!</string>
+    <string name="title_add_err">Erro ao adicionar tópico</string>
+    <string name="trail_add_sucess">Percurso adicionado com sucesso</string>
+    <string name="trail_add_err">Erro ao adicionar percurso</string>
 
 </resources>

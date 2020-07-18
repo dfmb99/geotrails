@@ -139,11 +139,9 @@ public class Fragment_GeoGroups_Titles extends Fragment {
             if (r.getStatusCode().value() == 200) {
                 titles.add(title);
                 adapter.notifyDataSetChanged();
-                Toast.makeText(getActivity(), "Tópico adicionado com sucesso", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), R.string.title_add_sucess, Toast.LENGTH_SHORT).show();
             } else {
-                JsonObject obj = JsonParser.parseString(r.getBody().toString()).getAsJsonObject();
-                if (!obj.isJsonNull())
-                    Toast.makeText(getActivity(), String.format(getString(R.string.errorMessage), obj.get("status"), obj.get("msg")), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), R.string.title_add_err, Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Log.e("Exception", e.toString());
