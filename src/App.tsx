@@ -81,7 +81,7 @@ const App: FC<IProps> = (props) => {
                             token: token as string,
                             user: parsedToken.username,
                             role: parsedToken.role,
-                            profilePic:response.data
+                            profilePic: profilePic as string
                         })
                     },
                     error => {

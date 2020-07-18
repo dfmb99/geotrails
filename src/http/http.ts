@@ -868,9 +868,9 @@ export async function getGroupMessages(auth: string, groupID: number, title:stri
         throw err.response;
     }
 }
-export async function addTitleComment(auth: string, groupID: number,comment:Message, idioms:string){
+export async function addTitleComment(auth: string, comment:Message, idioms:string){
     try{
-        const result = axios.post(server + 'group/comment/'+groupID, comment, requestHeaders(auth, idioms))
+        const result = axios.post(server + 'group/comment', comment, requestHeaders(auth, idioms))
         return result
     }catch(err){
         throw err.response;

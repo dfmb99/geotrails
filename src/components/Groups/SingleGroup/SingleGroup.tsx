@@ -66,12 +66,13 @@ const SingleGroup: FC<IProps> = (props) => {
     const [search, setSearch] = useState<string>('')
     const [get, setGet] = useState<string>(FORUM)
     const [openNewContent, setOpenNewContent] = useState<boolean>(false);
+    const [refresh, setRefresh] = useState<boolean>(false);
 
     useEffect(()=>{
         if(props.token !== '') {
             getGroup(props.token, props.match.params.id, props.idiom).then(
                 response => {
-                    console.log(response.data)
+
                     setGroup(response.data);
                 },
                 err => {
@@ -79,7 +80,7 @@ const SingleGroup: FC<IProps> = (props) => {
                 }
             )
         }
-    },[props.token])
+    },[props.token,refresh])
     useEffect(()=>{
         if(group.id !== 0 && props.token !== ''){
             for(let i = 0; i < group.users.length; i++){
@@ -174,9 +175,9 @@ const SingleGroup: FC<IProps> = (props) => {
             if (callbackInfo === 'forgot') {
                 setOpenNewContent(false)
                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.group.cancelAction})
-            } else if (callbackInfo === 'success') {
-                setOpenNewContent(false)
+
             }else if(callbackInfo === 'done') {
+                setRefresh(!refresh);
                 setOpenNewContent(false)
                 if (get === PATHS) {
                     props.setFeedback({isOpen: true, type: "success", message: props.idiom.group.pathAdded})
@@ -237,7 +238,7 @@ const SingleGroup: FC<IProps> = (props) => {
                         </Dropdown>
                         {!copied ?
                             <Tooltip title={props.idiom.group.copyInvite}>
-                            <Button onClick = {copyInvite}><AiOutlineCopy/></Button>
+                            <Button onClick = {copyInvite} style={{outline:"none"}}><AiOutlineCopy/></Button>
                             </Tooltip>
                             :
                             <Button disabled><FcCheckmark></FcCheckmark></Button>

@@ -12,19 +12,10 @@ interface IProps extends StateProps, RouteComponentProps<any> {
 }
 const Forum: FC<IProps> = (props) => {
     const [comments, setComments] = useState<Message[]>([])
-    const [page, setPage]= useState<number>(0);
-    const [elements, setElements] = useState<number>(9)
+
 
     const title = props.match.params.title;
-    useEffect(()=>{
-        if(props.token !== ''){
-            getGroupMessages(props.token, props.match.params.id, title, page ,elements, props.idiom).then(
-                response =>{
-                    setComments(response.data);
-                }
-            )
-        }
-    },[props.token])
+
 
     const callbackComments = useCallback(
         (callbackInfo: Message[]) => {
@@ -35,7 +26,7 @@ const Forum: FC<IProps> = (props) => {
   return (
     <div className="forum-wrapper">
         <h3 className="welcome-wrapper">{title}</h3>
-            <Comments title={title} {...props} callback={callbackComments}/>
+            <Comments title={title} {...props} group= {props.match.params.id} callback={callbackComments}/>
     </div>
   );
 }
