@@ -109,7 +109,7 @@ public class Activity_GeoGroup extends AppCompatActivity {
         ImageView photo = findViewById(R.id.geoGroupPhoto);
 
         name.setText(group.getName());
-        String participantsStr = "Participantes: ";
+        String participantsStr = getString(R.string.participantsText);
         for (int i = 0; i < 2 || i < group.getUsers().size(); i++) {
             participantsStr += group.getUsers().get(i) + ", ";
         }
