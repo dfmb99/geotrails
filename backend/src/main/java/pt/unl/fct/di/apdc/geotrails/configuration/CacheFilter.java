@@ -35,7 +35,7 @@ public class CacheFilter implements Filter {
 			cache = ((AppengineCacheManager) caches).createCache("user-requests");
 		Integer i = cache.get(ip, Integer.class);
 		if(i == null) i = 0;
-		if(i > 50) {
+		if(i > 75) {
 			servletResponse.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
 			servletResponse.getWriter().write("Too many requests");
 			return;
