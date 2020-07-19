@@ -1,5 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.utils.types;
 
+import java.io.Serializable;
+
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,8 +11,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity(name = "latlng")
-public class LatLng {
+public class LatLng implements Serializable {
 
+
+	private static final long serialVersionUID = -6350802502860419448L;
 	private Double lat, lng;
 
 	@Override
