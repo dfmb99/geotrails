@@ -11,6 +11,8 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import android.location.Location;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -114,14 +116,16 @@ public class Activity_GeoPointsMap extends AppCompatActivity implements OnMapRea
         super.onCreate(savedInstanceState);
         setContentView(R.layout.geo_points_layout);
 
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
-        getLocationData();
-
-        geoElementMap = new HashMap<String, GeoElement>();
-
         sharedPref = getSharedPreferences("GeoTrails", Context.MODE_PRIVATE);
         retrievedToken = sharedPref.getString("TOKEN", "");
         username = sharedPref.getString("USER", "");
+
+        if (isInternetConnected()) {
+            fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
+            getLocationData();
+            geoElementMap = new HashMap<String, GeoElement>();
+        } else
+            recursoIndisponivel();
     }
 
     private void getLocationData() {
@@ -244,5 +248,26 @@ public class Activity_GeoPointsMap extends AppCompatActivity implements OnMapRea
                     new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION},
                     MY_PERMISSIONS_REQUEST_ACCESS_FINE_LOCATION);
         }
+    }
+
+    public boolean isInternetConnected() {
+        ConnectivityManager connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_MOBILE).getState() == NetworkInfo.State.CONNECTED ||
+                connectivityManager.getNetworkInfo(ConnectivityManager.TYPE_WIFI).getState() == NetworkInfo.State.CONNECTED)
+            return true;
+        return false;
+    }
+
+    private void recursoIndisponivel() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(getString(R.string.recursoIndisponivel))
+                .setMessage(getString(R.string.mensagemRecursoIndisponivel))
+                .setPositiveButton(getString(R.string.understand), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        Activity_GeoPointsMap.this.finish();
+                    }
+                })
+                .create().show();
     }
 }
