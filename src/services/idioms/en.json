@@ -628,6 +628,9 @@
     "maxPhoto": "ATENTION: Photos with large sizes are not supported and may not be uploaded",
     "deleted": "GeoPoint deleted",
     "error": "Something went wrong",
-    "created": "GeoPoint created successfully. Your photos are now being added"
+    "created": "GeoPoint created successfully. Your photos are now being added",
+    "addedPic" : "Photo added to",
+    "addPic": "Add Photos:",
+    "submitPic": "Submit photos"
   }
 }

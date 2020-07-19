@@ -114,18 +114,9 @@ const AddGeoPoint: FC<IProps> = (props) => {
                         for (let i = 0; i < pics.length; i++) {
                             const data = new FormData();
                             data.append(`files`, pics[i]);
-
-                            addGeopointPic(props.token, response.data, data, props.idiom.idiom).then(
-                                response => {
-
-                                },
-                                err => {
-
-                                }
-                            )
+                            postPic(data, response.data)
                         }
-                        }
-
+                    }
                     props.setFeedback({isOpen: true, type: "success", message: props.idiom.geopoints.created})
                     cancel()
                 },
@@ -152,9 +143,32 @@ const AddGeoPoint: FC<IProps> = (props) => {
     const addPic = (event: any) => {
         alert(props.idiom.geopoints.maxPhoto)
         setPics(event.target.files)
+
     }
 
+    const picHandler = () =>{
+            if (pics !== null) {
+                for (let i = 0; i < pics.length; i++) {
+                    const data = new FormData();
+                    data.append(`files`, pics[i]);
+                    postPic(data, id)
+                }
+            }
+    }
 
+    const postPic = (data : FormData, id:number ) =>{
+        if(props.token !== '')
+             addGeopointPic(props.token, id, data, props.idiom.idiom).then(
+                  response => {
+                      console.log("foto adicionada")
+                      props.setFeedback({isOpen: true, type: "success", message: props.idiom.geopoints.addedPic + id})
+                      setPics(null)
+                  },
+                  err => {
+                     console.log(err)
+                  }
+          )
+    }
 
 
     const showLatLngFunction = () => {
@@ -263,10 +277,15 @@ const AddGeoPoint: FC<IProps> = (props) => {
                                   value={id !== undefined ? geopoint.text : undefined}>
                     </Form.Control>
                 </Form.Group>
-                <Form.Row>
-                    <Form.File id="customFile" accept="image/*" multiple style={{marginTop: "5vh", marginLeft: "4vh"}}
-                               hidden={id !== undefined} onChange={(event: any) => addPic(event)}/>
+                <Form.Row> </Form.Row>
+                <Form.Row hidden={props.role <3}>
+                    <b>{props.idiom.geopoints.addPic}</b>
+                    <Form.File id="customFile" accept="image/*" multiple style={{marginLeft: "3vw"}}
+                               onChange={(event: any) => addPic(event)} />
+                    <Button style={{backgroundColor: " #3e8e41", marginLeft: "3vw"}} onClick={picHandler} hidden={id ===undefined || pics === null || props.role <3} >{props.idiom.geopoints.submitPic}</Button>
+
                 </Form.Row>
+
             </Form><p/>
             <div className='add-geopoint-buttons-wrapper'>
                 <Button className='add-geopoint-confirm-button' onClick={submit} hidden={id !== undefined}>

@@ -1,4 +1,4 @@
-import {Form} from "react-bootstrap";
+import {Button, Form} from "react-bootstrap";
 import React from "react";
 import useScrollTrigger from "@material-ui/core/useScrollTrigger";
 
@@ -607,5 +607,8 @@ export interface Idiom {
         deleted: string
         error: string
         created: string
+        addedPic : string
+        addPic: string
+        submitPic: string
     }
 }
