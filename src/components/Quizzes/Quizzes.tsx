@@ -46,7 +46,7 @@ const Quizzes : FC<IProps> = (props) => {
                 },
                 err => {
                     props.setFeedback({isOpen: true, type: "error", message: props.idiom.quizzes.error})
-                    console.log(err)
+
                 }
             )
     }

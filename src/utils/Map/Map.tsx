@@ -102,7 +102,7 @@ const Map : FC<IProps> = (props) => {
                 }
                 else {
                     console.error("Error fetching directions")
-                    console.error(result);
+
                 }
             }
         );

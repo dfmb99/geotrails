@@ -53,8 +53,7 @@ const Leaderboard: FC<IProps> = (props) => {
                 response=>{
                     setUsers(response.data.content)
                     setTotal(response.data.total)
-                    console.log(response.data.content)
-                    console.log(value)
+
                 }
             )
     }, [props.token, page, elements, value])
@@ -72,7 +71,6 @@ const Leaderboard: FC<IProps> = (props) => {
             getUser(props.token, searchInput, props.idiom.idiom ).then(
                 response=>{
                     setUser(response.data)
-                    console.log(response.data)
                     setUserDialog(true)
                 }, err=>{
                     if(err.status === 404)
@@ -81,7 +79,6 @@ const Leaderboard: FC<IProps> = (props) => {
                 }
             )
             setSearchDialog(false)
-            console.log("search")
         }
     }
 

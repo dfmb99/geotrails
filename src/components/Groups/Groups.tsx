@@ -60,8 +60,7 @@ const Groups: FC<IProps> = (props) => {
         (sure: boolean) => {
             setYouSure(false)
             if (props.token !== '' && sure) {
-                console.log(groups)
-                console.log(deleted)
+
                 delGroup(props.token, groups[deleted].id, props.idiom.idiom).then(
                     response => {
                         setGroups(groups.filter((p, i) => i !== deleted))

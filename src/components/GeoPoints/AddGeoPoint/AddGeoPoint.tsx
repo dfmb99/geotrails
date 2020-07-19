@@ -53,7 +53,7 @@ const AddGeoPoint: FC<IProps> = (props) => {
                 response => {
                     let p: GeoPoint = response.data
                     setGeopoint({...geopoint, ...p})
-                    console.log(response.data)
+
                 }
             );
         }
@@ -68,7 +68,7 @@ const AddGeoPoint: FC<IProps> = (props) => {
         if (id === undefined) {
             let newPoint = new google.maps.LatLng(event.latLng.lat(), event.latLng.lng())
             setGeopoint({...geopoint, point: newPoint});
-            console.log(newPoint)
+
         }
     }
 
@@ -109,7 +109,7 @@ const AddGeoPoint: FC<IProps> = (props) => {
         } else {
             addGeopoint(props.token, geopoint, props.idiom.idiom).then(
                 response => {
-                    console.log(response.data)
+
                     if (pics !== null) {
                         for (let i = 0; i < pics.length; i++) {
                             const data = new FormData();

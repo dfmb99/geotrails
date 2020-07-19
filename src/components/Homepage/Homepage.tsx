@@ -127,10 +127,6 @@ const Homepage: FC<IProps> = (props) => {
         }
     }, [props.token])
 
-
-
-
-
     const getDiff = (diff: number) => {
         switch (diff) {
             case 1:
