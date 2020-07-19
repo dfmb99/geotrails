@@ -5,6 +5,7 @@
     "title": "GeoTrails",
     "login": "Login",
     "notAllowed": "You are not allowed to do that!",
+    "alreadyExists": "This user already exists",
     "register": "Register",
     "loggedIn": "Logged in successfully!",
     "regSuccess": "Registered successfully! You will receive an email to confirm your account!",
@@ -118,7 +119,15 @@
     "reports": "Reports",
     "quizzes" : "My Quizzes",
     "newQuiz": "Create Quiz",
-    "newQuestion": "Create Question"
+    "newQuestion": "Create Question",
+    "newGroup": "Create a group",
+    "myGroups": "My Groups",
+    "groups": "Groups",
+    "checkPaths": "Check Paths",
+    "createPath": "Create Path",
+    "checkGeopoints": "Check GeoPoint",
+    "createGeopoint": "Create GeoPoint",
+    "questionCancel": "Question creation was canceled"
   },
   "profile": {
     "username": "Username",
@@ -139,7 +148,7 @@
     "logout": "Logout",
     "changePass": "Change password",
     "save": "Save",
-    "saveChange": "GSave changes",
+    "saveChange": "Save changes",
     "retHome": "Hope seeing you soon!",
     "delete": "Delete account",
     "deleted": "Account Deleted",
@@ -312,7 +321,7 @@
       "Pedras Parideiras!?! Learn more about this weird phenomenon by visiting the park.",
       "Fan of wine? Delight yourself with a glass of wine, contemplate the view and discover how geology influences Oenology!"
     ],
-    "trail": "GeoTrail of the day"
+    "trail": "Daily GeoTrail"
   },
   "notFound": "Looking for something? Try our homepage!",
   "expired": {
@@ -557,6 +566,56 @@
     "mineral": "Minerals",
     "fossil": "Fossils",
     "dinosaur": "Dinosaur fossils",
+    "helpInfo": "Insert the markers with the left button of the mouse."
+  },
+  "groups": {
+    "insertTitle": "Insert a title for the group",
+    "emptyTitle": "You must insert a title",
+    "cancelGroup": "Group creation was canceled",
+    "submitTitle" : "Submit title",
+    "inviteLink": "Invite link for the group",
+    "welcome": "Welcome to Your Groups!",
+    "noGroups": "At the moment, you don't have any groups",
+    "deleteTooltip": "Delete this group",
+    "groupsTooltip": "Check this group",
+    "owner": "Owner: ",
+    "deleted": "Group deleted",
+    "linkCopied": "Invite was copied to your clipboard"
+  },
+  "group":{
+    "invited": "You are invited to the group ",
+    "wantJoin": "Do you wish to join?",
+    "accept": "Yes",
+    "deny": "No",
+    "welcome": "Welcome to group ",
+    "joined": "You are now in the group ",
+    "paths": "Paths",
+    "quizzes": "Quizzes",
+    "forum": "Forums",
+    "noPaths": "This group doesn't have any paths",
+    "noQuizzes": "This group doesn't have any quizzes",
+    "noForums": "This group doesn't have any discussion topics",
+    "forumTooltip": "Check this discussion",
+    "pathTooltip": "Check this path",
+    "quizTooltip": "Answer this quiz",
+    "pathRemoved": "Path removed with success",
+    "quizRemoved": "Quiz removed with success",
+    "titleRemoved": "Question removed with success",
+    "addTitle": "Add question",
+    "addQuiz": "Add Quiz",
+    "addPath": "Add Path",
+    "copyInvite": "Copy an invite for this group",
+    "insertTitle": "Post a forum question",
+    "insertPath": "Insert the path's link you wish to add",
+    "insertQuiz": "Insert the quiz's link you wish to add",
+    "cancelAction": "This action was canceled",
+    "invalidLink": "Invalid Link",
+    "titleAdded": "Question added",
+    "quizAdded": "Quiz added",
+    "pathAdded": "Path added",
+    "submitTitle": "SubmitTitle",
+    "inviteLink": "Invite Link for this group",
+    "submitStuff": "Submit"
     "helpInfo": "Insert the markers with the left button of the mouse.",
     "geopoints": "GeoPoint! Geological interest points",
     "create": "Create GeoPoint",
@@ -564,5 +623,6 @@
     "open": "See GeoPoint",
     "geoNear": "GeoPoints Near Me",
     "more":"More"
+
   }
 }

@@ -9,6 +9,7 @@
     "regSuccess": "Registo efetuado com sucesso! Deve ter recebido um mail para ativar a sua conta",
     "exists": "Esse utilizador já existe...",
     "notExists": "Esse utilizador não existe!",
+    "alreadyExists": "Este utilizador já existe",
     "notFilled": "Preencha os campos obrigatórios por favor.",
     "wrongPassword": "Password Errada...",
     "forgotEmail": "Esqueceu-se da sua password...",
@@ -122,7 +123,12 @@
     "newQuestion": "Criar Questão",
     "groups": "Grupos",
     "newGroup": "Criar um Grupo",
-    "myGroups": "Os Meus Grupos"
+    "myGroups": "Os Meus Grupos",
+    "checkPaths": "Ver Percursos",
+    "createPath": "Criar Percurso",
+    "checkGeopoints": "Ver GeoPontos",
+    "createGeopoint": "Criar GeoPonto",
+    "questionCancel": "Foi cancelada a criação de nova pergunta"
   },
   "profile": {
     "username": "Nome de Utilizador",
@@ -609,7 +615,8 @@
     "quizAdded": "Quiz adicionado",
     "pathAdded": "Percurso adicionado",
     "submitTitle": "Submeter título",
-    "inviteLink": "Link de Convite para o Grupo"
+    "inviteLink": "Link de Convite para o Grupo",
+    "submitStuff": "Submeter"
   },
   "geopoints": {
     "title": "Título",

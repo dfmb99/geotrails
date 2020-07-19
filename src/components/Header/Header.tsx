@@ -187,6 +187,9 @@ const Header: FC<IProps> = (props) => {
                             }
                         )
                         setBanned(true)
+                    }else if (callbackInfo=== "409"){
+                        setOpenLogin(false);
+                        props.setFeedback({isOpen: true, type: "error", message: props.idiom.header.alreadyExists})
                     }
                 } else {
                     setOpenLogin(false)
