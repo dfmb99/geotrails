@@ -15,6 +15,7 @@ export interface Idiom {
     footer: string
     idiom: string
     confirm: string
+    redirect: string
     admin: {
         welcome: string
         genStats: string
@@ -594,5 +595,11 @@ export interface Idiom {
         fossil: string
         dinosaur: string
         helpInfo: string
+        geopoints: string
+        create: string
+        closeby: string
+        open: string
+        geoNear: string
+        more: string
     }
 }

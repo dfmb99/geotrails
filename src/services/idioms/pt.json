@@ -1,4 +1,5 @@
 {
+  "redirect": "Será redirecionado para a página inicial em: ",
   "header": {
     "title": "GeoTrails",
     "login": "Entrar",
@@ -620,17 +621,23 @@
   "geopoints": {
     "title": "Título",
     "titleBar": "Exemplo: Pegadas da Serra de Aire",
-    "descBar": "Descreva este GeoPonto (máx 500 carateres)",
+    "descBar": "Descreva este GeoPonto",
     "submit": "Submeter",
     "cancel": "Cancelar",
     "choosePic": "Selecione foto",
     "openPics": "Ver Fotografias deste GeoPonto",
     "select": "Selecione o GeoPonto no mapa",
-    "construction": "Construções Geológicas",
+    "construction": "Construções Geológicas/Monumentos",
     "rock": "Formações Rochosas",
     "mineral": "Minerais",
     "fossil": "Fósseis",
-    "dinosaur": "Fosseis de dinossauros",
-    "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato."
+    "dinosaur": "Fósseis de Dinossauros",
+    "helpInfo": "Insira pontos no mapa com o botão esquerdo do rato.",
+    "geopoints": "GeoPontos! Pontos de interesse geológico",
+    "create": "Criar GeoPonto",
+    "closeby": "Perto de Mim",
+    "open": "Ver GeoPonto",
+    "geoNear": "GeoPontos Perto de Mim",
+    "more": "Ver Mais"
   }
 }

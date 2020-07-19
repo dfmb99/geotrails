@@ -3,9 +3,8 @@ import {feedbackToProps, StateProps, stateToProps} from "../../../store/appStore
 import React, {CSSProperties, FC, useCallback, useEffect, useState} from 'react';
 import {RouteComponentProps} from "react-router";
 import {Group} from "../../../http/httpTypes";
-import {addGroupTitle, delGroupTitle,delGroupQuiz, delGroupPath, getGroup, joinGroup} from "../../../http/http";
+import {delGroupTitle,delGroupQuiz, delGroupPath, getGroup, joinGroup} from "../../../http/http";
 import {Button, TextField, Tooltip} from "@material-ui/core";
-import Logotipo from "../../assets/Logotipo.svg"
 import GeneralServices from './../../../services/GeneralServices.json';
 import './SingleGroup.css'
 import {Path, Quiz} from "../../../http/httpTypes";
@@ -21,7 +20,6 @@ import {
 } from "react-icons/md";
 import {Dropdown} from "react-bootstrap";
 import ButtonGroup from "@material-ui/core/ButtonGroup";
-import {GrGroup} from "react-icons/gr";
 import AddElement from "../AddElement/AddElement";
 
 interface IProps extends StateProps, RouteComponentProps<any> {

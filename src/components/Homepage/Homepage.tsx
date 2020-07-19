@@ -18,7 +18,6 @@ import {
 } from "react-icons/all";
 import {getDailyPath, getUsersDir} from "../../http/http";
 import {AllUsersOrder, Path, User} from "../../http/httpTypes";
-import Badge from "@material-ui/core/Badge";
 import {
     Avatar,
     Button,
@@ -54,7 +53,6 @@ const Homepage: FC<IProps> = (props) => {
     const [id, setId] = useState<NodeJS.Timeout | null>(null)
     const [value, setValue] = useState<AllUsersOrder>( {by: '', value: '', order: 'score'})
     const [users, setUsers] = useState<User[]>( [])
-    const [wallpaper, setWallpaper] = useState<string>('wallpaper-wrapper')
     const [daily, setDaily] = useState<Path>({
         id: 0, owner: '', title: "", topics: [],
         points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
@@ -62,7 +60,6 @@ const Homepage: FC<IProps> = (props) => {
     })
     const [expanded, setExpanded] = useState<boolean>(false);
     const [dailyDialog, setDailyDialog] = useState<boolean>(false);
-    const [openTop, setOpenTop] = useState<boolean>(false);
     const [cardPhoto, setCardPhoto] = useState<number>(0)
 
     const leftClick = () => {
@@ -79,14 +76,13 @@ const Homepage: FC<IProps> = (props) => {
 
     useEffect(() => {
         if (props.token !== '') {
-            //setWallpaper('session-wallpaper-wrapper')
-            setDailyDialog(true)
-            //setOpenTop(true)
+            setTimeout(() => {
+                setDailyDialog(true)
+            }, 500);
+
         }
         else {
-            //setWallpaper('wallpaper-wrapper')
             setDailyDialog(false)
-            //setOpenTop(false)
         }
     }, [props.token])
 
@@ -126,7 +122,6 @@ const Homepage: FC<IProps> = (props) => {
             getDailyPath(props.token, props.idiom.idiom).then(
                 response => {
                     setDaily(response.data)
-                    console.log(response.data)
                 }
             )
         }
@@ -161,17 +156,7 @@ const Homepage: FC<IProps> = (props) => {
         props.history.push(GeneralServices.paths.map + "/" + id)
     }
 
-    const showTop = () =>{
-        if(openTop){
-            setOpenTop(false)
-            setWallpaper('wallpaper-wrapper')
-        }
-        else {
-            setOpenTop(true)
-            setWallpaper('session-wallpaper-wrapper')
-        }
 
-    }
 
     const nextPhoto = (p: number) =>{
         if(daily !== undefined && daily.photos !== undefined) {
@@ -260,7 +245,7 @@ const Homepage: FC<IProps> = (props) => {
                 </Dialog>
                 :null}
 
-            <Animated className={wallpaper} animationIn="fadeIn" animationInDuration={1000}
+            <Animated className='wallpaper-wrapper' animationIn="fadeIn" animationInDuration={1000}
                       animationOutDuration={1000} animationOut="fadeOut" isVisible={visible}>
                 <div style={{width: '100%', height: '100%'}}>
 
@@ -274,6 +259,7 @@ const Homepage: FC<IProps> = (props) => {
                     </div>
                 </div>
             </Animated>
+
 
             {props.token !== '' && users.length !==0 && openTop ?
                 <>
@@ -313,6 +299,7 @@ const Homepage: FC<IProps> = (props) => {
                 </>
                 : null
             }
+
         </div>
     )
 }

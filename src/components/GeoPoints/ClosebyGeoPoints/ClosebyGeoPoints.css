@@ -1,0 +1,11 @@
+.closeby-geopoints-wrapper{
+    width: 90%;
+    margin: 0 auto;
+}
+
+
+.closeby-geopoints-wrapper .closeby-geopoints-title{
+    text-align: center;
+    margin-top: 5vh;
+    margin-bottom: 3vh;
+}

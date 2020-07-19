@@ -1,11 +1,11 @@
 import React, {FC, useEffect, useState} from 'react';
 import './Quizzes.css'
 import {Paper, Table, TableBody, TableCell, TableFooter, TableHead, TablePagination, TableRow} from "@material-ui/core";
-import {GrDocumentPdf, RiFileExcel2Line} from "react-icons/all";
+import {GrDocumentPdf} from "react-icons/all";
 import {connect} from "react-redux";
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {Quiz} from "../../http/httpTypes";
-import {getExcel, getPdf, getQuizzes} from "../../http/http";
+import {getPdf, getQuizzes} from "../../http/http";
 
 interface IProps extends StateProps {
 }
@@ -51,21 +51,6 @@ const Quizzes : FC<IProps> = (props) => {
             )
     }
 
-    const getExcelResult = (id: number) =>{
-        if(props.token !== '')
-            getExcel(props.token, id, props.idiom.idiom).then(
-                response => {
-                    console.log(response.data)
-                    let a = document.createElement('a')
-                    a.href = response.data
-                    a.click()
-                },
-                err => {
-                    console.log(err)
-                }
-            )
-    }
-
 
     return (
     <div className='quizzes-wrapper'>
@@ -89,7 +74,6 @@ const Quizzes : FC<IProps> = (props) => {
                             <TableCell>{q.questions.length}</TableCell>
                             <TableCell>
                                     <GrDocumentPdf className='download-icon' onClick={() => getPdfResult(q.id, false)}/>
-                                    <RiFileExcel2Line className='download-icon' onClick={() => getExcelResult(q.id)}/>
                             </TableCell>
                             <TableCell>
                                 <GrDocumentPdf className='download-icon' onClick={() => getPdfResult(q.id, null)}/>

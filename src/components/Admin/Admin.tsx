@@ -4,7 +4,7 @@ import {dispatchToProps, StoreProps, stateToProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import {Button, Tab, Tabs, Typography} from "@material-ui/core";
 import GeneralStats from "./GeneralStats/GeneralStats";
-import {IoMdStats, TiDocument, FaUsersCog, AiFillProfile, BsGear, MdSentimentNeutral} from "react-icons/all";
+import {IoMdStats, FaUsersCog, AiFillProfile, BsGear, MdSentimentNeutral} from "react-icons/all";
 import './Admin.css'
 import AllLogs from "./AllLogs/AllLogs";
 import AllUsers from "./AllUsers/AllUsers";

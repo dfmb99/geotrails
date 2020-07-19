@@ -1,19 +1,18 @@
 import {Button, Form} from 'react-bootstrap';
-import React, {CSSProperties, FC, useCallback, useEffect, useRef, useState} from 'react';
+import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../../store/appStore";
 import GeneralServices from "../../../../src/services/GeneralServices.json";
 import Map from '../../../utils/Map/Map'
-import { User, GeoPoint} from "../../../http/httpTypes";
+import {GeoPoint} from "../../../http/httpTypes";
 import "./AddGeoPoint.css";
 import {
     addGeopoint, addGeopointPic,
-    addPathPic, deleteGeopoint, getGeopoint
+    deleteGeopoint, getGeopoint
 } from "../../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 
 import {
-    CardActions,
     Switch,
     TextField,
     Tooltip
@@ -21,20 +20,10 @@ import {
 import {GrCircleQuestion} from 'react-icons/gr';
 
 import Lightbox from "react-image-lightbox";
-import * as path from "path";
 import {MdDelete} from "react-icons/md";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
-
-const ChipStyle: CSSProperties = {
-    margin: '1.2vh 0.5vh',
-    backgroundColor: 'white',
-    border: 'solid',
-    borderWidth: '1px',
-    color: '#3e8e41'
-}
-
 
 const AddGeoPoint: FC<IProps> = (props) => {
     const TITLE = "TITLE_GROUP"
@@ -65,7 +54,10 @@ const AddGeoPoint: FC<IProps> = (props) => {
                 }
             );
         }
-    }, [props.token])
+        else if(props.token !== '' && id===undefined ) {
+           setGeopoint( {id: 0, title: "", photos: [], point: undefined, text: '', type:''})
+        }
+    }, [props.token, id])
 
 
 
@@ -253,11 +245,11 @@ const AddGeoPoint: FC<IProps> = (props) => {
                      markerHandler={undefined}
                      mapElement={<div style={{height: `100%`}}/>} loadingElement={<div style={{height: `100%`}}/>}
                      callback={undefined} dangerCallback={undefined} pointCallback={pointCallbackFunction}
-                     editPath={false} {...props}/>
+                     editPath={false} center={ id !== undefined ? geopoint.point : undefined}    {...props}/>
 
                 <Form.Group controlId={DESCRIPTION}>
                     <Form.Label>{props.idiom.geopoints.desc}</Form.Label>
-                    <Form.Control as="textarea" rows={3} maxLength={500} style={{resize: 'none'}}
+                    <Form.Control as="textarea" rows={5}
                                   placeholder={props.idiom.geopoints.descBar}
                                   onChange={(event: any) => checkValidity(event)}
                                   disabled={id!== undefined}
@@ -279,7 +271,7 @@ const AddGeoPoint: FC<IProps> = (props) => {
                     {props.idiom.geopoints.cancel}
                 </Button>
             </div>
-            {id !== undefined ?
+            {id !== undefined && geopoint.photos.length >0 ?
                 <p className="geopoint-open-pics-wrapper" onClick={() => setOpen(true)}>{props.idiom.geopoints.openPics}</p>
                 :null}
 

@@ -7,7 +7,7 @@ import {
     Path,
     RegisterForm,
     User,
-    Quiz, Question, Answer, Report, QuizResult, Warning, Group, GeoPoint
+    Quiz, Question, Answer, Report, QuizResult, Warning, Group, GeoPoint, Corners
 } from "./httpTypes";
 
 import axios from 'axios';
@@ -945,6 +945,18 @@ export async function getGeopoints(auth: string, page: number, elements: number,
         throw err.response;
     }
 }
+
+export async function getClosebyGeopoint(auth: string, swLat:number, swLng:number, neLat: number, neLng:number, idiom: string){
+    try{
+        const result = axios.get(server + 'geopoint/all/closeby/'+swLat+"/"+swLng+"/"+neLat+"/"+neLng, requestHeaders(auth,idiom));
+        return result;
+    }catch(err){
+        throw err.response;
+    }
+}
+
+
+
 
 export async function checkValid(username: string) {
     try {

@@ -49,6 +49,7 @@ const ChangePassword: FC<IProps> = (props) => {
         doResetPassword(token, newPassword).then(
             response => {
                 props.setFeedback({isOpen: true, message: props.idiom.changepwd.success, type: "success"})
+                props.history.push('/')
             },
             err => {
                 if(err.status === 426) {

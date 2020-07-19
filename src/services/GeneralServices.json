@@ -31,7 +31,8 @@
     "groups": "/groups",
     "group": "/group",
     "geopoint": "/geopoint",
-    "geopoints": "/geopoints"
+    "geopoints": "/geopoints",
+    "closebyGeopoints": "/geopoints/closeby"
 
 
   }

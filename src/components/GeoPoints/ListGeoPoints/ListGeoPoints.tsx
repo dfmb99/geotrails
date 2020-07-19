@@ -1,8 +1,8 @@
 import React, {FC, useEffect, useState} from 'react';
 import {connect} from "react-redux";
-import {feedbackToProps, IdiomFeedbackProps, idiomToProps, StateProps, stateToProps} from "../../../store/appStore";
+import {feedbackToProps, IdiomFeedbackProps, StateProps, stateToProps} from "../../../store/appStore";
 import {AllUsersOrder, GeoPoint} from "../../../http/httpTypes";
-import {deleteGeopoint, getGeopoint, getGeopoints} from "../../../http/http";
+import {getGeopoints} from "../../../http/http";
 import {Button, Card, CardActionArea, CardActions, CardContent, CardMedia} from "@material-ui/core";
 import Logotipo from "../../../assets/Logotipo.svg"
 import construcao from "../../../assets/construcao.svg";
@@ -13,8 +13,7 @@ import rocha from "../../../assets/rocha.svg";
 import "./ListGeoPoints.css"
 import GeneralServices from './../../../services/GeneralServices.json'
 import {RouteComponentProps} from "react-router";
-import {MdDelete} from "react-icons/md";
-import {FaArrowLeft, FaArrowRight, FaRegCompass} from "react-icons/all";
+import {FaRegCompass} from "react-icons/all";
 
 interface IProps extends IdiomFeedbackProps, StateProps, RouteComponentProps<any> {
     by:string
@@ -42,8 +41,10 @@ const ListGeoPoints : FC<IProps> = (props) => {
         if(props.token !== '')
         getGeopoints(props.token, page, elements,value, props.idiom.idiom).then(
             response=>{
-                console.log(response.data)
-                setPoints(response.data.content)
+                let p = points
+                let newP = response.data.content
+                p = p.concat(newP)
+                setPoints(p)
                 setTotal(response.data.total)
             }
         )
@@ -54,23 +55,16 @@ const ListGeoPoints : FC<IProps> = (props) => {
         switch(t){
             case TYPE_CONSTRUCTION:
                 return construcao
-                break;
             case TYPE_ROCK:
                 return rocha
-                break;
             case TYPE_MINERAL:
                 return mineral
-                break;
             case TYPE_FOSSIL:
                 return fossil
-
-                break;
             case TYPE_DINOSAUR:
                 return dinossauro
-                break;
             default:
                 return Logotipo
-                break;
         }
     }
 
@@ -83,7 +77,6 @@ const ListGeoPoints : FC<IProps> = (props) => {
       <div >
 
     <div className='geopoints-list-wrapper'>
-        <Button hidden={ page === 0} onClick={()=>setPage(page-1)} style={{width:'3vw'}}><FaArrowLeft/></Button>
             {points.map((p:GeoPoint, i:number)=>(
                 <Card className='geopoint-card-wrapper'>
                 <CardActionArea>
@@ -101,13 +94,14 @@ const ListGeoPoints : FC<IProps> = (props) => {
                 <CardActions className='geopoint-card-actions-wrapper'>
                 <Button className='geopoint-card-goto-button' size="small" color="primary"
                          onClick={()=>goto(p.id)}>
-                    <FaRegCompass className='geopoint-icon-goto-button' /> Ver GeoPonto
+                    <FaRegCompass className='geopoint-icon-goto-button' /> {props.idiom.geopoints.open}
                 </Button>
                 </CardActions>
                 </Card>
                 ))}
-        <Button hidden={(page+1)*elements >= total} onClick={()=>setPage(page+1)} ><FaArrowRight/></Button>
+
     </div>
+          <Button hidden={(page+1)*elements >= total} onClick={()=>setPage(page+1)} >{props.idiom.geopoints.more}</Button>
 
     </div>
   );

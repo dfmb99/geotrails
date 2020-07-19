@@ -27,7 +27,6 @@ import {
     ListItem
 } from "@material-ui/core";
 import {connect} from "react-redux";
-import {MdAccountBox} from "react-icons/md";
 import './Profile.css'
 import VisibilityOffIcon from "@material-ui/icons/VisibilityOff";
 import VisibilityOutlinedIcon from "@material-ui/icons/VisibilityOutlined";
@@ -310,7 +309,7 @@ const Profile: FC<IProps> = (props) => {
         let fieldValidationErrors = feedback;
         let mail = event.target.value as string
 
-        const emailRegex = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
         if (mail.match(emailRegex) !== null) {
             setUpdateMail({...updateMail, mailValid: true, validMail: mail})
@@ -336,7 +335,6 @@ const Profile: FC<IProps> = (props) => {
                     setSnackbar({...snackbar, type: "error", isOpen: true, message: props.idiom.profile.error})
                 }
             )
-    // reset
         setUpdateMail({mailValid:false, validMail: '', open: false})
         setSureDialog(false)
 
