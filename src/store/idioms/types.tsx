@@ -15,6 +15,7 @@ export interface Idiom {
     footer: string
     idiom: string
     confirm: string
+    redirect: string
     admin: {
         welcome: string
         genStats: string

@@ -6,7 +6,6 @@ import {Group} from "../../http/httpTypes";
 import {delGroup, getGroups} from "../../http/http";
 import "./Groups.css";
 import {Button, TextField, Tooltip} from "@material-ui/core";
-import Logotipo from "../../assets/Logotipo.svg"
 import GeneralServices from './../../services/GeneralServices.json';
 
 import {

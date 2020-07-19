@@ -1,6 +1,6 @@
 import React, {FC, useEffect, useState} from 'react';
 import "./AddQuiz.css"
-import {feedbackToProps, IdiomProps, StateProps, stateToProps} from "../../../store/appStore";
+import {feedbackToProps, StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import {Form} from "react-bootstrap";

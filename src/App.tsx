@@ -54,7 +54,9 @@ export function changeIdiom(lang: string): Idiom {
 }
 
 export function validateAuthentication(path: string, logged: boolean, role: number, action1: Function, action2: Function) {
-    if (!logged && path !== GeneralServices.paths.home)
+    if(!logged && (path.includes(GeneralServices.paths.confirm) || path.includes(GeneralServices.paths.reset)))
+        return
+    else if (!logged && path !== GeneralServices.paths.home)
         action1()
     else if (logged && ((path.includes(GeneralServices.paths.admin) && role < 3) || (path.includes(GeneralServices.paths.backoffice) && role < 2)))
         action2()
@@ -127,7 +129,6 @@ const App: FC<IProps> = (props) => {
                     <Route exact path={GeneralServices.paths.groups} render={(props) => <Groups {...props}/>}/>
                     <Route exact path={GeneralServices.paths.group +'/:id'} render={(props) => <SingleGroup {...props}/>}/>
                     <Route exact path={GeneralServices.paths.group +'/:id/:title'} render={(props) => <Forum {...props}/>}/>
-
                     <Route exact path={GeneralServices.paths.geopoint} render={(props) => <AddGeoPoint {...props}/>}/>
                     <Route exact path={GeneralServices.paths.geopoint + '/:id'} render={(props) => <AddGeoPoint {...props}/>}/>
                     <Route exact path={GeneralServices.paths.geopoints} render={(props) => <GeoPoints {...props}/>}/>

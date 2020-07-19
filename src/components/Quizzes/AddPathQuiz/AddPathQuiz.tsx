@@ -6,7 +6,7 @@ import {Button, Checkbox, Chip, Tooltip} from "@material-ui/core";
 import {feedbackToProps, IdiomProps, StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import {Path, Question, Quiz} from "../../../http/httpTypes";
-import {createQuiz, postAllQuestions, postQuestion} from "../../../http/http";
+import {createQuiz, postAllQuestions} from "../../../http/http";
 
 const ChipStyle: CSSProperties = {
     margin: '1.2vh 0.5vh',
@@ -34,7 +34,6 @@ const AddPathQuiz: FC<IProps> = (props) => {
 
     const [question, setQuestion] = useState<Question>({ id :0, diff:5, question:"", answers : ['',''], right:-1})
     const [valid, setValid] = useState<boolean>(false)
-    const [makeQuestion, setMakeQuestion] = useState<boolean>(false);
     const [open, setOpen] = useState<boolean>(false)
     const [questions, setQuestions] = useState<Question[]>([])
 
@@ -153,7 +152,6 @@ const AddPathQuiz: FC<IProps> = (props) => {
                             createQuiz(props.token, pathQuiz, props.idiom.idiom).then(
                                 response =>{
                                     setQuestions([])
-                                    setMakeQuestion(false)
                                     setQuestion({id: 0, diff: -1, question: "", answers: ['', ''], right: -1})
                                     close("success")
                                 },

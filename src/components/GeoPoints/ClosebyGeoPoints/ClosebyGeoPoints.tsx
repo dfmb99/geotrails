@@ -2,7 +2,7 @@ import React, {FC, useEffect, useState} from 'react';
 import Map from "../../../utils/Map/Map";
 import GeneralServices from "../../../services/GeneralServices.json";
 import {RouteComponentProps} from "react-router";
-import {dispatchToProps, feedbackToProps, StateProps, stateToProps, StoreProps} from "../../../store/appStore";
+import {feedbackToProps, StateProps, stateToProps} from "../../../store/appStore";
 import {connect} from "react-redux";
 import './ClosebyGeoPoints.css'
 

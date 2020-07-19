@@ -1,5 +1,6 @@
 {
   "idiom": "en",
+  "redirect": "You will be redirected to the homepage in: ",
   "header": {
     "title": "GeoTrails",
     "login": "Login",

@@ -1,19 +1,18 @@
 import {Button, Form} from 'react-bootstrap';
-import React, {CSSProperties, FC, useCallback, useEffect, useRef, useState} from 'react';
+import React, {FC, useCallback, useEffect, useRef, useState} from 'react';
 import {feedbackToProps, StateProps, stateToProps} from "../../../store/appStore";
 import GeneralServices from "../../../../src/services/GeneralServices.json";
 import Map from '../../../utils/Map/Map'
-import { User, GeoPoint} from "../../../http/httpTypes";
+import {GeoPoint} from "../../../http/httpTypes";
 import "./AddGeoPoint.css";
 import {
     addGeopoint, addGeopointPic,
-    addPathPic, deleteGeopoint, getGeopoint
+    deleteGeopoint, getGeopoint
 } from "../../../http/http";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 
 import {
-    CardActions,
     Switch,
     TextField,
     Tooltip
@@ -21,20 +20,10 @@ import {
 import {GrCircleQuestion} from 'react-icons/gr';
 
 import Lightbox from "react-image-lightbox";
-import * as path from "path";
 import {MdDelete} from "react-icons/md";
 
 interface IProps extends StateProps, RouteComponentProps<any> {
 }
-
-const ChipStyle: CSSProperties = {
-    margin: '1.2vh 0.5vh',
-    backgroundColor: 'white',
-    border: 'solid',
-    borderWidth: '1px',
-    color: '#3e8e41'
-}
-
 
 const AddGeoPoint: FC<IProps> = (props) => {
     const TITLE = "TITLE_GROUP"

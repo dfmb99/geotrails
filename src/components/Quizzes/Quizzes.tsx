@@ -1,11 +1,11 @@
 import React, {FC, useEffect, useState} from 'react';
 import './Quizzes.css'
 import {Paper, Table, TableBody, TableCell, TableFooter, TableHead, TablePagination, TableRow} from "@material-ui/core";
-import {GrDocumentPdf, RiFileExcel2Line} from "react-icons/all";
+import {GrDocumentPdf} from "react-icons/all";
 import {connect} from "react-redux";
 import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {Quiz} from "../../http/httpTypes";
-import {getExcel, getPdf, getQuizzes} from "../../http/http";
+import {getPdf, getQuizzes} from "../../http/http";
 
 interface IProps extends StateProps {
 }

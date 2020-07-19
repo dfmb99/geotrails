@@ -1,10 +1,10 @@
 import React, {FC, useCallback, useEffect, useState} from 'react';
 import "./Paths.css";
-import {dispatchToProps, feedbackToProps, StateProps, stateToProps, StoreProps} from "../../../src/store/appStore";
+import {dispatchToProps, stateToProps, StoreProps} from "../../../src/store/appStore";
 import {connect} from "react-redux";
 import {RouteComponentProps} from "react-router";
 import {Path} from "../../http/httpTypes";
-import {addFav, deleteUser, delPath, getCloseby, getFavs, getPaths, removeFav} from "../../http/http";
+import {addFav, delPath, getCloseby, getFavs, getPaths, removeFav} from "../../http/http";
 import Logotipo from "../../assets/Logotipo.svg"
 import {
     Avatar,
@@ -21,7 +21,7 @@ import {
 } from "@material-ui/core";
 import GeneralServices from './../../services/GeneralServices.json'
 import {
-    MdArrowBack, MdArrowForward,
+    MdArrowForward,
     MdDelete, MdExplore,
     MdExpandMore, MdExpandLess,
     MdFavorite, MdFavoriteBorder, MdNoteAdd

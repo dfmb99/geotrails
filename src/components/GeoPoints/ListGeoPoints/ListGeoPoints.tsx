@@ -1,8 +1,8 @@
 import React, {FC, useEffect, useState} from 'react';
 import {connect} from "react-redux";
-import {feedbackToProps, IdiomFeedbackProps, idiomToProps, StateProps, stateToProps} from "../../../store/appStore";
+import {feedbackToProps, IdiomFeedbackProps, StateProps, stateToProps} from "../../../store/appStore";
 import {AllUsersOrder, GeoPoint} from "../../../http/httpTypes";
-import {deleteGeopoint, getGeopoint, getGeopoints} from "../../../http/http";
+import {getGeopoints} from "../../../http/http";
 import {Button, Card, CardActionArea, CardActions, CardContent, CardMedia} from "@material-ui/core";
 import Logotipo from "../../../assets/Logotipo.svg"
 import construcao from "../../../assets/construcao.svg";
@@ -13,8 +13,7 @@ import rocha from "../../../assets/rocha.svg";
 import "./ListGeoPoints.css"
 import GeneralServices from './../../../services/GeneralServices.json'
 import {RouteComponentProps} from "react-router";
-import {MdDelete} from "react-icons/md";
-import {FaArrowLeft, FaArrowRight, FaRegCompass} from "react-icons/all";
+import {FaRegCompass} from "react-icons/all";
 
 interface IProps extends IdiomFeedbackProps, StateProps, RouteComponentProps<any> {
     by:string
@@ -56,23 +55,16 @@ const ListGeoPoints : FC<IProps> = (props) => {
         switch(t){
             case TYPE_CONSTRUCTION:
                 return construcao
-                break;
             case TYPE_ROCK:
                 return rocha
-                break;
             case TYPE_MINERAL:
                 return mineral
-                break;
             case TYPE_FOSSIL:
                 return fossil
-
-                break;
             case TYPE_DINOSAUR:
                 return dinossauro
-                break;
             default:
                 return Logotipo
-                break;
         }
     }
 

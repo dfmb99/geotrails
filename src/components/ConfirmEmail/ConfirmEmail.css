@@ -5,5 +5,10 @@
 }
 
 .confirm-pic {
-    max-height: 50vh;
+    height: 40vh;
+}
+
+.log-in-now {
+    margin: 5.75vh 0;
+    font-size: larger;
 }

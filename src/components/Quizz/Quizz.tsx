@@ -3,7 +3,7 @@ import {feedbackToProps, StateProps, stateToProps} from "../../store/appStore";
 import {RouteComponentProps} from "react-router";
 import {connect} from "react-redux";
 import "./Quizz.css"
-import {Button, TextField} from "@material-ui/core";
+import {Button} from "@material-ui/core";
 import {Answer, Question, Quiz, QuizResult, Result} from "../../http/httpTypes";
 import {getQuestion, getQuestions, getQuestionsById, getQuiz, postResult} from "../../http/http";
 
@@ -14,30 +14,14 @@ interface IProps extends StateProps, RouteComponentProps<any> {
 const Quizz: FC<IProps> = (props) => {
 
 
-    const [play, setPlay] = useState<boolean>(false);
     const [type, setType] = useState<string>("");
     const [quiz, setQuiz] = useState<Quiz>({id :0, owner : '' ,name: "", questions : [], gen: "", total:0});
-    const [id, setId] = useState<number>(-1)
     const [questions, setQuestions] = useState<Question[]>([])
     const [page, setPage] = useState<number>(0)
     const [total, setTotal] = useState<number>(0)
     const [answer,setAnswer] = useState<Answer>({id : 0, quizz : 0, owner:props.user, result:[]})
     const [evaluation, setEval] = useState<number>(-200);
     const [result, setResult] = useState<QuizResult>({ access: [], id: 0, owner: '', questions: [], quizz: 0, results: []})
-
-    const handlePlay = () =>{
-        setPlay(true)
-    }
-
-    const handleType =(quizType : string) =>{
-        setType(quizType);
-    }
-
-
-    const changeId = (event : any) =>{
-        setId(event.target.value)
-
-    }
 
     const submitResult = () => {
 
@@ -74,33 +58,12 @@ const Quizz: FC<IProps> = (props) => {
                 }
             )
         }
-
     },[props.token])
+
     useEffect(()=>{
         setQuestions(questions)
         console.log(questions)
     },[questions])
-
-
-
-
-
-    const showQuestions= () =>{
-        if(props.token !== undefined)
-            getQuestions(props.token, page, 10, props.idiom.idiom).then(
-                response =>{
-                    let q = questions
-                    let newQ = response.data.content
-                    for(let i = 0; i< newQ.length; i++){
-                        q[q.length] = newQ[i]
-                    }
-                    setQuestions(q)
-                    setPage(page+1)
-                    setTotal(response.data.total)
-                }
-            )
-    }
-
 
     const submitAnswers = () =>{
         let correctAns = 0;

@@ -4,11 +4,9 @@ import {dispatchToProps, stateToProps, StoreProps} from "../../store/appStore";
 import {connect} from "react-redux";
 import './GeoPoints.css'
 import ListGeoPoints from "./ListGeoPoints/ListGeoPoints";
-import {Badge, Button, Collapse, List, ListItem, ListItemIcon, TextField} from "@material-ui/core";
-import {MdAccountCircle, MdExplore, MdKeyboardArrowDown, MdKeyboardArrowRight} from "react-icons/md";
+import {Button, Collapse, List, ListItem, ListItemIcon} from "@material-ui/core";
+import {MdKeyboardArrowDown, MdKeyboardArrowRight} from "react-icons/md";
 import GeneralServices from "../../services/GeneralServices.json";
-import {FaHome} from "react-icons/fa";
-
 interface IProps extends RouteComponentProps<any>, StoreProps {
 
 }
@@ -20,12 +18,7 @@ const GeoPoints : FC<IProps> = (props) => {
     const [collapseConstruction, setCollapseConstruction] = useState<boolean>(false)
     const [collapseFossil, setCollapseFossil] = useState<boolean>(false)
     const [collapseMineral, setCollapseMineral] = useState<boolean>(false)
-
     const [pageRock, setPageRock] = useState<number>(0)
-    const [pageDinosaur, setPageDinosaur] = useState<number>(0)
-    const [pageConstruction, setPageConstruction] = useState<number>(0)
-    const [pageFossil, setPageFossil] = useState<number>(0)
-    const [pageMineral, setPageMineral] = useState<number>(0)
 
     const goto = (url: string) => {
         props.history.push(url)
