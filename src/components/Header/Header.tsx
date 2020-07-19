@@ -247,7 +247,7 @@ const Header: FC<IProps> = (props) => {
     }
 
     const target = (n: NotificationData): string => {
-        if (n.type === 0 || n.type === 2)
+        if (n.type === 0 || n.type === 2 || n.type === 4 || n.type === 5 || n.type === 3 || n.type === 6)
             return n.targetName as string
         return n.target
     }
