@@ -14,6 +14,11 @@
             android:title="@string/user_profile" />
 
         <item
+            android:id="@+id/geoPoints"
+            android:icon="@drawable/ic_geo_points"
+            android:title="@string/geoPointsSideNav" />
+
+        <item
             android:id="@+id/daily_trail"
             android:icon="@drawable/ic_today_black_24dp"
             android:title="@string/daily_trail" />
@@ -31,7 +36,7 @@
         <item
             android:id="@+id/geoGroups"
             android:icon="@drawable/ic_group2"
-            android:title="@string/geogroups"/>
+            android:title="@string/geogroups" />
 
         <item
             android:id="@+id/metereologia"

@@ -150,6 +150,8 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
 
         TextView help_text = findViewById(R.id.help_trail_text);
         ImageView help_image = findViewById(R.id.help_trail);
+        ImageView spotifyPlayer = findViewById(R.id.spotifyIcon);
+
         help_text.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 helpGuide();
@@ -160,8 +162,6 @@ public class Activity_Full_Screen_Trail extends AppCompatActivity implements OnM
                 helpGuide();
             }
         });
-
-        ImageView spotifyPlayer = findViewById(R.id.spotifyIcon);
         spotifyPlayer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

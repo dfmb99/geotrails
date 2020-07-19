@@ -130,6 +130,10 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
             case R.id.nav_account:
                 getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container, new Fragment_EditProfile()).commit();
                 break;
+            case R.id.geoPoints:
+                Intent intent = new Intent(this, Activity_GeoPointsMap.class);
+                startActivity(intent);
+                break;
             case R.id.daily_trail:
                 Trail trail = getDailyTrail();
                 Intent dailyTrailIntent = new Intent(this, Activity_TrailDetails.class);
@@ -205,6 +209,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         } catch (Exception e) {
             Log.e("Exception", e.toString());
         }
+        this.finish();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)

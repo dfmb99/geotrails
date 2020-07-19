@@ -207,5 +207,6 @@
     <string name="title_add_err">Erro ao adicionar tópico</string>
     <string name="trail_add_sucess">Percurso adicionado com sucesso</string>
     <string name="trail_add_err">Erro ao adicionar percurso</string>
+    <string name="geoPointsSideNav">Pontos de Interesse</string>
 
 </resources>
