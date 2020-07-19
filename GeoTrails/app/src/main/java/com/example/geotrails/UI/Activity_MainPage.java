@@ -105,7 +105,7 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
         navUsername.setText(actualUser);
         ImageView navAvatar = headerView.findViewById(R.id.header_avatar);
         if (photo.equals(""))
-            navAvatar.setImageDrawable(getDrawable(R.drawable.ic_account_circle_black_24dp));
+            navAvatar.setImageDrawable(getDrawable(R.drawable.profile_picture));
         else
             Picasso.get().load(photo).into(navAvatar);
 
