@@ -126,7 +126,7 @@ public class GeoPointController extends AbstractController {
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
 			@RequestParam(defaultValue = "ASC") String orderDir, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, END_USER);
+		//validate(request, response, END_USER);
 		return asResponse(Utils.toPointDTO(service.find(by, decode(value), page, size, order, orderDir).get()));
 	}
 }

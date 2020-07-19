@@ -96,7 +96,7 @@ public class Constants {
 		private static final String DELETED = "The %s %s was deleted successfully.";
 		private static final String MODIFIED = "The %s %s was modified successfully.";
 		private static final String SENT = "The %s %s was sent successfully.";
-		private static final String RETRIEVED = "%d were retrieved.";
+		private static final String RETRIEVED = "%s were retrieved.";
 		
 		public static final String created(String type, Object id) {
 			return format(CREATED, type, id);
