@@ -27,9 +27,6 @@ function requestHeaders(auth: string | null, idioms: string) {
 }
 
 
-
-//pedidos user
-
 export async function registerUser(data: RegisterForm, idioms: string) {
     try {
         const result = await axios.post(server + 'user', data, requestHeaders(null, idioms));
