@@ -37,10 +37,10 @@ const Stats: FC<IProps> = (props: IProps) => {
                         {name: 'BackOffice', value: data.backOffice},
                         {name: 'Root', value: data.root}]
                     let pathStats : Key[] = [
-                        {name: '0', value: data.diff0Path},
-                        {name: '1', value: data.diff1Path},
-                        {name: '2', value: data.diff2Path},
-                        {name: '3', value: data.diff3Path}
+                        {name: 'Diff 0', value: data.diff0Path},
+                        {name: 'Diff 1', value: data.diff1Path},
+                        {name: 'Diff 2', value: data.diff2Path},
+                        {name: 'Diff 3', value: data.diff3Path}
                     ]
                     setGenStats([userStats, pathStats])
                 }
