@@ -125,7 +125,7 @@ const Homepage: FC<IProps> = (props) => {
                 }
             )
         }
-    }, [props.token,dailyDialog])
+    }, [props.token])
 
 
 

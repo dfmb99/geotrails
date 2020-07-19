@@ -647,6 +647,9 @@
     "maxPhoto": "ATENÇÃO: fotos com tamanhos elevados podem não ser suportadas e podem não ser uploaded",
     "deleted": "GeoPonto eliminado",
     "error": "Algo correu mal",
-    "created": "GeoPonto criado com sucesso. As suas fotos estão a ser adicionadas"
+    "created": "GeoPonto criado com sucesso. As suas fotos estão a ser adicionadas",
+    "addedPic" : "Foto Adicionada a ",
+    "addPic": "Adicionar Fotos:",
+    "submitPic": "Submeter Fotos"
   }
 }
