@@ -1,27 +1,27 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "217ff60bb8ab8a0e480e12c0388781d1",
+    "revision": "8dd844a0a6e61abdf630778bd021046e",
     "url": "/index.html"
   },
   {
-    "revision": "112821e73f7f5ff94bf2",
+    "revision": "6334acc476225dcc2804",
     "url": "/static/css/2.9522b9fe.chunk.css"
   },
   {
-    "revision": "c146248c462ff968fc44",
-    "url": "/static/css/main.ced5c589.chunk.css"
+    "revision": "ce43440ecee1b795d524",
+    "url": "/static/css/main.90ed063d.chunk.css"
   },
   {
-    "revision": "112821e73f7f5ff94bf2",
-    "url": "/static/js/2.544e6e4f.chunk.js"
+    "revision": "6334acc476225dcc2804",
+    "url": "/static/js/2.58adaf3d.chunk.js"
   },
   {
     "revision": "ee2d767640e0651707548446c1a278ae",
-    "url": "/static/js/2.544e6e4f.chunk.js.LICENSE.txt"
+    "url": "/static/js/2.58adaf3d.chunk.js.LICENSE.txt"
   },
   {
-    "revision": "c146248c462ff968fc44",
-    "url": "/static/js/main.657398a8.chunk.js"
+    "revision": "ce43440ecee1b795d524",
+    "url": "/static/js/main.642576a2.chunk.js"
   },
   {
     "revision": "fc97a924597c54612e71",
@@ -54,10 +54,6 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
     "revision": "964a6e6454459e8a5d10df2f6e535151",
     "url": "/static/media/fossil.964a6e64.svg"
-  },
-  {
-    "revision": "388cc02250c79a9291bb2df6d2be0e3c",
-    "url": "/static/media/geotrails.388cc022.svg"
   },
   {
     "revision": "79754ef96acf30a63423f92a81e31c41",

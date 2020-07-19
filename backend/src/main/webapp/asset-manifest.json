@@ -1,19 +1,19 @@
 {
   "files": {
-    "main.css": "/static/css/main.ced5c589.chunk.css",
-    "main.js": "/static/js/main.657398a8.chunk.js",
-    "main.js.map": "/static/js/main.657398a8.chunk.js.map",
+    "main.css": "/static/css/main.90ed063d.chunk.css",
+    "main.js": "/static/js/main.642576a2.chunk.js",
+    "main.js.map": "/static/js/main.642576a2.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.6ff46e2f.js",
     "runtime-main.js.map": "/static/js/runtime-main.6ff46e2f.js.map",
     "static/css/2.9522b9fe.chunk.css": "/static/css/2.9522b9fe.chunk.css",
-    "static/js/2.544e6e4f.chunk.js": "/static/js/2.544e6e4f.chunk.js",
-    "static/js/2.544e6e4f.chunk.js.map": "/static/js/2.544e6e4f.chunk.js.map",
+    "static/js/2.58adaf3d.chunk.js": "/static/js/2.58adaf3d.chunk.js",
+    "static/js/2.58adaf3d.chunk.js.map": "/static/js/2.58adaf3d.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.83dc00d630d03e416a253bfc8e7d9b89.js": "/precache-manifest.83dc00d630d03e416a253bfc8e7d9b89.js",
+    "precache-manifest.655858e10425f603d614587384b84fcb.js": "/precache-manifest.655858e10425f603d614587384b84fcb.js",
     "service-worker.js": "/service-worker.js",
     "static/css/2.9522b9fe.chunk.css.map": "/static/css/2.9522b9fe.chunk.css.map",
-    "static/css/main.ced5c589.chunk.css.map": "/static/css/main.ced5c589.chunk.css.map",
-    "static/js/2.544e6e4f.chunk.js.LICENSE.txt": "/static/js/2.544e6e4f.chunk.js.LICENSE.txt",
+    "static/css/main.90ed063d.chunk.css.map": "/static/css/main.90ed063d.chunk.css.map",
+    "static/js/2.58adaf3d.chunk.js.LICENSE.txt": "/static/js/2.58adaf3d.chunk.js.LICENSE.txt",
     "static/media/CaboSardao.jpg": "/static/media/CaboSardao.2093c79c.jpg",
     "static/media/Logotipo.svg": "/static/media/Logotipo.114b56e6.svg",
     "static/media/arrabida.jpg": "/static/media/arrabida.e7ea44d0.jpg",
@@ -21,7 +21,6 @@
     "static/media/dinossauro.svg": "/static/media/dinossauro.2c4a1df0.svg",
     "static/media/douro.jpg": "/static/media/douro.b04c0b60.jpg",
     "static/media/fossil.svg": "/static/media/fossil.964a6e64.svg",
-    "static/media/geotrails.svg": "/static/media/geotrails.388cc022.svg",
     "static/media/mineral.svg": "/static/media/mineral.79754ef9.svg",
     "static/media/pedraParideira.jpg": "/static/media/pedraParideira.a9dea2bc.jpg",
     "static/media/pegadasEspichel.jpg": "/static/media/pegadasEspichel.369a663f.jpg",
@@ -31,8 +30,8 @@
   "entrypoints": [
     "static/js/runtime-main.6ff46e2f.js",
     "static/css/2.9522b9fe.chunk.css",
-    "static/js/2.544e6e4f.chunk.js",
-    "static/css/main.ced5c589.chunk.css",
-    "static/js/main.657398a8.chunk.js"
+    "static/js/2.58adaf3d.chunk.js",
+    "static/css/main.90ed063d.chunk.css",
+    "static/js/main.642576a2.chunk.js"
   ]
 }
