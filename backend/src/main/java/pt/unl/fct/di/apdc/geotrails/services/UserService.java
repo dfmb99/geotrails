@@ -8,9 +8,11 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.EXPIRED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.JWT_TYPE;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.WRONG_PWD;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BANNED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.missing;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.AUTH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.OS;
@@ -111,10 +113,11 @@ public class UserService {
 	@Transactional
 	public Optional<Void> register(UserDAO user, HttpServletRequest request) {
 		doRegisterCheck(request);
-		if (repository.existsById(user.getUsername()) || repository.existsByEmail(user.getEmail()))
-			throw new Conflict409Exception("");
+		if (repository.existsById(user.getUsername()))
+			throw new Conflict409Exception(alreadyExists(USER, "username", user.getUsername()));
+		if(repository.existsByEmail(user.getEmail()))
+				throw new Conflict409Exception(alreadyExists(USER, "email", user.getEmail()));
 		String lang = request.getHeader(LANG);
-		user.setLang(lang);
 		Notifications.confirmationEmail(user.getUsername(), user.getEmail(), lang);
 		repository.save(user);
 		log.info(created(USER, user.getUsername()));
@@ -167,7 +170,6 @@ public class UserService {
 			throw new BadRequest400Exception(BAD_REQUEST);
 		if (request.getHeader(OS) == null)
 			throw new NotAcceptable406Exception(noHeader(OS));
-
 		UserDAO me = getUser(credentials.getUsername());
 		if (!me.getHashedPassword().equals(DigestUtils.sha512Hex(credentials.getPassword())))
 			throw new Forbidden403Exception(WRONG_PWD);
@@ -176,7 +178,7 @@ public class UserService {
 		if (me.getBlocked())
 			throw new UpdateRequired426Exception(RESETPWD);
 		if (me.getBanned())
-			throw new ImATeapot418Exception("");
+			throw new ImATeapot418Exception(BANNED);
 		String uuid = UUID.randomUUID().toString();
 		String token = buildToken(me, uuid, request);
 		me.addUUID(uuid);
@@ -214,7 +216,7 @@ public class UserService {
 		if (me.getBlocked())
 			throw new UpdateRequired426Exception(RESETPWD);
 		if (me.getBanned())
-			throw new ImATeapot418Exception("");
+			throw new ImATeapot418Exception(BANNED);
 		return empty();
 	}
 
@@ -223,9 +225,7 @@ public class UserService {
 		Optional<UserDAO> user = doGet(username);
 		if (user.isPresent()) {
 			log.info(got(USER, username));
-			UserDAO u = user.get();
-
-			return u;
+			return user.get();
 		} else
 			throw new NotFound404Exception(notFound(USER, username));
 	}
@@ -432,15 +432,19 @@ public class UserService {
 	public Future<Page<UserDAO>> find(String by, String value, Integer page, Integer size, String order,
 			String orderDir) {
 		Pageable pageable = Utils.usersPage(by, page, size, order, orderDir);
+		Page<UserDAO> users = null;
 		switch (by) {
 		case "username":
-			return new AsyncResult<Page<UserDAO>>(repository.findAll(pageable));
+			users = repository.findAll(pageable);
+			break;
 		case "name":
-			return new AsyncResult<Page<UserDAO>>(repository.findByName(value, pageable));
+			users = repository.findByName(value, pageable);
+			break;
 		case "role":
-			return new AsyncResult<Page<UserDAO>>(repository.findByRole(Integer.parseInt(value), pageable));
+			users = repository.findByRole(Integer.parseInt(value), pageable);
+			break;
 		}
-		return null;
+		return users == null ? null : new AsyncResult<Page<UserDAO>>(users);
 	}
 
 	private void doRegisterCheck(HttpServletRequest request) {
@@ -451,7 +455,6 @@ public class UserService {
 	}
 
 	private Optional<UserDAO> doGet(String username) {
-		log.info(username);
 		return repository.findById(username);
 	}
 

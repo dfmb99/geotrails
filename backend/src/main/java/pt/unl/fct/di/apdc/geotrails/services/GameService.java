@@ -1,7 +1,5 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.CONFIRM;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.GAME;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
@@ -14,12 +12,9 @@ import java.util.Random;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 
@@ -45,6 +40,7 @@ public class GameService {
 			user.setScore(total);
 		else
 			user.setScore(user.getScore() + total);
+		log.info("Game finished with score: " + total);
 		users.save(user);
 		return Optional.of(user.getScore());
 	}
@@ -88,12 +84,7 @@ public class GameService {
 		Optional<UserDAO> user = users.findById(username);
 		if (user.isPresent()) {
 			log.info(got(USER, username));
-			UserDAO u = user.get();
-			if (!u.getConfirmed())
-				throw new Locked423Exception(CONFIRM);
-			if (u.getBlocked())
-				throw new UpdateRequired426Exception(RESETPWD);
-			return u;
+			return user.get();
 		} else
 			throw new FailedDependency424Exception(notFound(USER, username));
 	}

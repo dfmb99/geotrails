@@ -19,11 +19,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
 import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
-import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.dtos.ReportDTO;
 import pt.unl.fct.di.apdc.geotrails.services.ReportService;
 import pt.unl.fct.di.apdc.geotrails.utils.Constants;
@@ -36,9 +36,10 @@ public class ReportController extends AbstractController {
 
 	@Autowired
 	private ReportService service;
-	
+
 	@PostMapping
 	@ApiOperation(value = "Adiciona um report ao sistema.", response = Long.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O report foi adicionado."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -49,9 +50,10 @@ public class ReportController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(service.createReport(ReportDAO.newInstance(report)));
 	}
-	
+
 	@PutMapping("/pic/{id}")
 	@ApiOperation(value = "Adiciona fotos ao report.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "As fotos foram adicionadas."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -62,9 +64,10 @@ public class ReportController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(service.addPhotos(id, files));
 	}
-	
+
 	@GetMapping("/{id}")
 	@ApiOperation(value = "Vai buscar o report.", response = ReportDTO.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O report foi retornado."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -75,9 +78,10 @@ public class ReportController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(ReportDTO.newInstance(service.getReport(id).get()));
 	}
-	
+
 	@DeleteMapping("/{id}")
 	@ApiOperation(value = "Apaga o report.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O report foi apagado."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -88,9 +92,10 @@ public class ReportController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(service.deleteReport(id));
 	}
-	
+
 	@PutMapping
-	@ApiOperation(value = "Edita o report.", response = PathDTO.class)
+	@ApiOperation(value = "Edita o report.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O report foi editado."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -101,9 +106,10 @@ public class ReportController extends AbstractController {
 		validate(request, response, END_USER);
 		return asResponse(service.changeStatus(report));
 	}
-	
+
 	@GetMapping("/all")
 	@ApiOperation(value = "Vai buscar os reports.", response = Page.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Reports retornados."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),

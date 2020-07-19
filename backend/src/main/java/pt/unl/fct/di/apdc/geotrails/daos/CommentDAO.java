@@ -51,7 +51,7 @@ public class CommentDAO implements DAO {
 
 	@Override
 	public void validOrThrow() {
-		if(text == null || owner == null || path == null)
+		if(text == null || owner == null || (path == null && group == null))
 			throw new BadRequest400Exception(BAD_REQUEST);
 	}
 }

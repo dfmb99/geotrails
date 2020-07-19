@@ -8,6 +8,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUESTION;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.retrieved;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -49,6 +50,7 @@ public class QuestionService {
 		Iterable<QuestionDAO> it = repository.saveAll(daos);
 		List<Long> ids = new LinkedList<>();
 		it.forEach(q -> ids.add(q.getId()));
+		log.info(created(QUESTION, daos.size()));
 		return of(ids);
 	}
 
@@ -65,6 +67,7 @@ public class QuestionService {
 		List<QuestionDAO> ret = new LinkedList<>();
 		for(Long id : ids)
 			ret.add(getQuestion(id).get());
+		log.info(retrieved(QUESTION, ret.size()));
 		return new AsyncResult<List<QuestionDAO>>(ret);
 	}
 
@@ -80,17 +83,24 @@ public class QuestionService {
 	public Future<Page<QuestionDAO>> findQuestions(String by, String value, Integer page, Integer size, String order,
 			String orderDir) {
 		Pageable pageable = Utils.questionPage(page, by, size, order, orderDir);
+		Page<QuestionDAO> questions = null;
 		switch (by) {
 		case "id":
-			return new AsyncResult<Page<QuestionDAO>>(repository.findAll(pageable));
+			questions = repository.findAll(pageable);
+			break;
 		case "diff":
-			return new AsyncResult<Page<QuestionDAO>>(repository.findByDiff(Integer.parseInt(value), pageable));
+			questions = repository.findByDiff(Integer.parseInt(value), pageable);
+			break;
 		case "random":
-			return new AsyncResult<Page<QuestionDAO>>(repository.findByRandom(Integer.parseInt(value), pageable));
+			questions = repository.findByRandom(Integer.parseInt(value), pageable);
+			break;
 		case "verified":
-			return new AsyncResult<Page<QuestionDAO>>(repository.findByVerified(pageable));
+			questions = repository.findByVerified(pageable);
+			break;
 		}
-		return null;
+		if(questions != null)
+			log.info(retrieved(QUESTION, questions.getTotalElements()));
+		return questions == null ? null : new AsyncResult<Page<QuestionDAO>>(questions);
 	}
 
 	/**

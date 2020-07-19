@@ -12,11 +12,16 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.retrieved;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Future;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -24,8 +29,10 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import com.google.cloud.language.v1.Sentiment;
 import com.google.common.collect.Lists;
+
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.GroupDAO;
@@ -73,6 +80,7 @@ public class GroupService {
 
 	@Transactional
 	public Optional<Long> createGroup(GroupDAO group) {
+		getUser(group.getOwner());
 		if (groups.existsByOwnerAndName(group.getOwner(), group.getName()))
 			throw new Conflict409Exception(
 					alreadyExists(GROUP, "owner and name", group.getOwner() + " " + group.getName()));
@@ -146,6 +154,7 @@ public class GroupService {
 		getUser(user);
 		group.getUsers().add(user);
 		groups.save(group);
+		log.info(modified(GROUP, id));
 		return empty();
 	}
 
@@ -155,13 +164,14 @@ public class GroupService {
 		getUser(user);
 		group.getUsers().remove(user);
 		groups.save(group);
+		log.info(modified(GROUP, id));
 		return empty();
 	}
 
 	@Transactional
 	public Optional<Void> addPath(Long id, Long path, String username) {
 		GroupDAO group = getGroup(id);
-		if(!group.getOwner().equals(username))
+		if (!group.getOwner().equals(username))
 			throw new Unauthorized401Exception("");
 		List<NotificationDAO> notifications = new LinkedList<>();
 		group.getUsers().forEach(u -> {
@@ -180,26 +190,31 @@ public class GroupService {
 		});
 		if (notifications.size() != 0)
 			notifs.saveAll(notifications);
+		if (group.getPaths() == null)
+			group.setPaths(new HashMap<Long, String>());
 		group.getPaths().put(path, existsPath(path));
 		groups.save(group);
+		log.info(modified(GROUP, id));
 		return empty();
 	}
 
 	@Transactional
 	public Optional<Void> removePath(Long id, Long path, String username) {
 		GroupDAO group = getGroup(id);
-		if(!group.getOwner().equals(username))
+		if (!group.getOwner().equals(username))
 			throw new Unauthorized401Exception("");
 		existsPath(path);
 		group.getPaths().remove(path);
 		groups.save(group);
+		log.info(modified(GROUP, id));
 		return empty();
 	}
 
 	@Transactional
 	public Optional<Void> addQuiz(Long id, Long quiz, String username) {
 		GroupDAO group = getGroup(id);
-		if(!group.getOwner().equals(username))
+
+		if (!group.getOwner().equals(username))
 			throw new Unauthorized401Exception("");
 		List<NotificationDAO> notifications = new LinkedList<>();
 		group.getUsers().forEach(u -> {
@@ -218,35 +233,43 @@ public class GroupService {
 		});
 		if (notifications.size() != 0)
 			notifs.saveAll(notifications);
+		if (group.getQuizzes() == null)
+			group.setQuizzes(new HashMap<Long, String>());
 		group.getQuizzes().put(quiz, existsQuiz(quiz));
 		groups.save(group);
+		log.info(modified(GROUP, id));
 		return empty();
 	}
 
 	@Transactional
 	public Optional<Void> removeQuiz(Long id, Long quiz, String username) {
 		GroupDAO group = getGroup(id);
-		if(!group.getOwner().equals(username))
+		if (!group.getOwner().equals(username))
 			throw new Unauthorized401Exception("");
 		existsQuiz(quiz);
 		group.getQuizzes().remove(quiz);
 		groups.save(group);
+		log.info(modified(GROUP, id));
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<Void> addTitle(Long id, String title) {
 		GroupDAO group = getGroup(id);
+		if (group.getTitles() == null)
+			group.setTitles(new ArrayList<String>());
 		group.getTitles().add(title);
 		groups.save(group);
+		log.info(modified(GROUP, id));
 		return empty();
 	}
-	
+
 	@Transactional
 	public Optional<Void> removeTitle(Long id, String title) {
 		GroupDAO group = getGroup(id);
 		group.getTitles().remove(title);
 		groups.save(group);
+		log.info(modified(GROUP, id));
 		return empty();
 	}
 
@@ -254,19 +277,21 @@ public class GroupService {
 	public Future<Page<CommentDAO>> findComments(Long group, String title, Integer page, Integer size) {
 		Page<CommentDAO> p = comments.findByGroupAndTitle(group, title, PageRequest.of(page, size));
 		p.getContent().forEach(c -> c.setProfilePic(getUser(c.getOwner()).getPhoto()));
+		log.info(retrieved(GROUP, p.getNumberOfElements()));
 		return new AsyncResult<Page<CommentDAO>>(p);
 	}
 
 	@Async
 	public Future<List<GroupDAO>> find(String username) {
 		List<GroupDAO> groups = Lists.newArrayList(this.groups.findAll());
-		for(int i = 0; i < groups.size(); ) {
+		for (int i = 0; i < groups.size();) {
 			GroupDAO g = groups.get(i);
-			if(g.getUsers().contains(username))
+			if (g.getUsers().contains(username))
 				i++;
 			else
 				groups.remove(i);
 		}
+		log.info(retrieved(GROUP, groups.size()));
 		return new AsyncResult<List<GroupDAO>>(groups);
 	}
 
@@ -274,8 +299,7 @@ public class GroupService {
 		Optional<UserDAO> user = users.findById(username);
 		if (user.isPresent()) {
 			log.info(got(USER, username));
-			UserDAO u = user.get();
-			return u;
+			return user.get();
 		} else
 			throw new FailedDependency424Exception(notFound(USER, username));
 	}

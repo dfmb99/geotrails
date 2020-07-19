@@ -1,8 +1,6 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.CONFIRM;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUIZZ;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.REPORT;
@@ -10,13 +8,13 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
-
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.retrieved;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Future;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -25,16 +23,13 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.ReportDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.ReportRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
@@ -120,6 +115,7 @@ public class ReportService {
 			Notifications.reportFeedbackEmail(user.getEmail(), user.getUsername(), user.getLang(), report.getStatus(),
 					report.getDescription(), rep.getDescription());
 		repo.save(report);
+		log.info(modified(REPORT, rep.getId()));
 		return empty();
 	}
 
@@ -127,29 +123,30 @@ public class ReportService {
 	public Future<Page<ReportDAO>> find(String by, String value, Integer page, Integer size, String order,
 			String orderDir) {
 		Pageable pageable = Utils.reportsPage(page, by, size, order, orderDir);
+		Page<ReportDAO> rep = null;
 		switch (by) {
 		case "id":
-			return new AsyncResult<Page<ReportDAO>>(repo.findAll(pageable));
+			rep = repo.findAll(pageable);
+			break;
 		case "owner":
-			return new AsyncResult<Page<ReportDAO>>(repo.findByOwner(value, pageable));
+			rep = repo.findByOwner(value, pageable);
+			break;
 		case "type":
-			return new AsyncResult<Page<ReportDAO>>(repo.findByType(value, pageable));
+			rep = repo.findByType(value, pageable);
+			break;
 		case "status":
-			return new AsyncResult<Page<ReportDAO>>(repo.findByStatus(Integer.parseInt(value), pageable));
+			rep = repo.findByStatus(Integer.parseInt(value), pageable);
+			break;
 		}
-		return null;
+		log.info(retrieved(REPORT, rep.getTotalElements()));
+		return rep == null ? null : new AsyncResult<Page<ReportDAO>>(rep);
 	}
 
 	private UserDAO getUser(String username) {
 		Optional<UserDAO> user = users.findById(username);
 		if (user.isPresent()) {
 			log.info(got(USER, username));
-			UserDAO u = user.get();
-			if (!u.getConfirmed())
-				throw new Locked423Exception(CONFIRM);
-			if (u.getBlocked())
-				throw new UpdateRequired426Exception(RESETPWD);
-			return u;
+			return user.get();
 		} else
 			throw new FailedDependency424Exception(notFound(USER, username));
 	}

@@ -115,14 +115,14 @@ import pt.unl.fct.di.apdc.geotrails.utils.types.Result;
 @Slf4j
 public class Utils {
 
-	/**
-	 * Base64 stuff
-	 */
-
 	public static String toString(LocalDateTime date) {
 		return DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").format(date);
 	}
 
+	/**
+	 * Base64 stuff
+	 */
+	
 	public static String decode(String str) {
 		return new String(Base64.getUrlDecoder().decode(str), StandardCharsets.UTF_8);
 	}

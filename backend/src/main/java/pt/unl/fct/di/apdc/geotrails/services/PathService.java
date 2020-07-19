@@ -2,8 +2,6 @@ package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
 import static java.util.Optional.of;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.CONFIRM;
-import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.RESETPWD;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.missing;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
@@ -12,6 +10,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.PATH;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RATING;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.retrieved;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.modified;
@@ -46,9 +45,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.PathDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.Locked423Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
-import pt.unl.fct.di.apdc.geotrails.exceptions.UpdateRequired426Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.CommentRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.PathFollowRepository;
@@ -113,7 +110,7 @@ public class PathService {
 		if (path.getPhotos() == null)
 			urls = new HashSet<>(files.length);
 		for (MultipartFile file : files)
-			urls.add(CloudStorage.uploadPublic(id + file.getOriginalFilename(), CloudStorageFolder.PATH_PICS,
+			urls.add(CloudStorage.uploadPublic(id + UUID.randomUUID().toString(), CloudStorageFolder.PATH_PICS,
 					Long.toString(id), file));
 		path.setPhotos(urls);
 		paths.save(path);
@@ -142,7 +139,7 @@ public class PathService {
 		log.info(got(PATH, id));
 		return p;
 	}
-	
+
 	@Cacheable("pathOfTheDay")
 	public PathDAO getPathOfTheDay() {
 		PathDAO p = paths.findByIsOfTheDay(true).get();
@@ -170,6 +167,7 @@ public class PathService {
 		PathDAO path = doGet(id);
 		paths.delete(path);
 		follow.deleteByPath(id);
+		// ver se apagou o do dia?
 		log.info(deleted(PATH, id));
 		return empty();
 	}
@@ -278,6 +276,7 @@ public class PathService {
 		Page<PathFollowerDAO> pa = follow.findByPath(path, Utils.followsPage(page, "path", size, "username", "ASC"));
 		List<UserDAO> users = new ArrayList<>(pa.getNumberOfElements());
 		pa.forEach(p -> users.add(this.users.findById(p.getUsername()).get()));
+		log.info(retrieved(USER, users.size()));
 		return new AsyncResult<Page<UserDAO>>(new PageImpl<>(users, pa.getPageable(), pa.getTotalElements()));
 	}
 
@@ -285,21 +284,27 @@ public class PathService {
 	public Future<Page<PathDAO>> findPaths(String by, String value, Integer page, Integer size, String order,
 			String orderDir, String username) {
 		Pageable pageable = Utils.pathsPage(by, page, size, order, orderDir);
+		Page<PathDAO> p = null;
 		switch (by) {
 		case "id":
-			return new AsyncResult<Page<PathDAO>>(withFavourites(paths.findAll(pageable), username));
+			p = withFavourites(paths.findAll(pageable), username);
+			break;
 		case "owner":
-			return new AsyncResult<Page<PathDAO>>(withFavourites(paths.findByOwner(value, pageable), username));
+			p = withFavourites(paths.findByOwner(value, pageable), username);
+			break;
 		case "title":
-			return new AsyncResult<Page<PathDAO>>(withFavourites(paths.findByTitle(value, pageable), username));
+			p = withFavourites(paths.findByTitle(value, pageable), username);
+			break;
 		case "diff":
-			return new AsyncResult<Page<PathDAO>>(
-					withFavourites(paths.findByDiff(Integer.parseInt(value), pageable), username));
+			p = withFavourites(paths.findByDiff(Integer.parseInt(value), pageable), username);
+			break;
 		case "euclidean":
-			return new AsyncResult<Page<PathDAO>>(
-					withFavourites(paths.findByEuclidean(Double.parseDouble(value), pageable), username));
+			p = withFavourites(paths.findByEuclidean(Double.parseDouble(value), pageable), username);
+			break;
 		}
-		return null;
+		if (p != null)
+			log.info(retrieved(PATH, p.getTotalElements()));
+		return p == null ? null : new AsyncResult<Page<PathDAO>>(p);
 	}
 
 	@Async
@@ -316,23 +321,30 @@ public class PathService {
 			break;
 		}
 		p.getContent().forEach(c -> c.setProfilePic(getUser(c.getOwner()).getPhoto()));
-		log.info("" + p.getContent().size());
-		return new AsyncResult<Page<CommentDAO>>(p);
+		if (p != null)
+			log.info(retrieved(PATH, p.getTotalElements()));
+		return p == null ? null : new AsyncResult<Page<CommentDAO>>(p);
 	}
 
 	@Async
 	public Future<Page<RatingDAO>> findRatings(String by, String value, Integer page, Integer size, String order,
 			String orderDir) {
 		Pageable pageable = Utils.ratingsPage(page, by, size, order, orderDir);
+		Page<RatingDAO> p = null;
 		switch (by) {
 		case "id":
-			return new AsyncResult<Page<RatingDAO>>(ratings.findAll(pageable));
+			p = ratings.findAll(pageable);
+			break;
 		case "owner":
-			return new AsyncResult<Page<RatingDAO>>(ratings.findByOwner(value, pageable));
+			p = ratings.findByOwner(value, pageable);
+			break;
 		case "path":
-			return new AsyncResult<Page<RatingDAO>>(ratings.findByPath(Long.parseLong(value), pageable));
+			p = ratings.findByPath(Long.parseLong(value), pageable);
+			break;
 		}
-		return null;
+		if (p != null)
+			log.info(retrieved(USER, p.getTotalElements()));
+		return p == null ? null : new AsyncResult<Page<RatingDAO>>(p);
 	}
 
 	@Async
@@ -345,6 +357,7 @@ public class PathService {
 			else
 				i++;
 		}
+		log.info(retrieved(USER, paths.size()));
 		return new AsyncResult<List<PathDAO>>(paths);
 	}
 
@@ -366,12 +379,7 @@ public class PathService {
 		Optional<UserDAO> user = users.findById(username);
 		if (user.isPresent()) {
 			log.info(got(USER, username));
-			UserDAO u = user.get();
-			if (!u.getConfirmed())
-				throw new Locked423Exception(CONFIRM);
-			if (u.getBlocked())
-				throw new UpdateRequired426Exception(RESETPWD);
-			return u;
+			return user.get();
 		} else
 			throw new FailedDependency424Exception(notFound(USER, username));
 	}

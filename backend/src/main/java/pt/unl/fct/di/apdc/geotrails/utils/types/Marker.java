@@ -1,5 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.utils.types;
 
+import java.io.Serializable;
+
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -10,8 +12,9 @@ import lombok.Setter;
 @Getter
 @AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity(name = "marker")
-public class Marker {
+public class Marker implements Serializable {
 
+	private static final long serialVersionUID = -6033614411213974704L;
 	private String title, text;
 	private LatLng point;
 	private Integer risk;

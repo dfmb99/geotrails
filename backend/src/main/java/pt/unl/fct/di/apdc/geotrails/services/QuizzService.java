@@ -4,6 +4,7 @@ import static java.util.Optional.empty;
 import static java.util.Optional.of;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.alreadyExists;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNAUTHORIZED;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUIZZ;
@@ -11,6 +12,7 @@ import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.RESULT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.created;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.deleted;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.got;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Success.retrieved;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -120,6 +122,7 @@ public class QuizzService {
 		Optional<QuizzResultsDAO> res = results.findById(id);
 		if (!res.isPresent())
 			throw new NotFound404Exception(notFound(RESULT, id));
+		log.info(got(RESULT, id));
 		return res;
 	}
 
@@ -127,6 +130,7 @@ public class QuizzService {
 	public Optional<Void> rmvResult(Long id) {
 		QuizzResultsDAO g = getResult(id).get();
 		results.delete(g);
+		log.info(deleted(RESULT, id));
 		return empty();
 	}
 
@@ -138,7 +142,7 @@ public class QuizzService {
 			throw new NotAcceptable406Exception(noHeader(LANG));
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
-			throw new Unauthorized401Exception("");
+			throw new Unauthorized401Exception(UNAUTHORIZED);
 		return new AsyncResult<>(detailed ? Utils.detailedPdfResult(frontPage, results.findByQuizz(id), lang)
 				: Utils.simplePdfResult(frontPage, results.findByQuizz(id), lang));
 	}
@@ -149,7 +153,7 @@ public class QuizzService {
 			throw new NotAcceptable406Exception(noHeader(LANG));
 		QuizzDAO quizz = getQuizz(id).get();
 		if (!username.equals(quizz.getOwner()))
-			throw new Unauthorized401Exception("");
+			throw new Unauthorized401Exception(UNAUTHORIZED);
 		return new AsyncResult<>(Utils.excelReport(results.findByQuizz(id), lang));
 	}
 
@@ -157,30 +161,40 @@ public class QuizzService {
 	public Future<Page<QuizzDAO>> findQuizzes(String by, String value, Integer page, Integer size, String order,
 			String orderDir) {
 		Pageable pageable = Utils.gamesPage(page, by, size, order, orderDir);
+		Page<QuizzDAO> quizzes = null;
 		switch (by) {
 		case "id":
-			return new AsyncResult<Page<QuizzDAO>>(games.findAll(pageable));
+			quizzes = games.findAll(pageable);
+			break;
 		case "owner":
-			return new AsyncResult<Page<QuizzDAO>>(games.findByOwner(value, pageable));
+			quizzes = games.findByOwner(value, pageable);
+			break;
 		case "name":
-			return new AsyncResult<Page<QuizzDAO>>(games.findByName(value, pageable));
+			quizzes = games.findByName(value, pageable);
+			break;
 		}
-		return null;
+		log.info(retrieved(QUIZZ, quizzes.getTotalElements()));
+		return quizzes == null ? null : new AsyncResult<Page<QuizzDAO>>(quizzes);
 	}
 
 	@Async
 	public Future<Page<QuizzResultsDAO>> findResults(String by, String value, Integer page, Integer size, String order,
 			String orderDir) {
 		Pageable pageable = Utils.resultsPage(page, by, size, order, orderDir);
+		Page<QuizzResultsDAO> res = null;
 		switch (by) {
 		case "id":
-			return new AsyncResult<Page<QuizzResultsDAO>>(results.findAll(pageable));
+			res = results.findAll(pageable);
+			break;
 		case "owner":
-			return new AsyncResult<Page<QuizzResultsDAO>>(results.findByOwner(value, pageable));
+			res = results.findByOwner(value, pageable);
+			break;
 		case "quizz":
-			return new AsyncResult<Page<QuizzResultsDAO>>(results.findByQuizz(Long.parseLong(value), pageable));
+			res = results.findByQuizz(Long.parseLong(value), pageable);
+			break;
 		}
-		return null;
+		log.info(retrieved(RESULT, res.getTotalElements()));
+		return res == null ? null : new AsyncResult<Page<QuizzResultsDAO>>(res);
 	}
 
 	private QuizzDAO withQuestions(QuizzDAO game) {

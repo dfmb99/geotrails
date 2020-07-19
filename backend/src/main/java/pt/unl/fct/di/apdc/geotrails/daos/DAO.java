@@ -5,5 +5,4 @@ import java.io.Serializable;
 public interface DAO extends Serializable {
 
 	void validOrThrow();
-	
 }

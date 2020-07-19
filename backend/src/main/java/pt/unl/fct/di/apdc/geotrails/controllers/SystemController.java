@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
@@ -41,6 +42,7 @@ public class SystemController extends AbstractController {
 
 	@GetMapping("/logs")
 	@ApiOperation(value = "Retorna os logs.", response = LogDAO.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Os logs foram retornados."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -55,7 +57,8 @@ public class SystemController extends AbstractController {
 	}
 
 	@GetMapping("/metrics/{filter}")
-	@ApiOperation(value = "Vai buscar métricas do sistema", response = Object.class)
+	@ApiOperation(value = "Vai buscar métricas da datastore do sistema", response = Object.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Métricas retornadas."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -68,6 +71,7 @@ public class SystemController extends AbstractController {
 
 	@GetMapping("/metrics")
 	@ApiOperation(value = "Vai buscar métricas do sistema", response = StatsDTO.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Métricas retornadas."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -79,6 +83,7 @@ public class SystemController extends AbstractController {
 
 	@GetMapping(path = "/oldLogs")
 	@ApiOperation(value = "Retorna os logs.", response = String.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Os logs foram retornados."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -90,7 +95,8 @@ public class SystemController extends AbstractController {
 	}
 
 	@GetMapping(path = "/properties")
-	@ApiOperation(value = "Retorna as propriedades do sistema.", response = byte.class)
+	@ApiOperation(value = "Retorna as propriedades do sistema.", response = Map.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram retornados."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -103,6 +109,7 @@ public class SystemController extends AbstractController {
 
 	@PutMapping(path = "/properties")
 	@ApiOperation(value = "Redefine as propriedades do sistema.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -115,6 +122,7 @@ public class SystemController extends AbstractController {
 
 	@GetMapping(path = "/sentiments")
 	@ApiOperation(value = "Vai buscar os bad sentiments dum user.", response = Page.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -127,7 +135,8 @@ public class SystemController extends AbstractController {
 	}
 
 	@PutMapping(path = "/sentiments/warn")
-	@ApiOperation(value = "Vai buscar os bad sentiments dum user.", response = Page.class)
+	@ApiOperation(value = "Vai buscar os bad sentiments dum user.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -138,9 +147,10 @@ public class SystemController extends AbstractController {
 		return asResponse(service.warn(warning.getUsername(), warning.getCause(), warning.getDecision(), request));
 
 	}
-	
+
 	@GetMapping(path = "/sentiments/reasons/{username}")
-	@ApiOperation(value = "Vai buscar as razões da ban.", response = Page.class)
+	@ApiOperation(value = "Vai buscar as razões da ban.", response = SentimentAnalysisDTO.class, responseContainer = "List")
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "As propriedades foram redefinidas."),
 			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
@@ -148,10 +158,5 @@ public class SystemController extends AbstractController {
 	public ResponseEntity<List<SentimentAnalysisDTO>> reasons(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		return asResponse(Utils.toSentimentDTO(service.reasons(decode(username)).get()));
-	}
-
-	@GetMapping(path = "/try", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-	public void trystuff() throws InterruptedException, ExecutionException {
-
 	}
 }

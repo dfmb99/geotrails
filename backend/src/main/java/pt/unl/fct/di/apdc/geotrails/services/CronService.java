@@ -1,6 +1,7 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
 
 import java.io.UnsupportedEncodingException;
 import java.lang.reflect.Type;
@@ -33,18 +34,19 @@ import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
 @Slf4j
+@SuppressWarnings({ "serial" })
 public class CronService {
 
 	@Autowired
 	private LogRepository logs;
-	
+
 	@Autowired
 	private PathRepository paths;
 
 	@Autowired
 	private Gson g;
 
-	@SuppressWarnings({ "serial" })
+	
 	public Optional<Void> handleLogs() {
 		try {
 			Type token = new TypeToken<List<LogDAO>>() {
@@ -66,7 +68,7 @@ public class CronService {
 			logs.deleteAll(oldies);
 		} catch (UnsupportedEncodingException e) {
 			log.error("encoding", e);
-			throw new InternalServer500Exception("");
+			throw new InternalServer500Exception(UNKNOWN);
 		}
 		return empty();
 	}
@@ -80,10 +82,10 @@ public class CronService {
 		PathDAO current = daos.get(daily);
 		current.setIsOfTheDay(true);
 		paths.saveAll(Arrays.asList(dao, current));
+		log.info("Selecting path of the day.");
 		return empty();
 	}
 
-	@SuppressWarnings("serial")
 	@Scheduled(cron = "0 0 0 * * ?")
 	public void systemOverhaul() {
 		log.info("Starting daily system overhaul.");

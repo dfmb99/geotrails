@@ -24,6 +24,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
@@ -49,7 +51,11 @@ public class UserController extends AbstractController {
 
 	@PostMapping
 	@ApiOperation(value = "Regista o utilizador dado.", response = Void.class)
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class),
+			@ApiImplicitParam(name = "Accept-Language", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class) })
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador foi registado."),
+			@ApiResponse(code = 400, message = "Os dados não estão bem preenchidos."),
 			@ApiResponse(code = 406, message = "Faltou o header User-Agent ou Accept-Language."),
 			@ApiResponse(code = 409, message = "O utilizador já existe. (nome ou email repetidos).") })
 	public ResponseEntity<Void> register(@RequestBody UserDTO user, HttpServletRequest request) {
@@ -58,7 +64,9 @@ public class UserController extends AbstractController {
 
 	@PostMapping("/with")
 	@ApiOperation(value = "Regista o utilizador dado a partir da rede social.", response = String.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador foi registado."),
+			@ApiResponse(code = 400, message = "Os dados não estão bem preenchidos."),
 			@ApiResponse(code = 406, message = "Faltou o header User-Agent ou Accept-Language.") })
 	public ResponseEntity<String> registerWith(@RequestBody Map<String, String> data, HttpServletRequest request,
 			HttpServletResponse response) {
@@ -71,7 +79,10 @@ public class UserController extends AbstractController {
 			@ApiResponse(code = 400, message = "Os dados não estão bem preenchidos."),
 			@ApiResponse(code = 403, message = "A password está incorreta."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o header User-Agent ou Accept-Language.") })
+			@ApiResponse(code = 406, message = "Faltou o header User-Agent ou Accept-Language."),
+			@ApiResponse(code = 418, message = "A conta foi banida"),
+			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
+			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
 	public ResponseEntity<String> login(@RequestBody CredentialsDTO credentials, HttpServletRequest request,
 			HttpServletResponse response) {
 		return asResponse(service.login(credentials, request, response));
@@ -79,11 +90,12 @@ public class UserController extends AbstractController {
 
 	@DeleteMapping
 	@ApiOperation(value = "Faz o logout do user ao sistema.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
 			@ApiResponse(code = 401, message = "Token has expired."),
 			@ApiResponse(code = 403, message = "A password está incorreta."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+			@ApiResponse(code = 406, message = "Faltou o Authorization header.") })
 	public ResponseEntity<Void> logout(HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(service.logout(request, response));
@@ -91,33 +103,39 @@ public class UserController extends AbstractController {
 
 	@GetMapping("/{username}")
 	@ApiOperation(value = "Vai buscar um user ao sistema.", response = UserDTO.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
 			@ApiResponse(code = 401, message = "Token has expired."),
-			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 403, message = "O token ou a assinatura não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<UserDTO> getUser(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
-		//validate(request, response, END_USER);
+		validate(request, response, END_USER);
 		return asResponse(UserDTO.newInstance(service.getUser(decode(username))));
 	}
 
 	@GetMapping("/valid/{username}")
+	@ApiOperation(value = "Vê se o utilizador está válido.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
+			@ApiResponse(code = 403, message = "O token ou a assinatura não corresponde."),
+			@ApiResponse(code = 404, message = "O token ou a assinatura não corresponde."),
+			@ApiResponse(code = 418, message = "A conta foi banida"),
+			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
+			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
 	public ResponseEntity<Void> checkValid(@PathVariable String username) {
 		return asResponse(service.checkValid(decode(username)));
 	}
-	
+
 	@PutMapping("/update")
 	@ApiOperation(value = "Atualiza os dados do utilizador", response = UserDTO.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
 			@ApiResponse(code = 401, message = "Token has expired."),
-			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 403, message = "O token ou a assinatura não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<UserDTO> updateUser(@RequestBody UserDTO update, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -126,13 +144,12 @@ public class UserController extends AbstractController {
 
 	@PutMapping("/password/update")
 	@ApiOperation(value = "Atualiza a password do utilizador", response = UserDTO.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
 			@ApiResponse(code = 401, message = "Token has expired."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<UserDTO> updatePassword(@RequestBody PasswordChangeDTO change, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -141,13 +158,12 @@ public class UserController extends AbstractController {
 
 	@PutMapping("/password/reset/{username}")
 	@ApiOperation(value = "Começa o reset à password do utilizador", response = Void.class)
+	@ApiImplicitParam(name = "Accept-Language", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
 			@ApiResponse(code = 401, message = "Token has expired."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o lang header.") })
 	public ResponseEntity<Void> resetPassword(@PathVariable String username, HttpServletRequest request) {
 		String lang = request.getHeader(LANG);
 		if (lang == null)
@@ -161,22 +177,19 @@ public class UserController extends AbstractController {
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> doResetPasswrod(@PathVariable String token, @PathVariable String pwd) {
 		return asResponse(service.doResetPassword(token, decode(pwd)));
 	}
 
 	@PutMapping("/email")
 	@ApiOperation(value = "Começa o reset ao email do utilizador", response = UserDTO.class)
-	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O processo de reset foi começado."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<UserDTO> updateEmail(@RequestBody EmailChangeDTO change, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -184,29 +197,25 @@ public class UserController extends AbstractController {
 	}
 
 	@PutMapping("/email/{username}")
-	@ApiOperation(value = "Faz reset ao email do utilizador")
-	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
+	@ApiOperation(value = "Faz reset ao email do utilizador", response = Void.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O email foi re enviado."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> resetEmail(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, END_USER);
 		return asResponse(service.resendEmail(decode(username), request));
 	}
 
 	@DeleteMapping("/{username}")
 	@ApiOperation(value = "Apaga um utilizador.", response = Void.class)
-	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador foi apadado."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> delete(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -215,20 +224,19 @@ public class UserController extends AbstractController {
 
 	@PutMapping("/confirm/{username}")
 	@ApiOperation(value = "Confirma o email dum utilizador.", response = Void.class)
-	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out.") })
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador foi confirmado.") })
 	public ResponseEntity<Void> confirmEmail(@PathVariable String username) {
 		return asResponse(service.confirmEmail(decode(username)));
 	}
 
 	@PutMapping("/promote/{username}/{role}")
 	@ApiOperation(value = "Promove um utilizador.", response = Void.class)
-	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador foi promovido."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> promote(@PathVariable String username, @PathVariable Integer role,
 			HttpServletRequest request, HttpServletResponse response) {
 		return asResponse(
@@ -237,13 +245,12 @@ public class UserController extends AbstractController {
 
 	@DeleteMapping("/pic/{username}")
 	@ApiOperation(value = "Apaga a foto dum utilizador.", response = Void.class)
-	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "A foto do utilizador foi apagada."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> deletePic(@PathVariable String username, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -252,13 +259,12 @@ public class UserController extends AbstractController {
 
 	@PostMapping("/pic/{username}")
 	@ApiOperation(value = "Atribui uma foto ao utilizador.", response = String.class)
-	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "A foto foi definida."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<String> profilePic(@PathVariable String username, @RequestParam("file") MultipartFile file,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
@@ -267,13 +273,12 @@ public class UserController extends AbstractController {
 
 	@PostMapping("/picraw/{username}")
 	@ApiOperation(value = "Atribui uma foto ao utilizador. (android)", response = String.class)
-	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "A foto foi definida."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<String> profilePicRaw(@PathVariable String username, @RequestBody byte[] photo,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
@@ -282,13 +287,12 @@ public class UserController extends AbstractController {
 
 	@PutMapping("/preferences/{username}")
 	@ApiOperation(value = "Reatribuir as preferências aos utilizadores.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador redefiniu as preferências."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> setPreferences(@PathVariable String username, @RequestBody boolean[] preferences,
 			HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -297,13 +301,13 @@ public class UserController extends AbstractController {
 
 	@PutMapping("/favourite/{username}/{path}")
 	@ApiOperation(value = "Faz o utilizador seguir o path.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
 			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 424, message = "As dependências não foram cumpridas.") })
 	public ResponseEntity<Void> followPath(@PathVariable String username, @PathVariable Long path,
 			HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -312,13 +316,13 @@ public class UserController extends AbstractController {
 
 	@DeleteMapping("/favourite/{username}/{path}")
 	@ApiOperation(value = "Faz o utilizador parar de seguir o path.", response = Void.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 404, message = "O utilizador não existe."),
 			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 424, message = "As dependências não foram cumpridas.") })
 	public ResponseEntity<Void> unfollowPath(@PathVariable String username, @PathVariable Long path,
 			HttpServletRequest request, HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -326,14 +330,12 @@ public class UserController extends AbstractController {
 	}
 
 	@GetMapping("/favourite/{username}")
-	@ApiOperation(value = "Vai buscar os seguidores dum utilizador.", response = Page.class)
+	@ApiResponse(code = 424, message = "As dependências não foram cumpridas.")
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Retorna os seguidores."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
-			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<PathDTO>> followed(@PathVariable String username,
 			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
@@ -343,43 +345,38 @@ public class UserController extends AbstractController {
 
 	@GetMapping("/notifications/{username}")
 	@ApiOperation(value = "Vai buscar as notificações dum utilizador.", response = Page.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Notificações foram retornadas."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
-			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<NotificationDTO>> myNotifs(@PathVariable String username,
 			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
 		return asResponse(Utils.toNotificationDTO(service.myNotifs(decode(username), page, size).get()));
 	}
-	
+
 	@DeleteMapping("/notifications/{id}")
 	@ApiOperation(value = "Apaga a notificação dum utilizador.", response = Page.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "Notificação foi apagada."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
-			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
-	public ResponseEntity<Void> deleteNotif(@PathVariable Long id, HttpServletRequest request, HttpServletResponse response) {
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<Void> deleteNotif(@PathVariable Long id, HttpServletRequest request,
+			HttpServletResponse response) {
 		validate(request, response, END_USER);
 		return asResponse(service.deleteNotif(id));
 	}
 
 	@GetMapping("/all")
 	@ApiOperation(value = "Vai buscar os utilizadores.", response = Page.class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
 	@ApiResponses(value = { @ApiResponse(code = 200, message = "O utilizador fez log out."),
 			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
 			@ApiResponse(code = 403, message = "O token não corresponde."),
-			@ApiResponse(code = 404, message = "O utilizador não existe."),
-			@ApiResponse(code = 406, message = "Faltou o auth header."),
-			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<UserDTO>> find(@RequestParam(defaultValue = "username") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "username") String order,

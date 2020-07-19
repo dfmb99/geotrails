@@ -96,6 +96,7 @@ public class Constants {
 		private static final String DELETED = "The %s %s was deleted successfully.";
 		private static final String MODIFIED = "The %s %s was modified successfully.";
 		private static final String SENT = "The %s %s was sent successfully.";
+		private static final String RETRIEVED = "%d were retrieved.";
 		
 		public static final String created(String type, Object id) {
 			return format(CREATED, type, id);
@@ -120,22 +121,27 @@ public class Constants {
 		public static final String sent(String type, Object id) {
 			return format(SENT, type, id);
 		}
+		
+		public static final String retrieved(String type, Object id) {
+			return format(RETRIEVED, type, id);
+		}
 	}
 
 	public static class Errors {
-		public static final String NOT_FOUND = "The %s %s was not found.";
+		private static final String NOT_FOUND = "The %s %s was not found.";
+		private static final String NO_HEADER = "The %s header must be present.";
+		private static final String ALREADY_EXISTS = "The %s with %s %s already exists.";
+		private static final String MISSING = "The dependency %s %s does not exist.";
 		public static final String BAD_REQUEST = "The data was not completed.";
-		public static final String NO_HEADER = "The %s header must be present.";
 		public static final String UNAUTHORIZED = "You do not have access to do that.";
 		public static final String EXPIRED = "Your token has expired.";
 		public static final String JWT_TYPE = "That token was not formed for this session.";
-		public static final String ALREADY_EXISTS = "The %s with %s %s already exists.";
 		public static final String WRONG_PWD = "The password is wrong.";
 		public static final String UNKNOWN = "An unknown error has occurred.";
-		public static final String MISSING = "The dependency %s %s does not exist.";
 		public static final String CONFIRM = "Email confirmation needed.";
 		public static final String RESETPWD = "The password needs to be reset.";
 		public static final String PDF_ERR = "There was an unexpected error creating the report.";
+		public static final String BANNED = "The user has been banned.";
 		
 		public static final String notFound(String type, Object id) {
 			return format(NOT_FOUND, type, id);

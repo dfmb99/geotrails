@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiResponse;
 import io.swagger.annotations.ApiResponses;
@@ -36,26 +37,25 @@ public class QuestionController extends AbstractController {
 
 	@PostMapping
 	@ApiOperation(value = "Adiciona uma pergunta ao sistema.", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "A pergunta foi adicionada."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 404, message = "O utilizador não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header."),
-            @ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-            @ApiResponse(code = 426, message = "O utilizador está bloqueado.")})
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "A pergunta foi adicionada."),
+			@ApiResponse(code = 400, message = "Os dados não são suficientes."),
+			@ApiResponse(code = 401, message = "Token has expired ou não tem permissão."),
+			@ApiResponse(code = 404, message = "O utilizador não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> addQuestion(@RequestBody QuestionDTO question, HttpServletRequest request,
 			HttpServletResponse response) {
 		Object[] res = validate(request, response, END_USER);
 		return asResponse(service.addQuestion(question, (int) res[1]));
 	}
-	
+
 	@PostMapping("/all")
 	@ApiOperation(value = "Adiciona várias perguntas ao sistema.", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "As perguntas foram adicionadas."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 404, message = "O utilizador não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header."),
-            @ApiResponse(code = 423, message = "O utilizador não está confirmado."),
-            @ApiResponse(code = 426, message = "O utilizador está bloqueado.")})
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "As perguntas foram adicionadas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 404, message = "O utilizador não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<List<Long>> addQuestions(@RequestBody List<QuestionDTO> questions, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -64,11 +64,12 @@ public class QuestionController extends AbstractController {
 
 	@GetMapping("/{id}")
 	@ApiOperation(value = "Vai buscar a pergunta ao sistema.", response = QuestionDTO.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "A pergunta foi retornada."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "A pergunta não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "A pergunta foi retornada."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "A pergunta não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<QuestionDTO> getQuestion(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -77,11 +78,12 @@ public class QuestionController extends AbstractController {
 
 	@DeleteMapping("/{id}")
 	@ApiOperation(value = "Apaga uma pergunta do sistema.", response = Void.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "A pergunta foi apagada."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "A pergunta não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "A pergunta foi apagada."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "A pergunta não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> deleteQuestion(@PathVariable Long id, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
@@ -90,24 +92,25 @@ public class QuestionController extends AbstractController {
 
 	@GetMapping("/all/id")
 	@ApiOperation(value = "Lista as perguntas com o id dado.", response = QuestionDTO.class, responseContainer = "List")
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Perguntas retornadas."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "A pergunta não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Perguntas retornadas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<List<QuestionDTO>> allById(@RequestParam Long[] ids, HttpServletRequest request,
 			HttpServletResponse response) throws InterruptedException, ExecutionException {
 		validate(request, response, END_USER);
 		return asResponse(Utils.toQuestionDTO(service.findAllById(ids).get()));
 	}
-	
+
 	@GetMapping
 	@ApiOperation(value = "Lista as perguntas de acordo com os parâmetros.", response = Page.class)
-	@ApiResponses(value = {@ApiResponse(code = 200, message = "Perguntas retornadas."),
-            @ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
-            @ApiResponse(code = 403, message = "O token não corresponde."),
-            @ApiResponse(code = 404, message = "A pergunta não existe."),
-            @ApiResponse(code = 406, message = "Faltou o auth header.")})
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Perguntas retornadas."),
+			@ApiResponse(code = 401, message = "Token has expired ou os dados não são suficientes."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "A pergunta não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<QuestionDTO>> find(@RequestParam(defaultValue = "id") String by,
 			@RequestParam(defaultValue = "") String value, @RequestParam(defaultValue = "0") Integer page,
 			@RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
