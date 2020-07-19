@@ -71,7 +71,7 @@ const Sidenav: FC<IProps> = (props) => {
         (callbackInfo: any) => {
             if (callbackInfo === 'forgot') {
                 setOpenNewQuestion(false)
-                 props.setFeedback({isOpen: true, type: "warning", message: 'Foi cancelado a criação de nova pergunta'})
+                 props.setFeedback({isOpen: true, type: "warning", message: props.idiom.sidenav.questionCancel})
             } else if (callbackInfo === 'success') {
                 setOpenNewQuestion(false)
             } else
@@ -116,20 +116,20 @@ const Sidenav: FC<IProps> = (props) => {
                         <List component="div" disablePadding>
                             <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.paths)}>
                                 <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
-                                <span className='list-item-text'>Ver Percursos</span>
+                                <span className='list-item-text'>{props.idiom.sidenav.checkPaths}</span>
                             </ListItem>
                             <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.map)}>
                                 <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
-                                <span className='list-item-text'>Criar Percurso</span>
+                                <span className='list-item-text'>{props.idiom.sidenav.createPath}</span>
                             </ListItem>
                             <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.geopoints)}>
                                 <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
-                                <span className='list-item-text'>Ver GeoPontos</span>
+                                <span className='list-item-text'>{props.idiom.sidenav.checkGeopoints}</span>
                             </ListItem>
                             {props.role >= 3 ?
                                 <ListItem button style={{paddingLeft: '3vw'}} onClick={() => goto(GeneralServices.paths.geopoint)}>
                                     <ListItemIcon className='list-item-icon'><MdKeyboardArrowRight/></ListItemIcon>
-                                    <span className='list-item-text'>Criar GeoPonto</span>
+                                    <span className='list-item-text'>{props.idiom.sidenav.createGeopoint}</span>
                                 </ListItem>
                             :null}
                         </List>

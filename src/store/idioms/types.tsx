@@ -66,6 +66,7 @@ export interface Idiom {
         date: string
         time: string
         said: string
+        alreadyExists:string
     },
     register: {
         title: string
@@ -141,6 +142,7 @@ export interface Idiom {
         top: string
         answer: string
         near: string
+        quiz:string
         noGeolocalization: string
         errorGeolocalization: string
         searchDist: string
@@ -195,6 +197,10 @@ export interface Idiom {
         help: string
         helpInfo: string
         openPics: string
+        quizCancel:string
+        quizSuccess:string
+        comments:string
+        insertComment:string
     }
 
     forgot: string
@@ -212,6 +218,11 @@ export interface Idiom {
         groups : string
         myGroups:string
         newGroup:string
+        checkPaths:string
+        createPath:string
+        checkGeopoints:string
+        createGeopoint:string
+        questionCancel: string
     },
     profile: {
         username: string
@@ -253,6 +264,7 @@ export interface Idiom {
         areYouSure: string
         areYouSureText: string
         settings: string
+        edited:string
     },
     passEval: string[],
     allLogs: {
@@ -564,6 +576,9 @@ export interface Idiom {
         titleAdded:string
         quizAdded:string
         invalidLink:string
+        submitTitle:string
+        inviteLink:string
+        submitStuff:string
     }
     geopoints:{
         title: string

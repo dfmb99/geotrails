@@ -306,7 +306,7 @@ const Homepage: FC<IProps> = (props) => {
                             <p className='homepage-podium-names'  style={{marginTop: '25px'}} >{users[2].username}</p>
                         </div>
                         <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
-                                onClick={() => setDailyDialog(true)}>GeoTrail do dia</Button>
+                                onClick={() => setDailyDialog(true)}>{props.idiom.homepage.trail}</Button>
                     </div>
 
 

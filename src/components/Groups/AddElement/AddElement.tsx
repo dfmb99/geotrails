@@ -105,7 +105,7 @@ const AddElement: FC<IProps> = (props) => {
                                     onChange={(event:any) => contentHandler(event)} onKeyPress={(event:any)=>handleKeyGroup(event)}/>
                   </Form.Group>
                   <Button className='submit-question-button'
-                          onClick={()=>submitContent()} >{props.idiom.groups.submitTitle}</Button>
+                          onClick={()=>submitContent()} >{props.idiom.group.submitStuff}</Button>
               </div>
 
 
