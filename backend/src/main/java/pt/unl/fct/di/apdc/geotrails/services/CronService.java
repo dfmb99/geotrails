@@ -2,25 +2,20 @@ package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.UNKNOWN;
-
 import java.io.UnsupportedEncodingException;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-
 import com.google.appengine.repackaged.com.google.api.client.util.Lists;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
-
 import lombok.extern.slf4j.Slf4j;
 import pt.unl.fct.di.apdc.geotrails.daos.LogDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
@@ -77,11 +72,14 @@ public class CronService {
 		Random random = new Random();
 		int daily = random.nextInt((int) (paths.count() - 1));
 		List<PathDAO> daos = Lists.newArrayList(paths.findAll());
-		PathDAO dao = paths.findByIsOfTheDay(true).get();
-		dao.setIsOfTheDay(false);
+		PathDAO dao = paths.findByIsOfTheDay(true).orElse(null);
+		if(dao != null) {
+			dao.setIsOfTheDay(false);
+			paths.save(dao);
+		}
 		PathDAO current = daos.get(daily);
 		current.setIsOfTheDay(true);
-		paths.saveAll(Arrays.asList(dao, current));
+		paths.save(current);
 		log.info("Selecting path of the day.");
 		return empty();
 	}
