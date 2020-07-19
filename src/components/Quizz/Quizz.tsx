@@ -51,7 +51,7 @@ const Quizz: FC<IProps> = (props) => {
                         )
                     }
                     setQuestions(allQ)
-                    console.log(allQ)
+
                     setAnswer({...answer, quizz: props.match.params.id})
                 },
                 err => {
@@ -62,7 +62,7 @@ const Quizz: FC<IProps> = (props) => {
 
     useEffect(()=>{
         setQuestions(questions)
-        console.log(questions)
+
     },[questions])
 
     const submitAnswers = () =>{

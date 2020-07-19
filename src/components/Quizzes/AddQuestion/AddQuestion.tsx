@@ -37,7 +37,7 @@ const AddQuestion: FC<IProps> = (props) => {
         let q = question.answers
         q.push('')
         setQuestion({...question, answers: q})
-        console.log(question.answers)
+
     }
 
     const deleteForm = (i:number) =>{
@@ -46,7 +46,7 @@ const AddQuestion: FC<IProps> = (props) => {
         setQuestion({...question, answers:q})
         if(question.right === i)
             setQuestion({...question, right:-1})
-        console.log(question.answers)
+
     }
 
 
