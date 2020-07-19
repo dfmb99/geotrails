@@ -33,7 +33,10 @@
       "Novos Favoritos!!",
       "Novas Respostas!!",
       "Novos Comentários!!",
-      "Novos Reports"
+      "Novos Reports!!",
+      "Nova publicação no grupo!!",
+      "Novo trilho no grupo!!",
+      "Novo quiz no grupo!!"
     ],
     "click": "Clique neste balão para abrir o seu trilho e dar uma vista de olhos!",
     "and": " e ",
@@ -506,10 +509,12 @@
     "intro": "Aqui pode alterar as suas preferências do modo em que recebe notificações.",
     "quizCompleted": "Ative este botão e uma notificação aparecerá quando os seus amigos/alunos acabam os seus quizzes",
     "reportSubmited": "Ative este botão e uma notificação aparecerá quando um novo report for submetido, informando-o para verificar.",
-    "trail1000": "Ative este botão e uma notificação aparecerá quando o seu trilho for feito por 1000 utilizadores.",
-    "trail10000": "Ative este botão e uma notificação aparecerá quando o seu trilho for feito por 10000 utilizadores.",
-    "trail100000": "Ative este botão e uma notificação aparecerá quando o seu trilho for feito por 100000 utilizadores.",
-    "trail1000000": "Ative este botão e uma notificação aparecerá quando o seu trilho for feito por 1000000 utilizadores.",
+    "followTrail":"Ative este botão e uma notificação aparecerá quando derem follow ao seu trilho",
+    "trailCommented":"Ative este botão e uma notificação aparecerá quando comentarem o seu trilho",
+    "reportSubmitted":"Ative este botão e uma notificação aparecerá quando submeterem um novo report",
+    "newGroupTitle":"Ative este botão e uma notificação aparecerá quando fizerem um comentário no grupo",
+    "newGroupTrail":"Ative este botão e uma notificação aparecerá quando adicionarem um trilho novo ao grupo",
+    "newGroupQuiz":"Ative este botão e uma notificação aparecerá quando adicionarem um quiz novo ao grupo",
     "save": "Guardar Alterações",
     "cancel": "Cancelar"
   },

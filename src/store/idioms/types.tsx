@@ -469,10 +469,12 @@ export interface Idiom {
         intro: string
         quizCompleted: string
         reportSubmited: string
-        trail1000: string
-        trail10000: string
-        trail100000: string
-        trail1000000: string
+        followTrail:string
+        trailCommented:string
+        reportSubmitted:string
+        newGroupTitle:string
+        newGroupTrail:string
+        newGroupQuiz:string
         save: string
         cancel: string
     }

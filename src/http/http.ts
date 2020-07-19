@@ -963,3 +963,20 @@ export async function checkValid(username: string) {
         throw err.response;
     }
 }
+
+export async function getPreferences(auth:string,username:string){
+    try {
+        const result = axios.get(server + 'user/preferences/' + base64url.encode(username),requestHeaders(auth, ""))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
+export async function setPrefs(auth:string,username:string, prefs: boolean[]){
+    try {
+        const result = axios.put(server + 'user/preferences/' + base64url.encode(username),prefs,requestHeaders(auth, ""))
+        return result
+    } catch (err) {
+        throw err.response;
+    }
+}
