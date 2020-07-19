@@ -285,6 +285,20 @@ public class UserController extends AbstractController {
 		return asResponse(service.profilePicRaw(decode(username), photo).get());
 	}
 
+	
+	@GetMapping("/preferences/{username}")
+	@ApiOperation(value = "Retorna as preferências aos utilizadores.", response = boolean[].class)
+	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)
+	@ApiResponses(value = { @ApiResponse(code = 200, message = "Retornadas as preferências."),
+			@ApiResponse(code = 401, message = "Token expirou ou o user não tem role alto o suficiente para a operação."),
+			@ApiResponse(code = 403, message = "O token não corresponde."),
+			@ApiResponse(code = 404, message = "O utilizador não existe."),
+			@ApiResponse(code = 406, message = "Faltou o auth header.") })
+	public ResponseEntity<boolean[]> getPreferences(@PathVariable String username, HttpServletRequest request, HttpServletResponse response) {
+		validate(request, response, END_USER);
+		return asResponse(service.getPreferences(decode(username)));
+	}
+	
 	@PutMapping("/preferences/{username}")
 	@ApiOperation(value = "Reatribuir as preferências aos utilizadores.", response = Void.class)
 	@ApiImplicitParam(name = "Authorization", required = true, allowEmptyValue = false, paramType = "header", dataTypeClass = String.class)

@@ -110,17 +110,19 @@ public class GroupService {
 	public Optional<CommentDAO> addComment(CommentDAO comment) {
 		GroupDAO group = doGet(comment.getGroup());
 		UserDAO u = getUser(comment.getOwner());
-		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 4);
-		NotificationDAO notif;
-		if (!notification.isPresent())
-			notif = new NotificationDAO(null, group.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
-					Long.toString(group.getId()), group.getName(), 4);
-		else
-			notif = notification.get();
-		if (!group.getOwner().equals(comment.getOwner())) {
-			notif.setEventTime(System.currentTimeMillis());
-			notif.getParams().add(0, comment.getOwner());
-			notifs.save(notif);
+		if (u.getPreferences()[4]) {
+			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 4);
+			NotificationDAO notif;
+			if (!notification.isPresent())
+				notif = new NotificationDAO(null, group.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
+						Long.toString(group.getId()), group.getName(), 4);
+			else
+				notif = notification.get();
+			if (!group.getOwner().equals(comment.getOwner())) {
+				notif.setEventTime(System.currentTimeMillis());
+				notif.getParams().add(0, comment.getOwner());
+				notifs.save(notif);
+			}
 		}
 		comments.save(comment);
 		sentiment(comment.getOwner(), COMMENT, comment.getText());
@@ -176,17 +178,20 @@ public class GroupService {
 			throw new Unauthorized401Exception("");
 		List<NotificationDAO> notifications = new LinkedList<>();
 		group.getUsers().forEach(u -> {
-			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u, 5);
-			NotificationDAO notif;
-			if (!notification.isPresent())
-				notif = new NotificationDAO(null, group.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
-						Long.toString(group.getId()), group.getName(), 5);
-			else
-				notif = notification.get();
-			if (!group.getOwner().equals(u)) {
-				notif.getParams().add(u);
-				notif.setEventTime(System.currentTimeMillis());
-				notifications.add(notif);
+			UserDAO user = users.findById(u).orElseThrow(() -> new FailedDependency424Exception(""));
+			if (user.getPreferences()[5]) {
+				Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u, 5);
+				NotificationDAO notif;
+				if (!notification.isPresent())
+					notif = new NotificationDAO(null, group.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
+							Long.toString(group.getId()), group.getName(), 5);
+				else
+					notif = notification.get();
+				if (!group.getOwner().equals(u)) {
+					notif.getParams().add(u);
+					notif.setEventTime(System.currentTimeMillis());
+					notifications.add(notif);
+				}
 			}
 		});
 		if (notifications.size() != 0)
@@ -214,22 +219,24 @@ public class GroupService {
 	@Transactional
 	public Optional<Void> addQuiz(Long id, Long quiz, String username) {
 		GroupDAO group = getGroup(id);
-
 		if (!group.getOwner().equals(username))
 			throw new Unauthorized401Exception("");
 		List<NotificationDAO> notifications = new LinkedList<>();
 		group.getUsers().forEach(u -> {
-			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u, 6);
-			NotificationDAO notif;
-			if (!notification.isPresent())
-				notif = new NotificationDAO(null, group.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
-						Long.toString(group.getId()), group.getName(), 6);
-			else
-				notif = notification.get();
-			if (!group.getOwner().equals(u)) {
-				notif.getParams().add(u);
-				notif.setEventTime(System.currentTimeMillis());
-				notifications.add(notif);
+			UserDAO user = users.findById(u).orElseThrow(() -> new FailedDependency424Exception(""));
+			if (user.getPreferences()[5]) {
+				Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u, 6);
+				NotificationDAO notif;
+				if (!notification.isPresent())
+					notif = new NotificationDAO(null, group.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
+							Long.toString(group.getId()), group.getName(), 6);
+				else
+					notif = notification.get();
+				if (!group.getOwner().equals(u)) {
+					notif.getParams().add(u);
+					notif.setEventTime(System.currentTimeMillis());
+					notifications.add(notif);
+				}
 			}
 		});
 		if (notifications.size() != 0)

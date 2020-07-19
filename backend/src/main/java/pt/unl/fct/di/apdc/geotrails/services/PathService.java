@@ -166,7 +166,7 @@ public class PathService {
 	@Transactional
 	public Optional<Void> deletePath(Long id) {
 		PathDAO path = doGet(id);
-		if(path.getIsOfTheDay()) 
+		if (path.getIsOfTheDay())
 			BeanUtils.getBean(CronService.class).dailyPath();
 		paths.delete(path);
 		follow.deleteByPath(id);
@@ -181,19 +181,21 @@ public class PathService {
 	public Optional<CommentDAO> addComment(CommentDAO comment) {
 		PathDAO p = doGet(comment.getPath());
 		UserDAO u = getUser(comment.getOwner());
-		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 2);
-		NotificationDAO notif;
-		if (!notification.isPresent())
-			notif = new NotificationDAO(null, p.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
-					Long.toString(p.getId()), p.getTitle(), 2);
-		else
-			notif = notification.get();
-		if (!p.getOwner().equals(comment.getOwner())) {
-			notif.setEventTime(System.currentTimeMillis());
-			notif.getParams().add(0, comment.getOwner());
+		if (u.getPreferences()[2]) {
+			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 2);
+			NotificationDAO notif;
+			if (!notification.isPresent())
+				notif = new NotificationDAO(null, p.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
+						Long.toString(p.getId()), p.getTitle(), 2);
+			else
+				notif = notification.get();
+			if (!p.getOwner().equals(comment.getOwner())) {
+				notif.setEventTime(System.currentTimeMillis());
+				notif.getParams().add(0, comment.getOwner());
+			}
+			if (notif.getParams().size() != 0)
+				notifs.save(notif);
 		}
-		if (notif.getParams().size() != 0)
-			notifs.save(notif);
 		comments.save(comment);
 		sentiment(comment.getOwner(), COMMENT, comment.getText());
 		u.setPhoto(u.getPhone());

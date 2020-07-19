@@ -36,7 +36,9 @@ import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.QuizzResultsDAO;
+import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Conflict409Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.Unauthorized401Exception;
@@ -45,6 +47,7 @@ import pt.unl.fct.di.apdc.geotrails.repositories.PathRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuestionRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.QuizzResultRepository;
+import pt.unl.fct.di.apdc.geotrails.repositories.UserRepository;
 import pt.unl.fct.di.apdc.geotrails.utils.Utils;
 
 @Service
@@ -59,12 +62,15 @@ public class QuizzService {
 
 	@Autowired
 	private QuizzResultRepository results;
-	
+
 	@Autowired
 	private NotificationRepository notifs;
-	
+
 	@Autowired
 	private PathRepository paths;
+
+	@Autowired
+	private UserRepository users;
 
 	@Transactional
 	public Optional<Long> createQuizz(QuizzDAO game) {
@@ -73,7 +79,7 @@ public class QuizzService {
 		if (games.existsByOwnerAndName(game.getOwner(), game.getName()))
 			throw new Conflict409Exception(alreadyExists(QUIZZ, "name", game.getName()));
 		game = games.save(game);
-		if(game.getPath() != null) {
+		if (game.getPath() != null) {
 			PathDAO p = paths.findById(game.getPath()).get();
 			p.setQuizId(game.getId());
 			paths.save(p);
@@ -104,16 +110,19 @@ public class QuizzService {
 	@Transactional
 	public Optional<Void> addResult(QuizzResultsDAO result) {
 		QuizzDAO q = getQuizz(result.getQuizz()).get();
-		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(result.getOwner(), 1);
-		NotificationDAO notif;
-		if(!notification.isPresent())
-			notif = new NotificationDAO(null, q.getOwner(), null, new ArrayList<String>(), q.getName(), null, 1);
-		else
-			notif = notification.get();
-		notif.setEventTime(System.currentTimeMillis());
-		notif.getParams().add(0, result.getOwner());
+		UserDAO u = users.findById(q.getOwner()).orElseThrow(() -> new FailedDependency424Exception(UNAUTHORIZED));
+		if (u.getPreferences()[1]) {
+			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(result.getOwner(), 1);
+			NotificationDAO notif;
+			if (!notification.isPresent())
+				notif = new NotificationDAO(null, q.getOwner(), null, new ArrayList<String>(), q.getName(), null, 1);
+			else
+				notif = notification.get();
+			notif.setEventTime(System.currentTimeMillis());
+			notif.getParams().add(0, result.getOwner());
+			notifs.save(notif);
+		}
 		results.save(result);
-		notifs.save(notif);
 		log.info(created(RESULT, result.getId()));
 		return empty();
 	}

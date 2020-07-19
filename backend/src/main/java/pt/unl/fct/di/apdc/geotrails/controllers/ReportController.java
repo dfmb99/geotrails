@@ -48,7 +48,7 @@ public class ReportController extends AbstractController {
 	public ResponseEntity<Long> addReport(@RequestBody ReportDTO report, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(service.createReport(ReportDAO.newInstance(report)));
+		return asResponse(service.createReport(ReportDAO.newInstance(report), request));
 	}
 
 	@PutMapping("/pic/{id}")
@@ -104,7 +104,7 @@ public class ReportController extends AbstractController {
 	public ResponseEntity<Void> changeStatus(@RequestBody ReportDTO report, HttpServletRequest request,
 			HttpServletResponse response) {
 		validate(request, response, END_USER);
-		return asResponse(service.changeStatus(report));
+		return asResponse(service.changeStatus(report, request));
 	}
 
 	@GetMapping("/all")

@@ -1,7 +1,9 @@
 package pt.unl.fct.di.apdc.geotrails.services;
 
 import static java.util.Optional.empty;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.noHeader;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.notFound;
+import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Headers.LANG;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.QUIZZ;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.REPORT;
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Sterotype.USER;
@@ -15,6 +17,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Future;
+import javax.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,6 +32,7 @@ import pt.unl.fct.di.apdc.geotrails.daos.ReportDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.UserDAO;
 import pt.unl.fct.di.apdc.geotrails.dtos.ReportDTO;
 import pt.unl.fct.di.apdc.geotrails.exceptions.FailedDependency424Exception;
+import pt.unl.fct.di.apdc.geotrails.exceptions.NotAcceptable406Exception;
 import pt.unl.fct.di.apdc.geotrails.exceptions.NotFound404Exception;
 import pt.unl.fct.di.apdc.geotrails.repositories.NotificationRepository;
 import pt.unl.fct.di.apdc.geotrails.repositories.ReportRepository;
@@ -52,23 +56,27 @@ public class ReportService {
 	private NotificationRepository notifs;
 
 	@Transactional
-	public Optional<Long> createReport(ReportDAO report) {
+	public Optional<Long> createReport(ReportDAO report, HttpServletRequest req) {
+		String lang = req.getHeader(LANG);
+		if (lang == null)
+			throw new NotAcceptable406Exception(noHeader(LANG));
 		UserDAO user = getUser(report.getOwner());
 		repo.save(report);
-		Notifications.reportEmail(user.getEmail(), user.getUsername(), user.getLang(), report.getType(),
-				report.getDescription());
+		Notifications.reportEmail(user.getEmail(), user.getUsername(), lang, report.getType(), report.getDescription());
 		List<NotificationDAO> notifications = new LinkedList<>();
 		users.findByRole(2).forEach(u -> {
-			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 3);
-			NotificationDAO notif;
-			if (!notification.isPresent())
-				notif = new NotificationDAO(null, report.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
-						Long.toString(report.getId()), null, 3);
-			else
-				notif = notification.get();
-			notif.getParams().add(u.getUsername());
-			notif.setEventTime(System.currentTimeMillis());
-			notifications.add(notif);
+			if (u.getPreferences()[3]) {
+				Optional<NotificationDAO> notification = notifs.findByOwnerAndType(u.getUsername(), 3);
+				NotificationDAO notif;
+				if (!notification.isPresent())
+					notif = new NotificationDAO(null, report.getOwner(), System.currentTimeMillis(), new ArrayList<>(),
+							Long.toString(report.getId()), null, 3);
+				else
+					notif = notification.get();
+				notif.getParams().add(u.getUsername());
+				notif.setEventTime(System.currentTimeMillis());
+				notifications.add(notif);
+			}
 		});
 		if (notifications.size() != 0)
 			notifs.saveAll(notifications);
@@ -107,12 +115,15 @@ public class ReportService {
 	}
 
 	@Transactional
-	public Optional<Void> changeStatus(ReportDTO rep) {
+	public Optional<Void> changeStatus(ReportDTO rep, HttpServletRequest req) {
+		String lang = req.getHeader(LANG);
+		if (lang == null)
+			throw new NotAcceptable406Exception(noHeader(LANG));
 		ReportDAO report = getReport(rep.getId()).get();
 		report.setStatus(rep.getStatus());
 		UserDAO user = getUser(report.getOwner());
 		if (rep.getStatus() == 3 && report.getFeedback())
-			Notifications.reportFeedbackEmail(user.getEmail(), user.getUsername(), user.getLang(), report.getStatus(),
+			Notifications.reportFeedbackEmail(user.getEmail(), user.getUsername(), lang, report.getStatus(),
 					report.getDescription(), rep.getDescription());
 		repo.save(report);
 		log.info(modified(REPORT, rep.getId()));

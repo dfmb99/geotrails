@@ -135,7 +135,6 @@ public class UserService {
 		String photo = data.get("photo");
 		doRegisterCheck(request);
 		Optional<UserDAO> user = null;
-		String lang = request.getHeader(LANG);
 		if (type.equals("google"))
 			user = repository.findByGoogle(id);
 		else
@@ -143,8 +142,10 @@ public class UserService {
 		if (!user.isPresent())
 			user = repository.findByEmail(email);
 		UserDAO me = null;
+		if (repository.existsById(username))
+			throw new Conflict409Exception(alreadyExists(USER, "username", username));
 		if (!user.isPresent())
-			me = UserDAO.newInstance(username, name, email, photo, type, id, lang);
+			me = UserDAO.newInstance(username, name, email, photo, type, id);
 		else
 			me = user.get();
 		if (type.equals("google"))
@@ -354,6 +355,10 @@ public class UserService {
 		return of(url);
 	}
 
+	public Optional<boolean[]> getPreferences(String username) {
+		return of(getUser(username).getPreferences());
+	}
+	
 	@Transactional
 	public Optional<Void> setPreferences(String username, boolean[] preferences) {
 		UserDAO user = getUser(username);
@@ -376,19 +381,22 @@ public class UserService {
 	public Optional<Void> followPath(String username, Long path) {
 		PathDAO p = getPath(path);
 		existsById(username);
+		UserDAO u = doGet(username).get();
 		if (follow.findByUsernameAndPath(username, path).isPresent())
 			throw new Conflict409Exception("");
-		Optional<NotificationDAO> notification = notifs.findByOwnerAndType(username, 0);
-		NotificationDAO notif;
-		if (!notification.isPresent())
-			notif = new NotificationDAO(null, p.getOwner(), null, new ArrayList<String>(), Long.toString(path),
-					p.getTitle(), 0);
-		else
-			notif = notification.get();
-		notif.setEventTime(System.currentTimeMillis());
-		notif.getParams().add(0, username);
+		if(u.getPreferences()[0]) {
+			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(username, 0);
+			NotificationDAO notif;
+			if (!notification.isPresent())
+				notif = new NotificationDAO(null, p.getOwner(), null, new ArrayList<String>(), Long.toString(path),
+						p.getTitle(), 0);
+			else
+				notif = notification.get();
+			notif.setEventTime(System.currentTimeMillis());
+			notif.getParams().add(0, username);
+			notifs.save(notif);
+		}
 		follow.save(PathFollowerDAO.newInstance(path, username, p.getTitle()));
-		notifs.save(notif);
 		return empty();
 	}
 

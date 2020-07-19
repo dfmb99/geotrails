@@ -7,7 +7,6 @@ import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,7 +19,7 @@ import pt.unl.fct.di.apdc.geotrails.utils.Constants;
 @Setter
 @AllArgsConstructor
 @Entity(name = Constants.Sterotype.USER)
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 public class UserDAO implements DAO {
 
 	private static final long serialVersionUID = -1588872382483177082L;
@@ -31,7 +30,7 @@ public class UserDAO implements DAO {
 	private String email, name, facebook, google;
 
 	@Unindexed
-	private String hashedPassword, phone, cellPhone, city, district, address, dob, start, photo, lang, country;
+	private String hashedPassword, phone, cellPhone, city, address, dob, start, photo, country;
 	
 	private Integer role, score;
 
@@ -53,12 +52,12 @@ public class UserDAO implements DAO {
 		this.phone = dto.getPhone();
 		this.cellPhone = dto.getCellPhone();
 		this.city = (dto.getCity());
-		this.district = (dto.getDistrict());
 		this.address = (dto.getAddress());
 		this.dob = dto.getDateOfBirth();
 		this.country = dto.getCountry();
 		this.role = 1;
 		this.start = Long.toString(System.currentTimeMillis());
+		this.preferences = dto.getPreferences();
 		this.uuids = new HashSet<>();
 		this.photo = null;
 		this.confirmed = false;
@@ -73,7 +72,7 @@ public class UserDAO implements DAO {
 		return dao;
 	}
 
-	public static UserDAO newInstance(String username, String name, String email, String photo, String from, String id, String lang) {
+	public static UserDAO newInstance(String username, String name, String email, String photo, String from, String id) {
 		UserDAO dao = new UserDAO();
 		dao.setUsername(username);
 		dao.setName(name);
@@ -88,7 +87,6 @@ public class UserDAO implements DAO {
 		dao.setStart(Long.toString(System.currentTimeMillis()));
 		dao.setUuids(new HashSet<>());
 		dao.setRole(1);
-		dao.setLang(lang);
 		dao.validOrThrow();
 		return dao;
 	}

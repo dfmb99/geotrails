@@ -63,9 +63,9 @@ public class GeoPointService {
 	@Transactional
 	public Optional<Void> setPointPics(Long id, MultipartFile[] files) {
 		GeoPointDAO point = getPoint(id);
-		List<String> urls = new ArrayList<String>(files.length);
+		List<String> urls = point.getPhotos() == null ?  new ArrayList<String>(files.length) : point.getPhotos();
 		for (MultipartFile file : files)
-			urls.add(CloudStorage.uploadPublic(id + UUID.randomUUID().toString(), CloudStorageFolder.PATH_PICS,
+			urls.add(CloudStorage.uploadPublic(id + UUID.randomUUID().toString(), CloudStorageFolder.POINT_PICS,
 					Long.toString(id), file));
 		point.setPhotos(urls);
 		repository.save(point);
