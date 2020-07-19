@@ -14,7 +14,7 @@
             android:id="@+id/shareElement"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="20dp"
             android:layout_marginEnd="30dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -24,33 +24,33 @@
             android:id="@+id/elementPhoto"
             android:layout_width="150dp"
             android:layout_height="150dp"
-            android:layout_marginStart="20dp"
+            android:layout_marginStart="50dp"
             android:layout_marginTop="20dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/elementName"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
             android:text="TextView"
             android:textSize="25dp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@+id/elementPhoto"
-            app:layout_constraintEnd_toStartOf="@+id/elementType"
-            app:layout_constraintStart_toEndOf="@+id/elementPhoto"
-            app:layout_constraintTop_toTopOf="@+id/elementPhoto" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/elementPhoto"
+            app:layout_constraintTop_toBottomOf="@+id/elementPhoto" />
 
         <ImageView
             android:id="@+id/elementType"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:layout_marginEnd="20dp"
-            app:layout_constraintBottom_toBottomOf="@+id/elementName"
+            android:layout_marginEnd="50dp"
+            app:layout_constraintBottom_toBottomOf="@+id/elementPhoto"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/elementName"
+            app:layout_constraintStart_toEndOf="@+id/elementPhoto"
+            app:layout_constraintTop_toTopOf="@+id/elementPhoto"
             app:srcCompat="@drawable/ic_element_rock" />
 
         <TextView
@@ -58,12 +58,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
             android:text="TextView"
             android:textSize="20dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/elementPhoto" />
+            app:layout_constraintTop_toBottomOf="@+id/elementName" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
