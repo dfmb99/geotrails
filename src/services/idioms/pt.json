@@ -644,7 +644,7 @@
     "open": "Ver GeoPonto",
     "geoNear": "GeoPontos Perto de Mim",
     "more": "Ver Mais",
-    "maxPhoto": "A foto muito grande. Deve ter tamanho inferior a 8MB",
+    "maxPhoto": "ATENÇÃO: fotos com tamanhos elevados podem não ser suportadas e podem não ser uploaded",
     "deleted": "GeoPonto eliminado",
     "error": "Algo correu mal",
     "created": "GeoPonto criado com sucesso. As suas fotos estão a ser adicionadas"

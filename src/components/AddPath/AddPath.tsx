@@ -250,15 +250,8 @@ const AddPath: FC<IProps> = (props) => {
 
 
     const addPic = (event: any) => {
-            let file = event.target.files
-            let upload: any = []
-            for(let i = 0; i< file.length ; i++){
-                if(file[i].size > 8000000)
-                    alert(props.idiom.geopoints.maxPhoto)
-                else
-                    upload = [...upload, file[i]]
-            }
-            setPics(upload);
+        alert(props.idiom.geopoints.maxPhoto)
+        setPics(event.target.files);
     }
 
 
