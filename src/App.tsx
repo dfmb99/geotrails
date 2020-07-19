@@ -62,7 +62,12 @@ export function validateAuthentication(path: string, logged: boolean, role: numb
         action2()
 }
 
+
 const App: FC<IProps> = (props) => {
+
+
+
+
 
     useEffect(() => {
         initCheckSession()
