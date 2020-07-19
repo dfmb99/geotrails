@@ -5,6 +5,7 @@ import {connect} from "react-redux";
 import './Preferences.css'
 import {Switch, Button} from "@material-ui/core";
 import {getPreferences, setPrefs} from "../../../http/http";
+import GeneralServices from "../../../services/GeneralServices.json"
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
