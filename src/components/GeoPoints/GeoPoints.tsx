@@ -21,12 +21,6 @@ const GeoPoints : FC<IProps> = (props) => {
     const [collapseFossil, setCollapseFossil] = useState<boolean>(false)
     const [collapseMineral, setCollapseMineral] = useState<boolean>(false)
 
-    const [pageRock, setPageRock] = useState<number>(0)
-    const [pageDinosaur, setPageDinosaur] = useState<number>(0)
-    const [pageConstruction, setPageConstruction] = useState<number>(0)
-    const [pageFossil, setPageFossil] = useState<number>(0)
-    const [pageMineral, setPageMineral] = useState<number>(0)
-
     const goto = (url: string) => {
         props.history.push(url)
     }
@@ -56,7 +50,7 @@ const GeoPoints : FC<IProps> = (props) => {
             </ListItem>
             <Collapse in={collapseRock} timeout="auto" unmountOnExit>
                 <div className='geopoint-collapse-wrapper'>
-                <ListGeoPoints value={'ROCK'} by={'type'} order={''} page={pageRock} {...props} />
+                <ListGeoPoints value={'ROCK'} by={'type'} order={''} page={0} {...props} />
                 </div>
             </Collapse>
 
