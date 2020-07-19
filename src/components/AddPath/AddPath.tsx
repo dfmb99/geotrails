@@ -201,16 +201,18 @@ const AddPath: FC<IProps> = (props) => {
             postPath(props.token, path, props.idiom.idiom).then(
                 response => {
                     if (pics !== null) {
-                        const data = new FormData();
+
                         for (let i = 0; i < pics.length; i++) {
+                            const data = new FormData();
                             data.append(`files`, pics[i]);
+
+                            addPathPic(props.token, response.data.id, data, props.idiom.idiom).then(
+                                response => {
+                                },
+                                err => {
+                                }
+                            )
                         }
-                        addPathPic(props.token, response.data.id, data, props.idiom.idiom).then(
-                            response => {
-                            },
-                            err => {
-                            }
-                        )
                     }
                     props.setFeedback({isOpen: true, type: "success", message: props.idiom.path.pathCreated})
                     cancel()
@@ -248,7 +250,15 @@ const AddPath: FC<IProps> = (props) => {
 
 
     const addPic = (event: any) => {
-        setPics(event.target.files);
+            let file = event.target.files
+            let upload: any = []
+            for(let i = 0; i< file.length ; i++){
+                if(file[i].size > 8000000)
+                    alert(props.idiom.geopoints.maxPhoto)
+                else
+                    upload = [...upload, file[i]]
+            }
+            setPics(upload);
     }
 
 

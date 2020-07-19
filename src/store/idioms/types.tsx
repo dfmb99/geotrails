@@ -601,5 +601,9 @@ export interface Idiom {
         open: string
         geoNear: string
         more: string
+        maxPhoto: string
+        deleted: string
+        error: string
+        created: string
     }
 }

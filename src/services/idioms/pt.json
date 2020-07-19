@@ -202,7 +202,7 @@
     "titleEmpty": "Por favor, insira um título.",
     "pointsEmpty": "Mínimo de 2 pontos no mapa",
     "topicsEmpty": "Mínimo de 1 tópico",
-    "success": "Percurso criado com sucesso!",
+    "success": "Percurso criado com sucesso! As suas fotos estão a ser adicionadas",
     "marker": "Marcador número ",
     "reorder": "Arraste os valores para reordenar os marcadores do caminho!",
     "pathCreated": "O Trilho foi criado!",
@@ -638,6 +638,10 @@
     "closeby": "Perto de Mim",
     "open": "Ver GeoPonto",
     "geoNear": "GeoPontos Perto de Mim",
-    "more": "Ver Mais"
+    "more": "Ver Mais",
+    "maxPhoto": "A foto muito grande. Deve ter tamanho inferior a 8MB",
+    "deleted": "GeoPonto eliminado",
+    "error": "Algo correu mal",
+    "created": "GeoPonto criado com sucesso. As suas fotos estão a ser adicionadas"
   }
 }

@@ -199,7 +199,7 @@
     "example": "Write topics and press \"Enter\"",
     "marker": "Marker number ",
     "reorder": "Drag the values in order to reorder the markers in the trail!",
-    "pathCreated": "The trail was created!",
+    "pathCreated": "Trail created successfully! Your photos are now being added",
     "distance": "Distance",
     "open": "Open Trail",
     "edit": "Edit",
@@ -615,14 +615,17 @@
     "pathAdded": "Path added",
     "submitTitle": "SubmitTitle",
     "inviteLink": "Invite Link for this group",
-    "submitStuff": "Submit"
+    "submitStuff": "Submit",
     "helpInfo": "Insert the markers with the left button of the mouse.",
     "geopoints": "GeoPoint! Geological interest points",
     "create": "Create GeoPoint",
     "closeby": "Closeby",
     "open": "See GeoPoint",
     "geoNear": "GeoPoints Near Me",
-    "more":"More"
-
+    "more":"More",
+    "maxPhoto": "The photo is to big. Size must be under 8MB",
+    "deleted": "GeoPoint deleted",
+    "error": "Something went wrong",
+    "created": "GeoPoint created successfully. Your photos are now being added"
   }
 }

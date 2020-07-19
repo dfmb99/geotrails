@@ -260,46 +260,6 @@ const Homepage: FC<IProps> = (props) => {
                 </div>
             </Animated>
 
-
-            {props.token !== '' && users.length !==0 && openTop ?
-                <>
-
-                    <div className='homepage-top-users-wrapper'>
-                        <div className='homepage-user-wrapper'>
-                            <Badge style={{ transform:"scale(3)"}}
-                                   overlap="circle"
-                                   anchorOrigin={{
-                                       vertical: 'top',
-                                       horizontal: 'right',
-                                   }}
-                                   badgeContent={<FaCrown className='first-place-user'/> }
-                            >
-                                <Avatar style={{  border: "0.05vh solid #3e8e41"}} src={users[0].photo} />
-                            </Badge>
-                            <p className='homepage-podium-names'>{users[0].username}</p>
-                        </div>
-                        <div className='homepage-user-wrapper'>
-                            <Badge badgeContent={'2º'} color="error" style={{marginTop:"-14px"}}>
-                            <Avatar className='homepage-avatar' style={{ transform:"scale(2.5)", marginTop:"24px"}} src={users[1].photo}/>
-                            </Badge>
-                            <p className='homepage-podium-names' style={{marginTop: '35px'}}>{users[1].username}</p>
-                        </div>
-                        <div className='homepage-user-wrapper'>
-                            <Badge badgeContent={'3º'} color="error" style={{marginTop:"-12px"}}>
-                                <Avatar className='homepage-avatar'  style={{ transform:"scale(2)", marginTop:"12px"}} src={users[2].photo}/>
-                            </Badge>
-
-                            <p className='homepage-podium-names'  style={{marginTop: '25px'}} >{users[2].username}</p>
-                        </div>
-                        <Button variant="contained" style={{backgroundColor: "#3e8e41"}}
-                                onClick={() => setDailyDialog(true)}>{props.idiom.homepage.trail}</Button>
-                    </div>
-
-
-                </>
-                : null
-            }
-
         </div>
     )
 }

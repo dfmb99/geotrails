@@ -111,21 +111,22 @@ const AddGeoPoint: FC<IProps> = (props) => {
                 response => {
                     console.log(response.data)
                     if (pics !== null) {
-                        const data = new FormData();
                         for (let i = 0; i < pics.length; i++) {
+                            const data = new FormData();
                             data.append(`files`, pics[i]);
+
+                            addGeopointPic(props.token, response.data, data, props.idiom.idiom).then(
+                                response => {
+                                    console.log("foto adicionada")
+                                },
+                                err => {
+                                    console.log(err)
+                                }
+                            )
+                        }
                         }
 
-                        addGeopointPic(props.token, response.data, data, props.idiom.idiom).then(
-                            response => {
-                                console.log("foto adicionada")
-                            },
-                            err => {
-                                console.log(err)
-                            }
-                        )
-                    }
-                    props.setFeedback({isOpen: true, type: "success", message: 'GeoPonto criado'})
+                    props.setFeedback({isOpen: true, type: "success", message: props.idiom.geopoints.created})
                     cancel()
                 },
                 err => {
@@ -149,7 +150,15 @@ const AddGeoPoint: FC<IProps> = (props) => {
     }
 
     const addPic = (event: any) => {
-        setPics(event.target.files);
+        let file = event.target.files
+        let upload: any = []
+        for(let i = 0; i< file.length ; i++){
+            if(file[i].size > 8000000)
+                alert(props.idiom.geopoints.maxPhoto)
+            else
+                upload = [...upload, file[i]]
+        }
+        setPics(upload);
     }
 
 
@@ -174,11 +183,11 @@ const AddGeoPoint: FC<IProps> = (props) => {
         if(props.token !== '')
             deleteGeopoint(props.token, id, props.idiom.idiom).then(
                 response=>{
-                    props.setFeedback({isOpen: true, type: "success", message: 'GeoPonto eliminado'})
+                    props.setFeedback({isOpen: true, type: "success", message: props.idiom.geopoints.deleted})
                     cancel()
                 },
                 err=>{
-                    props.setFeedback({isOpen: true, type: "error", message: 'Algo correu mal'})
+                    props.setFeedback({isOpen: true, type: "error", message: props.idiom.geopoint.error})
                 }
             )
     }
@@ -260,7 +269,6 @@ const AddGeoPoint: FC<IProps> = (props) => {
                     </Form.Control>
                 </Form.Group>
                 <Form.Row>
-
                     <Form.File id="customFile" accept="image/*" multiple style={{marginTop: "5vh", marginLeft: "4vh"}}
                                hidden={id !== undefined} onChange={(event: any) => addPic(event)}/>
                 </Form.Row>
