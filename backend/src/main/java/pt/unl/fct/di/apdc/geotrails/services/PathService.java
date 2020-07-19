@@ -35,6 +35,7 @@ import com.google.cloud.language.v1.Sentiment;
 import com.google.common.collect.Lists;
 import ch.hsr.geohash.WGS84Point;
 import lombok.extern.slf4j.Slf4j;
+import pt.unl.fct.di.apdc.geotrails.configuration.BeanUtils;
 import pt.unl.fct.di.apdc.geotrails.daos.CommentDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.NotificationDAO;
 import pt.unl.fct.di.apdc.geotrails.daos.PathDAO;
@@ -165,9 +166,11 @@ public class PathService {
 	@Transactional
 	public Optional<Void> deletePath(Long id) {
 		PathDAO path = doGet(id);
+		if(path.getIsOfTheDay()) 
+			BeanUtils.getBean(CronService.class).dailyPath();
 		paths.delete(path);
 		follow.deleteByPath(id);
-		// ver se apagou o do dia?
+		comments.deleteAllByPath(id);
 		log.info(deleted(PATH, id));
 		return empty();
 	}

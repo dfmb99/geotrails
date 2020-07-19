@@ -101,6 +101,7 @@ public class GroupService {
 	public Optional<Void> deleteGroup(Long id) {
 		GroupDAO group = getGroup(id);
 		groups.delete(group);
+		comments.deleteAllByGroup(id);
 		log.info(deleted(GROUP, id));
 		return empty();
 	}
