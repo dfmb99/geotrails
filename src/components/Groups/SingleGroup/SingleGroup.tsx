@@ -236,10 +236,10 @@ const SingleGroup: FC<IProps> = (props) => {
                         </Dropdown>
                         {!copied ?
                             <Tooltip title={props.idiom.group.copyInvite}>
-                            <Button onClick = {copyInvite} style={{outline:"none"}}><AiOutlineCopy/></Button>
+                            <Button onClick = {copyInvite} style={{outline:"none"}}><AiOutlineCopy style={{transform:"scale(3.0)"}}/></Button>
                             </Tooltip>
                             :
-                            <Button disabled><FcCheckmark></FcCheckmark></Button>
+                            <Button disabled><FcCheckmark style={{transform:"scale(3.0)"}}></FcCheckmark></Button>
                         }
 
                     </div>
