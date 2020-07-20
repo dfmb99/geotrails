@@ -8,7 +8,7 @@ import store from "./store/appStore";
 import {BrowserRouter} from "react-router-dom";
 
 ReactDOM.render((
-    <BrowserRouter>
+    <BrowserRouter basename='/geotrails'>
         <Provider store={store}>
             <App />
         </Provider>
