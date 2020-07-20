@@ -8,9 +8,11 @@ interface SetIdiomAction {
 export type SetIdiomType = SetIdiomAction
 
 export interface Idiom {
+    idiom: string
     home: {
         tech: string
         team: string
+        faqs: string
         mobile: string
         android: string
         spring: string

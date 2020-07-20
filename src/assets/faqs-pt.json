@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Posso ter várias sessões em simultâneo de uma só conta?",
+    "answer": "Sim. Até na mesma máquina isso é possível independentemente do número de sessões ativas."
+  },
+  {
+    "question": "Como faço para associar uma conta ao Google ou ao Facebook?",
+    "answer": "Tem várias opções. Por um lado, se não tiver conta, faça log in com Facebook ou Google e uma conta é automáticamente criada. Por outro lado, ao fazer log in, se ja houver uma conta com esse email no nosso sistema, essa conta é associada de forma automática, sendo portanto possível ter uma conta com password nossa, que ao mesmo tempo pode entrar pelo facebook e google."
+  },
+  {
+    "question": "Perdi a minha password, o que faço agora?",
+    "answer": "Na página inicial, ao abrir o log in, tem uma linha azul em que pode carregar para se redirecionar para o sistema de recuperação de password. Siga as instruções à risca, e em menos de nada tem a sua conta de volta."
+  },
+  {
+    "question": "Se for bloqueado, o que posso fazer?",
+    "answer": "Se infelizmente foi bloqueado foi porque o nosso staff determinou. Nesse caso é irreversível."
+  },
+  {
+    "question": "Se apagar a minha conta, posso voltar?",
+    "answer": "Apagar a sua conta é uma decisão final, ou seja, ao apagar os seus dados são apagados. Pode, no entanto, registar-se de novo com o mesmo email e username (se ninguém entretanto tiver usado nenhum destes), mas os dados anteriores não são recuperados"
+  },
+  {
+    "question": "Encontrei um bug / ocorreu algo inesperado, o que faço?",
+    "answer": "Após fazer login, vá ao ser perfil, clique em \"Reportar Erro\" e preencha os dados, e prontamente o seu problema será tratado pela equipa."
+  }
+]

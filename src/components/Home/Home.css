@@ -27,3 +27,11 @@
 .home-wrapper .nav-bar-wrapper > *:hover {
     background-color: #58c85b;
 }
+
+.home-wrapper .home-h2-wrapper {
+    color: #3e8e41;
+    font-weight: bold;
+    margin: 2vh 0;
+    text-align: center;
+    cursor: pointer;
+}

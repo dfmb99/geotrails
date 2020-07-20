@@ -1,11 +1,12 @@
 import React, {FC, useState} from 'react'
-import {RouteComponentProps} from "react-router"
 import {IdiomProps, idiomToProps} from "../../../store/appStore"
 import './Project.css'
 import {connect} from "react-redux"
-import {Collapse} from "@material-ui/core";
+import {Collapse} from "@material-ui/core"
+import {AiOutlineDown, AiOutlineRight} from "react-icons/all"
+import ReactPlayer from "react-player"
 
-interface IProps extends RouteComponentProps<any>, IdiomProps {
+interface IProps extends IdiomProps {
 }
 
 const Project: FC<IProps> = (props) => {
@@ -21,30 +22,43 @@ const Project: FC<IProps> = (props) => {
     }
 
     const toggle = (index: number) => {
-        let tmp : boolean[] = collapse
+        let tmp : boolean[] = [...collapse]
         tmp[index] = !tmp[index]
         setCollapse(tmp)
     }
 
     return (
         <div className='project-wrapper'>
-            <h2 className='h3-proj-wrapper'>{props.idiom.home.project}</h2>
+            <h1 className='h3-proj-wrapper'>{props.idiom.home.project}</h1>
             <p className='details-wrapper'>{props.idiom.home.projectDetails}</p>
+            <div className='player-parent'>
+                <ReactPlayer url='https://www.youtube.com/watch?v=NpEaa2P7qZI' width='55vw' height='55vh' controls/>
+            </div>
             <h2 className='h3-proj-wrapper'>{props.idiom.home.website}</h2>
-            <img onClick={web} className='img-wrapper' src={require('../../../assets/Screenshot-web-1.png')}/>
-            <h5 onClick={() => toggle(0)} className='h5-proj-wrapper'>{props.idiom.home.demo}</h5>
+            <img alt='error' onClick={web} className='img-wrapper' src={require('../../../assets/Screenshot-web-1.png')}/>
+            <h4 onClick={() => toggle(0)} className='h5-proj-wrapper'>
+                {collapse[0] ? <AiOutlineDown/> : <AiOutlineRight/>}
+                <span>{props.idiom.home.demo}</span>
+            </h4>
             <Collapse in={collapse[0]}>
-                oi
+                <div className='player-parent'>
+                    <ReactPlayer url='https://www.youtube.com/watch?v=NpEaa2P7qZI' width='55vw' height='55vh' controls/>
+                </div>
             </Collapse>
             <h2 className='h3-proj-wrapper'>{props.idiom.home.androidApp}</h2>
             <div className='imgs-flex-wrapper'>
-                <img onClick={android} src={require('../../../assets/Screenshot-mobile-1.png')}/>
-                <img onClick={android} src={require('../../../assets/Screenshot-mobile-2.png')}/>
-                <img onClick={android} src={require('../../../assets/Screenshot-mobile-3.png')}/>
+                <img alt='error' onClick={android} src={require('../../../assets/Screenshot-mobile-1.png')}/>
+                <img alt='error' onClick={android} src={require('../../../assets/Screenshot-mobile-2.png')}/>
+                <img alt='error' onClick={android} src={require('../../../assets/Screenshot-mobile-3.png')}/>
             </div>
-            <h5 onClick={() => toggle(1)} className='h5-proj-wrapper'>{props.idiom.home.demo}</h5>
+            <h4 onClick={() => toggle(1)} className='h5-proj-wrapper'>
+                {collapse[1] ? <AiOutlineDown/> : <AiOutlineRight/>}
+                {props.idiom.home.demo}
+            </h4>
             <Collapse in={collapse[1]}>
-                oi
+                <div className='player-parent'>
+                    <ReactPlayer url='https://www.youtube.com/watch?v=NpEaa2P7qZI' width='55vw' height='55vh' controls/>
+                </div>
             </Collapse>
         </div>
     )

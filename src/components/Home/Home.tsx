@@ -7,6 +7,7 @@ import {Collapse} from "@material-ui/core";
 import Project from "./Project/Project";
 import Team from "./Team/Team";
 import Tech from "./Tech/Tech";
+import FAQS from "./FAQS/FAQS";
 
 interface IProps extends RouteComponentProps<any>, IdiomProps {
 }
@@ -15,10 +16,12 @@ const Home: FC<IProps> = (props) => {
 
     const teamRef = useRef(null)
     const techRef = useRef(null)
-    const [collapse, setCollapse] = useState<boolean[]>([false, false])
+    const faqsRef = useRef(null)
+    const [collapse, setCollapse] = useState<boolean[]>([false, false, false])
 
     const go = (ref: any, index: number) => {
-        ref.current.scrollIntoView({behavior: 'smooth', block: 'start'})
+        if(ref !== null)
+            ref.current.scrollIntoView({behavior: 'smooth', block: 'start'})
         let vars: boolean[] = [...collapse]
         vars[index] = !vars[index]
         setCollapse(vars)
@@ -29,13 +32,20 @@ const Home: FC<IProps> = (props) => {
             <div className='nav-bar-wrapper'>
                 <p onClick={() => go(teamRef, 0)}>{props.idiom.home.team}</p>
                 <p onClick={() => go(techRef, 1)}>{props.idiom.home.tech}</p>
+                <p onClick={() => go(faqsRef, 2)}>{props.idiom.home.faqs}</p>
             </div>
-            <Project {...props}/>
+            <Project/>
+            <h2 onClick={() => go(null, 0)} className='home-h2-wrapper'>{props.idiom.home.team}</h2>
             <Collapse ref={teamRef} in={collapse[0]}>
                 <Team/>
             </Collapse>
+            <h2 onClick={() => go(null, 1)} className='home-h2-wrapper'>{props.idiom.home.tech}</h2>
             <Collapse ref={techRef} in={collapse[1]}>
                 <Tech/>
+            </Collapse>
+            <h2 onClick={() => go(null, 2)} className='home-h2-wrapper'>{props.idiom.home.faqs}</h2>
+            <Collapse ref={faqsRef} in={collapse[2]}>
+                <FAQS/>
             </Collapse>
         </div>
     )

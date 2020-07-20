@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Can I have multiple sessions simultaneously in one account?",
+    "answer": "Yes. You may even have multiple session within one machine regardless of the number os active sessions."
+  },
+  {
+    "question": "How can I link an account to Google or Facebook?",
+    "answer": "You have multiple ways of doing that. If you don't have an account, you can just login with Google or Facebook, and an account will be registered automatically. If you do have an account, then provided there is an account with the same email, they will be linked, this means in the future you can either login the boring old fashioned way with a password, or use login with Google or Facebook and all of them will work the same way."
+  },
+  {
+    "question": "I lost my password, now what?",
+    "answer": "In our homepage, click the login button, then click the blue line to redirect to a page that will allow you to reset your password quickly. It is important to follow all the steps to succeed. "
+  },
+  {
+    "question": "If im blocked, what can I do?",
+    "answer": "If you have unfortunately been blocked, is because our staff deemed it necessary and there is no going back."
+  },
+  {
+    "question": "If I delete my account, can I come back?",
+    "answer": "Deleting an account is rather final. This means your data will be deleted. You can however re register, with the same email and username (provided no one used them yet), but your previous profile data will not be recovered."
+  },
+  {
+    "question": "I found a bug / something unexpected happened, what now?",
+    "answer": "After login, go to your profile anc click the \"Report Error\" button, fill in the data and soon ur problem will be addressed by out staff."
+  }
+]

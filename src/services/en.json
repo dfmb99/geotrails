@@ -1,14 +1,20 @@
 {
+    "idiom": "en",
     "home": {
         "tech": "TECHNOLOGIES",
         "team": "THE TEAM",
         "android": "Na aplicação android usamos o Android SDK com Java (idk what to say here)",
-        "react": "No nosso website, usamos React com Typescript. Isto permitiu um desenvolvimento type safe numa framework bastante desenvolvida e documentada. A escolha de React deve-se ao fator de ser relativamente simples de aprender, tendo em conta a sua similaridade sintática com Javascript vanilla. No entanto usámos Typescript em vez de Javascript devido à segurança de tipos e porque não perdemos performance tendo em conta que a build do site em si, é feita em Javascript. Além disso usamos os hooks do react que nos permitem melhor performance bem como integração com todo o tipo de bibliotecas que usamos, mesmo que a sua sintaxe seja mais estranha que o AJAX normal. Por fim, em termos de bibliotecas usamos as mais famosas como React Router, React Redux, Bootstrap React, Material UI React, React Icons, entre outros.",
+        "react": "",
         "spring": "Serverwise, we are using Java together with Spring Boot and, of course, Google Cloud Platform. We chose Spring Boot because og how roboust the framework is as well, the ease it presents when compared to others namely Transaction Handling, Entity Key generation using the Java Persistance API as well as the great majority of datastore queries using the JPA dynamic query generation. Within Google Cloud Platform we use Cloud Firestore Datastore Mode, Google Cloud Storage, Google Cloud Natural Language and Google App Engine's tools. In terms of Java itself we are using some open souce libraries like Google Gson, Google Guava, Eclipse Collections, Apache Commons, JSON Web Token, Apache PdfBox, Project Lombok and Slf4j.",
         "server": "The server...",
         "mobile": "The mobile app...",
         "web": "The website...",
-        "project": "The Project"
+        "project": "The Project",
+        "projectDetails": "Our challenge was to develop both a cloud base supported mobile and web application, that allows the promotion of geological location. May those be in rural areas, by an highway, even in monuments and ancient structures within a city. Focusing on showing geological structures and educate our users about them.",
+        "website": "The Website",
+        "androidApp": "The Mobile App",
+        "demo": "Interested?",
+        "faqs": "FAQs"
     },
     "notFound": "Are you lost?"
 }

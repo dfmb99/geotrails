@@ -1,0 +1,15 @@
+.faqs-wrapper {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.faqs-wrapper .question-wrapper {
+    color: #3e8e41;
+    font-size: 1.4vmax;
+    font-weight: bold;
+}
+
+.faqs-wrapper .answer-wrapper {
+    font-size: 1.1vmax;
+    text-align: justify;
+}

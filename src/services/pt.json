@@ -1,4 +1,5 @@
 {
+    "idiom": "pt",
     "home": {
         "tech": "TECNOLOGIAS",
         "team": "A EQUIPA",
@@ -12,7 +13,8 @@
         "projectDetails": "O nosso desafio foi desenvolver uma nova aplicação web e mobile, suportada em plataforma de computação e gestão de dados em nuvem, que permita divulgar e promover pontos de interesse no campo, em viagem por uma estrada ou autoestrada onde nem sequer podemos parar, e em monumentos específicos em cidades, vilas ou aldeias, construídos com rochas que têm, sempre, uma história para contar... ou para os menos curiosos, ao menos saber identificar rochas e pontos de particular interesse.",
         "website": "O Site",
         "androidApp": "A Aplicação",
-        "demo": "Uma pequena demonstração"
+        "demo": "Interessado?",
+        "faqs": "FAQs"
     },
     "notFound": "Está Perdido?"
 }
