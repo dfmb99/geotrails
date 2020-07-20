@@ -1,0 +1,9 @@
+.project-wrapper {
+    margin: 0 auto;
+    width: 80%;
+}
+
+.project-wrapper .h3-proj-wrapper {
+    color: #3e8e41;
+    font-weight: bold;
+}

@@ -1,0 +1,48 @@
+.header-wrapper {
+    display: flex;
+    width: 100%;
+    height: 18vh;
+    z-index: 1000;
+    user-select: none;
+    background-image: linear-gradient(grey,lightgrey);
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: column;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+.header-wrapper .flags-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    height: 65%;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.header-wrapper .flags-wrapper > * {
+    margin: 2vh 4vh;
+    cursor: pointer;
+}
+
+.header-wrapper .center-wrapper {
+    text-align: center;
+}
+
+.header-wrapper .center-wrapper .geotrails-wrapper {
+    font-size: 3vmax;
+    font-weight: bold;
+    color: #3e8e41;
+}
+
+.header-wrapper .center-wrapper .by-geogrammers-wrapper {
+    font-size: 0.8vmax;
+    color: rgba(92, 92, 92, 0.69);
+}

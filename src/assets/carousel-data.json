@@ -1,0 +1,22 @@
+[
+    {
+        "img": "./../../assets/carousel1.png",
+        "caption": "Uma página inicial com design moderno"
+    },
+    {
+        "img": "./../../assets/carousel2.png",
+        "caption": "Um perfil com todas as opç"
+    },
+    {
+        "img": "./../../assets/carousel3.jpg",
+        "caption": ""
+    },
+    {
+        "img": "./../../assets/carousel4.png",
+        "caption": ""
+    },
+    {
+        "img": "./../../assets/carousel5.png",
+        "caption": ""
+    }
+]

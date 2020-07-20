@@ -1,0 +1,4 @@
+/node_modules
+/backend
+/.pnp
+.pnp.js

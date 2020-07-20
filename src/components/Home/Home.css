@@ -1,0 +1,29 @@
+.home-wrapper {
+    background-color: rgba(168, 168, 168, 0.22);
+}
+
+.home-wrapper .nav-bar-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.home-wrapper .nav-bar-wrapper > * {
+    width: 50%;
+    font-size: 1.2vmax;
+    text-align: center;
+    background-color: #3e8e41;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    padding: 1vh 0;
+}
+
+.home-wrapper .nav-bar-wrapper > *:hover {
+    background-color: #58c85b;
+}
