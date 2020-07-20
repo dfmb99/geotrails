@@ -61,5 +61,6 @@
     "typescript",
     "functional",
     "notest"
-  ]
+  ],
+  "homepage" : "https://goncaloac.github.io/geotrails"
 }
