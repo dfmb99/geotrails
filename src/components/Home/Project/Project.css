@@ -6,4 +6,41 @@
 .project-wrapper .h3-proj-wrapper {
     color: #3e8e41;
     font-weight: bold;
+    margin: 2vh 0;
 }
+
+.project-wrapper .details-wrapper {
+    font-size: 1vmax;
+    text-align: justify;
+    margin: 2vh 0;
+}
+
+.project-wrapper .img-wrapper {
+    width: 100%;
+    cursor: pointer;
+}
+.project-wrapper .h5-proj-wrapper {
+    color: #3e8e41;
+    font-weight: bold;
+    margin: 2vh 0;
+    cursor: pointer;
+}
+
+.project-wrapper .imgs-flex-wrapper {
+    display: flex;
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flexbox;
+    -ms-flex-direction: row;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    justify-content: space-around;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-flex-wrap: wrap;
+}
+
+.project-wrapper .imgs-flex-wrapper > * {
+    cursor: pointer;
+}
+

@@ -18,5 +18,10 @@ export interface Idiom {
         react: string
         web: string
         project: string
+        projectDetails: string
+        website: string
+        androidApp: string
+        demo: string
     }
+    notFound: string
 }

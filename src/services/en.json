@@ -9,5 +9,6 @@
         "mobile": "The mobile app...",
         "web": "The website...",
         "project": "The Project"
-    }
+    },
+    "notFound": "Are you lost?"
 }

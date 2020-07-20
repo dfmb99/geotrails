@@ -27,12 +27,9 @@ export function changeIdiom(lang: string): Idiom {
 const App: FC<IProps> = (props) => {
 
     useEffect(() => {
-        let idiom = localStorage.getItem("lang");
-        if (idiom !== null) {
-            props.setIdiom(changeIdiom(idiom));
-        }
-        console.log(process.env.PUBLIC_URL)
-        console.log(props.match.url)
+        let idiom = localStorage.getItem("lang")
+        if (idiom !== null)
+            props.setIdiom(changeIdiom(idiom))
     })
 
     return (
