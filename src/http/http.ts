@@ -855,9 +855,11 @@ export async function delGroupTitle(auth: string, groupID:number, title:string, 
         throw err.response;
     }
 }
-export async function getGroupMessages(auth: string, groupID: number, title:string, page: number, size: number,idioms: string){
+export async function getGroupMessages(auth: string, groupID: number, title:string,order: string | null ,page: number, size: number,idioms: string){
     try {
         let query = '?page=' + page + '&size=' + size;
+        if (order !== null)
+            query += '&order=' + order;
 
         const result = axios.get(server + 'group/comment/all/'+groupID+'/'+base64url.encode(title) + query, requestHeaders(auth, idioms))
         return result

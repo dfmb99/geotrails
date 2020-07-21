@@ -47,7 +47,7 @@ const Comments: FC<IProps> = (props: IProps) => {
                     }
                 )
             }else if(props.group !== undefined && props.title !== undefined){
-                getGroupMessages(props.token, props.group, props.title, page ,elements, props.idiom).then(
+                getGroupMessages(props.token, props.group, props.title, "instant", page ,elements, props.idiom).then(
                     response =>{
                         setMessages(messages.concat(response.data.content));
                         setTotal(response.data.total);
