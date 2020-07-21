@@ -124,7 +124,9 @@ public class UserController extends AbstractController {
 			@ApiResponse(code = 418, message = "A conta foi banida"),
 			@ApiResponse(code = 423, message = "O utilizador não está confirmado."),
 			@ApiResponse(code = 426, message = "O utilizador está bloqueado.") })
-	public ResponseEntity<Void> checkValid(@PathVariable String username) {
+	public ResponseEntity<Void> checkValid(@PathVariable String username, HttpServletRequest request,
+			HttpServletResponse response) {
+		validate(request, response, END_USER);
 		return asResponse(service.checkValid(decode(username)));
 	}
 

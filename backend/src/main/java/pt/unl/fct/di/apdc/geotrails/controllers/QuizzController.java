@@ -91,7 +91,7 @@ public class QuizzController extends AbstractController {
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Void> addResult(@RequestBody QuizzResultsDTO game, HttpServletRequest request,
 			HttpServletResponse response) {
-		validate(request, response, END_USER);
+		//validate(request, response, END_USER);
 		return asResponse(service.addResult(QuizzResultsDAO.newInstance(game)));
 	}
 

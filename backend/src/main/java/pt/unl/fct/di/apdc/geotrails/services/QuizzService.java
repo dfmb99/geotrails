@@ -110,7 +110,7 @@ public class QuizzService {
 	@Transactional
 	public Optional<Void> addResult(QuizzResultsDAO result) {
 		QuizzDAO q = getQuizz(result.getQuizz()).get();
-		UserDAO u = users.findById(q.getOwner()).orElseThrow(() -> new FailedDependency424Exception(UNAUTHORIZED));
+		UserDAO u = users.findById(result.getOwner()).orElseThrow(() -> new FailedDependency424Exception(UNAUTHORIZED));
 		if (u.getPreferences()[1]) {
 			Optional<NotificationDAO> notification = notifs.findByOwnerAndType(result.getOwner(), 1);
 			NotificationDAO notif;

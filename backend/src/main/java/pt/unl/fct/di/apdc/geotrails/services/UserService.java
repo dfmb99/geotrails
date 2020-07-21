@@ -39,6 +39,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -220,7 +221,7 @@ public class UserService {
 			throw new ImATeapot418Exception(BANNED);
 		return empty();
 	}
-
+	
 	@Cacheable("users") 
 	public UserDAO getUser(String username) {
 		Optional<UserDAO> user = doGet(username);
@@ -300,9 +301,11 @@ public class UserService {
 		UserDAO me = getUser(username);
 		repository.delete(me);
 		List<PathDAO> deleted = paths.deleteByOwner(username);
-		follow.deleteByUsername(username);
-		deleted.forEach(d -> follow.deleteByPath(d.getId()));
-		quizzes.deleteByOwner(username);
+		try {
+			follow.deleteByUsername(username);
+			deleted.forEach(d -> follow.deleteByPath(d.getId()));
+			quizzes.deleteByOwner(username);
+		} catch (EmptyResultDataAccessException e) {}
 		log.info(deleted(USER, username));
 		return empty();
 	}

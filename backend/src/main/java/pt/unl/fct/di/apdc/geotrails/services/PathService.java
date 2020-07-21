@@ -23,6 +23,7 @@ import java.util.UUID;
 import java.util.concurrent.Future;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -168,9 +169,11 @@ public class PathService {
 		PathDAO path = doGet(id);
 		if (path.getIsOfTheDay())
 			BeanUtils.getBean(CronService.class).dailyPath();
-		paths.delete(path);
-		follow.deleteByPath(id);
-		comments.deleteAllByPath(id);
+		try {
+			paths.delete(path);
+			follow.deleteByPath(id);
+			comments.deleteAllByPath(id);
+		} catch (EmptyResultDataAccessException e) {}
 		log.info(deleted(PATH, id));
 		return empty();
 	}
