@@ -259,9 +259,10 @@ public class GroupController extends AbstractController {
 			@ApiResponse(code = 403, message = "O token não corresponde."),
 			@ApiResponse(code = 406, message = "Faltou o auth header.") })
 	public ResponseEntity<Page<CommentDTO>> findComments(@PathVariable Long group, @PathVariable String title,
-			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size,
+			@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size, @RequestParam(defaultValue = "id") String order,
+			@RequestParam(defaultValue = "ASC") String orderDir,
 			HttpServletRequest request, HttpServletResponse response) throws InterruptedException, ExecutionException {
-		validate(request, response, END_USER);
-		return asResponse(Utils.toCommentDTO(service.findComments(group, decode(title), page, size).get()));
+		//validate(request, response, END_USER);
+		return asResponse(Utils.toCommentDTO(service.findComments(group, decode(title), page, size, order, orderDir).get()));
 	}
 }

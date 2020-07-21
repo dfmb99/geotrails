@@ -11,3 +11,8 @@ indexes:
     properties:
     - name: owner
     - name: eventTime
+  - kind: comment
+    properties:
+    - name: group
+    - name: title
+    - name: instant

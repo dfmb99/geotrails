@@ -25,6 +25,8 @@ import java.util.concurrent.Future;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Sort.Direction;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 import org.springframework.stereotype.Service;
@@ -282,8 +284,8 @@ public class GroupService {
 	}
 
 	@Async
-	public Future<Page<CommentDAO>> findComments(Long group, String title, Integer page, Integer size) {
-		Page<CommentDAO> p = comments.findByGroupAndTitle(group, title, PageRequest.of(page, size));
+	public Future<Page<CommentDAO>> findComments(Long group, String title, Integer page, Integer size, String order, String orderDir) {
+		Page<CommentDAO> p = comments.findByGroupAndTitle(group, title, PageRequest.of(page, size, Sort.by(Direction.valueOf(orderDir), order)));
 		p.getContent().forEach(c -> c.setProfilePic(getUser(c.getOwner()).getPhoto()));
 		log.info(retrieved(GROUP, p.getNumberOfElements()));
 		return new AsyncResult<Page<CommentDAO>>(p);
