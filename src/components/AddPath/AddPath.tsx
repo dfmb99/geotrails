@@ -71,7 +71,7 @@ const AddPath: FC<IProps> = (props) => {
     const DIFFICULTY = "DIFFICULTY_GROUP"
     const COMMENTS = "COMMENTS_GROUP"
 
-    const id = props.match.params.id
+    const [id,setID]=  useState<number>(props.match.params.id)
     let latRef: any = useRef()
     let lngRef: any = useRef()
     const [path, setPath] = useState<Path>({
@@ -93,6 +93,17 @@ const AddPath: FC<IProps> = (props) => {
     const today = new Date()
 
 
+    useEffect(()=>{
+        setID(props.match.params.id)
+        if(id!== undefined) {
+
+            setPath({
+                id: 0, owner: props.user, title: "", topics: [],
+                points: [], diff: 0, euclidean: 0, messages: [], riskZones: [], favourite: false,
+                completed: []
+            })
+        }
+    },[props.match.params.id])
 
     useEffect(() => {
         if (id !== undefined && props.token !== '') {

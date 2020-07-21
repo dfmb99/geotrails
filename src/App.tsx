@@ -81,7 +81,7 @@ const App: FC<IProps> = (props) => {
         if (token !== undefined && user !== undefined && role !== undefined && profilePic !== undefined &&
             token !== null && user !== null && role !== null && profilePic !== null) {
             try {
-                checkValid(user).then(
+                checkValid(token,user).then(
                     response => {
                         const parsedToken: any = jwt_decode(token as string)
                         props.login({
@@ -92,6 +92,7 @@ const App: FC<IProps> = (props) => {
                         })
                     },
                     error => {
+
                         props.logout()
                     }
                 )

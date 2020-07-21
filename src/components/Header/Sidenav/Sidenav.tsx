@@ -19,6 +19,7 @@ import GeneralServices from './../../../services/GeneralServices.json'
 import AddQuestion from "../../Quizzes/AddQuestion/AddQuestion";
 import {GiGraduateCap} from "react-icons/all";
 import CreateGroup from "../../Groups/CreateGroup/CreateGroup";
+import {FiHelpCircle} from "react-icons/fi"
 
 
 interface IProps extends StateProps, RouteComponentProps<any> {
@@ -210,6 +211,10 @@ const Sidenav: FC<IProps> = (props) => {
                         </ListItem>
                         : null
                     }
+                    <ListItem button onClick={() => window.open("https://goncaloac.github.io/geotrails/","_blank")}>
+                        <ListItemIcon className='list-item-icon'><FiHelpCircle/></ListItemIcon>
+                        <span className='list-item-text'>{props.idiom.sidenav.aboutUs}</span>
+                    </ListItem>
                 </List>
             </div>
         </Drawer>

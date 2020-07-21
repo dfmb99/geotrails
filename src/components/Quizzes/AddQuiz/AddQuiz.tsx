@@ -42,6 +42,10 @@ const AddQuiz: FC<IProps> = (props) => {
     useEffect(() => {
         showQuestions()
     }, [quiz.gen === undefined])
+    useEffect(()=>{
+        if(props.user!== "")
+            setQuiz({...quiz, owner:props.user})
+    },[props.user])
 
 
     const handleNext = () => {
@@ -49,7 +53,7 @@ const AddQuiz: FC<IProps> = (props) => {
             createQuiz(props.token, quiz , props.idiom.idiom).then(
                 response => {
                     setCode(response.data)
-                    setQuiz({id :0, owner : '' ,name: "", questions:[], gen: "", total:0})
+                    setQuiz({...quiz, id :0 ,name: "", questions:[], gen: "", total:0})
                     setCheckedQuestions([])
                     setChecked(-1)
                     setQuestions([])

@@ -56,6 +56,9 @@
     width: 10vw;
 
 }
+.group-wrapper .group-input-wrapper .button-input-wrapper:hover {
+    background-color: #58c85b;
+}
 
 .group-wrapper .group-input-wrapper .drop-menu-wrapper:hover {
     background-color: #58c85b;

@@ -127,7 +127,8 @@
     "createPath": "Create Path",
     "checkGeopoints": "Check GeoPoint",
     "createGeopoint": "Create GeoPoint",
-    "questionCancel": "Question creation was canceled"
+    "questionCancel": "Question creation was canceled",
+    "aboutUs": "About us"
   },
   "profile": {
     "username": "Username",
@@ -441,7 +442,9 @@
     "level4": "Play for 25 Points",
     "win": "Congratulations! You won this round",
     "win1": "Congratulations! You won ",
-    "win2": "points "
+    "win2": "points ",
+    "addQ": "Add question",
+    "submitQ": "Submit Quiz"
   },
   "report": {
     "intro": "Welcome to the GeoTrails report's page",
@@ -582,7 +585,7 @@
     "groupsTooltip": "Check this group",
     "owner": "Owner: ",
     "deleted": "Group deleted",
-    "linkCopied": "Invite was copied to your clipboard"
+    "linkCopied": "An invite was copied to your clipboard"
   },
   "group":{
     "invited": "You are invited to the group ",
@@ -603,11 +606,11 @@
     "pathRemoved": "Path removed with success",
     "quizRemoved": "Quiz removed with success",
     "titleRemoved": "Question removed with success",
-    "addTitle": "Add question",
+    "addTitle": "Add topic",
     "addQuiz": "Add Quiz",
     "addPath": "Add Path",
     "copyInvite": "Copy an invite for this group",
-    "insertTitle": "Post a forum question",
+    "insertTitle": "Post a topic for discussion",
     "insertPath": "Insert the path's link you wish to add",
     "insertQuiz": "Insert the quiz's link you wish to add",
     "cancelAction": "This action was canceled",

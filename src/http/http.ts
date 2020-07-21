@@ -957,9 +957,9 @@ export async function getClosebyGeopoint(auth: string, swLat:number, swLng:numbe
 
 
 
-export async function checkValid(username: string) {
+export async function checkValid(auth:string, username: string) {
     try {
-        const result = axios.get(server + 'user/valid/' + base64url.encode(username))
+        const result = axios.get(server + 'user/valid/' + base64url.encode(username),requestHeaders(auth, ""))
         return result
     } catch(err){
         throw err.response;

@@ -224,6 +224,7 @@ export interface Idiom {
         checkGeopoints:string
         createGeopoint:string
         questionCancel: string
+        aboutUs:string
     },
     profile: {
         username: string
@@ -429,6 +430,8 @@ export interface Idiom {
         win: string
         win1: string
         win2: string
+        addQ: string
+        submitQ:string
     }
     report: {
         intro: string

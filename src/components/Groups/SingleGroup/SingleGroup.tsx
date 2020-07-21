@@ -49,9 +49,9 @@ const noStyle : CSSProperties = {
 
 }
 const SingleGroup: FC<IProps> = (props) => {
-    const PATHS = props.idiom.group.paths
-    const QUIZZES = props.idiom.group.quizzes
-    const FORUM = props.idiom.group.forum
+    const [PATHS,SETPATHS] = useState<string>(props.idiom.group.paths)
+    const [QUIZZES,SETQUIZZES] = useState<string>(props.idiom.group.quizzes)
+    const [FORUM,SETFORUM] = useState<string>(props.idiom.group.forum)
 
 
     const [joined, setJoined] = useState<boolean>(false);
@@ -70,7 +70,6 @@ const SingleGroup: FC<IProps> = (props) => {
         if(props.token !== '') {
             getGroup(props.token, props.match.params.id, props.idiom).then(
                 response => {
-
                     setGroup(response.data);
                 },
                 err => {
@@ -79,6 +78,19 @@ const SingleGroup: FC<IProps> = (props) => {
             )
         }
     },[props.token,refresh])
+
+    useEffect(()=>{
+        if(get === PATHS){
+            setGet(props.idiom.group.paths)
+        }else if(get ===QUIZZES){
+            setGet(props.idiom.group.quizzes)
+        }else if(get === FORUM){
+            setGet(props.idiom.group.forum)
+        }
+        SETPATHS(props.idiom.group.paths)
+        SETQUIZZES(props.idiom.group.quizzes)
+        SETFORUM(props.idiom.group.forum)
+    },[props.idiom])
     useEffect(()=>{
         if(group.id !== 0 && props.token !== ''){
             for(let i = 0; i < group.users.length; i++){

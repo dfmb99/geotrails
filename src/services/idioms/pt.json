@@ -131,7 +131,8 @@
     "createPath": "Criar Percurso",
     "checkGeopoints": "Ver GeoPontos",
     "createGeopoint": "Criar GeoPonto",
-    "questionCancel": "Foi cancelada a criação de nova pergunta"
+    "questionCancel": "Foi cancelada a criação de nova pergunta",
+    "aboutUs": "Sobre Nós"
   },
   "profile": {
     "username": "Nome de Utilizador",
@@ -607,7 +608,7 @@
     "pathRemoved": "Percurso removido com sucesso",
     "quizRemoved": "Quiz removido com sucesso",
     "titleRemoved": "Pergunta removida com sucesso",
-    "addTitle": "Adicionar questão",
+    "addTitle": "Adicionar tópico",
     "addQuiz": "Adicionar Quiz",
     "addPath": "Adicionar Percurso",
     "copyInvite": "Copiar convite para este grupo",

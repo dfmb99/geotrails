@@ -48,11 +48,11 @@ export interface ICoords {
 
 const Paths: FC<IProps> = (props) => {
 
-    const MINE = props.idiom.paths.mine
-    const ALL = props.idiom.paths.all
-    const TOP = props.idiom.paths.top
-    const FAVS = props.idiom.paths.favs
-    const NEAR = props.idiom.paths.near
+    const [MINE,SETMINE] = useState<string>(props.idiom.paths.mine)
+    const [ALL,SETALL] = useState<string>(props.idiom.paths.all)
+    const [TOP,SETTOP] = useState<string>(props.idiom.paths.top)
+    const [FAVS,SETFAVS] = useState<string>(props.idiom.paths.favs)
+    const [NEAR,SETNEAR] = useState<string>(props.idiom.paths.near)
 
     const [paths, setPaths] = useState<Path[]>([])
     const [search, setSearch] = useState<string>('')
@@ -81,6 +81,25 @@ const Paths: FC<IProps> = (props) => {
                 seeNear(0)
         }
     }, [props.token, openNewQuestion, location])
+    useEffect(()=>{
+        if(get === MINE){
+            setGet(props.idiom.paths.mine)
+        }else if(get ===ALL) {
+            setGet(props.idiom.paths.all)
+        }else if(get === FAVS){
+            setGet(props.idiom.paths.favs)
+        }else if(get === NEAR){
+            setGet(props.idiom.paths.near)
+        }else if(get ===TOP){
+            setGet(props.idiom.paths.top)
+        }
+        SETMINE(props.idiom.paths.mine);
+        SETALL(props.idiom.paths.all);
+        SETFAVS(props.idiom.paths.favs)
+        SETNEAR(props.idiom.paths.near);
+        SETTOP(props.idiom.paths.top)
+
+    },[props.idiom])
 
     const newQuestion = (p: Path) => {
         setOpenNewQuestion(true)
@@ -376,11 +395,11 @@ const Paths: FC<IProps> = (props) => {
                 <Dropdown disabled={isTimeout} as={ButtonGroup}>
                     <Dropdown.Toggle id="dropdown-item-button" className='drop-menu-wrapper'>{get}</Dropdown.Toggle>
                     <Dropdown.Menu className='drop-menu-buttons'>
-                        <Dropdown.Item as="button" onClick={() => seeMine(0)}>{props.idiom.paths.mine}</Dropdown.Item>
-                        <Dropdown.Item as="button" onClick={() => seeNear(0)}>{props.idiom.paths.near}</Dropdown.Item>
-                        <Dropdown.Item as="button" onClick={() => seeFav(0)}>{props.idiom.paths.favs}</Dropdown.Item>
-                        <Dropdown.Item as="button" onClick={() => seeTop(0)}>{props.idiom.paths.top}</Dropdown.Item>
-                        <Dropdown.Item as="button" onClick={() => seeAll(0)}>{props.idiom.paths.all}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeMine(0)}>{MINE}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeNear(0)}>{NEAR}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeFav(0)}>{FAVS}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeTop(0)}>{TOP}</Dropdown.Item>
+                        <Dropdown.Item as="button" onClick={() => seeAll(0)}>{ALL}</Dropdown.Item>
                     </Dropdown.Menu>
                 </Dropdown>
 
