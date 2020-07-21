@@ -8,38 +8,34 @@ interface IProps extends IdiomProps {
 }
 
 const Tech: FC<IProps> = (props) => {
+
+    const ANDROID : string = 'https://www.android.com/intl/pt_pt/'
+    const JAVA : string = 'https://www.java.com/en/'
+    const REACT : string = 'https://reactjs.org/'
+    const TYPESCRIPT : string = 'https://www.typescriptlang.org/'
+    const SPRING : string = 'https://spring.io/'
+
+    const open = (arg: string) => {
+        window.open(arg, '_blank')
+    }
+
     return (
         <div className='tech-wrapper'>
-            <h4 className='h4-style'>{props.idiom.home.mobile}</h4>
-            <div className='tech-flex-wrapper'>
-                <div className='button-wrapper' onClick={() => window.open('https://www.android.com/intl/pt_pt/', '_blank')}>
-                    <Avatar src={require('./../../../assets/android.png')}/>
-                </div>
-                <div className='button-wrapper' onClick={() => window.open('https://www.java.com/en/', '_blank')}>
-                    <Avatar src={require('./../../../assets/java.png')}/>
-                </div>
+            <div className='tech-div-wrapper' onClick={() => open(ANDROID)}>
+                <Avatar className='tech-avatar-wrapper' src={require('./../../../assets/android.png')}/>
             </div>
-            <p className='description-style'>{props.idiom.home.android}</p>
-            <h4 className='h4-style'>{props.idiom.home.web}</h4>
-            <div className='tech-flex-wrapper'>
-                <div className='button-wrapper' onClick={() => window.open('https://reactjs.org/', '_blank')}>
-                    <Avatar src={require('./../../../assets/react.png')}/>
-                </div>
-                <div className='button-wrapper' onClick={() => window.open('https://www.typescriptlang.org/', '_blank')}>
-                    <Avatar src={require('./../../../assets/typescript.png')}/>
-                </div>
+            <div className='tech-div-wrapper' onClick={() => open(JAVA)}>
+                <Avatar className='tech-avatar-wrapper' src={require('./../../../assets/java.png')}/>
             </div>
-            <p className='description-style'>{props.idiom.home.react}</p>
-            <h4 className='h4-style'>{props.idiom.home.server}</h4>
-            <div className='tech-flex-wrapper'>
-                <div className='button-wrapper' onClick={() => window.open('https://spring.io/', '_blank')}>
-                    <Avatar src={require('./../../../assets/spring.png')}/>
-                </div>
-                <div className='button-wrapper' onClick={() => window.open('https://www.java.com/en/', '_blank')}>
-                    <Avatar src={require('./../../../assets/java.png')}/>
-                </div>
+            <div className='tech-div-wrapper' onClick={() => open(REACT)}>
+                <Avatar className='tech-avatar-wrapper' src={require('./../../../assets/react.png')}/>
             </div>
-            <p className='description-style'>{props.idiom.home.spring}</p>
+            <div className='tech-div-wrapper' onClick={() => open(TYPESCRIPT)}>
+                <Avatar className='tech-avatar-wrapper' src={require('./../../../assets/typescript.png')}/>
+            </div>
+            <div className='tech-div-wrapper' onClick={() => open(SPRING)}>
+                <Avatar className='tech-avatar-wrapper' src={require('./../../../assets/spring.png')}/>
+            </div>
         </div>
     )
 }

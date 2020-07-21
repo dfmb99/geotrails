@@ -1,14 +1,6 @@
 .tech-wrapper {
     width: 80%;
     margin: 0 auto;
-}
-
-.tech-wrapper .h4-style {
-    color: #3e8e41;
-}
-
-.tech-wrapper .tech-flex-wrapper {
-    margin: 2vh 0;
     display: flex;
     display: -webkit-flex;
     display: -moz-flex;
@@ -22,19 +14,12 @@
     -webkit-flex-wrap: wrap;
 }
 
-.tech-wrapper .tech-flex-wrapper > * > * {
-    min-height: 6vmax;
-    min-width: 6vmax;
-    margin: 0 3vw;
+.tech-wrapper .tech-div-wrapper {
+    margin: 0 2vw;
 }
 
-.tech-wrapper .tech-flex-wrapper .button-wrapper {
+.tech-wrapper .tech-div-wrapper .tech-avatar-wrapper {
+    height: 8vmax;
+    width: 8vmax;
     cursor: pointer;
-}
-
-.tech-wrapper .description-style {
-    font-size: 1vmax;
-    margin: 2vh 0;
-    text-align: justify;
-
 }
