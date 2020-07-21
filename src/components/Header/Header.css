@@ -15,16 +15,8 @@
 }
 
 .header-wrapper .flags-wrapper {
-    display: flex;
-    display: -webkit-flex;
-    display: -moz-flex;
-    display: -ms-flexbox;
-    -ms-flex-direction: row;
-    -webkit-flex-direction: row;
-    flex-direction: row;
-    height: 65%;
-    width: 100%;
-    justify-content: flex-end;
+    text-align: right;
+    color: #808080;
 }
 
 .header-wrapper .flags-wrapper > * {

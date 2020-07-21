@@ -1,10 +1,9 @@
-import React, {FC} from 'react';
-import {RouteComponentProps, withRouter} from "react-router";
-import {dispatchToProps, idiomToProps, StoreProps} from "../../store/appStore";
+import React, {FC} from 'react'
+import {RouteComponentProps, withRouter} from "react-router"
+import {dispatchToProps, idiomToProps, StoreProps} from "../../store/appStore"
 import {connect} from "react-redux"
 import './Header.css'
-import {Avatar} from "@material-ui/core";
-import {changeIdiom} from "../../App";
+import {changeIdiom} from "../../App"
 
 interface IProps extends RouteComponentProps<any>, StoreProps {
 }
@@ -15,8 +14,8 @@ const Header : FC<IProps> = (props) => {
         <React.Fragment>
             <div className='header-wrapper'>
                 <div className='flags-wrapper'>
-                    <Avatar src={require('./../../assets/pt.jpg')} onClick={() => props.setIdiom(changeIdiom('pt'))}/>
-                    <Avatar src={require('./../../assets/en.png')} onClick={() => props.setIdiom(changeIdiom('en'))}/>
+                    <span onClick={() => props.setIdiom(changeIdiom('pt'))}>Português</span>
+                    <span onClick={() => props.setIdiom(changeIdiom('en'))}>English</span>
                 </div>
                 <p className='center-wrapper'>
                     <span className='geotrails-wrapper'>GeoTrails </span>
