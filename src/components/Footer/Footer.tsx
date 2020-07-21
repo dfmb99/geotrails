@@ -3,7 +3,9 @@ import './Footer.css'
 
 const Footer : FC = () => {
     return (
-        <div className='wrapper-footer'/>
+        <div className='wrapper-footer'>
+            Geogrammers©
+        </div>
     )
 }
 

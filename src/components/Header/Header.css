@@ -4,7 +4,7 @@
     height: 18vh;
     z-index: 1000;
     user-select: none;
-    background-image: linear-gradient(grey,lightgrey);
+    background-color: rgba(255, 255, 255, 0.58);
     display: flex;
     display: -webkit-flex;
     display: -moz-flex;
