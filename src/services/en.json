@@ -14,7 +14,8 @@
         "website": "The Website",
         "androidApp": "The Mobile App",
         "demo": "Interested?",
-        "faqs": "FAQs"
+        "faqs": "FAQs",
+        "downloadApp": "Scan the QR code and install our android app."
     },
     "notFound": "Are you lost?"
 }

@@ -24,6 +24,7 @@ export interface Idiom {
         website: string
         androidApp: string
         demo: string
+        downloadApp: string
     }
     notFound: string
 }

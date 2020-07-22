@@ -17,10 +17,6 @@ const Project: FC<IProps> = (props) => {
         window.open('https://geotrails.oa.r.appspot.com/', '_blank')
     }
 
-    const android = () => {
-
-    }
-
     const toggle = (index: number) => {
         let tmp : boolean[] = [...collapse]
         tmp[index] = !tmp[index]
@@ -47,9 +43,13 @@ const Project: FC<IProps> = (props) => {
             </Collapse>
             <h2 className='h3-proj-wrapper'>{props.idiom.home.androidApp}</h2>
             <div className='imgs-flex-wrapper'>
-                <img alt='error' onClick={android} src={require('../../../assets/Screenshot-mobile-1.png')}/>
-                <img alt='error' onClick={android} src={require('../../../assets/Screenshot-mobile-2.png')}/>
-                <img alt='error' onClick={android} src={require('../../../assets/Screenshot-mobile-3.png')}/>
+                <img alt='error' src={require('../../../assets/Screenshot-mobile-1.png')}/>
+                <img alt='error' src={require('../../../assets/Screenshot-mobile-2.png')}/>
+                <img alt='error' src={require('../../../assets/Screenshot-mobile-3.png')}/>
+            </div>
+            <h4 className='h5-proj-wrapper' style={{cursor: 'default'}}>{props.idiom.home.downloadApp}</h4>
+            <div className='qr-code-wrapper'>
+                <img alt='error' src={require('./../../../assets/qrcode.jpg')}/>
             </div>
             <h4 onClick={() => toggle(1)} className='h5-proj-wrapper'>
                 {collapse[1] ? <AiOutlineDown/> : <AiOutlineRight/>}
