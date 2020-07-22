@@ -1,18 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.92ba473d.chunk.css",
-    "main.js": "/static/js/main.650a086e.chunk.js",
-    "main.js.map": "/static/js/main.650a086e.chunk.js.map",
+    "main.css": "/static/css/main.8e7f717c.chunk.css",
+    "main.js": "/static/js/main.de242f81.chunk.js",
+    "main.js.map": "/static/js/main.de242f81.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.6ff46e2f.js",
     "runtime-main.js.map": "/static/js/runtime-main.6ff46e2f.js.map",
     "static/css/2.9522b9fe.chunk.css": "/static/css/2.9522b9fe.chunk.css",
     "static/js/2.8ae51ded.chunk.js": "/static/js/2.8ae51ded.chunk.js",
     "static/js/2.8ae51ded.chunk.js.map": "/static/js/2.8ae51ded.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.1cd29e0d3cee3200eeefc1f4877defc1.js": "/precache-manifest.1cd29e0d3cee3200eeefc1f4877defc1.js",
+    "precache-manifest.7e99867d36011dc8305aa1ea8384f3d5.js": "/precache-manifest.7e99867d36011dc8305aa1ea8384f3d5.js",
     "service-worker.js": "/service-worker.js",
     "static/css/2.9522b9fe.chunk.css.map": "/static/css/2.9522b9fe.chunk.css.map",
-    "static/css/main.92ba473d.chunk.css.map": "/static/css/main.92ba473d.chunk.css.map",
+    "static/css/main.8e7f717c.chunk.css.map": "/static/css/main.8e7f717c.chunk.css.map",
     "static/js/2.8ae51ded.chunk.js.LICENSE.txt": "/static/js/2.8ae51ded.chunk.js.LICENSE.txt",
     "static/media/CaboSardao.jpg": "/static/media/CaboSardao.2093c79c.jpg",
     "static/media/Logotipo.svg": "/static/media/Logotipo.114b56e6.svg",
@@ -31,7 +31,7 @@
     "static/js/runtime-main.6ff46e2f.js",
     "static/css/2.9522b9fe.chunk.css",
     "static/js/2.8ae51ded.chunk.js",
-    "static/css/main.92ba473d.chunk.css",
-    "static/js/main.650a086e.chunk.js"
+    "static/css/main.8e7f717c.chunk.css",
+    "static/js/main.de242f81.chunk.js"
   ]
 }

@@ -1,12 +1,16 @@
 package pt.unl.fct.di.apdc.geotrails.daos;
 
 import static pt.unl.fct.di.apdc.geotrails.utils.Constants.Errors.BAD_REQUEST;
+
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Entity;
 import org.springframework.cloud.gcp.data.datastore.core.mapping.Unindexed;
 import org.springframework.data.annotation.Id;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -45,13 +49,13 @@ public class UserDAO implements DAO {
 	private Boolean confirmed, blocked, banned;
 	
 	protected UserDAO(UserDTO dto, String external) {
-		this.username = (dto.getUsername());
-		this.name = (dto.getName());
+		this.username = dto.getUsername();
+		this.name = dto.getName();
 		this.email = dto.getEmail();
 		this.hashedPassword = DigestUtils.sha512Hex(dto.getPassword());
 		this.phone = dto.getPhone();
 		this.cellPhone = dto.getCellPhone();
-		this.city = (dto.getCity());
+		this.city = dto.getCity();
 		this.address = (dto.getAddress());
 		this.dob = dto.getDateOfBirth();
 		this.country = dto.getCountry();
@@ -64,6 +68,9 @@ public class UserDAO implements DAO {
 		this.blocked = false;
 		this.banned = false;
 		this.favPaths = new HashSet<>();
+		this.score = 0;
+		this.preferences = new boolean[7];
+		Arrays.fill(preferences, true);
 	}
 	
 	public static UserDAO newInstance(UserDTO dto) {
