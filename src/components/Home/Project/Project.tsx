@@ -57,7 +57,7 @@ const Project: FC<IProps> = (props) => {
             </h4>
             <Collapse in={collapse[1]}>
                 <div className='player-parent'>
-                    <ReactPlayer url='https://www.youtube.com/watch?v=NpEaa2P7qZI' width='55vw' height='55vh' controls/>
+                    <ReactPlayer url='https://youtu.be/osDGPO7M_qw' width='55vw' height='55vh' controls/>
                 </div>
             </Collapse>
         </div>
