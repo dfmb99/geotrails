@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/geotrails/static/css/main.fb2eccf1.chunk.css",
-    "main.js": "/geotrails/static/js/main.1a59a020.chunk.js",
-    "main.js.map": "/geotrails/static/js/main.1a59a020.chunk.js.map",
+    "main.css": "/geotrails/static/css/main.54701a9f.chunk.css",
+    "main.js": "/geotrails/static/js/main.6d856cfb.chunk.js",
+    "main.js.map": "/geotrails/static/js/main.6d856cfb.chunk.js.map",
     "runtime-main.js": "/geotrails/static/js/runtime-main.cd03c92f.js",
     "runtime-main.js.map": "/geotrails/static/js/runtime-main.cd03c92f.js.map",
     "static/js/2.b19c52fd.chunk.js": "/geotrails/static/js/2.b19c52fd.chunk.js",
     "static/js/2.b19c52fd.chunk.js.map": "/geotrails/static/js/2.b19c52fd.chunk.js.map",
     "index.html": "/geotrails/index.html",
-    "precache-manifest.4a98a316eb01ee34296d982af6444b21.js": "/geotrails/precache-manifest.4a98a316eb01ee34296d982af6444b21.js",
+    "precache-manifest.0619813bfbbf032dc5cc3edd21045ed2.js": "/geotrails/precache-manifest.0619813bfbbf032dc5cc3edd21045ed2.js",
     "service-worker.js": "/geotrails/service-worker.js",
-    "static/css/main.fb2eccf1.chunk.css.map": "/geotrails/static/css/main.fb2eccf1.chunk.css.map",
+    "static/css/main.54701a9f.chunk.css.map": "/geotrails/static/css/main.54701a9f.chunk.css.map",
     "static/js/2.b19c52fd.chunk.js.LICENSE.txt": "/geotrails/static/js/2.b19c52fd.chunk.js.LICENSE.txt",
     "static/media/Daniel.jpg": "/geotrails/static/media/Daniel.37431fc7.jpg",
     "static/media/Gonçalo.jpg": "/geotrails/static/media/Gonçalo.071b882d.jpg",
@@ -26,7 +26,7 @@
   "entrypoints": [
     "static/js/runtime-main.cd03c92f.js",
     "static/js/2.b19c52fd.chunk.js",
-    "static/css/main.fb2eccf1.chunk.css",
-    "static/js/main.1a59a020.chunk.js"
-  ] 
+    "static/css/main.54701a9f.chunk.css",
+    "static/js/main.6d856cfb.chunk.js"
+  ]
 }
