@@ -1,2 +1,0 @@
-# geotrails
-apdc project
