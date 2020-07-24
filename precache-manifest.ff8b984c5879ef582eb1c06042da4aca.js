@@ -1,10 +1,10 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "98560cad3d5e7aff7ab83e1163983431",
+    "revision": "69d0a3a9f0ad463cc923f687ca867af6",
     "url": "/geotrails/index.html"
   },
   {
-    "revision": "b4692fb53d94aef78d6d",
+    "revision": "ef81e23cb2731c164517",
     "url": "/geotrails/static/css/main.54701a9f.chunk.css"
   },
   {
@@ -16,8 +16,8 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/geotrails/static/js/2.b19c52fd.chunk.js.LICENSE.txt"
   },
   {
-    "revision": "b4692fb53d94aef78d6d",
-    "url": "/geotrails/static/js/main.ff1dc9d5.chunk.js"
+    "revision": "ef81e23cb2731c164517",
+    "url": "/geotrails/static/js/main.87f2f80a.chunk.js"
   },
   {
     "revision": "fbb4d6607d0b49e4acc8",
