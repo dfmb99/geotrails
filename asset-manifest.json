@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "/geotrails/static/css/main.54701a9f.chunk.css",
-    "main.js": "/geotrails/static/js/main.6d856cfb.chunk.js",
-    "main.js.map": "/geotrails/static/js/main.6d856cfb.chunk.js.map",
+    "main.js": "/geotrails/static/js/main.ff1dc9d5.chunk.js",
+    "main.js.map": "/geotrails/static/js/main.ff1dc9d5.chunk.js.map",
     "runtime-main.js": "/geotrails/static/js/runtime-main.cd03c92f.js",
     "runtime-main.js.map": "/geotrails/static/js/runtime-main.cd03c92f.js.map",
     "static/js/2.b19c52fd.chunk.js": "/geotrails/static/js/2.b19c52fd.chunk.js",
     "static/js/2.b19c52fd.chunk.js.map": "/geotrails/static/js/2.b19c52fd.chunk.js.map",
     "index.html": "/geotrails/index.html",
-    "precache-manifest.0619813bfbbf032dc5cc3edd21045ed2.js": "/geotrails/precache-manifest.0619813bfbbf032dc5cc3edd21045ed2.js",
+    "precache-manifest.97439f0b48b69bbda4e8e7b2b5af6f1b.js": "/geotrails/precache-manifest.97439f0b48b69bbda4e8e7b2b5af6f1b.js",
     "service-worker.js": "/geotrails/service-worker.js",
     "static/css/main.54701a9f.chunk.css.map": "/geotrails/static/css/main.54701a9f.chunk.css.map",
     "static/js/2.b19c52fd.chunk.js.LICENSE.txt": "/geotrails/static/js/2.b19c52fd.chunk.js.LICENSE.txt",
@@ -27,6 +27,6 @@
     "static/js/runtime-main.cd03c92f.js",
     "static/js/2.b19c52fd.chunk.js",
     "static/css/main.54701a9f.chunk.css",
-    "static/js/main.6d856cfb.chunk.js"
-  ] 
+    "static/js/main.ff1dc9d5.chunk.js"
+  ]
 }

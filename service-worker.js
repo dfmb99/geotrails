@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "/geotrails/precache-manifest.0619813bfbbf032dc5cc3edd21045ed2.js"
+  "/geotrails/precache-manifest.97439f0b48b69bbda4e8e7b2b5af6f1b.js"
 );
 
 self.addEventListener('message', (event) => {
