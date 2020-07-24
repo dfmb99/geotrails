@@ -38,7 +38,7 @@ const Project: FC<IProps> = (props) => {
             </h4>
             <Collapse in={collapse[0]}>
                 <div className='player-parent'>
-                    <ReactPlayer url='https://youtu.be/BnvnsxNC2tU' width='55vw' height='55vh' controls/>
+                    <ReactPlayer url='https://youtu.be/eip0C_QxngI' width='55vw' height='55vh' controls/>
                 </div>
             </Collapse>
             <h2 className='h3-proj-wrapper'>{props.idiom.home.androidApp}</h2>
@@ -57,7 +57,7 @@ const Project: FC<IProps> = (props) => {
             </h4>
             <Collapse in={collapse[1]}>
                 <div className='player-parent'>
-                    <ReactPlayer url='https://youtu.be/osDGPO7M_qw' width='55vw' height='55vh' controls/>
+                    <ReactPlayer url='https://youtu.be/BnvnsxNC2tU' width='55vw' height='55vh' controls/>
                 </div>
             </Collapse>
         </div>
