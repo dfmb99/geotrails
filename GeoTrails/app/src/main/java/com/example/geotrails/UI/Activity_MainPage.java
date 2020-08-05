@@ -430,6 +430,9 @@ public class Activity_MainPage extends AppCompatActivity implements NavigationVi
 
             if (r.getStatusCode().value() == 418) {
                 return true;
+            } else if (r.getStatusCode().value() == 401) {
+                sharedPref.getAll().clear();
+                this.finish();
             }
         } catch (Exception e) {
             Log.e("ERROR", e.toString());

@@ -142,7 +142,7 @@ public class Activity_GeoGroup_Comments extends AppCompatActivity {
 
         String titleEncoded = Base64.getUrlEncoder().encodeToString(title.getBytes());
 
-        MyTaskParams params = new MyTaskParams("/rest/group/comment/all/" + group.getId() + "/" + titleEncoded, HttpMethod.GET, String.format("?page=%d", pageNum++), headers, CommentDTOPage.class);
+        MyTaskParams params = new MyTaskParams("/rest/group/comment/all/" + group.getId() + "/" + titleEncoded, HttpMethod.GET, String.format("?page=%d&order=instant", pageNum++), headers, CommentDTOPage.class);
         try {
             ResponseEntity<CommentDTOPage> r = new RestTask<CommentDTOPage>().execute(params).get();
 
