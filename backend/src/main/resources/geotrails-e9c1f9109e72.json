@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "geotrails",
+  "private_key_id": "e9c1f9109e72e8b7cf535155da5b07dc5570db6e",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDMwFXY5GmfGc5A\nasU+P71IUc3and08rajawi990CkBKmI7FSuq8vP38oH3oKWfidglXpiaEJU0/UGH\n97fBjnF1YDHmc6eWM0Xcg5kldOMEQ0u13srWfWDTzkSDbXZbwxc0Q2b6WO20ijSd\n+BpYCx4y0RQ5MH/H2zgnMqn9KjFnBmBpQlV+loxNI8v+YYDLkQ+EJb0oWS6B3icf\nj1zlXtcbFJAC9sugOh8FOYg+AvOgKTdL3nZMhZXrBPcDo8WbLqfuEq9JcU70gyWp\np17jDk6PfunF3veDQybKxX4Dfl+2vVXlkqE0l97AIOQDP7MThKBv93OsMZteiH7x\nXa79YHmTAgMBAAECggEAYr8z5+mpAuFYNnsH65CkAhfp1tCh3VzHfdF/RAc7b2N4\ngpQgPk7z2JXtlna0ye+Z/dPUdyEeRLMLgr62sbO4BmrBRiprHaZWwBX7qzPnNKwb\n/HeZjb5kD2KAan5FQdYh/8OuC3kOEy9AVxtL4UBjbRCm1zoLtmCEgWsOzpklwFBW\nkySRD5FxuuJin1awSylGKZasHYVKlFGBENnitewOFjiVpUApsEnfNNXo2OlIOJ2o\nCfNcsN+igac6RAqVHjl+0hqFsPRGAGGnqBTnWJ5K9QHydfgPaG9Kr/3nnFt41v+F\nfuQ/SHtOkPVJApclH+a4DYC+vcWW1EwpB3LdEuQmOQKBgQD15kQAQYSEB+d4cYRK\nR/XWBwwX+J1woYRlUwXvyDPdz2H14039YIRQlk3jQKKpr5GV+BifXVYWzb0y8Zsz\ncRaPc1dtZKbCEvg2af4bBB3xcWnjuI8cxudZwFtVMvOSVQV1jMX3m+PiOpuX6RFb\nDHZFMBExTtfz3UR1FaIQogs33QKBgQDVKWE50hziGFCm5WOJnap1ATQyniyp6hG9\n081swlWNezxysl/xfGtV+OLNbHvPTGabXHGwYQE4n1HLMA0lV2wBeuxPOLnwS/bm\ndGy56IgYNn6lImgmWTL+rATGAc1xcNhb/XSpCjI5cZKpYohIXvPrjlxU08crphP1\nGC4bxV6YLwKBgBhOUH5t+3lJhrnDDr6A6m3jeHCOJJHThVC2qimPcoEEVLyHYVgg\nSDPnB3/lDa8UKaHXSifGhBHw+Dim5R5qmT5IumWXw1v/oAVQ6Msm1wbcnQjjX1IK\n3ydh+iUryiO2v7lk1tSo1hewj1yurwZ+7tnb7HchQfta7b9dCg321oEJAoGABQTH\nZDwdL/mQlI1cDZZnt/+CQhrVRF7dchG1iXT93KnlH3IxrhbW1BxbAqkmNRhAZjID\n/zoZdELUAyurc5CeW16Qh8D3J8AyHPTqxmnCIofN7Ydk2lpJSBO2vQ63zo7wmSHb\niEtUKWQSJujJ+qI5rfcZF2oxC0cKuz+Jfl/kPUMCgYAiVmT9NLbPsPG6tSmwJlLU\nJFcbJ1Qwn6NwKI9W5K82boyWzffhe9fzn7Kj0Ge0l8lLCepkPK22NIHu88tChUAC\n/aQc4dsx6NbO4Npase7Te4pkNe0g27zlhMIEMabRvOKgMJXpQE/dhiTOr6w5wV0Q\nU1BCt3jxOpoKW5+vwVFE+A==\n-----END PRIVATE KEY-----\n",
+  "client_email": "geotrails@geotrails.iam.gserviceaccount.com",
+  "client_id": "114207360515986615801",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/geotrails%40geotrails.iam.gserviceaccount.com"
+}
